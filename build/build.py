@@ -44,7 +44,7 @@ window.INTRO_VIDEO={json.dumps(vid)};
 {rd('src/geo-world.js')}
 {rd('src/app.js')}
 {rd('src/welcome.js')}
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>{{r.addEventListener('updatefound',()=>{{const w=r.installing;w&&w.addEventListener('statechange',()=>{{if(w.state==='activated'&&navigator.serviceWorker.controller)location.reload()}})}})}}).catch(()=>{{}});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>{{r.addEventListener('updatefound',()=>{{const w=r.installing;w&&w.addEventListener('statechange',()=>{{if(w.state==='activated'&&navigator.serviceWorker.controller&&document.getElementById('welcome').hidden)location.reload()}})}})}}).catch(()=>{{}});
 </script>
 </body>
 </html>
