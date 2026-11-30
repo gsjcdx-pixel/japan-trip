@@ -350,3 +350,17 @@ footer{max-width:1080px;margin:10px auto 0;padding:0 16px;color:var(--muted);fon
 .cs.me.hl img{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
 .cabin{width:fit-content;max-width:100%;margin-inline:auto}
 .seats{justify-content:center}
+
+/* route intro */
+.rintro{position:absolute;inset:0;z-index:11;background:radial-gradient(120% 90% at 50% 40%,#13203a,#0a1020);display:grid;place-items:center;transform-origin:var(--ox,80%) var(--oy,50%);transition:opacity .9s ease .1s,transform 1.2s cubic-bezier(.5,0,.8,.4)}
+.rintro svg{width:100%;height:auto;max-height:100%;display:block}
+.welcome.go .rintro{opacity:0;transform:scale(3.2);pointer-events:none}
+.ri-route{fill:none;stroke:#ef6a5d;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:rdraw 2.8s .4s linear forwards;filter:drop-shadow(0 0 4px rgba(239,106,93,.7))}
+@keyframes rdraw{to{stroke-dashoffset:0}}
+.ri-c{opacity:0;animation:rpop .5s ease-out forwards;transform-box:fill-box;transform-origin:center}
+.ri-c circle{fill:#fff;stroke:#ef6a5d;stroke-width:2}
+.ri-c text{fill:#e8ecf8;font-weight:800;font-family:system-ui,sans-serif;letter-spacing:.06em}
+@keyframes rpop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.welcome:not(.go) .pwrap,.welcome:not(.go) .pwrap *{animation-play-state:paused!important}
+.welcome.skipped .rintro{display:none}
+@media (prefers-reduced-motion:reduce){.rintro{display:none}}
