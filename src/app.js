@@ -53,6 +53,9 @@ const T={
  s_out:{he:'יציאה',ru:'выезд',en:'out'},
  s_note:{he:'כרגע לא הוזמן אף מלון. ההמלצה היא להזמין את כל הלילות בינואר 2027 (ראו "תכנון").',ru:'Сейчас ни один отель не забронирован. Рекомендуем забронировать все ночи в январе 2027 (см. «План»).',en:'No hotel is booked yet. The advice is to book every night in January 2027 (see “Plan”).'},
  s_tip:{he:'טיפ להזמנה ל-7: בדקו היטב את תפוסת החדר המקסימלית — בחדרים רבים ביפן מותר 2–4 מבוגרים וגובים תוספת על אורחים או מיטות נוספים. שני חדרים/סוויטות סמוכים (או דירה ל-6–8) נוחים ופחות מגבילים מדחיסת 7 לחדרים רגילים.',ru:'Совет по бронированию на 7 человек: внимательно проверяйте максимальную вместимость номера — во многих японских номерах не более 2–4 взрослых, за доп. гостей и кровати берут плату. Два соседних номера/сьюта (или апартаменты на 6–8) удобнее и проще, чем 7 человек в стандартных номерах.',en:'Booking tip for 7: check the maximum occupancy per room carefully — many Japanese rooms cap adults at 2–4 and charge extra for additional guests or beds. Two adjacent rooms/suites (or a 6–8 person apartment suite) is usually cleaner and less restrictive than squeezing 7 into standard rooms.'},
+ s_bh:{he:'לינה בתקציב נמוך',ru:'Бюджетные варианты',en:'Budget-friendly options'},
+ s_bn:{he:'כדי להוריד משמעותית את עלות הלינה בלי לוותר על נוחות לוותיקים ולילד בן 5: מזמינים 2–3 חדרים ברשתות עסקים/משפחה יפניות מודרניות (Sotetsu Fresa Inn, Dormy Inn, Tokyu Stay, Mystays) או בבלוקי דירות משופצים (Stay Sakura, Monday Apart). המלונות האלה נקיים, בטוחים וצמודים לתחנות, ולרוב כוללים כביסה בשכר. חדר טריפל/קוואד + חדר טווין (או שלושה טווינים) עולה לרוב 30%–45% פחות מסוויטת MIMARU גדולה.',ru:'Чтобы заметно снизить расходы, не жертвуя комфортом старших и пятилетнего: берём 2–3 номера в современных японских бизнес- и семейных сетях (Sotetsu Fresa Inn, Dormy Inn, Tokyu Stay, Mystays) или в обновлённых апарт-блоках (Stay Sakura, Monday Apart). Там чисто, безопасно, рядом со станциями, часто есть монетная прачечная. Трёхместный/четырёхместный + twin (или три твина) обычно на 30–45% дешевле большого сьюта MIMARU.',en:'To cut the hotel bill without losing comfort for the seniors and the 5-year-old: book 2–3 rooms at modern Japanese business/family chains (Sotetsu Fresa Inn, Dormy Inn, Tokyu Stay, Mystays) or renovated apartment blocks (Stay Sakura, Monday Apart). They are spotless, safe, right by stations and often have coin laundry. One triple/quad + one twin (or three twins) typically costs 30–45% less than a large MIMARU suite.'},
+ s_bt:{he:'3 טיפים לחיסכון',ru:'3 совета по экономии',en:'3 money-saving tips'},
  // tips
  t_tr:{he:'תחבורה',ru:'Транспорт',en:'Transport'},
  t_days:{he:'ימים',ru:'Дни',en:'Days'},
@@ -247,6 +250,11 @@ function vDays(){
 function hotelRow(n,desc){
   return `<li><div class="nm">${bdi(n)}${links(n)}</div><div class="small muted">${desc}</div></li>`;
 }
+function vBudget(){
+  const g=STAY_BUDGET.map(b=>`<details class="bgt c-${b.c}"><summary>${dot(b.c)} <b>${b.h?L(b.h):cityName(b.c)}</b> <span class="pill">${b.o.length}</span></summary><ul class="clean small hlist">${b.o.map(o=>hotelRow(o[0],L(o[1]))).join('')}</ul></details>`).join('');
+  const tips=STAY_TIPS.map(x=>`<div class="card"><h3>${L(x.t)}</h3><p class="small">${L(x.x)}</p></div>`).join('');
+  return `<div class="sec-title"><h2>${t('s_bh')}</h2></div><div class="callout">${t('s_bn')}</div><div class="bgts">${g}</div><div class="sec-title"><h2>${t('s_bt')}</h2></div><div class="grid g3">${tips}</div>`;
+}
 function vStay(){
   const cards=HOTELS.map(h=>{
     const tbd=!h.name;
@@ -254,7 +262,7 @@ function vStay(){
     <h3>${tbd?`<span class="pill warn">${t('s_tbd')}</span>`:bdi(h.name)}</h3>${tbd?'':links(h.name)}<p class="small">${L(h.x)}</p>
     ${h.opts?`${h.ox?`<div class="small muted alt-h">${L(h.ox)}</div>`:''}<ul class="clean small hlist">${h.opts.map(o=>hotelRow(o[0],L(o[1]))).join('')}</ul>`:''}</article>`;
   }).join('');
-  return `<h2>${t('s_h')}</h2><div class="callout">${t('s_note')}</div><div class="callout">${t('s_tip')}</div><div class="grid g2">${cards}</div>`;
+  return `<h2>${t('s_h')}</h2><div class="callout">${t('s_note')}</div><div class="callout">${t('s_tip')}</div><div class="grid g2">${cards}</div>${vBudget()}`;
 }
 function foodRow(f){
   return `<li><div class="nm">${bdi(f.n)}${links(f.n,f.q)}</div><div class="small muted">${L(f.x)}</div></li>`;
