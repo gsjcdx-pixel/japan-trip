@@ -262,7 +262,9 @@ footer{max-width:1080px;margin:10px auto 0;padding:0 16px;color:var(--muted);fon
 @media (prefers-reduced-motion:reduce){.welcome *{animation-duration:.01s!important;animation-delay:0s!important}}
 
 .bush{left:0;width:100cqw;height:9cqh;bottom:22.5cqh;z-index:5;pointer-events:none}
-.film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:4}
+.film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#05080f;z-index:8;opacity:0;transition:opacity .9s ease}
+.film.on{opacity:1}
+.film.off{opacity:0;transition:opacity .25s ease}
 .wl-top{z-index:12}
 
 /* ---- links, lists ---- */

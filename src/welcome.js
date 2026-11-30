@@ -99,13 +99,37 @@ const WL=(()=>{
     text();
     routeIntro();
     if(matchMedia('(prefers-reduced-motion:reduce)').matches){skip();return}
+    if(film())return;
     at(T_GO,()=>el.classList.add('go'));
     at(T_GO+6800,()=>el.classList.add('flash-on'));
     at(T_GO+6900,()=>el.classList.add('snap'));
     at(T_GO+8200,()=>el.classList.add('ready'));
   }
+  /* film: the route zooms into Japan and dissolves into the walking video; when it ends, flash -> polaroid -> Enter */
+  function film(){
+    $$('.film',el).forEach(v=>v.remove());
+    if(!window.INTRO_VIDEO)return false;
+    const v=document.createElement('video');
+    v.src=window.INTRO_VIDEO;v.muted=true;v.playsInline=true;v.preload='auto';v.className='film';
+    el.appendChild(v);
+    let done=false;
+    const fin=()=>{
+      if(done)return;done=true;clear();
+      el.classList.add('go','flash-on');v.classList.add('off');
+      at(100,()=>el.classList.add('snap'));
+      at(1400,()=>el.classList.add('ready'));
+      at(1700,()=>v.remove());
+    };
+    v._fin=fin;
+    v.addEventListener('ended',fin);
+    v.addEventListener('error',()=>{v.remove();if(!done){done=true;at(0,()=>el.classList.add('go'));at(6800,()=>el.classList.add('flash-on'));at(6900,()=>el.classList.add('snap'));at(8200,()=>el.classList.add('ready'))}});
+    at(T_GO-200,()=>{el.classList.add('go');v.classList.add('on');v.play().catch(()=>v.dispatchEvent(new Event('error')))});
+    at(T_GO+14000,fin);
+    return true;
+  }
   function skip(){
     clear();
+    $$('.film',el).forEach(v=>v.remove());
     el.classList.add('skipped','go','snap','ready');
   }
   function leave(){
@@ -125,15 +149,6 @@ const WL=(()=>{
 
   $('#img-couple').src=IMG.couple||'';
   $('#img-family').src=IMG.family||'';
-  function film(){
-    const v=document.createElement('video');
-    v.src=window.INTRO_VIDEO;v.muted=true;v.playsInline=true;v.className='film';
-    el.appendChild(v);
-    v.addEventListener('ended',leave);
-    v.addEventListener('error',()=>v.remove());
-    v.play().catch(()=>v.remove());
-  }
   start();
-  if(window.INTRO_VIDEO&&!matchMedia('(prefers-reduced-motion:reduce)').matches)film();
   return{text,start};
 })();

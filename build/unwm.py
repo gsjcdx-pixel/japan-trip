@@ -7,10 +7,18 @@ p = subprocess.Popen([FF, '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bg
     '-map', '0:v', '-map', '1:a?', '-c:v', 'libx264', '-crf', '17', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', dst], stdin=subprocess.PIPE)
 mask = np.zeros((H, W), np.uint8); mask[y:y+h, x:x+w] = 255
 rng = np.random.default_rng(1)
+fm = cv2.GaussianBlur(mask, (0, 0), 4)[..., None] / 255.0
+ringm = (cv2.dilate(mask, np.ones((21, 21), np.uint8)) & ~cv2.dilate(mask, np.ones((5, 5), np.uint8))) > 0
+off = None
 while True:
     ok, f = cap.read()
     if not ok: break
-    if mode == 'clone':           # copy texture from just above, blend with Poisson
+    if mode == 'clone2':          # plain clone, temporally smoothed colour offset, feathered edge (no flicker)
+        sh = np.roll(f, w + 20, axis=1).astype(np.float32)
+        o = f[ringm].mean(axis=0) - sh[np.roll(ringm, w + 20, axis=1)].mean(axis=0)
+        off = o if off is None else off * .9 + o * .1
+        out = np.clip(f * (1 - fm) + (sh + off) * fm, 0, 255).astype(np.uint8)
+    elif mode == 'clone':           # copy texture from just above, blend with Poisson
         s = np.roll(f, w + 20, axis=1)
         out = cv2.seamlessClone(s, f, mask, (x + w // 2, y + h // 2), cv2.NORMAL_CLONE)
     else:                          # smooth inpaint + matching grain
