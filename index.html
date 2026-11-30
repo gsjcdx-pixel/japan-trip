@@ -392,6 +392,16 @@ footer{max-width:1080px;margin:10px auto 0;padding:0 16px;color:var(--muted);fon
 .lightbox img{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 12px 50px rgba(0,0,0,.6)}
 @keyframes lbin{from{opacity:0}}
 
+.rintro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5vh}
+.rintro svg{flex:none}
+.ri-faces{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;max-width:min(92vw,560px)}
+.ri-f{display:flex;flex-direction:column;align-items:center;gap:5px;width:52px;opacity:0;animation:rface .55s ease-out forwards}
+.ri-f img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #ef6a5d;box-shadow:0 0 0 3px rgba(239,106,93,.2),0 4px 12px rgba(0,0,0,.4)}
+.ri-f b{font-size:.68rem;font-weight:700;color:#e8ecf8;letter-spacing:.02em;white-space:nowrap}
+@keyframes rface{from{opacity:0;transform:translateY(14px) scale(.6)}to{opacity:1;transform:none}}
+@media (min-width:700px){.ri-f{width:70px}.ri-f img{width:64px;height:64px}.ri-f b{font-size:.8rem}}
+@media (max-width:460px){.ri-faces{gap:12px 5px;flex-wrap:nowrap}.ri-f{width:46px}.ri-f img{width:42px;height:42px}.ri-f b{font-size:.58rem}}
+
 </style>
 </head>
 <body>
@@ -1229,6 +1239,7 @@ const WL=(()=>{
 
   /* route intro: the flight path draws itself TLV -> ADD -> ICN -> NRT, then we zoom into Japan */
   const T_GO=3500;
+  const KANA={evgeny:'エフゲニー',inessa:'イネッサ',alon:'アロン',shahar:'シャハル',alina:'アリーナ',liam:'リアム',liron:'リロン'};
   function routeIntro(){
     const P=(lo,la)=>[(lo-MAPWD.lo0)*MAPWD.k,(MAPWD.la0-la)*MAPWD.k];
     const pt={TLV:P(34.78,32.01),ADD:P(38.8,8.98),ICN:P(126.45,37.46),NRT:P(140.39,35.77)};
@@ -1246,7 +1257,8 @@ const WL=(()=>{
       <path class="ri-route" d="${d}" pathLength="1"/>
       ${city('TLV',1,-.7,'start',.3)}${city('ADD',1,-.7,'start',1.0)}${city('ICN',-1,1.7,'end',2.1)}${city('NRT',1,1.9,'middle',3.0)}
       <g><g transform="rotate(90) scale(${fs*.07}) translate(-12 -12)" fill="#fff"><path d="${PLANE_D}"/></g>
-      <animateMotion dur="2.8s" begin="0.4s" fill="freeze" rotate="auto" path="${d}"/></g></svg>`;
+      <animateMotion dur="2.8s" begin="0.4s" fill="freeze" rotate="auto" path="${d}"/></g></svg>
+      <div class="ri-faces">${ORDER.map((k,i)=>`<div class="ri-f" style="animation-delay:${(.5+i*.38).toFixed(2)}s"><img src="${IMG[k]||''}" alt=""><b>${KANA[k]}</b></div>`).join('')}</div>`;
   }
 
   function clear(){timers.forEach(clearTimeout);timers=[];}
