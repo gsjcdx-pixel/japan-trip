@@ -49,9 +49,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
 </body>
 </html>
 '''
-out = R / 'japan-2027.html'
-out.write_text(html, encoding='utf-8')
-print(out, round(out.stat().st_size / 1024), 'KB', list(img))
+print('index.html', round(len(html.encode('utf-8')) / 1024), 'KB', list(img))
 
 # ---- publishable PWA folder: site/ ----
 import hashlib, shutil
