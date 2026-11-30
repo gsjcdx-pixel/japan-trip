@@ -24,6 +24,7 @@ const T={
  openOsaka:{he:'לבחור מלון באוסקה (8–10 באוקטובר)',ru:'Выбрать отель в Осаке (8–10 октября)',en:'Pick a hotel in Osaka (8–10 Oct)'},
  openTokyo:{he:'לבחור את המלון האחרון בטוקיו (17–21 באוקטובר)',ru:'Выбрать последний отель в Токио (17–21 октября)',en:'Pick the final Tokyo hotel (17–21 Oct)'},
  openBook:{he:'חוץ מהטיסות — עדיין לא הוזמן דבר',ru:'Кроме рейсов, пока ничего не забронировано',en:'Besides the flights, nothing is booked yet'},
+ album:{he:'אלבום משפחתי',ru:'Семейный альбом',en:'Family album'},
  crew:{he:'המשפחה',ru:'Семья',en:'The family'},
  age:{he:'גיל',ru:'возраст',en:'age'},
  route:{he:'המסלול',ru:'Маршрут',en:'The route'},
@@ -160,8 +161,25 @@ function vHome(){
   </div>
   <div class="grid g2">${nextCard}<div class="card"><h3>${t('open')}</h3><ul class="clean">${open.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
   <div class="sec-title"><h2>${t('crew')}</h2></div>
-  <div class="crew">${ORDER.map(k=>`<div class="card person"><img src="${IMG[k]||''}" alt=""><div><b>${bdi(L(PEOPLE[k].s))}</b><span class="small muted">${t('age')} ${PEOPLE[k].age}</span></div></div>`).join('')}</div>`;
+  <div class="crew">${ORDER.map(k=>`<div class="card person"><img src="${IMG[k]||''}" alt=""><div><b>${bdi(L(PEOPLE[k].s))}</b><span class="small muted">${t('age')} ${PEOPLE[k].age}</span></div></div>`).join('')}</div>
+  <div class="sec-title"><h2>${t('album')}</h2></div>
+  <div class="album">${ALBUM.map((p,i)=>`<figure class="polaroid" style="--r:${[-2.6,1.8,-1.2,2.8,-2][i%5]}deg" data-src="${IMG[p.img]||''}" tabindex="0" role="button"><img src="${IMG[p.img]||''}" alt="" loading="lazy"><figcaption>${p.who.map(k=>bdi(L(PEOPLE[k].s))).join(' · ')}</figcaption></figure>`).join('')}</div>`;
 }
+const ALBUM=[
+  {img:'alb2',who:['shahar','alon','alina','liron','liam']},
+  {img:'alb5',who:['evgeny','inessa']},
+  {img:'alb1',who:['shahar','alon','liam','liron']},
+  {img:'alb3',who:['shahar','alina']},
+  {img:'alb4',who:['liron']}
+];
+document.addEventListener('click',e=>{
+  const f=e.target.closest&&e.target.closest('.polaroid');
+  if(f){const o=document.createElement('div');o.className='lightbox';o.innerHTML=`<img src="${f.dataset.src}" alt="">`;o.addEventListener('click',()=>o.remove());document.body.appendChild(o);return}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')document.querySelector('.lightbox')?.remove();
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('polaroid')){e.preventDefault();e.target.click()}
+});
 /* ----- links ----- */
 const mapsUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const ICO_WEB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/></svg>';
