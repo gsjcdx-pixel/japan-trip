@@ -54,6 +54,28 @@ const WL=(()=>{
     raf=requestAnimationFrame(step);
   }
 
+  /* route intro: the flight path draws itself TLV -> ADD -> ICN -> NRT, then we zoom into Japan */
+  const T_GO=3500;
+  function routeIntro(){
+    const P=(lo,la)=>[(lo-MAPWD.lo0)*MAPWD.k,(MAPWD.la0-la)*MAPWD.k];
+    const pt={TLV:P(34.78,32.01),ADD:P(38.8,8.98),ICN:P(126.45,37.46),NRT:P(140.39,35.77)};
+    const {TLV,ADD,ICN,NRT}=pt;
+    const xs=Object.values(pt).map(p=>p[0]),ys=Object.values(pt).map(p=>p[1]);
+    const padX=(Math.max(...xs)-Math.min(...xs))*.12,padY=(Math.max(...ys)-Math.min(...ys))*.45;
+    const x0=Math.max(0,Math.min(...xs)-padX),y0=Math.max(0,Math.min(...ys)-padY*1.5),vw=Math.min(MAPWD.w,Math.max(...xs)+padX)-x0,vh=Math.min(MAPWD.h,Math.max(...ys)+padY)-y0;
+    const d=`M${TLV} Q${TLV[0]-24} ${(TLV[1]+ADD[1])/2} ${ADD} Q${(ADD[0]+ICN[0])/2} ${ADD[1]-330} ${ICN} Q${ICN[0]+60} ${ICN[1]-26} ${NRT}`;
+    const fs=vw*.032;
+    const city=(k,dx,dy,anc,delay)=>`<g class="ri-c" style="animation-delay:${delay}s"><circle cx="${pt[k][0]}" cy="${pt[k][1]}" r="${fs*.3}"/><text x="${pt[k][0]+dx*fs}" y="${pt[k][1]+dy*fs}" text-anchor="${anc}" font-size="${fs}">${k}</text></g>`;
+    $('#rintro').style.setProperty('--ox',((NRT[0]-x0)/vw*100).toFixed(1)+'%');
+    $('#rintro').style.setProperty('--oy',((NRT[1]-y0)/vh*100).toFixed(1)+'%');
+    $('#rintro').innerHTML=`<svg viewBox="${x0} ${y0} ${vw} ${vh}" preserveAspectRatio="xMidYMid meet">
+      <rect x="${x0}" y="${y0}" width="${vw}" height="${vh}" fill="#15233f"/><path d="${MAPWD.land}" fill="#22345a" stroke="#33466b" stroke-width=".8"/>
+      <path class="ri-route" d="${d}" pathLength="1"/>
+      ${city('TLV',1,-.7,'start',.3)}${city('ADD',1,-.7,'start',1.0)}${city('ICN',-1,1.7,'end',2.1)}${city('NRT',1,1.9,'middle',3.0)}
+      <g><g transform="rotate(90) scale(${fs*.07}) translate(-12 -12)" fill="#fff"><path d="${PLANE_D}"/></g>
+      <animateMotion dur="2.8s" begin="0.4s" fill="freeze" rotate="auto" path="${d}"/></g></svg>`;
+  }
+
   function clear(){timers.forEach(clearTimeout);timers=[];}
   const at=(ms,f)=>timers.push(setTimeout(f,ms));
 
@@ -73,14 +95,16 @@ const WL=(()=>{
     size();leaves=Array.from({length:26},()=>mk(true));
     running=true;cancelAnimationFrame(raf);loop(performance.now());
     text();
+    routeIntro();
     if(matchMedia('(prefers-reduced-motion:reduce)').matches){skip();return}
-    at(6800,()=>el.classList.add('flash-on'));
-    at(6900,()=>el.classList.add('snap'));
-    at(8200,()=>el.classList.add('ready'));
+    at(T_GO,()=>el.classList.add('go'));
+    at(T_GO+6800,()=>el.classList.add('flash-on'));
+    at(T_GO+6900,()=>el.classList.add('snap'));
+    at(T_GO+8200,()=>el.classList.add('ready'));
   }
   function skip(){
     clear();
-    el.classList.add('skipped','snap','ready');
+    el.classList.add('skipped','go','snap','ready');
   }
   function leave(){
     clear();

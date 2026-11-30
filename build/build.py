@@ -81,7 +81,10 @@ print('site ->', SITE, 'version', ver)
 import subprocess
 def git(*a):
     return subprocess.run(['git', '-C', str(R), *a], capture_output=True, text=True, encoding='utf-8')
-if (R / '.git').exists() and git('remote').stdout.strip():
+import os
+if os.environ.get('NOPUSH'):
+    print('git: NOPUSH set, skipping')
+elif (R / '.git').exists() and git('remote').stdout.strip():
     git('add', '-A')
     if git('status', '--porcelain').stdout.strip():
         git('commit', '-m', f'Update site ({ver})')
