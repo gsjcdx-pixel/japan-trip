@@ -370,11 +370,11 @@ footer{max-width:1080px;margin:10px auto 0;padding:0 16px;color:var(--muted);fon
 @media (prefers-reduced-motion:reduce){.rintro{display:none}}
 
 /* greeting bubbles */
-.hi{position:absolute;left:50%;bottom:calc(100% + 1cqh);transform:translateX(-50%) scale(.3);transform-origin:50% 100%;opacity:0;background:#fff;color:#1f2a44;border-radius:3cqw;padding:.8cqh 3cqw;text-align:center;white-space:nowrap;box-shadow:0 .6cqh 2cqh rgba(0,0,0,.3);animation:hipop .55s 5.45s cubic-bezier(.3,1.6,.5,1) forwards;pointer-events:none;z-index:2}
-.hi.h2{animation-delay:5.85s}
-.hi::after{content:"";position:absolute;left:50%;bottom:-1.1cqw;margin-left:-1.1cqw;border:1.1cqw solid transparent;border-bottom:0;border-top-color:#fff}
-.hi b{display:block;font-size:min(5cqw,2.6cqh);font-weight:800;line-height:1.2}
-.hi small{display:block;font-size:min(2.8cqw,1.4cqh);color:#5d6070;letter-spacing:.06em}
+.gr{position:absolute;left:50%;bottom:calc(100% + 1cqh);transform:translateX(-50%) scale(.3);transform-origin:50% 100%;opacity:0;background:#fff;color:#1f2a44;border-radius:3cqw;padding:.8cqh 3cqw;text-align:center;white-space:nowrap;box-shadow:0 .6cqh 2cqh rgba(0,0,0,.3);animation:hipop .55s 5.45s cubic-bezier(.3,1.6,.5,1) forwards;pointer-events:none;z-index:2}
+.gr.h2{animation-delay:5.85s}
+.gr::after{content:"";position:absolute;left:50%;bottom:-1.1cqw;margin-left:-1.1cqw;border:1.1cqw solid transparent;border-bottom:0;border-top-color:#fff}
+.gr b{display:block;font-size:min(5cqw,2.6cqh);font-weight:800;line-height:1.2}
+.gr small{display:block;font-size:min(2.8cqw,1.4cqh);color:#5d6070;letter-spacing:.06em}
 @keyframes hipop{to{opacity:1;transform:translateX(-50%) scale(1)}}
 
 /* family album */
@@ -402,7 +402,7 @@ footer{max-width:1080px;margin:10px auto 0;padding:0 16px;color:var(--muted);fon
 .stillw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 75%}
 .welcome.withfilm.flash-on .stillw{opacity:1}
 .welcome.withfilm.flash-on .walker,.welcome.withfilm.flash-on .bush,.welcome.withfilm.flash-on .branch{opacity:0!important}
-.hi.sb{animation:none;left:28%;bottom:76%;will-change:auto}
-.hi.sb.h2{left:72%;bottom:79%}
-.welcome.snap .hi.sb{animation:hipop .55s 1s cubic-bezier(.3,1.6,.5,1) forwards}
-.welcome.snap .hi.sb.h2{animation-delay:1.4s}
+.gr.sb{animation:none;left:28%;bottom:76%;will-change:auto}
+.gr.sb.h2{left:72%;bottom:79%}
+.welcome.snap .gr.sb{animation:hipop .55s 1s cubic-bezier(.3,1.6,.5,1) forwards}
+.welcome.snap .gr.sb.h2{animation-delay:1.4s}
