@@ -1,0 +1,498 @@
+/* ---------- APP ---------- */
+const IMG=window.IMG||{};
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=LS.g('jp27.lang','he'); if(!LOC[lang])lang='he';
+const TABS=['home','flights','days','stay','map','tips','plan'];
+
+const T={
+ brand:{he:'יפן 2027',ru:'Япония 2027',en:'Japan 2027'},
+ tabs:{home:{he:'בית',ru:'Главная',en:'Home'},flights:{he:'טיסות',ru:'Рейсы',en:'Flights'},days:{he:'מסלול',ru:'Маршрут',en:'Itinerary'},stay:{he:'לינה',ru:'Отели',en:'Stay'},map:{he:'מפה',ru:'Карта',en:'Map'},tips:{he:'לוגיסטיקה',ru:'Логистика',en:'Logistics'},plan:{he:'תכנון',ru:'План',en:'Plan'}},
+ hero1:{he:'המשפחה יוצאת ליפן',ru:'Семья едет в Японию',en:'The family heads to Japan'},
+ hero2:{he:'30 בספטמבר – 22 באוקטובר 2027 · 7 מטיילים · 6 ערים',ru:'30 сентября – 22 октября 2027 · 7 путешественников · 6 городов',en:'30 Sep – 22 Oct 2027 · 7 travelers · 6 cities'},
+ cdl:{he:'עד ההמראה מתל אביב',ru:'До вылета из Тель-Авива',en:'Until take-off from Tel Aviv'},
+ u:{d:{he:'ימים',ru:'дней',en:'days'},h:{he:'שעות',ru:'часов',en:'hours'},m:{he:'דקות',ru:'минут',en:'min'},s:{he:'שניות',ru:'секунд',en:'sec'}},
+ inTrip:{he:'הטיול בעיצומו! היום ביפן הוא יום',ru:'Поездка идёт! Сегодня в Японии день',en:'The trip is on! Today in Japan is day'},
+ afterTrip:{he:'הטיול הסתיים — מקווים שהיה מדהים!',ru:'Поездка завершена — надеемся, было потрясающе!',en:'The trip is over — hope it was amazing!'},
+ tl:{days:{he:'ימים',ru:'дня',en:'days'},cities:{he:'ערים',ru:'городов',en:'cities'},ppl:{he:'מטיילים',ru:'путешественников',en:'travelers'},fl:{he:'קטעי טיסה',ru:'перелётов',en:'flight legs'}},
+ next:{he:'הצעד הבא',ru:'Следующий шаг',en:'Next up'},
+ todayT:{he:'היום בתוכנית',ru:'Сегодня по плану',en:'Today’s plan'},
+ due:{he:'עד',ru:'до',en:'by'},
+ allDone:{he:'כל המשימות סומנו — מצוין!',ru:'Все задачи отмечены — отлично!',en:'Every task is ticked — great!'},
+ open:{he:'דברים שעדיין פתוחים',ru:'Что ещё не решено',en:'Still open'},
+ openOsaka:{he:'לבחור מלון באוסקה (8–10 באוקטובר)',ru:'Выбрать отель в Осаке (8–10 октября)',en:'Pick a hotel in Osaka (8–10 Oct)'},
+ openTokyo:{he:'לבחור את המלון האחרון בטוקיו (17–21 באוקטובר)',ru:'Выбрать последний отель в Токио (17–21 октября)',en:'Pick the final Tokyo hotel (17–21 Oct)'},
+ openBook:{he:'חוץ מהטיסות — עדיין לא הוזמן דבר',ru:'Кроме рейсов, пока ничего не забронировано',en:'Besides the flights, nothing is booked yet'},
+ crew:{he:'המשפחה',ru:'Семья',en:'The family'},
+ age:{he:'גיל',ru:'возраст',en:'age'},
+ route:{he:'המסלול',ru:'Маршрут',en:'The route'},
+ nights:{he:'לילות',ru:'ночи',en:'nights'},
+ night1:{he:'לילה',ru:'ночь',en:'night'},
+ // flights
+ f_h:{he:'טיסות ופרטי הזמנה',ru:'Рейсы и бронирования',en:'Flights & bookings'},
+ f_bk:{he:'קוד הזמנה',ru:'Код бронирования',en:'Booking code'},
+ f_out:{he:'הלוך · 30 בספטמבר',ru:'Туда · 30 сентября',en:'Outbound · 30 Sep'},
+ f_back:{he:'חזור · 21–22 באוקטובר',ru:'Обратно · 21–22 октября',en:'Return · 21–22 Oct'},
+ f_lay:{he:'המתנה',ru:'Пересадка',en:'Layover'},
+ f_term:{he:'טרמינל',ru:'Терминал',en:'Terminal'},
+ f_seat:{he:'מושבים',ru:'Места',en:'Seats'},
+ f_tz:{he:'יפן מקדימה את ישראל ב-6 שעות לאורך כל הטיול (השעון בישראל חוזר לשעון חורף רק ב-31 באוקטובר).',ru:'Япония опережает Израиль на 6 часов на протяжении всей поездки (Израиль переходит на зимнее время только 31 октября).',en:'Japan is 6 hours ahead of Israel throughout the trip (Israel only switches to winter time on 31 Oct).'},
+ f_next:{he:'נוחתים למחרת',ru:'Прилёт на следующий день',en:'Lands next day'},
+ // days
+ d_h:{he:'מסלול יום-יום',ru:'Маршрут по дням',en:'Day-by-day itinerary'},
+ d_all:{he:'הכל',ru:'Все',en:'All'},
+ d_day:{he:'יום',ru:'день',en:'Day'},
+ d_upd:{he:'עודכן לפי הטיסה',ru:'обновлено по рейсу',en:'updated to match flight'},
+ d_today:{he:'היום',ru:'сегодня',en:'today'},
+ // stay
+ s_h:{he:'איפה ישנים',ru:'Где спим',en:'Where we sleep'},
+ s_tbd:{he:'עדיין לא נבחר',ru:'не выбран',en:'not chosen yet'},
+ s_in:{he:'כניסה',ru:'заезд',en:'in'},
+ s_out:{he:'יציאה',ru:'выезд',en:'out'},
+ s_note:{he:'כרגע לא הוזמן אף מלון. ההמלצה היא להזמין את כל הלילות בינואר 2027 (ראו "תכנון").',ru:'Сейчас ни один отель не забронирован. Рекомендуем забронировать все ночи в январе 2027 (см. «План»).',en:'No hotel is booked yet. The advice is to book every night in January 2027 (see “Plan”).'},
+ // tips
+ t_tr:{he:'תחבורה',ru:'Транспорт',en:'Transport'},
+ t_days:{he:'ימים',ru:'Дни',en:'Days'},
+ t_how:{he:'איך',ru:'Как',en:'How'},
+ t_lg:{he:'שליחת מזוודות (takkyubin)',ru:'Пересылка багажа (такюбин)',en:'Luggage shipping (takkyubin)'},
+ t_lgn:{he:'במקום לסחוב 4 מזוודות ברכבות, שולחים אותן קדימה בשירות takkyubin ונוסעים עם תיקים קלים.',ru:'Вместо того чтобы таскать 4 чемодана по поездам, отправляем их вперёд такюбином и едем с лёгкими сумками.',en:'Instead of dragging 4 suitcases onto trains, ship them ahead by takkyubin and travel light.'},
+ t_fd:{he:'אוכל לפי עיר',ru:'Еда по городам',en:'Food by city'},
+ // plan
+ p_h:{he:'תקציב משוער',ru:'Примерный бюджет',en:'Estimated budget'},
+ p_sub:{he:'טווח לכל המשפחה (7 אנשים), בין', ru:'Диапазон на всю семью (7 человек), от',en:'Range for the whole family (7 people), from'},
+ p_lo:{he:'הערכה נמוכה',ru:'Нижняя оценка',en:'Low estimate'},
+ p_hi:{he:'עד הערכה גבוהה',ru:'До верхней оценки',en:'Up to high estimate'},
+ p_tot:{he:'סה״כ',ru:'Итого',en:'Total'},
+ p_tbl:{he:'הצג כטבלה',ru:'Показать таблицей',en:'Show as table'},
+ p_chart:{he:'הצג כגרף',ru:'Показать графиком',en:'Show as chart'},
+ p_item:{he:'סעיף',ru:'Статья',en:'Item'},
+ c_h:{he:'רשימת משימות',ru:'Чек-лист',en:'Checklist'},
+ c_add:{he:'הצעה שלי',ru:'моя идея',en:'added suggestion'},
+ c_of:{he:'מתוך',ru:'из',en:'of'},
+ c_done:{he:'הושלמו',ru:'выполнено',en:'done'},
+ c_over:{he:'באיחור',ru:'просрочено',en:'overdue'},
+ foot:{he:'מבוסס על התוכנית המקורית ועל אישורי ההזמנה של Ethiopian Airlines. קודי ההזמנה והמושבים כלולים; מספרי הכרטיס ופרטי חבר מועדון הושמטו בכוונה. כל הנתונים נשמרים בקובץ בלבד. לחיצה על הלוגו מפעילה שוב את מסך הפתיחה.',ru:'Основано на исходном плане и подтверждениях Ethiopian Airlines. Коды бронирования и места включены; номера билетов и данные программы лояльности намеренно опущены. Все данные хранятся только в файле. Нажатие на логотип снова запускает приветствие.',en:'Based on the original plan and the Ethiopian Airlines confirmations. Booking codes and seats are included; e-ticket numbers and frequent-flyer details are deliberately left out. Everything stays inside this file. Tap the logo to replay the welcome.'},
+ theme:{he:'ערכת נושא',ru:'Тема',en:'Theme'},
+ web:{he:'אתר',ru:'Сайт',en:'Website'},
+ maps:{he:'מפות Google',ru:'Google Карты',en:'Google Maps'},
+ s_alt:{he:'אפשרויות נוספות',ru:'Другие варианты',en:'Other options'},
+ t_fdn:{he:'אסטרטגיה: מרתפי האוכל של הכלבו (depachika) לארוחות ערב בדירה, סושי על סרט נע (שולחנות עם טאבלט באנגלית), מסעדות משפחתיות וחדרים פרטיים (koshitsu).',ru:'Стратегия: фуд-холлы в подвалах универмагов (depachika) для ужинов в номере, суши на ленте (планшеты с английским), семейные рестораны и отдельные комнаты (koshitsu).',en:'Strategy: basement department-store food halls (depachika) for easy apartment dinners, conveyor-belt sushi with English tablets, family restaurants and private rooms (koshitsu).'},
+ t_chain:{he:'רשתות משפחתיות נוחות',ru:'Удобные семейные сети',en:'Easy family chains'},
+ m_h:{he:'מפת הטיול',ru:'Карта поездки',en:'Trip map'},
+ m_hint:{he:'גררו להזזה, צבתו או השתמשו בכפתורים לזום, ולחצו על סמן לפרטים.',ru:'Перетаскивайте карту, масштабируйте кнопками и нажимайте на метки.',en:'Drag to pan, use the buttons to zoom, tap a pin for details.'},
+ m_air:{he:'שדה התעופה נריטה',ru:'Аэропорт Нарита',en:'Narita Airport'},
+ m_usj:{he:'Universal Studios Japan',ru:'Universal Studios Japan',en:'Universal Studios Japan'},
+ m_stn:{he:'תחנת קאוואגוצ׳יקו (איסוף/החזרת רכב סביב)',ru:'Станция Кавагутико',en:'Kawaguchiko Station'},
+ m_fin:{he:'המלון האחרון בטוקיו (טרם נבחר)',ru:'Последний отель в Токио (не выбран)',en:'Final Tokyo hotel (TBD)'},
+ m_names:{he:'הצג שמות',ru:'Показать названия',en:'Show names'},
+ m_list:{he:'כל הנקודות',ru:'Все точки',en:'All places'},
+ m_rec:{he:'מיקום משוער',ru:'Примерное положение',en:'Approximate position'},
+ fly_out:{he:'הלוך',ru:'Туда',en:'Outbound'},
+ fly_back:{he:'חזור',ru:'Обратно',en:'Return'},
+ cur:{he:'מטבע',ru:'Валюта',en:'Currency'},
+ rate:{he:'שערי המרה (ניתנים לעריכה)',ru:'Курсы (можно изменить)',en:'Exchange rates (editable)'},
+ pp:{he:'לאדם (אמצע הטווח)',ru:'На человека (середина)',en:'Per person (mid-range)'},
+ p_rate2:{he:'השערים משוערים בלבד — ערכו אותם לפי השער העדכני לפני ההזמנות.',ru:'Курсы ориентировочные — перед бронированием обновите их.',en:'Rates are rough — update them to the current rate before booking.'}
+};
+const t=k=>{const o=k.split('.').reduce((a,p)=>a&&a[p],T);return o?(o[lang]??o.en):k};
+const L=o=>o[lang]??o.en;
+const bdi=s=>`<bdi>${s}</bdi>`;
+const nf=n=>n.toLocaleString(LOC[lang]);
+const yen=n=>'¥'+n.toLocaleString('en-US');
+const usd=n=>'$'+n.toLocaleString('en-US');
+const dt=(arr,o)=>new Intl.DateTimeFormat(LOC[lang],{timeZone:'UTC',...o}).format(new Date(Date.UTC(arr[0],arr[1],arr[2])));
+const dShort=a=>dt(a,{weekday:'short',day:'numeric',month:'short'});
+const dayDate=n=>[2027,9,n];
+const cityName=c=>L(CITY[c].n);
+const dot=c=>`<i class="dot c-${c}"></i>`;
+const person=k=>L(PEOPLE[k].s);
+
+const PLANE_D='M2 14l8-3V5a2 2 0 0 1 4 0v6l8 3v2l-8-1.5V19l2.5 1.5V22L12 21l-4.5 1v-1.5L10 19v-4.5L2 16z';
+const ICON={
+ home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ flights:`<path d="${PLANE_D}"/>`,
+ days:'<path d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 5v11h12V8zm2 2h3v3H8z"/>',
+ map:'<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>',
+ stay:'<path d="M3 20V8h2v6h14v-3a3 3 0 0 0-3-3h-5v6H5V8H3V4h2v2h11a5 5 0 0 1 5 5v9h-2v-3H5v3z"/>',
+ tips:'<path d="M4 6h16v10H4zm2 2v6h12V8zM2 18h20v2H2z"/>',
+ plan:'<path d="M9 16.2l-3.5-3.5L4 14.2l5 5 11-11-1.5-1.5z"/>'
+};
+const ico=k=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICON[k]}</svg>`;
+
+/* ----- time helpers ----- */
+const jpNow=()=>new Date(Date.now()+9*3600e3);
+function tripDay(){const d=jpNow();return d.getUTCFullYear()===2027&&d.getUTCMonth()===9&&d.getUTCDate()>=1&&d.getUTCDate()<=21?d.getUTCDate():0}
+const tripOver=()=>jpNow()>new Date(Date.UTC(2027,9,22,12));
+function cdParts(){const ms=Math.max(0,TRIP_START_UTC-Date.now());const s=Math.floor(ms/1000);return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
+const cdText=()=>{const p=cdParts();return `${p.d} ${t('u.d')} · ${p.h} ${t('u.h')} · ${p.m} ${t('u.m')}`};
+const checks=()=>{try{return JSON.parse(LS.g('jp27.checks','{}'))}catch(e){return {}}};
+function saveCheck(id,v){const c=checks();if(v)c[id]=1;else delete c[id];LS.s('jp27.checks',JSON.stringify(c))}
+
+/* ----- views ----- */
+function routeStrip(){
+  return `<div class="route">${ROUTE.map(([c,n],i)=>`<button type="button" style="flex:${n};--c:var(--c-${c})" data-city="${c}" aria-label="${cityName(c)} ${n}"><i></i><em>${cityName(c)} · ${n}</em></button>`).join('')}</div>`;
+}
+function vHome(){
+  const td=tripDay(),over=tripOver();
+  const cd=cdParts();
+  let hero;
+  if(td)hero=`<p>${t('inTrip')} <b>${nf(td)}</b></p>`;
+  else if(over)hero=`<p>${t('afterTrip')}</p>`;
+  else hero=`<p>${t('cdl')}</p><div class="cd" id="cd">${['d','h','m','s'].map(k=>`<div><b data-u="${k}">${String(cd[k]).padStart(2,'0')}</b><span>${t('u.'+k)}</span></div>`).join('')}</div>`;
+  const ck=checks();
+  const nextTask=CHECKS.filter(c=>!ck[c.id]).sort((a,b)=>a.due<b.due?-1:1)[0];
+  let nextCard;
+  if(td){const d=DAYS[td-1];nextCard=`<div class="card"><h3>${t('todayT')}</h3><div class="day c-${d.city}" style="margin-top:6px"><div class="dnum"><b>${td}</b><span>${t('d_day')}</span></div><div><h3>${dot(d.city)}${L(d.t)}</h3><p>${L(d.x)}</p></div></div></div>`}
+  else if(nextTask)nextCard=`<div class="card"><h3>${t('next')}</h3><p><span class="pill">${t('due')} ${dt(nextTask.due.split('-').map((x,i)=>i==1?x-1:+x),{day:'numeric',month:'short',year:'numeric'})}</span></p><p style="margin-top:8px">${L(nextTask.x)}</p></div>`;
+  else nextCard=`<div class="card"><h3>${t('next')}</h3><p>${t('allDone')}</p></div>`;
+  const open=[];
+  if(HOTELS.some(h=>h.c==='osaka'&&!h.name))open.push(t('openOsaka'));
+  if(HOTELS.some(h=>h.c==='tokyo'&&!h.name))open.push(t('openTokyo'));
+  open.push(t('openBook'));
+  return `
+  <div class="hero"><span class="jp jp-big" aria-hidden="true">日本</span><h1>${t('hero1')}</h1><p>${t('hero2')}</p>${hero}${routeStrip()}</div>
+  <div class="tiles">
+    <div class="tile"><b>21</b><span>${t('tl.days')}</span></div>
+    <div class="tile"><b>6</b><span>${t('tl.cities')}</span></div>
+    <div class="tile"><b>7</b><span>${t('tl.ppl')}</span></div>
+    <div class="tile"><b>6</b><span>${t('tl.fl')}</span></div>
+  </div>
+  <div class="grid g2">${nextCard}<div class="card"><h3>${t('open')}</h3><ul class="clean">${open.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+  <div class="sec-title"><h2>${t('crew')}</h2></div>
+  <div class="crew">${ORDER.map(k=>`<div class="card person"><img src="${IMG[k]||''}" alt=""><div><b>${bdi(L(PEOPLE[k].s))}</b><span class="small muted">${t('age')} ${PEOPLE[k].age}</span></div></div>`).join('')}</div>`;
+}
+/* ----- links ----- */
+const mapsUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const ICO_WEB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/></svg>';
+const ICO_PIN='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>';
+function links(name,q){
+  const u=LK[name]&&LK[name].url;
+  return `<span class="lks">${u?`<a class="lk" href="${u}" target="_blank" rel="noopener">${ICO_WEB}${t('web')}</a>`:''}<a class="lk" href="${mapsUrl(q||name+', Japan')}" target="_blank" rel="noopener">${ICO_PIN}${t('maps')}</a></span>`;
+}
+
+function cabin(l){
+  const rows=[...new Set(ORDER.map(k=>l.seats[k].slice(0,-1)))].sort((x,y)=>x-y);
+  const cols=(l.id===1||l.id===6)?['A','B','C','|','J','K','L']:['A','B','C','|','D','F','H','|','J','K','L'];
+  let n=0;
+  const r=rows.map(row=>`<div class="crow"><span class="rn">${row}</span>${cols.map(c=>{
+    if(c==='|')return '<i class="aisle"></i>';
+    const k=ORDER.find(k=>l.seats[k]===row+c);
+    return k?`<span class="cs me" data-k="${k}" style="--i:${n++}" title="${row}${c} · ⁨${person(k)}⁩"><img src="${IMG[k]||''}" alt="${person(k)}"></span>`:`<span class="cs"></span>`;
+  }).join('')}</div>`).join('');
+  return `<div class="cabin" aria-hidden="true"><svg class="cb-plane" viewBox="0 0 24 24"><path d="${PLANE_D}"/></svg><div class="cb-rows">${r}</div></div>`;
+}
+function legHtml(l){
+  const nxt=l.d2[2]!==l.d1[2]||l.d2[1]!==l.d1[1];
+  const seats=ORDER.map(k=>`<span class="seat" data-k="${k}"><img src="${IMG[k]||''}" alt=""><span>${person(k)}</span> <b>${l.seats[k]}</b></span>`).join('');
+  return `<article class="leg"><div class="leg-head"><span class="fno">${l.f}</span><span class="small muted">${(l.id===1||l.id===6)?'Boeing 737-700':'Airbus A350-900'}</span><span class="pill">${dShort(l.d1)}</span></div>
+  <div class="sched"><div class="ap"><b>${l.from}</b><span class="t">${l.t1}</span><small>${L(AP[l.from])}${l.term[0]!=='—'?` · ${t('f_term')} ${l.term[0].slice(1)}`:''}</small></div>
+  <div class="mid"><span>${l.dur}</span><div class="line"></div></div>
+  <div class="ap"><b>${l.to}</b><span class="t">${l.t2}</span><small>${L(AP[l.to])}${l.term[1]!=='—'?` · ${t('f_term')} ${l.term[1].slice(1)}`:''}</small>${nxt?`<small class="pill warn" style="display:inline-block;margin-top:4px">${t('f_next')} · ${dShort(l.d2)}</small>`:''}</div></div>
+  ${cabin(l)}<div class="seats" aria-label="${t('f_seat')}">${seats}</div></article>`;
+}
+/* animated world route (TLV → ADD → ICN → NRT and back) */
+function flightViz(){
+  const P=(lo,la)=>[(lo-MAPWD.lo0)*MAPWD.k,(MAPWD.la0-la)*MAPWD.k].map(v=>Math.round(v));
+  const pt={TLV:P(34.78,32.01),ADD:P(38.8,8.98),ICN:P(126.45,37.46),NRT:P(140.39,35.77)};
+  const {TLV,ADD,ICN,NRT}=pt;
+  const out=`M${TLV} Q${TLV[0]-24} ${(TLV[1]+ADD[1])/2} ${ADD} Q${(ADD[0]+ICN[0])/2} ${ADD[1]-330} ${ICN} Q${ICN[0]+60} ${ICN[1]-26} ${NRT}`;
+  const back=`M${NRT} Q${ICN[0]+50} ${ICN[1]+34} ${ICN} Q${(ADD[0]+ICN[0])/2} ${ADD[1]-150} ${ADD} Q${ADD[0]+34} ${(TLV[1]+ADD[1])/2} ${TLV}`;
+  const plane=c=>`<g><g transform="rotate(90) scale(1.5) translate(-12 -12)" fill="${c}" stroke="var(--surface)" stroke-width=".7"><path d="${PLANE_D}"/></g></g>`;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const mv=(p,c,begin)=>reduce?'':`<g>${plane(c)}<animateMotion dur="14s" begin="${begin}" repeatCount="indefinite" rotate="auto" path="${p}"/></g>`;
+  const lab=(k,dx,dy,anc)=>`<g><circle class="fv-dot" cx="${pt[k][0]}" cy="${pt[k][1]}" r="7"/><circle class="fv-ring" cx="${pt[k][0]}" cy="${pt[k][1]}" r="7"/><text x="${pt[k][0]+dx}" y="${pt[k][1]+dy}" text-anchor="${anc}" class="fv-t"><tspan class="fv-c">${k}</tspan><tspan x="${pt[k][0]+dx}" dy="22" class="fv-s">${L(AP[k])}</tspan></text></g>`;
+  return `<div class="fviz" aria-hidden="true"><svg viewBox="0 0 ${MAPWD.w} ${MAPWD.h}" preserveAspectRatio="xMidYMid meet">
+  <rect class="fv-sea" width="${MAPWD.w}" height="${MAPWD.h}"/><path class="fv-land" d="${MAPWD.land}"/>
+  <path class="fv-route out" d="${out}"/><path class="fv-route back" d="${back}"/>
+  ${lab('TLV',18,-14,'start')}${lab('ADD',18,-14,'start')}${lab('ICN',-16,34,'end')}${lab('NRT',16,36,'middle')}
+  ${mv(out,'var(--accent)','0s')}${mv(back,'var(--c-fuji)','-7s')}
+  </svg><div class="fv-key"><span><i class="o"></i>${t('fly_out')}</span><span><i class="b"></i>${t('fly_back')}</span></div></div>`;
+}
+function vFlights(){
+  const out=LEGS.filter(l=>l.dir==='out'),back=LEGS.filter(l=>l.dir==='back');
+  const grp=arr=>arr.map((l,i)=>legHtml(l)+(l.lay?`<div class="layover">${t('f_lay')} ${l.lay}</div>`:'')).join('');
+  return `<h2>${t('f_h')}</h2>${flightViz()}
+  <div class="grid g2">${BOOKINGS.map(b=>`<div class="card book"><div><small class="muted">${t('f_bk')}</small><div class="code">${b.code}</div></div><div class="faces">${b.who.map(k=>`<img src="${IMG[k]||''}" alt="${person(k)}" title="${person(k)}">`).join('')}</div></div>`).join('')}</div>
+  <div class="callout">${t('f_tz')}</div>
+  <div class="sec-title"><h2>${t('f_out')}</h2></div><div class="legs">${grp(out)}</div>
+  <div class="sec-title"><h2>${t('f_back')}</h2></div><div class="legs">${grp(back)}</div>`;
+}
+let cityFilter='all';
+function vDays(){
+  const td=tripDay();
+  const chips=['all',...Object.keys(CITY)].map(c=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${cityFilter===c}">${c==='all'?t('d_all'):dot(c)+cityName(c)}</button>`).join('');
+  const cards=DAYS.filter(d=>cityFilter==='all'||d.city===cityFilter).map(d=>`<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum"><b>${d.day}</b><span>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div><h3><span>${L(d.t)}</span><span class="pill">${dot(d.city)}${cityName(d.city)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3><p>${L(d.x)}</p></div></article>`).join('');
+  return `<h2>${t('d_h')}</h2><div class="filters" id="flt">${chips}</div><div class="days">${cards}</div>`;
+}
+function hotelRow(n,desc){
+  return `<li><div class="nm">${bdi(n)}${links(n)}</div><div class="small muted">${desc}</div></li>`;
+}
+function vStay(){
+  const cards=HOTELS.map(h=>{
+    const tbd=!h.name;
+    return `<article class="card hotel c-${h.c}${tbd?' tbd':''}" style="border-top:5px solid var(--c)"><div class="dates">${dot(h.c)} ${cityName(h.c)} · ${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${h.n===1?t('night1'):t('nights')}</div>
+    <h3>${tbd?`<span class="pill warn">${t('s_tbd')}</span>`:bdi(h.name)}</h3>${tbd?'':links(h.name)}<p class="small">${L(h.x)}</p>
+    ${h.opts?`${h.ox?`<div class="small muted alt-h">${L(h.ox)}</div>`:''}<ul class="clean small hlist">${h.opts.map(o=>hotelRow(o[0],L(o[1]))).join('')}</ul>`:''}</article>`;
+  }).join('');
+  return `<h2>${t('s_h')}</h2><div class="callout">${t('s_note')}</div><div class="grid g2">${cards}</div>`;
+}
+function foodRow(f){
+  return `<li><div class="nm">${bdi(f.n)}${links(f.n,f.q)}</div><div class="small muted">${L(f.x)}</div></li>`;
+}
+function vTips(){
+  const tr=TRANSPORT.map(r=>`<tr><td><b>${L(r.a)}</b></td><td>${L(r.n)}</td><td>${L(r.m)}<div class="small muted">${L(r.x)}</div></td></tr>`).join('');
+  const lg=LUGGAGE.map(r=>`<tr><td><b>${L(r.w)}</b></td><td>${L(r.x)}</td></tr>`).join('');
+  const fd=FOOD.map(f=>`<div class="card"><h3>${dot(f[0])} ${cityName(f[0])}</h3><ul class="clean flist">${f[1].map(foodRow).join('')}</ul></div>`).join('');
+  return `<h2>${t('t_tr')}</h2><div class="card tscroll"><table class="table"><thead><tr><th></th><th>${t('t_days')}</th><th>${t('t_how')}</th></tr></thead><tbody>${tr}</tbody></table></div>
+  <div class="sec-title"><h2>${t('t_lg')}</h2></div><div class="callout">${t('t_lgn')}</div><div class="card tscroll"><table class="table"><tbody>${lg}</tbody></table></div>
+  <div class="sec-title"><h2>${t('t_fd')}</h2></div><div class="callout">${t('t_fdn')}</div><div class="grid g2">${fd}</div>
+  <div class="card" style="margin-top:14px"><h3>${t('t_chain')}</h3><ul class="clean flist cols">${CHAINS.map(foodRow).join('')}</ul></div>`;
+}
+
+/* ----- map ----- */
+const MP=MAPJP.proj;
+const mpx=ll=>[(ll[1]-MP.lo0)*MP.c*MP.k,(MP.la0-ll[0])*MP.k];
+function mapPins(){
+  const a=[];
+  a.push({id:'nrt',kind:'air',c:'tokyo',name:'Narita International Airport',label:t('m_air'),ll:[35.7720,140.3929],dx:10,dy:-6,anc:'start'});
+  HOTELS.forEach((h,i)=>a.push({id:'h'+i,kind:'hotel',c:h.c,name:h.name||'Tokyo',label:h.name||t('m_fin'),tbd:!h.name,ll:h.ll,h,dx:0,dy:0}));
+  a.push({id:'usj',kind:'park',c:'osaka',name:'Universal Studios Japan',label:t('m_usj'),ll:[34.6654,135.4323]});
+  a.push({id:'kwg',kind:'stn',c:'fuji',name:'Kawaguchiko Station',label:t('m_stn'),ll:[35.4986,138.7683]});
+  a.forEach(p=>{const k=LK[p.name];if(k&&k.ll)p.ll=k.ll;});
+  return a;
+}
+const LABDY={h0:-4,h6:20,h1:-20,h2:12,usj:30,nrt:0,h3:0,h4:0,h5:-6,kwg:14};
+const PIN_G={air:'✈',hotel:'🏨',park:'🎢',stn:'🚉'};
+let MAP={pins:[],vb:null,sel:null,names:false};
+function vMap(){
+  MAP.pins=mapPins();
+  const list=MAP.pins.map(p=>`<li data-pin="${p.id}"><span class="pg c-${p.c}">${PIN_G[p.kind]}</span><div class="nm"><b>${bdi(p.label)}</b>${p.tbd?'':links(p.name,p.name+', Japan')}</div></li>`).join('');
+  return `<h2>${t('m_h')}</h2>
+  <p class="small muted" style="margin-bottom:10px">${t('m_hint')}</p>
+  <div class="mapwrap"><svg id="jmap" role="img" aria-label="${t('m_h')}"></svg>
+   <div class="mapctl"><button type="button" data-z="1" aria-label="+">+</button><button type="button" data-z="-1" aria-label="−">−</button><button type="button" data-z="0" aria-label="reset">⌖</button></div>
+   <label class="mapnames"><input type="checkbox" id="mnames" ${MAP.names?'checked':''}> ${t('m_names')}</label></div>
+  <div class="card mapinfo" id="mapinfo"></div>
+  <div class="sec-title"><h2>${t('m_list')}</h2></div><div class="card"><ul class="clean plist">${list}</ul></div>`;
+}
+function mapFit(){
+  const svg=$('#jmap');if(!svg)return;
+  const W=svg.clientWidth||360,H=svg.clientHeight||360;
+  const xs=MAP.pins.map(p=>mpx(p.ll)[0]),ys=MAP.pins.map(p=>mpx(p.ll)[1]);
+  let x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-80,y1=Math.max(...ys)+80;
+  let w=x1-x0,h=y1-y0;const ar=W/H;
+  if(w/h<ar){const nw=h*ar;x0-=(nw-w)/2;w=nw}else{const nh=w/ar;y0-=(nh-h)/2;h=nh}
+  MAP.vb={x:x0,y:y0,w,h};
+}
+function mapDraw(){
+  const svg=$('#jmap');if(!svg||!MAP.vb)return;
+  const W=svg.clientWidth||360,v=MAP.vb,s=v.w/W; // user units per px
+  svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);
+  const order=['h0','h1','h2','h3','h4','h5','h6'];
+  const route=order.map(id=>mpx(MAP.pins.find(p=>p.id===id).ll)),nrt=mpx(MAP.pins[0].ll);
+  const rd='M'+route.concat([nrt]).map(p=>p.map(n=>n.toFixed(1)).join(' ')).join('L');
+  const pins=MAP.pins.map(p=>{
+    const [x,y]=mpx(p.ll),on=MAP.sel===p.id,show=MAP.names||on||1/s>1.9;
+    const lw=Math.round(p.label.length*6.8+18),ldy=LABDY[p.id]||0;
+    const lab=show?`<g class="pl" transform="translate(0 ${ldy})"><rect x="22" y="-11" width="${lw}" height="22" rx="11"/><text x="31" y="4">${p.label}</text></g>`:'';
+    return `<g class="pin${on?' on':''}${p.tbd?' tbd':''}" data-pin="${p.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})" style="--c:var(--c-${p.c})"><circle r="${on?19:16}" class="pc"/><text class="pe" y="5.5" text-anchor="middle">${PIN_G[p.kind]}</text>${lab}</g>`;
+  }).join('');
+  svg.innerHTML=`<rect class="m-sea" x="-5000" y="-5000" width="10000" height="10000"/><path class="m-land" d="${MAPJP.jp}" stroke-width="${(1*s).toFixed(2)}"/><path class="m-route" d="${rd}" stroke-width="${(2.5*s).toFixed(2)}" stroke-dasharray="${(7*s).toFixed(1)} ${(6*s).toFixed(1)}"/>${pins}`;
+  mapInfo();
+}
+function mapInfo(){
+  const box=$('#mapinfo');if(!box)return;
+  const p=MAP.pins.find(q=>q.id===MAP.sel);
+  if(!p){box.innerHTML=`<p class="small muted">${t('m_hint')}</p>`;return}
+  let sub='';
+  if(p.h)sub=`<p class="small muted">${dot(p.h.c)} ${cityName(p.h.c)} · ${dt(p.h.a,{day:'numeric',month:'short'})} → ${dt(p.h.b,{day:'numeric',month:'short'})} · ${p.h.n} ${t('nights')}</p>`;
+  box.innerHTML=`<h3>${PIN_G[p.kind]} ${bdi(p.label)}</h3>${sub}${p.tbd?'':links(p.name,p.name+', Japan')}<p class="small muted" style="margin-top:6px">${t('m_rec')}</p>`;
+}
+function mapZoom(f,cx,cy){
+  const v=MAP.vb;if(!v)return;
+  const nx=cx??v.x+v.w/2,ny=cy??v.y+v.h/2;
+  const w=Math.max(40,Math.min(1800,v.w/f)),h=v.h*w/v.w;
+  MAP.vb={x:nx-(nx-v.x)*w/v.w,y:ny-(ny-v.y)*h/v.h,w,h};mapDraw();
+}
+function mapInit(){
+  if(!$('#jmap'))return;
+  mapFit();mapDraw();
+}
+(function(){
+  let drag=null;
+  document.addEventListener('pointerdown',e=>{
+    const svg=e.target.closest&&e.target.closest('#jmap');if(!svg)return;
+    drag={x:e.clientX,y:e.clientY,vb:{...MAP.vb},moved:false,pin:e.target.closest('[data-pin]')};
+  });
+  document.addEventListener('pointermove',e=>{
+    if(!drag)return;const svg=$('#jmap');if(!svg){drag=null;return}
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.moved&&Math.hypot(dx,dy)<5)return;
+    drag.moved=true;const s=drag.vb.w/svg.clientWidth;
+    MAP.vb={...drag.vb,x:drag.vb.x-dx*s,y:drag.vb.y-dy*s};
+    svg.setAttribute('viewBox',`${MAP.vb.x} ${MAP.vb.y} ${MAP.vb.w} ${MAP.vb.h}`);
+  });
+  document.addEventListener('pointerup',e=>{
+    if(!drag)return;const d=drag;drag=null;
+    if(d.moved){mapDraw();return}
+    if(d.pin){MAP.sel=d.pin.dataset.pin;mapDraw()}
+  });
+  document.addEventListener('wheel',e=>{
+    const svg=e.target.closest&&e.target.closest('#jmap');if(!svg)return;
+    e.preventDefault();const r=svg.getBoundingClientRect(),v=MAP.vb;
+    mapZoom(e.deltaY<0?1.25:.8,v.x+(e.clientX-r.left)/r.width*v.w,v.y+(e.clientY-r.top)/r.height*v.h);
+  },{passive:false});
+  document.addEventListener('click',e=>{
+    const z=e.target.closest('.mapctl [data-z]');
+    if(z){const k=+z.dataset.z;if(k)mapZoom(k>0?1.5:1/1.5);else{mapFit();mapDraw()}return}
+    const li=e.target.closest('.plist [data-pin]');
+    if(li&&!e.target.closest('a')){MAP.sel=li.dataset.pin;const p=MAP.pins.find(q=>q.id===MAP.sel);const c=mpx(p.ll);mapZoom(1,c[0],c[1]);MAP.vb.x=c[0]-MAP.vb.w/2;MAP.vb.y=c[1]-MAP.vb.h/2;mapDraw();$('#jmap').scrollIntoView({block:'center',behavior:'smooth'})}
+  });
+  document.addEventListener('change',e=>{if(e.target.id==='mnames'){MAP.names=e.target.checked;mapDraw()}});
+  addEventListener('resize',()=>{if(cur==='map'){mapFit();mapDraw()}});
+})();
+/* ----- currency ----- */
+const CURS={JPY:{s:'¥',n:'JPY'},USD:{s:'$',n:'USD'},ILS:{s:'₪',n:'ILS'}};
+let cur$=LS.g('jp27.cur','JPY');if(!CURS[cur$])cur$='JPY';
+let RATES={ypd:150,ils:3.3};
+try{const r=JSON.parse(LS.g('jp27.rates','null'));if(r&&r.ypd>0&&r.ils>0)RATES=r}catch(e){}
+// yen -> currency
+const conv=(y,c=cur$)=>c==='JPY'?y:c==='USD'?y/RATES.ypd:y/RATES.ypd*RATES.ils;
+function money(y,c=cur$){
+  let v=conv(y,c);
+  v=c==='JPY'?Math.round(v/1000)*1000:Math.round(v/10)*10;
+  return CURS[c].s+v.toLocaleString('en-US');
+}
+const mrange=(a,b,c=cur$)=>`<bdi>${money(a,c)}–${money(b,c).slice(CURS[c].s.length)}</bdi>`;
+const compact=v=>v>=1e6?+(v/1e6).toFixed(2)+'M':v>=1000?+(v/1000).toFixed(v>=1e5?0:1)+'k':String(Math.round(v));
+function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x))),m=x/p;return(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
+let budTable=false;
+function vPlan(){
+  const sumLo=BUDGET.reduce((a,b)=>a+b.lo,0),sumHi=BUDGET.reduce((a,b)=>a+b.hi,0);
+  const cs=CURS[cur$].s;
+  // chart scale in the chosen currency
+  const maxC=conv(Math.max(...BUDGET.map(b=>b.hi))),step=niceStep(maxC/4),top=Math.ceil(maxC/step)*step,topY=top/conv(1);
+  const ticks=Array.from({length:Math.round(top/step)+1},(_,i)=>i*step);
+  const rows=BUDGET.map((b,i)=>`<div class="brow" tabindex="0" data-i="${i}"><div class="lbl"><span>${L(b.k)}</span><em>${mrange(b.lo,b.hi)}</em></div><div class="bar"><div class="hi" style="width:${b.hi/topY*100}%"></div><div class="lo" style="width:${b.lo/topY*100}%"></div></div></div>`).join('');
+  const grid=ticks.map(x=>`<div class="gridl" style="inset-inline-start:${x/top*100}%"><span>${x?cs+compact(x):'0'}</span></div>`).join('');
+  const chart=`<div class="key"><span><i></i>${t('p_lo')}</span><span><i class="w"></i>${t('p_hi')}</span></div><div class="chart" id="chart">${grid}${rows}</div>`;
+  const tbl=`<div class="tscroll"><table class="table budt"><thead><tr><th>${t('p_item')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${CURS[c].s}</th>`).join('')}</tr></thead><tbody>${BUDGET.map(b=>`<tr><td>${L(b.k)}</td>${Object.keys(CURS).map(c=>`<td${c===cur$?' class="sel"':''}>${mrange(b.lo,b.hi,c)}</td>`).join('')}</tr>`).join('')}<tr><th>${t('p_tot')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${mrange(sumLo,sumHi,c)}</th>`).join('')}</tr></tbody></table></div>`;
+  const ck=checks(),done=CHECKS.filter(c=>ck[c.id]).length,today=new Date().toISOString().slice(0,10);
+  const todo=CHECKS.map(c=>{
+    const on=!!ck[c.id],over=!on&&c.due<today;
+    return `<div class="todo${on?' done':''}"><input type="checkbox" id="${c.id}" ${on?'checked':''}><div><label for="${c.id}">${L(c.x)}</label><div class="meta"><span class="pill">${L(c.w)}</span>${c.add?`<span class="pill">${t('c_add')}</span>`:''}${over?`<span class="pill bad">${t('c_over')}</span>`:''}</div></div></div>`;
+  }).join('');
+  const seg=`<div class="seg curseg" role="group" aria-label="${t('cur')}">${Object.keys(CURS).map(c=>`<button type="button" data-cur="${c}" aria-pressed="${c===cur$}">${CURS[c].s} ${c}</button>`).join('')}</div>`;
+  const rates=`<details class="rates"><summary>${t('rate')}</summary><div class="rrow"><label>1 $ = <input type="number" id="r-ypd" min="1" step="1" value="${RATES.ypd}" inputmode="decimal"> ¥</label><label>1 $ = <input type="number" id="r-ils" min="0.1" step="0.01" value="${RATES.ils}" inputmode="decimal"> ₪</label></div><p class="small muted">${t('p_rate2')}</p></details>`;
+  const mid=(sumLo+sumHi)/2/7;
+  return `<h2>${t('p_h')}</h2>
+  <div class="curbar"><span class="small muted">${t('cur')}</span>${seg}</div>
+  <div class="tiles"><div class="tile"><b>${bdi(money(sumLo))}</b><span>${t('p_lo')}</span></div><div class="tile"><b>${bdi(money(sumHi))}</b><span>${t('p_hi')}</span></div><div class="tile"><b>${bdi(money(mid))}</b><span>${t('pp')}</span></div></div>
+  <div class="card"><p class="small muted" style="margin-bottom:10px">${t('p_sub')} ${mrange(sumLo,sumHi)}</p><div id="budview">${budTable?tbl:chart}</div><p style="margin-top:12px"><button class="chip" type="button" id="budtog">${budTable?t('p_chart'):t('p_tbl')}</button></p>${rates}</div>
+  <div class="sec-title"><h2>${t('c_h')}</h2><span class="pill ok" id="cprog">${done} ${t('c_of')} ${CHECKS.length} ${t('c_done')}</span></div>
+  <div class="prog" style="margin-bottom:6px"><i id="cbar" style="width:${done/CHECKS.length*100}%"></i></div>
+  <div class="card" id="todos">${todo}</div>`;
+}
+
+/* ----- shell ----- */
+const VIEWS={home:vHome,flights:vFlights,days:vDays,stay:vStay,map:vMap,tips:vTips,plan:vPlan};
+let cur='home';
+function renderNav(){
+  $('#brand').textContent=t('brand');
+  $('#desk-nav').innerHTML=TABS.map(k=>`<button type="button" data-go="${k}" ${k===cur?'aria-current="page"':''}>${t('tabs.'+k)}</button>`).join('');
+  $('#bnav').innerHTML=TABS.map(k=>`<button type="button" data-go="${k}" ${k===cur?'aria-current="page"':''}>${ico(k)}<span>${t('tabs.'+k)}</span></button>`).join('');
+  $('#lang').innerHTML=['he','ru','en'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${l===lang}">${{he:'עב',ru:'RU',en:'EN'}[l]}</button>`).join('');
+  $('#foot').textContent=t('foot');
+  $('#theme').setAttribute('aria-label',t('theme'));
+}
+function renderView(k){$('#v-'+k).innerHTML=VIEWS[k]()}
+function renderAll(){renderNav();TABS.forEach(renderView)}
+function go(k,scroll=true){
+  if(!VIEWS[k])k='home';cur=k;
+  TABS.forEach(v=>$('#v-'+v).classList.toggle('on',v===k));
+  renderNav();
+  if(k==='map')mapInit();
+  if(scroll)window.scrollTo({top:0});
+  if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);
+}
+function setLang(l){
+  lang=l;LS.s('jp27.lang',l);
+  document.documentElement.lang=l;document.documentElement.dir=l==='he'?'rtl':'ltr';
+  renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();
+  if(typeof WL!=='undefined')WL.text();
+}
+function applyTheme(m){
+  if(m==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=m;
+}
+let themeMode=LS.g('jp27.theme','auto');
+function cycleTheme(){
+  const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  themeMode=dark?'light':'dark';LS.s('jp27.theme',themeMode);applyTheme(themeMode);
+}
+
+/* ----- events ----- */
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  const l=e.target.closest('#lang [data-l]');if(l){setLang(l.dataset.l);return}
+  const c=e.target.closest('[data-city]');if(c){cityFilter=c.dataset.city;renderView('days');go('days');return}
+  const f=e.target.closest('#flt [data-f]');if(f){cityFilter=f.dataset.f;renderView('days');return}
+  if(e.target.closest('#budtog')){budTable=!budTable;renderView('plan');return}
+  const cu=e.target.closest('[data-cur]');if(cu){cur$=cu.dataset.cur;LS.s('jp27.cur',cur$);renderView('plan');return}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='r-ypd'||e.target.id==='r-ils'){const a=+$('#r-ypd').value,b=+$('#r-ils').value;if(a>0&&b>0){RATES={ypd:a,ils:b};LS.s('jp27.rates',JSON.stringify(RATES));const o=$('.rates').open;renderView('plan');$('.rates').open=o}return}
+  const i=e.target.closest('.todo input');if(!i)return;
+  saveCheck(i.id,i.checked);
+  const done=CHECKS.filter(c=>checks()[c.id]).length;
+  i.closest('.todo').classList.toggle('done',i.checked);
+  $('#cprog').textContent=`${done} ${t('c_of')} ${CHECKS.length} ${t('c_done')}`;
+  $('#cbar').style.width=done/CHECKS.length*100+'%';
+});
+$('#theme').addEventListener('click',cycleTheme);
+/* budget tooltip */
+const tip=$('#tip');
+function showTip(row,x,y){
+  const b=BUDGET[row.dataset.i];
+  tip.innerHTML=`<b>${L(b.k)}</b>${Object.keys(CURS).map(c=>`<div>${mrange(b.lo,b.hi,c)}</div>`).join('')}`;
+  tip.classList.add('on');
+  const w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x-w/2))+'px';
+  tip.style.top=(y-h-14<8?y+18:y-h-14)+'px';
+}
+document.addEventListener('pointermove',e=>{const r=e.target.closest&&e.target.closest('.brow');if(r)showTip(r,e.clientX,e.clientY);else tip.classList.remove('on')});
+document.addEventListener('focusin',e=>{const r=e.target.closest&&e.target.closest('.brow');if(r){const b=r.getBoundingClientRect();showTip(r,b.left+b.width/2,b.top)}});
+document.addEventListener('focusout',()=>tip.classList.remove('on'));
+document.addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true});
+addEventListener('hashchange',()=>go(location.hash.slice(1),true));
+
+/* countdown tick */
+setInterval(()=>{
+  const el=$('#cd');if(!el)return;
+  const p=cdParts();
+  for(const k of 'dhms')el.querySelector(`[data-u=${k}]`).textContent=String(p[k]).padStart(2,'0');
+},1000);
+
+/* init */
+applyTheme(themeMode);
+document.documentElement.lang=lang;document.documentElement.dir=lang==='he'?'rtl':'ltr';
+renderAll();
+go(TABS.includes(location.hash.slice(1))?location.hash.slice(1):'home',false);
+
+/* hover/tap a seat or a name -> highlight its counterpart in the same flight card */
+(()=>{
+  const set=(e,on)=>{
+    const el=e.target.closest&&e.target.closest('.cs.me,.seat');
+    if(!el)return;
+    el.closest('.leg').querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(x=>x.classList.toggle('hl',on));
+  };
+  document.addEventListener('mouseover',e=>set(e,true));
+  document.addEventListener('mouseout',e=>set(e,false));
+  document.addEventListener('click',e=>{
+    const el=e.target.closest&&e.target.closest('.cs.me,.seat');
+    if(!el)return;
+    const leg=el.closest('.leg');
+    leg.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
+    leg.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(x=>x.classList.add('hl'));
+  });
+})();

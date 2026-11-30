@@ -1,0 +1,170 @@
+/* ---------- DATA (he / ru / en) ---------- */
+const LOC={he:'he-IL',ru:'ru-RU',en:'en-GB'};
+const TRIP_START_UTC=Date.UTC(2027,8,30,12,50); // Thu 30 Sep 2027 15:50 Israel time (UTC+3)
+
+const PEOPLE={
+  evgeny:{n:{he:'יבגני סרברינסקי',ru:'Евгений Серебрянский',en:'Evgeny Serebryansky'},s:{he:'יבגני',ru:'Евгений',en:'Evgeny'},age:'68',bk:'IDXEMK'},
+  inessa:{n:{he:'אינסה סרברינסקי',ru:'Инесса Серебрянская',en:'Inessa Serebryansky'},s:{he:'אינסה',ru:'Инесса',en:'Inessa'},age:'68',bk:'IDXEMK'},
+  alon:{n:{he:'אלון חן טל',ru:'Алон Хен Таль',en:'Alon Chen Tal'},s:{he:'אלון',ru:'Алон',en:'Alon'},age:'13',bk:'IDXEMK'},
+  shahar:{n:{he:'שחר טל',ru:'Шахар Таль',en:'Shahar Tal'},s:{he:'שחר',ru:'Шахар',en:'Shahar'},age:'46',bk:'IOLKTF'},
+  alina:{n:{he:'אלינה טל',ru:'Алина Таль',en:'Alina Tal'},s:{he:'אלינה',ru:'Алина',en:'Alina'},age:'44',bk:'IOLKTF'},
+  liam:{n:{he:'ליאם אושרי טל',ru:'Лиам Ошри Таль',en:'Liam Oshri Tal'},s:{he:'ליאם',ru:'Лиам',en:'Liam'},age:'17',bk:'IOLKTF'},
+  liron:{n:{he:'לירון לני טל',ru:'Лирон Ленни Таль',en:'Liron Lenny Tal'},s:{he:'לירון',ru:'Лирон',en:'Liron'},age:'5',bk:'IOLKTF'}
+};
+const ORDER=['evgeny','inessa','alon','shahar','alina','liam','liron'];
+const BOOKINGS=[{code:'IDXEMK',who:['evgeny','inessa','alon']},{code:'IOLKTF',who:['shahar','alina','liam','liron']}];
+
+const AP={
+  TLV:{he:'תל אביב',ru:'Тель-Авив',en:'Tel Aviv'},
+  ADD:{he:'אדיס אבבה',ru:'Аддис-Абеба',en:'Addis Ababa'},
+  ICN:{he:'סיאול אינצ׳ון',ru:'Сеул Инчхон',en:'Seoul Incheon'},
+  NRT:{he:'טוקיו נריטה',ru:'Токио Нарита',en:'Tokyo Narita'}
+};
+const S=(a,b,c,d,e,f,g)=>({evgeny:a,inessa:b,alon:c,shahar:d,alina:e,liam:f,liron:g});
+const LEGS=[
+ {id:1,dir:'out',f:'ET 449',from:'TLV',to:'ADD',d1:[2027,8,30],t1:'15:50',d2:[2027,8,30],t2:'21:05',dur:'5h 15m',term:['—','—'],seats:S('21C','21J','26B','26A','27C','27B','27A'),lay:'1h 30m'},
+ {id:2,dir:'out',f:'ET 672',from:'ADD',to:'ICN',d1:[2027,8,30],t1:'22:35',d2:[2027,9,1],t2:'16:00',dur:'11h 25m',term:['T2','T1'],seats:S('49J','49H','49F','49B','49C','49D','49A'),lay:'1h 15m'},
+ {id:3,dir:'out',f:'ET 672',from:'ICN',to:'NRT',d1:[2027,9,1],t1:'17:15',d2:[2027,9,1],t2:'19:40',dur:'2h 25m',term:['T1','T1'],seats:S('49J','49H','49F','49B','49C','49D','49A')},
+ {id:4,dir:'back',f:'ET 673',from:'NRT',to:'ICN',d1:[2027,9,21],t1:'20:40',d2:[2027,9,21],t2:'23:05',dur:'2h 25m',term:['T1','T1'],seats:S('48J','48H','48F','48B','48C','48D','48A'),lay:'1h 15m'},
+ {id:5,dir:'back',f:'ET 673',from:'ICN',to:'ADD',d1:[2027,9,22],t1:'00:20',d2:[2027,9,22],t2:'06:55',dur:'12h 35m',term:['T1','T2'],seats:S('48J','48H','48F','48B','48C','48D','48A'),lay:'3h 30m'},
+ {id:6,dir:'back',f:'ET 418',from:'ADD',to:'TLV',d1:[2027,9,22],t1:'10:25',d2:[2027,9,22],t2:'14:35',dur:'4h 10m',term:['—','T3'],seats:S('30J','30K','31L','21B','31J','31K','21A')}
+];
+
+const CITY={
+  tokyo:{n:{he:'טוקיו',ru:'Токио',en:'Tokyo'}},
+  kyoto:{n:{he:'קיוטו',ru:'Киото',en:'Kyoto'}},
+  osaka:{n:{he:'אוסקה',ru:'Осака',en:'Osaka'}},
+  kanazawa:{n:{he:'קאנאזאווה',ru:'Каназава',en:'Kanazawa'}},
+  takayama:{n:{he:'טקאיאמה',ru:'Такаяма',en:'Takayama'}},
+  fuji:{n:{he:'קאוואגוצ׳יקו',ru:'Кавагутико',en:'Kawaguchiko'}}
+};
+const ROUTE=[['tokyo',3],['kyoto',4],['osaka',2],['kanazawa',2],['takayama',2],['fuji',3],['tokyo',4]];
+
+const D=(day,city,he,ru,en,xh,xr,xe,upd)=>({day,city,t:{he:he[0],ru:ru[0],en:en[0]},x:{he:he[1],ru:ru[1],en:en[1]},upd});
+const DAYS=[
+ D(1,'tokyo',['נוחתים בטוקיו',"נוחתים בנריטה ב-19:40. נוסעים לטוקיו ברכבת Narita Express (N'EX) או באוטובוס Airport Limousine (כ-60–90 דקות), נכנסים ל-MIMARU Tokyo Shinjuku West וישנים מוקדם."],['Прилёт в Токио',"Прилёт в Нарита в 19:40. До Токио — на Narita Express (N'EX) или автобусе Airport Limousine (около 60–90 мин), заселение в MIMARU Tokyo Shinjuku West и ранний отбой."],['Landing in Tokyo',"Land at Narita at 19:40. Take the Narita Express (N'EX) or the Airport Limousine Bus (~60–90 min) into Tokyo, check in to MIMARU Tokyo Shinjuku West and go to bed early."]),
+ D(2,'tokyo',['סנסו-ג׳י וסקייטרי','הליכה מוקדמת ושטוחה במקדש Senso-ji וברחוב Nakamise-dori, ואז Tokyo Solamachi ו-Tokyo Skytree לנוף פנורמי וארוחת צהריים מקורה.'],['Сенсо-дзи и Скайтри','Ранняя спокойная прогулка по храму Senso-ji и улице Nakamise-dori (ровная мостовая), затем Tokyo Solamachi и Tokyo Skytree — панорамные виды и обед в помещении.'],['Senso-ji & Skytree','An early, flat walk at Senso-ji Temple and Nakamise-dori, then Tokyo Solamachi and Tokyo Skytree for panoramic views and an indoor lunch.']),
+ D(3,'tokyo',['teamLab ואודאיבה','כניסה מוקדמת בשעה קבועה ל-teamLab Planets TOKYO DMM, משם במונורייל Yurikamome לאודאיבה (פסל ה-Unicorn Gundam, טיילת לחוף הים). עד כ-16:00 שולחים 4 מזוודות גדולות לקיוטו בשירות takkyubin.'],['teamLab и Одайба','Ранний вход по билету на определённое время в teamLab Planets TOKYO DMM, затем монорельс Yurikamome до Одайбы (статуя Unicorn Gundam, прогулка по набережной). Около 16:00 отправить 4 основных чемодана в Киото службой такюбин.'],['teamLab & Odaiba','Early timed entry to teamLab Planets TOKYO DMM, then the Yurikamome monorail to Odaiba (Unicorn Gundam statue, seaside walk). Ship 4 main suitcases to Kyoto by takkyubin by ~16:00.']),
+ D(4,'kyoto',['שינקנסן לקיוטו','שינקנסן Tokaido מטוקיו לקיוטו (כ-2 שעות ו-15 דקות; כדאי להזמין מושבים D ו-E בצד ימין לנוף להר פוג׳י). צ׳ק-אין ב-MIMARU Kyoto Shinmachi Sanjo, ואז טיול בשוק Nishiki ובנהר Kamogawa.'],['Синкансэн в Киото','Токайдо-синкансэн Токио → Киото (около 2 ч 15 мин; бронируйте места D и E справа — вид на Фудзи). Заселение в MIMARU Kyoto Shinmachi Sanjo, прогулка по рынку Nishiki и вдоль реки Камо.'],['Shinkansen to Kyoto','Tokaido Shinkansen Tokyo → Kyoto (~2h 15m; reserve seats D & E on the right side for Mt. Fuji views). Check in at MIMARU Kyoto Shinmachi Sanjo, then stroll Nishiki Market and the Kamogawa River.']),
+ D(5,'kyoto',['ארשיימה','הליכה מוקדמת ושטוחה ביער הבמבוק של Arashiyama, בגן Tenryu-ji ובגשר Togetsukyo, ואחר הצהריים הפסקת מנוחה.'],['Арасияма','Ранняя ровная прогулка по бамбуковой роще Arashiyama, саду Tenryu-ji и мосту Togetsukyo, затем отдых во второй половине дня.'],['Arashiyama','Early flat walk through the Arashiyama Bamboo Forest, Tenryu-ji Garden and Togetsukyo Bridge, then an afternoon rest break.']),
+ D(6,'kyoto',['פושימי אינארי וקיומיזו-דרה','ביקור מוקדם ב-Fushimi Inari Taisha — הולכים רק במנהרות ה-torii התחתונות וחוזרים לפני העלייה התלולה. במונית עולים ל-Kiyomizu-dera ואז יורדים ברגל דרך Sannenzaka/Ninenzaka ו-Gion.'],['Фусими Инари и Киёмидзу-дэра','Ранний визит в Fushimi Inari Taisha — только нижние тоннели тории, разворот до крутого подъёма. На такси вверх к Kiyomizu-dera, затем пешком вниз по Sannenzaka/Ninenzaka и через Gion.'],['Fushimi Inari & Kiyomizu-dera','Early visit to Fushimi Inari Taisha — walk only the lower torii tunnels and turn back before the steep climb. Taxi uphill to Kiyomizu-dera, then stroll downhill through Sannenzaka/Ninenzaka and Gion.']),
+ D(7,'kyoto',['נארה','טיול חצי יום ברכבת לפארק Nara (כ-45 דקות): מאכילים את האיילים שמרכינים ראש ורואים את הבודהה הגדול ב-Todai-ji. עד כ-16:00 שולחים 4 מזוודות גדולות לקאנאזאווה (אספקה ב-10 באוקטובר).'],['Нара','Полдня в парке Nara (поездом около 45 мин): кормим кланяющихся оленей и смотрим на Большого Будду в Todai-ji. Около 16:00 отправить 4 основных чемодана в Каназаву (доставка 10 октября).'],['Nara','Half-day trip by train to Nara Park (~45 min): feed the bowing deer and see the Great Buddha at Todai-ji. By ~16:00 ship 4 main suitcases to Kanazawa (delivery Oct 10).']),
+ D(8,'osaka',['אוסקה ודוטונבורי','רכבת קצרה לאוסקה (כ-30 דקות), ואז שוק Kuromon Ichiba או פארק טירת אוסקה. בערב אוכל רחוב ב-Dotonbori.'],['Осака и Дотонбори','Короткая поездка в Осаку (около 30 мин), затем рынок Kuromon Ichiba или парк замка Осаки. Вечером — уличная еда в Dotonbori.'],['Osaka & Dotonbori','Short train to Osaka (~30 min), then Kuromon Ichiba Market or Osaka Castle Park. Street food in Dotonbori in the evening.']),
+ D(9,'osaka',['יוניברסל או האקווריום','יום בשני קצבים: Universal Studios Japan (בני נוער ומבוגרים) ו/או אקווריום Kaiyukan באוסקה — הרמפה הספירלית סביב מיכל כריש הלוויתן מתאימה מאוד למבוגרים ולילד בן 5.'],['Universal или аквариум','День в двух темпах: Universal Studios Japan (подростки и взрослые) и/или аквариум Kaiyukan — спиральный пандус вокруг бассейна с китовой акулой отлично подходит старшим и пятилетнему.'],['Universal or the aquarium','A split-pace day: Universal Studios Japan (teens and adults) and/or Osaka Aquarium Kaiyukan — the spiral ramp around the whale shark tank is great for the seniors and the 5-year-old.']),
+ D(10,'kanazawa',['רכבת לקאנאזאווה','Thunderbird + שינקנסן Hokuriku מאוסקה לקאנאזאווה (כ-2 שעות ו-15 דקות), ואז שוק Omicho והסמטאות השטוחות של רובע הסמוראים Nagamachi.'],['Поезд в Каназаву','Thunderbird + Hokuriku-синкансэн Осака → Каназава (около 2 ч 15 мин), затем рынок Omicho и ровные улочки квартала самураев Nagamachi.'],['Train to Kanazawa','Thunderbird + Hokuriku Shinkansen Osaka → Kanazawa (~2h 15m), then Omicho Market and the flat lanes of the Nagamachi Samurai District.']),
+ D(11,'kanazawa',['קנרוקו-אן והיגאשי צ׳איה','טיול בגן Kenroku-en ובפארק טירת Kanazawa, ואז רובע Higashi Chaya לגלידה עם עלי זהב.'],['Кэнроку-эн и Хигаси-тяя','Прогулка по саду Kenroku-en и парку замка Kanazawa, затем квартал Higashi Chaya — мороженое с золотым листом.'],['Kenroku-en & Higashi Chaya','Stroll Kenroku-en Garden and Kanazawa Castle Park, then Higashi Chaya District for gold-leaf ice cream.']),
+ D(12,'takayama',['יום הרכב: שירקאווה-גו וטקאיאמה','אוספים את המיניוואן בן 8 המושבים בתחנת Kanazawa, נוסעים כשעה ל-Shirakawa-go (הסעה לנקודת התצפית Shiroyama), ועוד כשעה ל-Takayama וצ׳ק-אין ב-Residence Hotel Takayama Station.'],['День с минивэном: Сиракава-го и Такаяма','Забираем 8-местный минивэн на станции Kanazawa, едем около часа в Shirakawa-go (шаттл к смотровой Shiroyama), затем ещё около часа до Takayama и заселение в Residence Hotel Takayama Station.'],['Minivan day: Shirakawa-go & Takayama','Pick up the 8-seat minivan at Kanazawa Station, drive ~1h to Shirakawa-go (shuttle to Shiroyama Viewpoint), then ~1h on to Takayama and check in to Residence Hotel Takayama Station.']),
+ D(13,'takayama',['טקאיאמה העתיקה','שוק הבוקר Miyagawa, הרחובות העתיקים מעץ של Sanmachi Suji, ואז Takayama Jinya או כפר העם Hida no Sato.'],['Старая Такаяма','Утренний рынок Miyagawa, деревянные улочки Sanmachi Suji, затем Takayama Jinya или музей-деревня Hida no Sato.'],['Old Takayama','Miyagawa Morning Market, the wooden streets of Sanmachi Suji, then Takayama Jinya or the Hida no Sato Folk Village.']),
+ D(14,'fuji',['נסיעה לאגם קאוואגוצ׳י','נסיעה נופית מ-Takayama לאגם Kawaguchi / Fujikawaguchiko (כ-3.5–4 שעות דרך Matsumoto וכביש Chuo), ושקיעה על שפת האגם.'],['Дорога к озеру Кавагутико','Живописная дорога Takayama → озеро Kawaguchi / Fujikawaguchiko (около 3,5–4 ч через Matsumoto и скоростную трассу Chuo), закат на берегу озера.'],['Drive to Lake Kawaguchi','Scenic drive Takayama → Lake Kawaguchi / Fujikawaguchiko (~3.5–4h via Matsumoto and the Chuo Expressway), then sunset by the lake.']),
+ D(15,'fuji',['נופי פוג׳י ושייט באגם','בבוקר רכבל Mt. Fuji Panoramic ושייט באגם, ואז פארק Oishi או Iyashi no Sato Nenba.'],['Виды на Фудзи и круиз по озеру','Утром — канатная дорога Mt. Fuji Panoramic и круиз по озеру, затем парк Oishi или Iyashi no Sato Nenba.'],['Fuji views & lake cruise','Morning Mt. Fuji Panoramic Ropeway and a lake cruise, then Oishi Park or Iyashi no Sato Nenba.']),
+ D(16,'fuji',['אושינו האקאי','הליכה שטוחה ליד בריכות המעיינות של Oshino Hakkai (אופציונלי: פארק Arakurayama Sengen / פגודת Chureito לבני נוער ומבוגרים). עד כ-16:00 שולחים 3–4 מזוודות גדולות למלון האחרון בטוקיו.'],['Осино-хаккай','Ровная прогулка у прудов Oshino Hakkai (по желанию — парк Arakurayama Sengen / пагода Chureito для подростков и взрослых). Около 16:00 отправить 3–4 основных чемодана в последний отель в Токио.'],['Oshino Hakkai','A flat walk at the Oshino Hakkai spring ponds (optional Arakurayama Sengen Park / Chureito Pagoda for teens and adults). Ship 3–4 main suitcases to the final Tokyo hotel by ~16:00.']),
+ D(17,'tokyo',['חוזרים לטוקיו','מחזירים את המיניוואן ליד Kawaguchiko, Mishima או Odawara (או בנקודה בטוקיו), עוברים לטוקיו, ואז Shibuya Crossing, Shibuya Sky בשקיעה או Meiji Jingu.'],['Возвращение в Токио','Сдаём минивэн рядом с Kawaguchiko, Mishima или Odawara (или в Токио), добираемся до Токио, затем Shibuya Crossing, Shibuya Sky на закате или Meiji Jingu.'],['Back to Tokyo','Return the minivan near Kawaguchiko, Mishima or Odawara (or at a Tokyo hub), transfer to Tokyo, then Shibuya Crossing, Shibuya Sky at sunset, or Meiji Jingu.']),
+ D(18,'tokyo',['אואנו ואקיהברה','פארק Ueno / גן החיות של Ueno, ואז משחקיות וחנויות אנימה ב-Akihabara.'],['Уэно и Акихабара','Парк Ueno / зоопарк Ueno, затем игровые автоматы и аниме-магазины в Akihabara.'],['Ueno & Akihabara','Ueno Park / Ueno Zoo, then Akihabara arcades and anime shops.']),
+ D(19,'tokyo',['גני הארמון וגינזה','גני הארמון הקיסרי המזרחיים, ואז אולמות האוכל (depachika) בגינזה או שינג׳וקו. אופציונלי: לשלוח מזוודות לשדה התעופה נריטה כבר בבוקר (לפחות יומיים לפני הטיסה).'],['Сады дворца и Гинза','Восточные сады Императорского дворца, затем фуд-холлы depachika в Гинзе или Синдзюку. По желанию: отправить чемоданы в аэропорт Нарита сегодня утром (не позднее чем за 2 дня до рейса).'],['Palace gardens & Ginza','Imperial Palace East Gardens, then the Ginza depachika food halls or Shinjuku. Optional: ship suitcases to Narita Airport this morning (at least 2 days before the flight).']),
+ D(20,'tokyo',['קניות אחרונות ואריזה','קניות אחרונות בקלילות ואריזה, בקרבת המלון.'],['Последние покупки и сборы','Неспешные последние покупки и сборы недалеко от отеля.'],['Last shopping & packing','Light final shopping and packing, staying close to the hotel.']),
+ D(21,'tokyo',['יום הטיסה (המראה ב-20:40)','עושים צ׳ק-אאוט ומשאירים את המזוודות במלון. הטיסה ב-20:40, ולכן נשאר יום רגוע בטוקיו. יוצאים לנריטה בסביבות 16:30–17:00 כדי להגיע כ-3 שעות לפני ההמראה.'],['День вылета (рейс в 20:40)','Выселяемся и оставляем багаж в отеле. Рейс в 20:40, поэтому в Токио остаётся спокойный день. Выезжаем в Нарита около 16:30–17:00, чтобы приехать примерно за 3 часа до вылета.'],['Departure day (flight 20:40)','Check out and leave the bags at the hotel. The flight is at 20:40, so there is a relaxed day left in Tokyo. Head to Narita around 16:30–17:00 to arrive about 3 hours before departure.'],0,0,0,true)
+];
+
+const O=(n,he,ru,en)=>[n,{he,ru,en}];
+const HOTELS=[
+ {c:'tokyo',a:[2027,10,1],b:[2027,10,4],n:3,name:'MIMARU Tokyo Shinjuku West',ll:[35.6930,139.6870],x:{he:'סוויטות דירה עם פינת מטבח ופינת אוכל',ru:'Апартаменты с мини-кухней и обеденной зоной',en:'Apartment suites with kitchenettes and dining areas'}},
+ {c:'kyoto',a:[2027,10,4],b:[2027,10,8],n:4,name:'MIMARU Kyoto Shinmachi Sanjo',ll:[35.0094,135.7597],x:{he:'סוויטות משפחתיות מרובות מיטות במרכז',ru:'Центральные семейные номера с несколькими кроватями',en:'Central multi-bed family suites'}},
+ {c:'osaka',a:[2027,10,8],b:[2027,10,10],n:2,name:'MIMARU Osaka Namba Station',ll:[34.6655,135.5030],x:{he:'סוויטות משפחתיות עם שני חדרי שינה ושני שירותים, ל-6–8 אורחים, עם מכונת כביסה/מייבש בחדר — ליד Namba, Kuromon ו-Dotonbori.',ru:'Семейные апартаменты с двумя спальнями и двумя санузлами на 6–8 гостей, со стиральной машиной с сушкой — рядом с Namba, Kuromon и Dotonbori.',en:'Two-bedroom family suites sleeping 6–8 with two restrooms and an in-room washer/dryer — right by Namba, Kuromon and Dotonbori.'},
+  ox:{he:'חלופות:',ru:'Альтернативы:',en:'Alternatives:'},opts:[
+   O('MIMARU Osaka Namba Station Annex','סניף Annex של אותה רשת','Филиал Annex той же сети','Annex branch of the same chain'),
+   O('MIMARU Osaka Shinsaibashi Central','סניף Shinsaibashi Central','Филиал Shinsaibashi Central','Shinsaibashi Central branch'),
+   O('Swissotel Nankai Osaka','מעל תחנת Nankai Namba, חדרים מחוברים, בריכה מקורה, ילדים עד 12 אוכלים ארוחת בוקר חינם','Прямо над станцией Nankai Namba, смежные номера, крытый бассейн, дети до 12 лет завтракают бесплатно','Right above Nankai Namba Station, interconnecting rooms, indoor pool, kids 12 and under eat breakfast free'),
+   O('Hotel New Otani Osaka','שקט, ליד פארק טירת אוסקה, חדרים גדולים ומחוברים (45–80+ מ״ר)','Тихо, рядом с парком замка Осаки, большие смежные номера (45–80+ м²)','Quiet, beside Osaka Castle Park, large connecting rooms (45–80+ m²)'),
+   O('Liber Hotel Osaka','ליד Universal Studios Japan — אם USJ בעדיפות ראשונה','Рядом с Universal Studios Japan — если USJ в приоритете','Right outside Universal Studios Japan — if USJ is the priority'),
+   O('Hotel Universal Port','ליד USJ, עם גישה קלה במעבורת/רכבת לאקווריום Kaiyukan','Рядом с USJ, удобно паромом/поездом до аквариума Kaiyukan','Next to USJ, easy ferry/rail access to the Kaiyukan Aquarium')
+  ]},
+ {c:'kanazawa',a:[2027,10,10],b:[2027,10,12],n:2,name:'The Sanraku Hotel Kanazawa',ll:[36.5775,136.6490],x:{he:'מיקום מרכזי, קרוב ברגל לשוק Omicho, לפארק טירת Kanazawa ול-Kenroku-en',ru:'Центральное расположение, пешком до рынка Omicho, парка замка Kanazawa и Kenroku-en',en:'Central, walkable to Omicho Market, Kanazawa Castle Park and Kenroku-en'}},
+ {c:'takayama',a:[2027,10,12],b:[2027,10,14],n:2,name:'Residence Hotel Takayama Station',ll:[36.1393,137.2523],x:{he:'יחידות סוויטה עם מטבחון ליד התחנה, במרחק הליכה מהעיר העתיקה',ru:'Апартаменты с кухней рядом со станцией, пешком до старого города',en:'All-suite units with kitchens by the station, walkable to Old Town'}},
+ {c:'fuji',a:[2027,10,14],b:[2027,10,17],n:3,name:'Fuji View Hotel',ll:[35.5015,138.7530],x:{he:'אתר נופש עם גנים מרווחים ונוף לאזור הר פוג׳י — שבילי הליכה רגועים לוותיקים ולילד בן 5',ru:'Курортный отель с просторной территорией и видами на район Фудзи — спокойные прогулки для старших и пятилетнего',en:'Resort with spacious grounds and Mt. Fuji area views — relaxed walking paths for the seniors and the 5-year-old'}},
+ {c:'tokyo',a:[2027,10,17],b:[2027,10,21],n:4,name:null,ll:[35.7116,139.7770],opts:[
+   O('MIMARU Tokyo Ueno East','סוויטות מחוברות עד 8 אורחים; Keisei Skyliner לנריטה כ-41 דקות','Смежные номера до 8 гостей; Keisei Skyliner до Нариты ~41 мин','Connecting suites up to 8 guests; ~41-min Keisei Skyliner to Narita'),
+   O('&Here TOKYO UENO','אזור Ueno','Район Уэно','Ueno area'),
+   O('Karaksa Hotel TOKYO STATION','חדרי משפחה מחוברים בתחנת Tokyo','Смежные семейные номера у станции Tokyo','Connecting family rooms at Tokyo Station'),
+   O('MIMARU Tokyo Hatchobori','ליד תחנת Tokyo/Ginza; אפשר לשלב עם אוטובוס Yaesu מוקדם או ואן פרטי','Рядом со станциями Tokyo/Ginza; можно сочетать с ранним автобусом Yaesu или частным вэном','Near Tokyo/Ginza stations; pair with the early Yaesu airport bus or a private van'),
+   O('MIMARU Tokyo Ginza East','ליד Ginza','Рядом с Гинзой','Near Ginza'),
+   O('Narita Tobu Hotel Airport','ליד שדה התעופה: הסעה חינם (5 דקות), חדרים של 50 מ״ר ל-4 — פחות נחוץ כי הטיסה ב-20:40','Рядом с аэропортом: бесплатный шаттл (5 мин), номера 50 м² на 4 — менее актуально, т. к. рейс в 20:40','By the airport: free 5-min shuttle, 50 m² quads — less needed since the flight is at 20:40'),
+   O('Hotel Nikko Narita','הסעה של 10 דקות, חדרי משפחה ביפנית — פחות נחוץ כי הטיסה ב-20:40','Шаттл 10 мин, японские семейные номера — менее актуально, т. к. рейс в 20:40','10-min shuttle, Japanese family rooms — less needed since the flight is at 20:40')
+ ],x:{he:'המלון האחרון עדיין לא נבחר — אפשרויות:',ru:'Последний отель пока не выбран — варианты:',en:'Final hotel not chosen yet — options:'}}
+];
+
+const TRANSPORT=[
+ {a:{he:'נריטה ← טוקיו',ru:'Нарита → Токио',en:'Narita → Tokyo'},n:{he:'לילות 1–3',ru:'Ночи 1–3',en:'Nights 1–3'},m:{he:'רכבת / אוטובוס שדה',ru:'Поезд / аэропортовый автобус',en:'Train / airport bus'},x:{he:"Narita Express (N'EX) או Airport Limousine Bus (כ-60–90 דקות).",ru:"Narita Express (N'EX) или Airport Limousine Bus (около 60–90 мин).",en:"Narita Express (N'EX) or Airport Limousine Bus (~60–90 min)."}},
+ {a:{he:'טוקיו ← קיוטו ← אוסקה ← קאנאזאווה',ru:'Токио → Киото → Осака → Каназава',en:'Tokyo → Kyoto → Osaka → Kanazawa'},n:{he:'לילות 4–11',ru:'Ночи 4–11',en:'Nights 4–11'},m:{he:'רכבות (שינקנסן + אקספרס)',ru:'Поезда (синкансэн + экспресс)',en:'Trains (Shinkansen + express)'},x:{he:'שינקנסן Tokaido (טוקיו–קיוטו), רכבת פרברית (קיוטו–אוסקה), Thunderbird + שינקנסן Hokuriku (אוסקה–קאנאזאווה).',ru:'Токайдо-синкансэн (Токио–Киото), пригородная электричка (Киото–Осака), Thunderbird + Hokuriku-синкансэн (Осака–Каназава).',en:'Tokaido Shinkansen (Tokyo–Kyoto), commuter rail (Kyoto–Osaka), Thunderbird + Hokuriku Shinkansen (Osaka–Kanazawa).'}},
+ {a:{he:'קאנאזאווה ← טקאיאמה ← הר פוג׳י',ru:'Каназава → Такаяма → Фудзи',en:'Kanazawa → Takayama → Mt. Fuji'},n:{he:'לילות 12–16',ru:'Ночи 12–16',en:'Nights 12–16'},m:{he:'מיניוואן שכור ל-8 (12–17 באוקטובר)',ru:'Арендованный 8-местный минивэн (12–17 октября)',en:'8-seat rental minivan (Oct 12–17)'},x:{he:'מכסה את Shirakawa-go, Takayama ו-Kawaguchiko מדלת לדלת.',ru:'Покрывает Shirakawa-go, Takayama и Kawaguchiko от двери до двери.',en:'Covers Shirakawa-go, Takayama and Kawaguchiko door to door.'}},
+ {a:{he:'החזרת הרכב ← טוקיו ← נריטה',ru:'Сдача авто → Токио → Нарита',en:'Return car → Tokyo → Narita'},n:{he:'לילות 17–20',ru:'Ночи 17–20',en:'Nights 17–20'},m:{he:'רכבת / אוטובוס בין-עירוני / העברה לשדה',ru:'Поезд / междугородний автобус / трансфер',en:'Train / highway bus / airport transfer'},x:{he:'מחזירים את המיניוואן ליד Kawaguchiko/Mishima/Odawara (או בטוקיו) ב-17 באוקטובר, ומסיימים בלי רכב.',ru:'Сдаём минивэн рядом с Kawaguchiko/Mishima/Odawara (или в Токио) 17 октября и дальше обходимся без машины.',en:'Drop the minivan near Kawaguchiko/Mishima/Odawara (or at a Tokyo hub) on Oct 17, then finish car-free.'}}
+];
+
+const LUGGAGE=[
+ {w:{he:'3 באוק׳ · ~16:00',ru:'3 окт · ~16:00',en:'3 Oct · ~16:00'},x:{he:'טוקיו ← קיוטו: 4 מזוודות; את 2 התיקים הרכים לוקחים בשינקנסן.',ru:'Токио → Киото: 4 чемодана; 2 сумки берём с собой в синкансэн.',en:'Tokyo → Kyoto: 4 suitcases; carry the 2 duffels on the Shinkansen.'}},
+ {w:{he:'7 באוק׳ · ~16:00',ru:'7 окт · ~16:00',en:'7 Oct · ~16:00'},x:{he:'קיוטו ← קאנאזאווה לאספקה ב-10 באוקטובר (באוסקה חיים מ-2 התיקים הרכים).',ru:'Киото → Каназава с доставкой 10 октября (в Осаке живём на 2 сумках).',en:'Kyoto → Kanazawa for Oct 10 delivery (live out of the 2 duffels in Osaka).'}},
+ {w:{he:'12–16 באוק׳',ru:'12–16 окт',en:'12–16 Oct'},x:{he:'כל 4 המזוודות נוסעות במיניוואן.',ru:'Все 4 чемодана едут в минивэне.',en:'All 4 suitcases ride in the minivan.'}},
+ {w:{he:'16 באוק׳ · ~16:00',ru:'16 окт · ~16:00',en:'16 Oct · ~16:00'},x:{he:'Kawaguchiko ← המלון האחרון בטוקיו (3–4 מזוודות).',ru:'Kawaguchiko → последний отель в Токио (3–4 чемодана).',en:'Kawaguchiko → final Tokyo hotel (3–4 suitcases).'}},
+ {w:{he:'19 באוק׳ · בבוקר (אופציונלי)',ru:'19 окт · утро (по желанию)',en:'19 Oct · AM (optional)'},x:{he:'טוקיו ← שדה התעופה נריטה (חייבים לשלוח לפחות יומיים לפני הטיסה; הטיסות שלכם יוצאות מטרמינל 1).',ru:'Токио → аэропорт Нарита (отправлять не позднее чем за 2 дня до рейса; ваши рейсы — из терминала 1).',en:'Tokyo → Narita Airport (must ship at least 2 days before the flight; your flights use Terminal 1).'}}
+];
+
+const FD=(n,q,he,ru,en)=>({n,q,x:{he,ru,en}});
+const FOOD=[
+ ['tokyo',[
+  FD('Isetan Shinjuku','Isetan Shinjuku food hall Tokyo','מרתף האוכל (depachika)','Фуд-холл в подвале (depachika)','Basement food hall (depachika)'),
+  FD('Daimaru Tokyo','Daimaru Tokyo Gransta Tokyo Station','Daimaru/Gransta בתחנת Tokyo','Daimaru/Gransta на станции Tokyo','Daimaru / Gransta at Tokyo Station'),
+  FD('Tokyo Solamachi','Tokyo Solamachi','קומות 6–7 — מסעדות ליד Skytree','6–7 этажи — рестораны у Skytree','6F–7F restaurants by Skytree'),
+  FD('Aqua City Odaiba','Aqua City Odaiba','מתחמי אוכל באודאיבה','Фуд-корты Одайбы','Odaiba food courts')]],
+ ['kyoto',[
+  FD('JR Kyoto Isetan','JR Kyoto Isetan food hall','מרתף האוכל בתחנת Kyoto','Фуд-холл на станции Kyoto','Food hall at Kyoto Station'),
+  FD('Kyoto Porta','Kyoto Porta','מסעדות מתחת לתחנה','Рестораны под вокзалом','Restaurants under the station'),
+  FD('Kyoto Ramen Koji','Kyoto Ramen Koji','רחוב ראמן בקומה 10 של התחנה','Улица рамэна на 10 этаже вокзала','Ramen street on the station’s 10F'),
+  FD('Nishiki Market','Nishiki Market Kyoto','שוק האוכל המרכזי של קיוטו','Главный продуктовый рынок Киото','Kyoto’s main food market')]],
+ ['osaka',[
+  FD('Hankyu Umeda','Hankyu Umeda main store food hall','מרתף האוכל (depachika)','Фуд-холл (depachika)','Food hall (depachika)'),
+  FD('Kuromon Ichiba Market','Kuromon Ichiba Market','שוק האוכל של אוסקה','Продуктовый рынок Осаки','Osaka’s food market'),
+  FD('Chibo Dotonbori','Chibo Okonomiyaki Dotonbori','אוקונומיאקי ב-Dotonbori','Окономияки в Dotonbori','Okonomiyaki in Dotonbori'),
+  FD('Mizuno Dotonbori','Mizuno Okonomiyaki Dotonbori','אוקונומיאקי ב-Dotonbori','Окономияки в Dotonbori','Okonomiyaki in Dotonbori'),
+  FD('Dotonbori takoyaki','Takoyaki Dotonbori Osaka','טקויאקי ברחוב','Такояки на улице','Street takoyaki'),
+  FD('Universal CityWalk Osaka','Universal CityWalk Osaka','מסעדות ליד USJ','Рестораны у USJ','Restaurants by USJ')]],
+ ['kanazawa',[
+  FD('Omicho Market','Omicho Market Kanazawa','שוק פירות ים ואוכל','Рынок морепродуктов и еды','Seafood and food market'),
+  FD('Mori Mori Sushi','Mori Mori Sushi Kanazawa Forus','סושי — Kanazawa Forus, קומה 6','Суши — Kanazawa Forus, 6 этаж','Sushi — Kanazawa Forus, 6F'),
+  FD('Higashi Chaya District','Higashi Chaya District Kanazawa','גלידה עם עלי זהב','Мороженое с золотым листом','Gold-leaf ice cream')]],
+ ['takayama',[
+  FD('Ajikura Tengoku','Ajikura Tengoku Takayama','יאקינקו בבשר Hida','Якинику из говядины Hida','Hida beef yakiniku'),
+  FD('Maruaki','Maruaki Takayama Hida beef','יאקינקו בבשר Hida','Якинику из говядины Hida','Hida beef yakiniku'),
+  FD('Miyagawa Morning Market','Miyagawa Morning Market Takayama','שוק בוקר ליד הנהר','Утренний рынок у реки','Riverside morning market')]],
+ ['fuji',[
+  FD('Houtou Fudou','Houtou Fudou Kawaguchiko','אולמות גדולים עם סירי נודלס מיסו-דלעת','Большие залы, лапша ходо с мисо и тыквой','Large halls serving miso-pumpkin noodle pots'),
+  FD('Ogino Supermarket','Ogino supermarket Kawaguchiko','סופרמרקט לארוחות בדירה','Супермаркет для ужинов в номере','Supermarket for in-room dinners')]]
+];
+const CHAINS=[
+ FD('Sushiro','Sushiro Japan','סושי על סרט נע, שולחנות עם טאבלט באנגלית','Суши на ленте, планшет на английском','Conveyor-belt sushi, English tablets'),
+ FD('Kura Sushi','Kura Sushi Japan','סושי על סרט נע','Суши на ленте','Conveyor-belt sushi'),
+ FD('Hama Sushi','Hama Sushi Japan','סושי על סרט נע','Суши на ленте','Conveyor-belt sushi'),
+ FD('Royal Host','Royal Host Japan','מסעדת משפחות','Семейный ресторан','Family restaurant'),
+ FD('Ootoya','Ootoya Japan','מסעדת משפחות — ארוחות יפניות','Семейный ресторан — японские сеты','Family restaurant — Japanese set meals')
+];
+
+const BUDGET=[
+ {k:{he:'לינה (20 לילות)',ru:'Проживание (20 ночей)',en:'Accommodation (20 nights)'},lo:1100000,hi:1550000},
+ {k:{he:'אוכל וחטיפים (21 ימים)',ru:'Питание и перекусы (21 день)',en:'Meals & snacks (21 days)'},lo:750000,hi:1000000},
+ {k:{he:'שינקנסן, רכבות ותחבורה מקומית',ru:'Синкансэн, поезда и местный транспорт',en:'Shinkansen, trains & local transit'},lo:330000,hi:420000},
+ {k:{he:'אטרקציות ו-USJ',ru:'Аттракционы и USJ',en:'Attractions & USJ'},lo:260000,hi:360000},
+ {k:{he:'מיניוואן, אגרות ודלק (6 ימים)',ru:'Минивэн, дороги и топливо (6 дней)',en:'Minivan, tolls & fuel (6 days)'},lo:130000,hi:185000},
+ {k:{he:'קניות ומרווח ביטחון',ru:'Покупки и запас',en:'Shopping & buffer'},lo:110000,hi:135000},
+ {k:{he:'משלוח מזוודות ו-eSIM',ru:'Пересылка багажа и eSIM',en:'Takkyubin shipping & eSIMs'},lo:70000,hi:100000}
+];
+
+const CHECKS=[
+ {id:'c1',due:'2027-01-31',w:{he:'ינואר 2027 · 9 חודשים לפני',ru:'Январь 2027 · за 9 месяцев',en:'Jan 2027 · 9 months out'},x:{he:'להזמין את כל 20 הלילות — סוויטות דירה / חדרים מחוברים ל-7 אנשים (כולל המלון האחרון בטוקיו, שעדיין לא נבחר).',ru:'Забронировать все 20 ночей — апартаменты / смежные номера на 7 человек (включая последний отель в Токио, который ещё не выбран).',en:'Book all 20 nights of 7-person apartment suites / connecting rooms (including the final Tokyo hotel, which is still to be chosen).'}},
+ {id:'c2',due:'2027-03-31',w:{he:'פברואר–מרץ 2027',ru:'Февраль–март 2027',en:'Feb–Mar 2027'},x:{he:'לבדוק מוקדם מחירי מיניוואן ל-8 באתרי השוואה; לפתוח חשבון SmartEX.',ru:'Заранее проверить 8-местные минивэны на агрегаторах; завести аккаунт SmartEX.',en:'Check early 8-seater minivan aggregators; set up a SmartEX account.'}},
+ {id:'c3',due:'2027-07-12',w:{he:'~12 ביולי 2027 · 3 חודשים לפני',ru:'~12 июля 2027 · за 3 месяца',en:'~12 Jul 2027 · 3 months out'},x:{he:'להזמין ישירות ב-Toyota Rent a Car מיניוואן ל-8 + מושב ילד + כרטיס ETC.',ru:'Забронировать напрямую в Toyota Rent a Car 8-местный минивэн + детское кресло + карту ETC.',en:'Book the Toyota Rent a Car 8-seater minivan + child seat + ETC card directly.'}},
+ {id:'c4',due:'2027-08-09',w:{he:'3–9 באוגוסט 2027',ru:'3–9 августа 2027',en:'3–9 Aug 2027'},x:{he:'להזמין כרטיסים ל-teamLab Planets ול-Universal Studios Japan + Express Pass.',ru:'Купить билеты в teamLab Planets и Universal Studios Japan + Express Pass.',en:'Book teamLab Planets and Universal Studios Japan passes + Express Passes.'}},
+ {id:'c5',due:'2027-09-04',w:{he:'4 בספטמבר · 10:00 ביפן (04:00 בישראל)',ru:'4 сентября · 10:00 по Японии (04:00 в Израиле)',en:'4 Sep · 10:00 JST (04:00 Israel)'},x:{he:'מושבי שינקנסן טוקיו ← קיוטו ל-4 באוקטובר (בשתי הזמנות רצופות).',ru:'Места на синкансэн Токио → Киото на 4 октября (двумя подряд бронированиями).',en:'Shinkansen seats Tokyo → Kyoto for 4 Oct (two back-to-back bookings).'}},
+ {id:'c6',due:'2027-09-10',w:{he:'10 בספטמבר · 10:00 ביפן',ru:'10 сентября · 10:00 по Японии',en:'10 Sep · 10:00 JST'},x:{he:'מושבי Thunderbird + Hokuriku אוסקה ← קאנאזאווה ל-10 באוקטובר.',ru:'Места Thunderbird + Hokuriku Осака → Каназава на 10 октября.',en:'Thunderbird + Hokuriku seats Osaka → Kanazawa for 10 Oct.'}},
+ {id:'c7',due:'2027-09-19',w:{he:'19 בספטמבר · 28 יום לפני',ru:'19 сентября · за 28 дней',en:'19 Sep · 28 days out'},x:{he:'כרטיסי Shibuya Sky לשקיעה ב-17 באוקטובר.',ru:'Билеты в Shibuya Sky на закат 17 октября.',en:'Shibuya Sky sunset tickets for 17 Oct.'}},
+ {id:'c8',due:'2027-09-20',w:{he:'ספטמבר 2027',ru:'Сентябрь 2027',en:'Sept 2027'},x:{he:'כל נהג מוציא בישראל (MEMSI) פנקס רישיון בינלאומי IDP לפי אמנת ז׳נבה 1949, עד 12 חודשים לפני הנסיעה.',ru:'Каждому водителю получить в Израиле (MEMSI) бумажное международное водительское удостоверение IDP по Женевской конвенции 1949 г. не ранее чем за 12 месяцев до поездки.',en:'Every driver gets the physical 1949 Geneva IDP booklet in Israel (MEMSI), within 12 months before travel.'}},
+ {id:'c9',due:'2027-09-23',w:{he:'שבוע–שבועיים לפני',ru:'За 1–2 недели',en:'1–2 weeks out'},x:{he:'להפעיל eSIM, לטעון Suica/PASMO ל-Apple Wallet, ולמלא Visit Japan Web (קוד QR) ל-7 הנוסעים.',ru:'Активировать eSIM, добавить Suica/PASMO в Apple Wallet и оформить Visit Japan Web (QR-коды) на всех 7 путешественников.',en:'Activate eSIMs, load Apple Wallet Suica/PASMO cards, and complete Visit Japan Web QR codes for all 7 travelers.'}},
+ {id:'c10',due:'2027-09-27',w:{he:'3 ימים לפני',ru:'За 3 дня',en:'3 days out'},add:1,x:{he:'לוודא שוב את שעות הטיסות (בכרטיסים כתוב "Please verify flight times prior to departure").',ru:'Ещё раз проверить время рейсов (в билетах: «Please verify flight times prior to departure»).',en:'Re-verify flight times (the tickets say "Please verify flight times prior to departure").'}}
+];
