@@ -574,8 +574,24 @@ const DAYS=[
 
 const O=(n,he,ru,en)=>[n,{he,ru,en}];
 const HOTELS=[
- {c:'tokyo',a:[2027,9,1],b:[2027,9,4],n:3,name:'MIMARU Tokyo Shinjuku West',ll:[35.6930,139.6870],x:{he:'סוויטות דירה עם פינת מטבח ופינת אוכל',ru:'Апартаменты с мини-кухней и обеденной зоной',en:'Apartment suites with kitchenettes and dining areas'}},
- {c:'kyoto',a:[2027,9,4],b:[2027,9,8],n:4,name:'MIMARU Kyoto Shinmachi Sanjo',ll:[35.0094,135.7597],x:{he:'סוויטות משפחתיות מרובות מיטות במרכז',ru:'Центральные семейные номера с несколькими кроватями',en:'Central multi-bed family suites'}},
+ {c:'tokyo',a:[2027,9,1],b:[2027,9,4],n:3,name:'MIMARU Tokyo Shinjuku West',ll:[35.6930,139.6870],x:{he:'סוויטות דירה עם פינת מטבח ופינת אוכל',ru:'Апартаменты с мини-кухней и обеденной зоной',en:'Apartment suites with kitchenettes and dining areas'},
+  ox:{he:'חלופות:',ru:'Альтернативы:',en:'Alternatives:'},opts:[
+   O('Cocoyo Hotel Otsuka','כמה דקות מתחנת Otsuka בקו Yamanote; סוויטות משפחתיות בקומה העליונה עד 8 אורחים עם מטבחון ומרפסת משותפת, או חדרי טווין מחוברים עם שירותים נפרדים','Несколько минут от станции Otsuka на кольцевой линии Yamanote; семейные люксы на верхнем этаже до 8 гостей с мини-кухней и общей террасой, либо смежные твины с отдельными санузлами','A few minutes from Otsuka Station on the Yamanote loop; top-floor family suites sleep up to 8 with a kitchenette and shared terrace, or book connecting twins with separate bathrooms'),
+   O('MIMARU SUITES Tokyo Nihombashi','ליד תחנות Ningyocho ו-Suitengumae, קישור פשוט לתחנת Tokyo ולנתיבי שדה התעופה; סוויטות מרובות חדרי שינה עם פינות מגורים משותפות','Рядом со станциями Ningyocho и Suitengumae, удобно до станции Tokyo и аэропортов; многоспальные сьюты с общей гостиной','Near Ningyocho and Suitengumae stations, easy links to Tokyo Station and airport routes; multi-bedroom suites with shared living areas'),
+   O('MIMARU Asakusa Station','קרוב ל-Asakusa, Senso-ji ול-Skytree — נוח לימים הראשונים עם הוותיקים והילד בן 5','Рядом с Асакусой, Сэнсо-дзи и Скайтри — удобно в первые дни со старшими и пятилетним','Close to Asakusa, Senso-ji and Skytree — handy for the first days with the seniors and the 5-year-old'),
+   O('MIMARU Asakusa Suites','סניף Suites באזור Asakusa','Филиал Suites в районе Асакусы','Suites branch in the Asakusa area'),
+   O('Keio Plaza Hotel Tokyo','מלון גדול עם שירות מלא ב-Nishi-Shinjuku; חדרים מחוברים (Standard Twin ו-Plaza Luxe Twin) — קל לשלב חדרים סמוכים ל-7 אנשים','Большой отель с полным сервисом в Нисис-Синдзюку; смежные номера (Standard Twin и Plaza Luxe Twin) — легко взять соседние номера на 7 человек','Large full-service hotel in Nishi-Shinjuku; connecting rooms (Standard Twin and Plaza Luxe Twin) make it easy to pair adjacent rooms for 7'),
+   O('Cerulean Tower Tokyu Hotel','כ-7 דקות הליכה מ-Shibuya Crossing, חדרים מחוברים ונוף פנורמי לעיר — שירות ברמה גבוהה','Около 7 минут пешком от перекрёстка Сибуя, смежные номера и панорамные виды на город — сервис высокого уровня','About 7 min walk from Shibuya Crossing, connecting rooms and panoramic city views — higher-end service')
+  ]},
+ {c:'kyoto',a:[2027,9,4],b:[2027,9,8],n:4,name:'MIMARU Kyoto Shinmachi Sanjo',ll:[35.0094,135.7597],x:{he:'סוויטות משפחתיות מרובות מיטות במרכז',ru:'Центральные семейные номера с несколькими кроватями',en:'Central multi-bed family suites'},
+  ox:{he:'חלופות:',ru:'Альтернативы:',en:'Alternatives:'},opts:[
+   O('MIMARU SUITES Kyoto Central','סוויטות עם כמה חדרי שינה (כ-85 מ״ר), 3 דקות הליכה מתחנת Karasuma Oike — הרבה מרחב מגורים והפרדה בין חדרים','Многоспальные сьюты (~85 м²), 3 минуты пешком от станции Karasuma Oike — много места и раздельные спальни','Multi-bedroom suites (~85 m²), 3-min walk from Karasuma Oike Station — generous living space and bedroom separation'),
+   O('MIMARU Kyoto Station','2 דקות הליכה מתחנת Kyoto — מינימום סחיבת מזוודות ביום ההגעה/עזיבה וגישה קלה ברכבת ל-Nara ול-Osaka','2 минуты пешком от станции Kyoto — минимум таскания багажа в дни приезда/отъезда, легко доехать до Нары и Осаки','2-min walk from JR Kyoto Station — minimal luggage hauling on arrival/departure days and easy rail to Nara and Osaka'),
+   O('MIMARU Kyoto Kawaramachi Gojo','3 דקות הליכה מתחנת Kiyomizu-gojo ליד נהר Kamo, קרוב ל-Kiyomizu-dera ול-Gion, עם פינת משחקים לילדים בקומה הראשונה','3 минуты пешком от станции Kiyomizu-gojo у реки Камо, рядом с Киёмидзу-дэра и Гионом, детская игровая зона на первом этаже','3-min walk from Kiyomizu-gojo Station by the Kamo River, near Kiyomizu-dera and Gion, with a first-floor kids’ play area'),
+   O('HOTEL MASTAY Jingumichi','4 דקות הליכה מתחנת Higashiyama; דירות עד 8 מבוגרים ועוד ילדים מתחת לגיל 6, עם מטבח ומכונת כביסה','4 минуты пешком от станции Higashiyama; апартаменты до 8 взрослых плюс дети до 6 лет, с кухней и стиральной машиной','4-min walk from Higashiyama Station; apartments for up to 8 adults plus children under 6, with kitchen and washing machine'),
+   O('KOKO HOTEL Residence Kyoto Nijo Castle','דירות גדולות (עד 8 אורחים) עם מטבח, ליד Karasuma Oike / טירת Nijo','Большие апартаменты (до 8 гостей) с кухней, рядом с Karasuma Oike / замком Нидзё','Large apartment layouts (up to 8 guests) with kitchen facilities near Karasuma Oike / Nijo Castle'),
+   O('Righa Royal Hotel Kyoto','מלון מסורתי עם שירות מלא, חדרי טריפל וטווין מחוברים ובריכה מקורה כל השנה (מגיל 3, מתורגלי שירותים) — מקום נעים להירגע','Традиционный отель с полным сервисом, трёхместные и смежные twin-номера, круглогодичный крытый бассейн (с 3 лет, приученные к туалету) — хорошее место отдохнуть','Traditional full-service hotel with triple and connecting twin rooms, plus a year-round indoor pool (guests aged 3+, toilet trained) — a good wind-down spot')
+  ]},
  {c:'osaka',a:[2027,9,8],b:[2027,9,10],n:2,name:'MIMARU Osaka Namba Station',ll:[34.6655,135.5030],x:{he:'סוויטות משפחתיות עם שני חדרי שינה ושני שירותים, ל-6–8 אורחים, עם מכונת כביסה/מייבש בחדר — ליד Namba, Kuromon ו-Dotonbori.',ru:'Семейные апартаменты с двумя спальнями и двумя санузлами на 6–8 гостей, со стиральной машиной с сушкой — рядом с Namba, Kuromon и Dotonbori.',en:'Two-bedroom family suites sleeping 6–8 with two restrooms and an in-room washer/dryer — right by Namba, Kuromon and Dotonbori.'},
   ox:{he:'חלופות:',ru:'Альтернативы:',en:'Alternatives:'},opts:[
    O('MIMARU Osaka Namba Station Annex','סניף Annex של אותה רשת','Филиал Annex той же сети','Annex branch of the same chain'),
@@ -595,6 +611,8 @@ const HOTELS=[
    O('MIMARU Tokyo Hatchobori','ליד תחנת Tokyo/Ginza; אפשר לשלב עם אוטובוס Yaesu מוקדם או ואן פרטי','Рядом со станциями Tokyo/Ginza; можно сочетать с ранним автобусом Yaesu или частным вэном','Near Tokyo/Ginza stations; pair with the early Yaesu airport bus or a private van'),
    O('MIMARU Tokyo Ginza East','ליד Ginza','Рядом с Гинзой','Near Ginza'),
    O('Narita Tobu Hotel Airport','ליד שדה התעופה: הסעה חינם (5 דקות), חדרים של 50 מ״ר ל-4 — פחות נחוץ כי הטיסה ב-20:40','Рядом с аэропортом: бесплатный шаттл (5 мин), номера 50 м² на 4 — менее актуально, т. к. рейс в 20:40','By the airport: free 5-min shuttle, 50 m² quads — less needed since the flight is at 20:40'),
+   O('MIMARU SUITES Tokyo Nihombashi','ליד Ningyocho ו-Suitengumae, קישור קל לתחנת Tokyo ולשדה התעופה; סוויטות מרובות חדרי שינה','Рядом с Ningyocho и Suitengumae, удобно до станции Tokyo и аэропорта; многоспальные сьюты','Near Ningyocho and Suitengumae, easy links to Tokyo Station and the airport; multi-bedroom suites'),
+   O('MIMARU Asakusa Station','קרוב ל-Asakusa, Senso-ji ול-Skytree','Рядом с Асакусой, Сэнсо-дзи и Скайтри','Close to Asakusa, Senso-ji and Skytree'),
    O('Hotel Nikko Narita','הסעה של 10 דקות, חדרי משפחה ביפנית — פחות נחוץ כי הטיסה ב-20:40','Шаттл 10 мин, японские семейные номера — менее актуально, т. к. рейс в 20:40','10-min shuttle, Japanese family rooms — less needed since the flight is at 20:40')
  ],x:{he:'המלון האחרון עדיין לא נבחר — אפשרויות:',ru:'Последний отель пока не выбран — варианты:',en:'Final hotel not chosen yet — options:'}}
 ];
@@ -734,6 +752,7 @@ const T={
  s_in:{he:'כניסה',ru:'заезд',en:'in'},
  s_out:{he:'יציאה',ru:'выезд',en:'out'},
  s_note:{he:'כרגע לא הוזמן אף מלון. ההמלצה היא להזמין את כל הלילות בינואר 2027 (ראו "תכנון").',ru:'Сейчас ни один отель не забронирован. Рекомендуем забронировать все ночи в январе 2027 (см. «План»).',en:'No hotel is booked yet. The advice is to book every night in January 2027 (see “Plan”).'},
+ s_tip:{he:'טיפ להזמנה ל-7: בדקו היטב את תפוסת החדר המקסימלית — בחדרים רבים ביפן מותר 2–4 מבוגרים וגובים תוספת על אורחים או מיטות נוספים. שני חדרים/סוויטות סמוכים (או דירה ל-6–8) נוחים ופחות מגבילים מדחיסת 7 לחדרים רגילים.',ru:'Совет по бронированию на 7 человек: внимательно проверяйте максимальную вместимость номера — во многих японских номерах не более 2–4 взрослых, за доп. гостей и кровати берут плату. Два соседних номера/сьюта (или апартаменты на 6–8) удобнее и проще, чем 7 человек в стандартных номерах.',en:'Booking tip for 7: check the maximum occupancy per room carefully — many Japanese rooms cap adults at 2–4 and charge extra for additional guests or beds. Two adjacent rooms/suites (or a 6–8 person apartment suite) is usually cleaner and less restrictive than squeezing 7 into standard rooms.'},
  // tips
  t_tr:{he:'תחבורה',ru:'Транспорт',en:'Transport'},
  t_days:{he:'ימים',ru:'Дни',en:'Days'},
@@ -935,7 +954,7 @@ function vStay(){
     <h3>${tbd?`<span class="pill warn">${t('s_tbd')}</span>`:bdi(h.name)}</h3>${tbd?'':links(h.name)}<p class="small">${L(h.x)}</p>
     ${h.opts?`${h.ox?`<div class="small muted alt-h">${L(h.ox)}</div>`:''}<ul class="clean small hlist">${h.opts.map(o=>hotelRow(o[0],L(o[1]))).join('')}</ul>`:''}</article>`;
   }).join('');
-  return `<h2>${t('s_h')}</h2><div class="callout">${t('s_note')}</div><div class="grid g2">${cards}</div>`;
+  return `<h2>${t('s_h')}</h2><div class="callout">${t('s_note')}</div><div class="callout">${t('s_tip')}</div><div class="grid g2">${cards}</div>`;
 }
 function foodRow(f){
   return `<li><div class="nm">${bdi(f.n)}${links(f.n,f.q)}</div><div class="small muted">${L(f.x)}</div></li>`;

@@ -52,6 +52,7 @@ const T={
  s_in:{he:'כניסה',ru:'заезд',en:'in'},
  s_out:{he:'יציאה',ru:'выезд',en:'out'},
  s_note:{he:'כרגע לא הוזמן אף מלון. ההמלצה היא להזמין את כל הלילות בינואר 2027 (ראו "תכנון").',ru:'Сейчас ни один отель не забронирован. Рекомендуем забронировать все ночи в январе 2027 (см. «План»).',en:'No hotel is booked yet. The advice is to book every night in January 2027 (see “Plan”).'},
+ s_tip:{he:'טיפ להזמנה ל-7: בדקו היטב את תפוסת החדר המקסימלית — בחדרים רבים ביפן מותר 2–4 מבוגרים וגובים תוספת על אורחים או מיטות נוספים. שני חדרים/סוויטות סמוכים (או דירה ל-6–8) נוחים ופחות מגבילים מדחיסת 7 לחדרים רגילים.',ru:'Совет по бронированию на 7 человек: внимательно проверяйте максимальную вместимость номера — во многих японских номерах не более 2–4 взрослых, за доп. гостей и кровати берут плату. Два соседних номера/сьюта (или апартаменты на 6–8) удобнее и проще, чем 7 человек в стандартных номерах.',en:'Booking tip for 7: check the maximum occupancy per room carefully — many Japanese rooms cap adults at 2–4 and charge extra for additional guests or beds. Two adjacent rooms/suites (or a 6–8 person apartment suite) is usually cleaner and less restrictive than squeezing 7 into standard rooms.'},
  // tips
  t_tr:{he:'תחבורה',ru:'Транспорт',en:'Transport'},
  t_days:{he:'ימים',ru:'Дни',en:'Days'},
@@ -253,7 +254,7 @@ function vStay(){
     <h3>${tbd?`<span class="pill warn">${t('s_tbd')}</span>`:bdi(h.name)}</h3>${tbd?'':links(h.name)}<p class="small">${L(h.x)}</p>
     ${h.opts?`${h.ox?`<div class="small muted alt-h">${L(h.ox)}</div>`:''}<ul class="clean small hlist">${h.opts.map(o=>hotelRow(o[0],L(o[1]))).join('')}</ul>`:''}</article>`;
   }).join('');
-  return `<h2>${t('s_h')}</h2><div class="callout">${t('s_note')}</div><div class="grid g2">${cards}</div>`;
+  return `<h2>${t('s_h')}</h2><div class="callout">${t('s_note')}</div><div class="callout">${t('s_tip')}</div><div class="grid g2">${cards}</div>`;
 }
 function foodRow(f){
   return `<li><div class="nm">${bdi(f.n)}${links(f.n,f.q)}</div><div class="small muted">${L(f.x)}</div></li>`;
