@@ -382,3 +382,13 @@ footer{max-width:1080px;margin:10px auto 0;padding:0 16px;color:var(--muted);fon
 .lightbox{position:fixed;inset:0;z-index:300;background:rgba(10,14,24,.88);display:grid;place-items:center;padding:16px;cursor:zoom-out;animation:lbin .2s ease-out}
 .lightbox img{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 12px 50px rgba(0,0,0,.6)}
 @keyframes lbin{from{opacity:0}}
+
+.rintro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5vh}
+.rintro svg{flex:none}
+.ri-faces{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;max-width:min(92vw,560px)}
+.ri-f{display:flex;flex-direction:column;align-items:center;gap:5px;width:52px;opacity:0;animation:rface .55s ease-out forwards}
+.ri-f img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #ef6a5d;box-shadow:0 0 0 3px rgba(239,106,93,.2),0 4px 12px rgba(0,0,0,.4)}
+.ri-f b{font-size:.68rem;font-weight:700;color:#e8ecf8;letter-spacing:.02em;white-space:nowrap}
+@keyframes rface{from{opacity:0;transform:translateY(14px) scale(.6)}to{opacity:1;transform:none}}
+@media (min-width:700px){.ri-f{width:70px}.ri-f img{width:64px;height:64px}.ri-f b{font-size:.8rem}}
+@media (max-width:460px){.ri-faces{gap:12px 5px;flex-wrap:nowrap}.ri-f{width:46px}.ri-f img{width:42px;height:42px}.ri-f b{font-size:.58rem}}

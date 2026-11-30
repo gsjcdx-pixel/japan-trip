@@ -56,6 +56,7 @@ const WL=(()=>{
 
   /* route intro: the flight path draws itself TLV -> ADD -> ICN -> NRT, then we zoom into Japan */
   const T_GO=3500;
+  const KANA={evgeny:'エフゲニー',inessa:'イネッサ',alon:'アロン',shahar:'シャハル',alina:'アリーナ',liam:'リアム',liron:'リロン'};
   function routeIntro(){
     const P=(lo,la)=>[(lo-MAPWD.lo0)*MAPWD.k,(MAPWD.la0-la)*MAPWD.k];
     const pt={TLV:P(34.78,32.01),ADD:P(38.8,8.98),ICN:P(126.45,37.46),NRT:P(140.39,35.77)};
@@ -73,7 +74,8 @@ const WL=(()=>{
       <path class="ri-route" d="${d}" pathLength="1"/>
       ${city('TLV',1,-.7,'start',.3)}${city('ADD',1,-.7,'start',1.0)}${city('ICN',-1,1.7,'end',2.1)}${city('NRT',1,1.9,'middle',3.0)}
       <g><g transform="rotate(90) scale(${fs*.07}) translate(-12 -12)" fill="#fff"><path d="${PLANE_D}"/></g>
-      <animateMotion dur="2.8s" begin="0.4s" fill="freeze" rotate="auto" path="${d}"/></g></svg>`;
+      <animateMotion dur="2.8s" begin="0.4s" fill="freeze" rotate="auto" path="${d}"/></g></svg>
+      <div class="ri-faces">${ORDER.map((k,i)=>`<div class="ri-f" style="animation-delay:${(.5+i*.38).toFixed(2)}s"><img src="${IMG[k]||''}" alt=""><b>${KANA[k]}</b></div>`).join('')}</div>`;
   }
 
   function clear(){timers.forEach(clearTimeout);timers=[];}
