@@ -230,3 +230,38 @@ const CHECKS=[
  {id:'c9',due:'2027-09-23',w:{he:'שבוע–שבועיים לפני',ru:'За 1–2 недели',en:'1–2 weeks out'},x:{he:'להפעיל eSIM, לטעון Suica/PASMO ל-Apple Wallet, ולמלא Visit Japan Web (קוד QR) ל-7 הנוסעים.',ru:'Активировать eSIM, добавить Suica/PASMO в Apple Wallet и оформить Visit Japan Web (QR-коды) на всех 7 путешественников.',en:'Activate eSIMs, load Apple Wallet Suica/PASMO cards, and complete Visit Japan Web QR codes for all 7 travelers.'}},
  {id:'c10',due:'2027-09-27',w:{he:'3 ימים לפני',ru:'За 3 дня',en:'3 days out'},add:1,x:{he:'לוודא שוב את שעות הטיסות (בכרטיסים כתוב "Please verify flight times prior to departure").',ru:'Ещё раз проверить время рейсов (в билетах: «Please verify flight times prior to departure»).',en:'Re-verify flight times (the tickets say "Please verify flight times prior to departure").'}}
 ];
+
+/* ----- places per day (lat,lng) for the itinerary maps; hotels come from HOTELS, food from FOOD ----- */
+const PL={
+ nrt:['Narita Airport',35.7720,140.3929],
+ sensoji:['Senso-ji',35.7134,139.7955],skytree:['Tokyo Skytree / Solamachi',35.7101,139.8107],
+ teamlab:['teamLab Planets',35.6491,139.7899],gundam:['Unicorn Gundam (DiverCity)',35.6250,139.7753],odaiba:['Odaiba Seaside Park',35.6311,139.7774],
+ kyotostn:['Kyoto Station',34.9858,135.7588],nishiki:['Nishiki Market',35.0050,135.7656],kamogawa:['Kamogawa / Shijo Bridge',35.0038,135.7715],
+ bamboo:['Arashiyama Bamboo Grove',35.0167,135.6711],tenryuji:['Tenryu-ji',35.0162,135.6729],togetsukyo:['Togetsukyo Bridge',35.0094,135.6775],
+ fushimi:['Fushimi Inari Taisha',34.9671,135.7727],kiyomizu:['Kiyomizu-dera',34.9943,135.7844],sannenzaka:['Sannenzaka & Ninenzaka',34.9985,135.7807],gion:['Gion',35.0037,135.7756],
+ nara:['Nara Park',34.6851,135.8430],todaiji:['Todai-ji',34.6882,135.8398],
+ oscastle:['Osaka Castle Park',34.6872,135.5254],kuromon:['Kuromon Ichiba Market',34.6623,135.5069],doton:['Dotonbori',34.6689,135.5011],
+ usj:['Universal Studios Japan',34.6654,135.4323],kaiyukan:['Kaiyukan Aquarium',34.6545,135.4290],
+ kanazawastn:['Kanazawa Station',36.5781,136.6478],omicho:['Omicho Market',36.5710,136.6577],nagamachi:['Nagamachi Samurai District',36.5636,136.6508],
+ kenroku:['Kenroku-en',36.5624,136.6624],kcastle:['Kanazawa Castle Park',36.5658,136.6594],chaya:['Higashi Chaya District',36.5726,136.6667],
+ shirakawa:['Shirakawa-go (Shiroyama viewpoint)',36.2590,136.9055],ogimachi:['Ogimachi village',36.2620,136.9069],
+ miyagawa:['Miyagawa Morning Market',36.1445,137.2578],sanmachi:['Sanmachi Suji',36.1409,137.2597],jinya:['Takayama Jinya',36.1398,137.2591],hida:['Hida no Sato',36.1315,137.2357],
+ matsumoto:['Matsumoto Castle',36.2386,137.9689],oishi:['Oishi Park (Lake Kawaguchi)',35.5233,138.7465],
+ ropeway:['Mt. Fuji Panoramic Ropeway',35.5041,138.7721],iyashi:['Iyashi no Sato Nenba',35.5032,138.6613],
+ oshino:['Oshino Hakkai',35.4602,138.8327],chureito:['Arakurayama Sengen Park (Chureito)',35.5005,138.8008],
+ shibuya:['Shibuya Crossing',35.6595,139.7005],sky:['Shibuya Sky',35.6583,139.7023],meiji:['Meiji Jingu',35.6748,139.6996],
+ ueno:['Ueno Park & Zoo',35.7153,139.7710],akiba:['Akihabara',35.6992,139.7726],
+ eastgarden:['Imperial Palace East Gardens',35.6867,139.7574],ginza:['Ginza',35.6695,139.7640],isetan:['Isetan Shinjuku (depachika)',35.6916,139.7043]
+};
+const DAYPL={1:['nrt'],2:['sensoji','skytree'],3:['teamlab','gundam','odaiba'],4:['kyotostn','nishiki','kamogawa'],5:['bamboo','tenryuji','togetsukyo'],
+ 6:['fushimi','kiyomizu','sannenzaka','gion'],7:['nara','todaiji'],8:['kuromon','doton','oscastle'],9:['usj','kaiyukan'],
+ 10:['kanazawastn','omicho','nagamachi'],11:['kenroku','kcastle','chaya'],12:['kanazawastn','shirakawa','ogimachi'],13:['miyagawa','sanmachi','jinya','hida'],
+ 14:['matsumoto','oishi'],15:['ropeway','iyashi','oishi'],16:['oshino','chureito'],17:['shibuya','sky','meiji'],18:['ueno','akiba'],19:['eastgarden','ginza','isetan'],20:[],21:[]};
+const FLL={ // food coordinates, keyed by FOOD item name
+ 'Isetan Shinjuku':[35.6916,139.7043],'Daimaru Tokyo':[35.6808,139.7685],'Tokyo Solamachi':[35.7101,139.8107],'Aqua City Odaiba':[35.6277,139.7745],
+ 'JR Kyoto Isetan':[34.9856,135.7587],'Kyoto Porta':[34.9868,135.7586],'Kyoto Ramen Koji':[34.9855,135.7590],'Nishiki Market':[35.0050,135.7646],
+ 'Hankyu Umeda':[34.7052,135.4988],'Kuromon Ichiba Market':[34.6623,135.5069],'Chibo Dotonbori':[34.6687,135.5018],'Mizuno Dotonbori':[34.6683,135.5013],'Dotonbori takoyaki':[34.6689,135.5006],'Universal CityWalk Osaka':[34.6658,135.4340],
+ 'Omicho Market':[36.5710,136.6577],'Mori Mori Sushi':[36.5716,136.6547],'Higashi Chaya District':[36.5726,136.6667],
+ 'Ajikura Tengoku':[36.1415,137.2520],'Maruaki':[36.1420,137.2590],'Miyagawa Morning Market':[36.1445,137.2578],
+ 'Houtou Fudou':[35.5029,138.7655],'Ogino Supermarket':[35.4985,138.7635]
+};

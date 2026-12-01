@@ -45,6 +45,10 @@ const T={
  d_all:{he:'הכל',ru:'Все',en:'All'},
  d_day:{he:'יום',ru:'день',en:'Day'},
  d_upd:{he:'עודכן לפי הטיסה',ru:'обновлено по рейсу',en:'updated to match flight'},
+ d_map:{he:'מפת היום: אתרים, מלון ואוכל בסביבה',ru:'Карта дня: места, отель и еда рядом',en:'Day map: sights, hotel & food nearby'},
+ d_cmap:{he:'מפת העיר: אתרים, מלון ואוכל',ru:'Карта города: места, отель и еда',en:'City map: sights, hotel & food'},
+ d_food:{he:'אוכל בסביבה',ru:'Еда рядом',en:'Food nearby'},
+ d_route:{he:'מסלול ב-Google Maps',ru:'Маршрут в Google Maps',en:'Route in Google Maps'},
  d_today:{he:'היום',ru:'сегодня',en:'today'},
  // stay
  s_h:{he:'איפה ישנים',ru:'Где спим',en:'Where we sleep'},
@@ -240,12 +244,86 @@ function vFlights(){
   <div class="sec-title"><h2>${t('f_out')}</h2></div><div class="legs">${grp(out)}</div>
   <div class="sec-title"><h2>${t('f_back')}</h2></div><div class="legs">${grp(back)}</div>`;
 }
+/* ----- itinerary: stops, per-day maps (OSM tiles, Web Mercator; bare pins when offline) ----- */
 let cityFilter='all';
+const hotelFor=n=>HOTELS.find(h=>n>=h.a[2]&&n<h.b[2])||HOTELS.find(h=>h.b[2]===n);
+const hotelLL=h=>(h.name&&LK[h.name]&&LK[h.name].ll)||h.ll;
+const hotelPin=h=>({k:'h',n:h.name||t('m_fin'),ll:hotelLL(h),tx:'🏨',c:h.c});
+const foodPins=c=>{const f=FOOD.find(x=>x[0]===c);return f?f[1].filter(i=>FLL[i.n]).map(i=>({k:'f',n:i.n,q:i.q,ll:FLL[i.n],tx:'🍜',c})):[]};
+const kmBetween=(a,b)=>Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*91);
+const MM={};let mmN=0;
+const mmXY=(ll,z)=>{const s=256*2**z,r=ll[0]*Math.PI/180;return[(ll[1]+180)/360*s,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*s]};
+function mapBox(pins,food,fitFood,h){
+  const id='mm'+(++mmN);MM[id]={pins,food,fit:fitFood?pins.concat(food):pins};
+  return `<div class="mmw"><div class="mm" id="${id}" style="height:${h||280}px" dir="ltr"><div class="mm-t"></div><div class="mm-p"></div><span class="mm-at">© OpenStreetMap</span></div><div class="mm-cap small"></div><div class="mm-food small"></div></div>`;
+}
+function mmDraw(el){
+  const m=MM[el.id],W=el.clientWidth,H=el.clientHeight;if(!m||!W||!H)return false;
+  const ext=z=>{const P=m.fit.map(p=>mmXY(p.ll,z)),x=P.map(a=>a[0]),y=P.map(a=>a[1]);return{x0:Math.min(...x),x1:Math.max(...x),y0:Math.min(...y),y1:Math.max(...y)}};
+  let z=16,e=ext(z);
+  while(z>5&&(e.x1-e.x0>W-84||e.y1-e.y0>H-84)){z--;e=ext(z)}
+  const o=[(e.x0+e.x1)/2-W/2,(e.y0+e.y1)/2-H/2],n=2**z;
+  let tiles='';
+  for(let tx=Math.floor(o[0]/256);tx<=Math.floor((o[0]+W)/256);tx++)for(let ty=Math.floor(o[1]/256);ty<=Math.floor((o[1]+H)/256);ty++){
+    if(ty<0||ty>=n)continue;
+    tiles+=`<img alt="" loading="lazy" decoding="async" draggable="false" src="https://tile.openstreetmap.org/${z}/${(tx%n+n)%n}/${ty}.png" style="left:${tx*256-o[0]}px;top:${ty*256-o[1]}px" onerror="this.remove()">`;
+  }
+  const at=p=>{const q=mmXY(p.ll,z);return[q[0]-o[0],q[1]-o[1]]};
+  const food=m.food.filter(p=>{const q=at(p);return q[0]>10&&q[0]<W-10&&q[1]>10&&q[1]<H-10});
+  m.all=m.pins.concat(food);
+  const placed=[];
+  const html=m.all.map((p,i)=>{
+    let [x,y]=at(p);const k=placed.filter(q=>Math.hypot(q[0]-x,q[1]-y)<15).length;
+    if(k){const a=k*2.2;x+=Math.cos(a)*14;y+=Math.sin(a)*14}
+    placed.push([x,y]);
+    return `<button type="button" class="mp k-${p.k}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--c:var(--c-${p.c})" data-i="${i}" aria-label="${p.n.replace(/"/g,'')}">${p.tx}</button>`;
+  }).join('');
+  el.querySelector('.mm-t').innerHTML=tiles;el.querySelector('.mm-p').innerHTML=html;
+  const fb=el.parentNode.querySelector('.mm-food');
+  fb.innerHTML=food.length?`<b>🍜 ${t('d_food')}:</b> ${food.map(f=>`<a class="fchip" href="${mapsUrl(f.q)}" target="_blank" rel="noopener">${bdi(f.n)}</a>`).join('')}`:'';
+  return true;
+}
+const mmIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&mmDraw(e.target)){e.target.dataset.d=1;mmIO.unobserve(e.target)}}),{rootMargin:'250px'}):null;
+function mmScan(root){root.querySelectorAll('.mm:not([data-d])').forEach(el=>{if(mmIO)mmIO.observe(el);else if(mmDraw(el))el.dataset.d=1})}
+let mmT;addEventListener('resize',()=>{clearTimeout(mmT);mmT=setTimeout(()=>document.querySelectorAll('.mm[data-d]').forEach(mmDraw),200)});
+function mmPick(b){
+  const w=b.closest('.mmw'),m=MM[w.querySelector('.mm').id],p=m&&m.all[+b.dataset.i];if(!p)return;
+  w.querySelector('.mm-cap').innerHTML=`<b>${p.tx} ${bdi(p.n)}</b> <a class="lk" href="${mapsUrl(p.q||p.n+', Japan')}" target="_blank" rel="noopener">${ICO_PIN}${t('maps')}</a>`;
+}
+function dayStops(){
+  const g=[];DAYS.forEach(d=>{const l=g[g.length-1];if(l&&l.city===d.city)l.days.push(d);else g.push({city:d.city,days:[d]})});return g;
+}
+function dayCard(d,td){
+  const pl=(DAYPL[d.day]||[]).map(id=>PL[id]),h=hotelFor(d.day);
+  const pins=pl.map((p,i)=>({k:'s',n:p[0],ll:[p[1],p[2]],tx:i+1,c:d.city}));
+  if(h)pins.push(hotelPin(h));
+  const chips=pins.map(p=>`<a class="pchip c-${d.city}" href="${mapsUrl(p.n+', Japan')}" target="_blank" rel="noopener"><b>${p.tx}</b>${bdi(p.n)}</a>`).join('');
+  const rt=pl.length&&h?`<a class="lk" href="https://www.google.com/maps/dir/?api=1&origin=${hotelLL(h).join(',')}&destination=${hotelLL(h).join(',')}&waypoints=${pl.slice(0,9).map(p=>p[1]+','+p[2]).join('|')}&travelmode=transit" target="_blank" rel="noopener">${ICO_PIN}${t('d_route')}</a>`:'';
+  return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3><p>${L(d.x)}</p>
+  <div class="pchips">${chips}</div>
+  <details class="dmap"${td===d.day?' open':''}><summary>🗺 ${t('d_map')}</summary>${pins.length?mapBox(pins,foodPins(d.city),false,260):''}<div class="dmap-r">${rt}</div></details></div></article>`;
+}
+function stopHtml(s,td){
+  const f=s.days[0].day,l=s.days[s.days.length-1].day;
+  const hs=HOTELS.filter(h=>h.c===s.city&&h.a[2]>=f&&h.a[2]<=l);
+  const nights=hs.reduce((a,h)=>a+h.n,0),h0=hs[0]&&hotelLL(hs[0]);
+  const seen=new Set(),pins=[];
+  s.days.forEach(d=>(DAYPL[d.day]||[]).forEach(id=>{
+    if(seen.has(id))return;seen.add(id);const p=PL[id];
+    if(!h0||kmBetween(h0,[p[1],p[2]])<=12)pins.push({k:'s',n:p[0],ll:[p[1],p[2]],tx:d.day,c:s.city});
+  }));
+  hs.forEach(h=>pins.push(hotelPin(h)));
+  const food=h0?foodPins(s.city).filter(p=>kmBetween(h0,p.ll)<=12):[];
+  return `<section class="stop c-${s.city}"><div class="stop-h"><h3>${dot(s.city)}${cityName(s.city)}</h3><span class="pill">${dt(dayDate(f),{day:'numeric',month:'short'})}${f===l?'':' – '+dt(dayDate(l),{day:'numeric',month:'short'})}${nights?` · ${nights} ${nights===1?t('night1'):t('nights')}`:''}</span></div>
+  ${hs.length?`<div class="small muted stop-hotels">🏨 ${hs.map(h=>bdi(h.name||t('m_fin'))).join(' · ')}</div>`:''}
+  <details class="smap" open><summary>🗺 ${t('d_cmap')}</summary>${pins.length?mapBox(pins,food,true,320):''}</details>
+  <div class="days">${s.days.map(d=>dayCard(d,td)).join('')}</div></section>`;
+}
 function vDays(){
+  for(const k in MM)delete MM[k];
   const td=tripDay();
   const chips=['all',...Object.keys(CITY)].map(c=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${cityFilter===c}">${c==='all'?t('d_all'):dot(c)+cityName(c)}</button>`).join('');
-  const cards=DAYS.filter(d=>cityFilter==='all'||d.city===cityFilter).map(d=>`<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum"><b>${d.day}</b><span>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div><h3><span>${L(d.t)}</span><span class="pill">${dot(d.city)}${cityName(d.city)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3><p>${L(d.x)}</p></div></article>`).join('');
-  return `<h2>${t('d_h')}</h2><div class="filters" id="flt">${chips}</div><div class="days">${cards}</div>`;
+  return `<h2>${t('d_h')}</h2><div class="filters" id="flt">${chips}</div>${dayStops().filter(s=>cityFilter==='all'||s.city===cityFilter).map(s=>stopHtml(s,td)).join('')}`;
 }
 function hotelRow(n,desc){
   return `<li><div class="nm">${bdi(n)}${links(n)}</div><div class="small muted">${desc}</div></li>`;
@@ -433,7 +511,7 @@ function renderNav(){
   $('#foot').textContent=t('foot');
   $('#theme').setAttribute('aria-label',t('theme'));
 }
-function renderView(k){$('#v-'+k).innerHTML=VIEWS[k]()}
+function renderView(k){$('#v-'+k).innerHTML=VIEWS[k]();if(k==='days')mmScan($('#v-days'))}
 function renderAll(){renderNav();TABS.forEach(renderView)}
 function go(k,scroll=true){
   if(!VIEWS[k])k='home';cur=k;
@@ -463,6 +541,7 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   const l=e.target.closest('#lang [data-l]');if(l){setLang(l.dataset.l);return}
   const c=e.target.closest('[data-city]');if(c){cityFilter=c.dataset.city;renderView('days');go('days');return}
+  const mp=e.target.closest('.mp');if(mp){mmPick(mp);return}
   const f=e.target.closest('#flt [data-f]');if(f){cityFilter=f.dataset.f;renderView('days');return}
   if(e.target.closest('#budtog')){budTable=!budTable;renderView('plan');return}
   const cu=e.target.closest('[data-cur]');if(cu){cur$=cu.dataset.cur;LS.s('jp27.cur',cur$);renderView('plan');return}
