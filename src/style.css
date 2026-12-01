@@ -446,3 +446,7 @@ details[open]>summary::after{content:" ▴"}
 .mm-food{margin-top:6px;line-height:2}
 .fchip{display:inline-block;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:0 9px;margin-inline-end:5px;font-size:.78rem;color:var(--ink);text-decoration:none}
 .dmap-r{margin-top:6px}
+.mm .ml{fill:var(--ink);font-family:system-ui,"Noto Sans Hebrew",sans-serif;font-weight:600;paint-order:stroke;stroke:var(--sea);stroke-linejoin:round;pointer-events:none}
+.mm .ml.ctx{fill:var(--muted);font-weight:500}
+.mm .ctxd{fill:var(--muted)}
+.mm-grid{fill:none;stroke:var(--coast);opacity:.35}
