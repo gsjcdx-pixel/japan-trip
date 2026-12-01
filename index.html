@@ -1166,7 +1166,7 @@ function stopHtml(s,td){
   const food=h0?foodPins(s.city).filter(p=>kmBetween(h0,p.ll)<=12):[];
   return `<section class="stop c-${s.city}"><div class="stop-h"><h3>${dot(s.city)}${cityName(s.city)}</h3><span class="pill">${dt(dayDate(f),{day:'numeric',month:'short'})}${f===l?'':' – '+dt(dayDate(l),{day:'numeric',month:'short'})}${nights?` · ${nights} ${nights===1?t('night1'):t('nights')}`:''}</span></div>
   ${hs.length?`<div class="small muted stop-hotels">🏨 ${hs.map(h=>bdi(h.name||t('m_fin'))).join(' · ')}</div>`:''}
-  <details class="smap" open><summary>🗺 ${t('d_cmap')}</summary>${pins.length?mapBox(pins,food,true,320,s.city,false):''}</details>
+  <details class="smap" open><summary>🗺 ${t('d_cmap')}</summary>${pins.length?mapBox(pins,food,true,320,s.city,true):''}</details>
   <div class="days">${s.days.map(d=>dayCard(d,td)).join('')}</div></section>`;
 }
 function vDays(){
