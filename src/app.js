@@ -256,12 +256,12 @@ function mapBox(pins,food,fitFood,h){
   const id='mm'+(++mmN);MM[id]={pins,food,fit:fitFood?pins.concat(food):pins};
   return `<div class="mmw"><div class="mm" id="${id}" style="height:${h||280}px" dir="ltr"><svg role="img" aria-label="${t('d_cmap')}"></svg></div><div class="mm-cap small"></div><div class="mm-food small"></div></div>`;
 }
-const MM_U=Math.abs(mpx([35,139])[1]-mpx([35.01,139])[1])/1.11; // map units per km
+const mmU=()=>Math.abs(mpx([35,139])[1]-mpx([35.01,139])[1])/1.11; // map units per km
 function mmDraw(el){
   const m=MM[el.id],W=el.clientWidth,H=el.clientHeight;if(!m||!W||!H)return false;
   const F=m.fit.map(p=>mpx(p.ll)),xs=F.map(a=>a[0]),ys=F.map(a=>a[1]);
   let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-  const cx=(x0+x1)/2,cy=(y0+y1)/2,minW=3*MM_U,ar=W/H;
+  const MM_U=mmU(),cx=(x0+x1)/2,cy=(y0+y1)/2,minW=3*MM_U,ar=W/H;
   let w=Math.max(x1-x0,minW),h=Math.max(y1-y0,minW/ar);
   w=Math.max(w,h*ar);h=w/ar;w*=1.3;h*=1.3; // padding
   const vx=cx-w/2,vy=cy-h/2,s=w/W; // user units per px
