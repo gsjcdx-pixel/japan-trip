@@ -253,8 +253,8 @@ const foodPins=c=>{const f=FOOD.find(x=>x[0]===c);return f?f[1].filter(i=>FLL[i.
 const kmBetween=(a,b)=>Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*91);
 const MM={};let mmN=0;
 function mapBox(pins,food,fitFood,h,city,route){
-  const id='mm'+(++mmN);MM[id]={pins,food,city,route,fit:fitFood?pins.concat(food):pins};
-  return `<div class="mmw"><div class="mm" id="${id}" style="height:${h||280}px" dir="ltr"><svg role="img" aria-label="${t('d_cmap')}"></svg></div><div class="mm-cap small"></div><div class="mm-food small"></div></div>`;
+  const id='mm'+(++mmN);MM[id]={f:1,c:null,pins,food,city,route,fit:fitFood?pins.concat(food):pins};
+  return `<div class="mmw"><div class="mm" id="${id}" style="height:${h||280}px" dir="ltr"><svg role="img" aria-label="${t('d_cmap')}"></svg><div class="mapctl mmctl"><button type="button" data-mz="1" aria-label="+">+</button><button type="button" data-mz="-1" aria-label="−">−</button><button type="button" data-mz="0" aria-label="reset">⌖</button></div></div><div class="mm-cap small"></div><div class="mm-food small"></div></div>`;
 }
 const mmU=()=>Math.abs(mpx([35,139])[1]-mpx([35.01,139])[1])/1.11; // map units per km
 function mmDraw(el){
@@ -264,7 +264,9 @@ function mmDraw(el){
   const MM_U=mmU(),cx=(x0+x1)/2,cy=(y0+y1)/2,minW=3*MM_U,ar=W/H;
   let w=Math.max(x1-x0,minW),h=Math.max(y1-y0,minW/ar);
   w=Math.max(w,h*ar);h=w/ar;w*=1.3;h*=1.3; // padding
-  const vx=cx-w/2,vy=cy-h/2,s=w/W; // user units per px
+  const zc=m.c||[cx,cy];w/=m.f;h/=m.f;
+  const vx=zc[0]-w/2,vy=zc[1]-h/2,s=w/W; // user units per px
+  m.s=s;m.fc=[cx,cy];el.classList.toggle('zoomed',m.f>1);
   const inside=p=>{const q=mpx(p.ll);return q[0]>vx+12*s&&q[0]<vx+w-12*s&&q[1]>vy+12*s&&q[1]<vy+h-12*s};
   const food=m.food.filter(inside);
   m.all=m.pins.concat(food);
@@ -305,6 +307,20 @@ function mmDraw(el){
 const mmIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&mmDraw(e.target)){e.target.dataset.d=1;mmIO.unobserve(e.target)}}),{rootMargin:'250px'}):null;
 function mmScan(root){root.querySelectorAll('.mm:not([data-d])').forEach(el=>{if(mmIO)mmIO.observe(el);else if(mmDraw(el))el.dataset.d=1})}
 let mmT;addEventListener('resize',()=>{clearTimeout(mmT);mmT=setTimeout(()=>document.querySelectorAll('.mm[data-d]').forEach(mmDraw),200)});
+const mmDrag={moved:false};
+function mmZoom(b){
+  const el=b.closest('.mm'),m=MM[el.id],k=+b.dataset.mz;if(!m)return;
+  if(!k){m.f=1;m.c=null}else{m.f=Math.max(1,Math.min(24,m.f*(k>0?1.6:1/1.6)));if(m.f===1)m.c=null;else if(!m.c)m.c=m.fc.slice()}
+  mmDraw(el);
+}
+(()=>{let d=null;
+  document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('.mm');if(!el||e.target.closest('.mmctl')||(e.pointerType!=='mouse'&&!el.classList.contains('zoomed')))return;const m=MM[el.id];if(!m)return;d={el,m,x:e.clientX,y:e.clientY,c:(m.c||m.fc).slice(),id:e.pointerId}});
+  document.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;
+    if(!d.on){if(Math.hypot(dx,dy)<5)return;d.on=true;mmDrag.moved=true;d.el.setPointerCapture&&d.el.setPointerCapture(d.id)}
+    d.m.c=[d.c[0]-dx*d.m.s,d.c[1]-dy*d.m.s];mmDraw(d.el)});
+  const end=()=>{d=null;setTimeout(()=>mmDrag.moved=false,0)};
+  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+})();
 function mmPick(b){
   const w=b.closest('.mmw'),m=MM[w.querySelector('.mm').id],p=m&&m.all[+b.dataset.i];if(!p)return;
   w.querySelector('.mm-cap').innerHTML=`<b>${p.tx} ${bdi(p.n)}</b> <a class="lk" href="${mapsUrl(p.q||p.n+', Japan')}" target="_blank" rel="noopener">${ICO_PIN}${t('maps')}</a>`;
@@ -560,6 +576,8 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   const l=e.target.closest('#lang [data-l]');if(l){setLang(l.dataset.l);return}
   const c=e.target.closest('[data-city]');if(c){cityFilter=c.dataset.city;renderView('days');go('days');return}
+  if(mmDrag.moved){mmDrag.moved=false;return}
+  const mz=e.target.closest('[data-mz]');if(mz){mmZoom(mz);return}
   const mp=e.target.closest('.mp');if(mp){mmPick(mp);return}
   const f=e.target.closest('#flt [data-f]');if(f){cityFilter=f.dataset.f;renderView('days');return}
   if(e.target.closest('#budtog')){budTable=!budTable;renderView('plan');return}
