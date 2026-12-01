@@ -252,33 +252,36 @@ const hotelPin=h=>({k:'h',n:h.name||t('m_fin'),ll:hotelLL(h),tx:'🏨',c:h.c});
 const foodPins=c=>{const f=FOOD.find(x=>x[0]===c);return f?f[1].filter(i=>FLL[i.n]).map(i=>({k:'f',n:i.n,q:i.q,ll:FLL[i.n],tx:'🍜',c})):[]};
 const kmBetween=(a,b)=>Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*91);
 const MM={};let mmN=0;
-const mmXY=(ll,z)=>{const s=256*2**z,r=ll[0]*Math.PI/180;return[(ll[1]+180)/360*s,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*s]};
 function mapBox(pins,food,fitFood,h){
   const id='mm'+(++mmN);MM[id]={pins,food,fit:fitFood?pins.concat(food):pins};
-  return `<div class="mmw"><div class="mm" id="${id}" style="height:${h||280}px" dir="ltr"><div class="mm-t"></div><div class="mm-p"></div><span class="mm-at">© Esri, HERE, Garmin, OpenStreetMap contributors</span></div><div class="mm-cap small"></div><div class="mm-food small"></div></div>`;
+  return `<div class="mmw"><div class="mm" id="${id}" style="height:${h||280}px" dir="ltr"><svg role="img" aria-label="${t('d_cmap')}"></svg></div><div class="mm-cap small"></div><div class="mm-food small"></div></div>`;
 }
+const MM_U=Math.abs(mpx([35,139])[1]-mpx([35.01,139])[1])/1.11; // map units per km
 function mmDraw(el){
   const m=MM[el.id],W=el.clientWidth,H=el.clientHeight;if(!m||!W||!H)return false;
-  const ext=z=>{const P=m.fit.map(p=>mmXY(p.ll,z)),x=P.map(a=>a[0]),y=P.map(a=>a[1]);return{x0:Math.min(...x),x1:Math.max(...x),y0:Math.min(...y),y1:Math.max(...y)}};
-  let z=16,e=ext(z);
-  while(z>5&&(e.x1-e.x0>W-84||e.y1-e.y0>H-84)){z--;e=ext(z)}
-  const o=[(e.x0+e.x1)/2-W/2,(e.y0+e.y1)/2-H/2],n=2**z;
-  let tiles='';
-  for(let tx=Math.floor(o[0]/256);tx<=Math.floor((o[0]+W)/256);tx++)for(let ty=Math.floor(o[1]/256);ty<=Math.floor((o[1]+H)/256);ty++){
-    if(ty<0||ty>=n)continue;
-    tiles+=`<img alt="" loading="lazy" decoding="async" draggable="false" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${ty}/${(tx%n+n)%n}" style="left:${tx*256-o[0]}px;top:${ty*256-o[1]}px" onerror="this.remove()">`;
-  }
-  const at=p=>{const q=mmXY(p.ll,z);return[q[0]-o[0],q[1]-o[1]]};
-  const food=m.food.filter(p=>{const q=at(p);return q[0]>10&&q[0]<W-10&&q[1]>10&&q[1]<H-10});
+  const F=m.fit.map(p=>mpx(p.ll)),xs=F.map(a=>a[0]),ys=F.map(a=>a[1]);
+  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,minW=3*MM_U,ar=W/H;
+  let w=Math.max(x1-x0,minW),h=Math.max(y1-y0,minW/ar);
+  w=Math.max(w,h*ar);h=w/ar;w*=1.3;h*=1.3; // padding
+  const vx=cx-w/2,vy=cy-h/2,s=w/W; // user units per px
+  const inside=p=>{const q=mpx(p.ll);return q[0]>vx+12*s&&q[0]<vx+w-12*s&&q[1]>vy+12*s&&q[1]<vy+h-12*s};
+  const food=m.food.filter(inside);
   m.all=m.pins.concat(food);
   const placed=[];
-  const html=m.all.map((p,i)=>{
-    let [x,y]=at(p);const k=placed.filter(q=>Math.hypot(q[0]-x,q[1]-y)<15).length;
-    if(k){const a=k*2.2;x+=Math.cos(a)*14;y+=Math.sin(a)*14}
+  const pins=m.all.map((p,i)=>{
+    let [x,y]=mpx(p.ll);const k=placed.filter(q=>Math.hypot(q[0]-x,q[1]-y)<15*s).length;
+    if(k){const a=k*2.2;x+=Math.cos(a)*14*s;y+=Math.sin(a)*14*s}
     placed.push([x,y]);
-    return `<button type="button" class="mp k-${p.k}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--c:var(--c-${p.c})" data-i="${i}" aria-label="${p.n.replace(/"/g,'')}">${p.tx}</button>`;
+    const r=p.k==='h'?15:p.k==='f'?10:12,fs=p.k==='s'?12:p.k==='h'?15:11;
+    return `<g class="mp k-${p.k}" data-i="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})" style="--c:var(--c-${p.c})"><circle r="${r}"/><text y="${fs*.36}" text-anchor="middle" style="font-size:${fs}px">${p.tx}</text></g>`;
   }).join('');
-  el.querySelector('.mm-t').innerHTML=tiles;el.querySelector('.mm-p').innerHTML=html;
+  // scale bar
+  const km=[.2,.5,1,2,5,10,20,50,100,200].find(k=>k*MM_U/s>=60)||200,bw=km*MM_U;
+  const sb=`<g transform="translate(${(vx+14*s).toFixed(1)} ${(vy+h-14*s).toFixed(1)}) scale(${s.toFixed(4)})" class="mm-sb"><path d="M0 -5V0H${(bw/s).toFixed(0)}V-5"/><text x="${(bw/s/2).toFixed(0)}" y="-8" text-anchor="middle">${km<1?km*1000+' m':km+' km'}</text></g>`;
+  const svg=el.querySelector('svg');
+  svg.setAttribute('viewBox',`${vx.toFixed(1)} ${vy.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+  svg.innerHTML=`<rect class="m-sea" x="-5000" y="-5000" width="10000" height="10000"/><path class="m-land" d="${MAPJP.jp}" stroke-width="${(1*s).toFixed(2)}"/>${sb}${pins}`;
   const fb=el.parentNode.querySelector('.mm-food');
   fb.innerHTML=food.length?`<b>🍜 ${t('d_food')}:</b> ${food.map(f=>`<a class="fchip" href="${mapsUrl(f.q)}" target="_blank" rel="noopener">${bdi(f.n)}</a>`).join('')}`:'';
   return true;
