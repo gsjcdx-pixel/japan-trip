@@ -252,8 +252,8 @@ const hotelPin=h=>({k:'h',n:h.name||t('m_fin'),ll:hotelLL(h),tx:'🏨',c:h.c});
 const foodPins=c=>{const f=FOOD.find(x=>x[0]===c);return f?f[1].filter(i=>FLL[i.n]).map(i=>({k:'f',n:i.n,q:i.q,ll:FLL[i.n],tx:'🍜',c})):[]};
 const kmBetween=(a,b)=>Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*91);
 const MM={};let mmN=0;
-function mapBox(pins,food,fitFood,h){
-  const id='mm'+(++mmN);MM[id]={pins,food,fit:fitFood?pins.concat(food):pins};
+function mapBox(pins,food,fitFood,h,city,route){
+  const id='mm'+(++mmN);MM[id]={pins,food,city,route,fit:fitFood?pins.concat(food):pins};
   return `<div class="mmw"><div class="mm" id="${id}" style="height:${h||280}px" dir="ltr"><svg role="img" aria-label="${t('d_cmap')}"></svg></div><div class="mm-cap small"></div><div class="mm-food small"></div></div>`;
 }
 const mmU=()=>Math.abs(mpx([35,139])[1]-mpx([35.01,139])[1])/1.11; // map units per km
@@ -276,12 +276,28 @@ function mmDraw(el){
     const r=p.k==='h'?15:p.k==='f'?10:12,fs=p.k==='s'?12:p.k==='h'?15:11;
     return `<g class="mp k-${p.k}" data-i="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})" style="--c:var(--c-${p.c})"><circle r="${r}"/><text y="${fs*.36}" text-anchor="middle" style="font-size:${fs}px">${p.tx}</text></g>`;
   }).join('');
+  // route, grid, labels
+  const sx=ll=>{const q=mpx(ll);return[(q[0]-vx)/s,(q[1]-vy)/s]}; // px in viewport
+  let route='';
+  if(m.route){const seq=m.pins.filter(p=>p.k==='s'),hp=m.pins.find(p=>p.k==='h'),pts=(hp?[hp]:[]).concat(seq,hp?[hp]:[]).map(p=>mpx(p.ll));
+    route=`<path class="m-route" d="M${pts.map(q=>q.map(n=>n.toFixed(1)).join(' ')).join('L')}" stroke-width="${(2.5*s).toFixed(2)}" stroke-dasharray="${(7*s).toFixed(1)} ${(6*s).toFixed(1)}"/>`}
+  const gk=[.2,.5,1,2,5,10,20,50,100,200].find(k=>k*MM_U/s>=70)||200,gs=gk*MM_U;let grid='';
+  for(let gx=Math.ceil(vx/gs)*gs;gx<vx+w;gx+=gs)grid+=`M${gx.toFixed(1)} ${vy.toFixed(1)}V${(vy+h).toFixed(1)}`;
+  for(let gy=Math.ceil(vy/gs)*gs;gy<vy+h;gy+=gs)grid+=`M${vx.toFixed(1)} ${gy.toFixed(1)}H${(vx+w).toFixed(1)}`;
+  const boxes=[],hit=b=>boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+  m.all.forEach((p,i)=>{const[x,y]=sx(p.ll);boxes.push([x-14,y-14,x+14,y+14])});
+  const lab=(txt,x,y,r,cls)=>{const tw=txt.length*6.4+4;let ax='start',lx=x+r+4,b;
+    b=[lx,y-8,lx+tw,y+8];if(b[2]>W-4||hit(b)){ax='end';lx=x-r-4;b=[lx-tw,y-8,lx,y+8];if(b[0]<4||hit(b))return''}
+    boxes.push(b);return `<text class="${cls}" x="${(vx+lx*s).toFixed(1)}" y="${(vy+(y+4)*s).toFixed(1)}" text-anchor="${ax}" style="font-size:${(11*s).toFixed(2)}px;stroke-width:${(3*s).toFixed(2)}px">${txt}</text>`};
+  let labs=m.pins.filter(p=>p.k!=='f').map(p=>{const[x,y]=sx(p.ll);return lab(p.n.replace(/ \(.*\)$/,''),x,y,p.k==='h'?15:12,'ml')}).join('');
+  const ctx=(CTX[m.city]||[]).map(c=>{const[x,y]=sx([c[1],c[2]]);if(x<8||x>W-8||y<8||y>H-8)return'';
+    const L2=lab(c[0],x,y,3,'ml ctx');return L2?`<circle class="ctxd" cx="${(vx+x*s).toFixed(1)}" cy="${(vy+y*s).toFixed(1)}" r="${(3*s).toFixed(2)}"/>`+L2:''}).join('');
   // scale bar
   const km=[.2,.5,1,2,5,10,20,50,100,200].find(k=>k*MM_U/s>=60)||200,bw=km*MM_U;
   const sb=`<g transform="translate(${(vx+14*s).toFixed(1)} ${(vy+h-14*s).toFixed(1)}) scale(${s.toFixed(4)})" class="mm-sb"><path d="M0 -5V0H${(bw/s).toFixed(0)}V-5"/><text x="${(bw/s/2).toFixed(0)}" y="-8" text-anchor="middle">${km<1?km*1000+' m':km+' km'}</text></g>`;
   const svg=el.querySelector('svg');
   svg.setAttribute('viewBox',`${vx.toFixed(1)} ${vy.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
-  svg.innerHTML=`<rect class="m-sea" x="-5000" y="-5000" width="10000" height="10000"/><path class="m-land" d="${MAPJP.jp}" stroke-width="${(1*s).toFixed(2)}"/>${sb}${pins}`;
+  svg.innerHTML=`<rect class="m-sea" x="-5000" y="-5000" width="10000" height="10000"/><path class="m-land" d="${MAPJP.jp}" stroke-width="${(1*s).toFixed(2)}"/><path class="mm-grid" d="${grid}" stroke-width="${s.toFixed(2)}"/>${route}${ctx}${sb}${pins}${labs}`;
   const fb=el.parentNode.querySelector('.mm-food');
   fb.innerHTML=food.length?`<b>🍜 ${t('d_food')}:</b> ${food.map(f=>`<a class="fchip" href="${mapsUrl(f.q)}" target="_blank" rel="noopener">${bdi(f.n)}</a>`).join('')}`:'';
   return true;
@@ -304,7 +320,7 @@ function dayCard(d,td){
   const rt=pl.length&&h?`<a class="lk" href="https://www.google.com/maps/dir/?api=1&origin=${hotelLL(h).join(',')}&destination=${hotelLL(h).join(',')}&waypoints=${pl.slice(0,9).map(p=>p[1]+','+p[2]).join('|')}&travelmode=transit" target="_blank" rel="noopener">${ICO_PIN}${t('d_route')}</a>`:'';
   return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3><p>${L(d.x)}</p>
   <div class="pchips">${chips}</div>
-  <details class="dmap"${td===d.day?' open':''}><summary>🗺 ${t('d_map')}</summary>${pins.length?mapBox(pins,foodPins(d.city),false,260):''}<div class="dmap-r">${rt}</div></details></div></article>`;
+  <details class="dmap"${td===d.day?' open':''}><summary>🗺 ${t('d_map')}</summary>${pins.length?mapBox(pins,foodPins(d.city),false,260,d.city,pl.length>1):''}<div class="dmap-r">${rt}</div></details></div></article>`;
 }
 function stopHtml(s,td){
   const f=s.days[0].day,l=s.days[s.days.length-1].day;
@@ -319,7 +335,7 @@ function stopHtml(s,td){
   const food=h0?foodPins(s.city).filter(p=>kmBetween(h0,p.ll)<=12):[];
   return `<section class="stop c-${s.city}"><div class="stop-h"><h3>${dot(s.city)}${cityName(s.city)}</h3><span class="pill">${dt(dayDate(f),{day:'numeric',month:'short'})}${f===l?'':' – '+dt(dayDate(l),{day:'numeric',month:'short'})}${nights?` · ${nights} ${nights===1?t('night1'):t('nights')}`:''}</span></div>
   ${hs.length?`<div class="small muted stop-hotels">🏨 ${hs.map(h=>bdi(h.name||t('m_fin'))).join(' · ')}</div>`:''}
-  <details class="smap" open><summary>🗺 ${t('d_cmap')}</summary>${pins.length?mapBox(pins,food,true,320):''}</details>
+  <details class="smap" open><summary>🗺 ${t('d_cmap')}</summary>${pins.length?mapBox(pins,food,true,320,s.city,false):''}</details>
   <div class="days">${s.days.map(d=>dayCard(d,td)).join('')}</div></section>`;
 }
 function vDays(){

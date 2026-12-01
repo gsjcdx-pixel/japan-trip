@@ -265,3 +265,12 @@ const FLL={ // food coordinates, keyed by FOOD item name
  'Ajikura Tengoku':[36.1415,137.2520],'Maruaki':[36.1420,137.2590],'Miyagawa Morning Market':[36.1445,137.2578],
  'Houtou Fudou':[35.5029,138.7655],'Ogino Supermarket':[35.4985,138.7635]
 };
+
+const CTX={ // context labels (stations, districts, landmarks) for the itinerary maps: name,lat,lng
+ tokyo:[['Tokyo Station',35.6812,139.7671],['Shinjuku',35.6896,139.7006],['Shibuya',35.6580,139.7016],['Ueno',35.7141,139.7774],['Asakusa',35.7148,139.7967],['Akihabara',35.6984,139.7731],['Ginza',35.6717,139.7640],['Ikebukuro',35.7295,139.7109],['Roppongi',35.6628,139.7314],['Shinagawa',35.6285,139.7387],['Odaiba',35.6270,139.7750],['Oshiage',35.7109,139.8135],['Harajuku',35.6702,139.7027],['Tsukiji',35.6655,139.7707]],
+ kyoto:[['Kyoto Station',34.9858,135.7588],['Kawaramachi',35.0039,135.7685],['Gion-Shijo',35.0036,135.7728],['Imperial Palace',35.0254,135.7621],['Nijo Castle',35.0142,135.7482],['Arashiyama',35.0094,135.6786],['Higashiyama',34.9990,135.7800],['Kitano',35.0300,135.7350],['Fushimi',34.9360,135.7600]],
+ osaka:[['Osaka Station',34.7025,135.4959],['Namba',34.6659,135.5013],['Shinsaibashi',34.6720,135.5010],['Tennoji',34.6465,135.5140],['Universal City',34.6654,135.4337],['Umeda',34.7050,135.4980],['Osaka Castle',34.6873,135.5262],['Tempozan',34.6545,135.4290],['Nipponbashi',34.6600,135.5057]],
+ kanazawa:[['Kanazawa Station',36.5781,136.6478],['Korinbo',36.5617,136.6556],['Kenroku-en',36.5624,136.6624],['Nagamachi',36.5636,136.6508],['Omicho',36.5710,136.6577],['Higashi Chaya',36.5726,136.6667]],
+ takayama:[['Takayama Station',36.1397,137.2520],['Miyagawa River',36.1440,137.2590],['Old Town',36.1409,137.2597],['Hida no Sato',36.1315,137.2357]],
+ fuji:[['Kawaguchiko Station',35.4986,138.7683],['Lake Kawaguchi',35.5200,138.7650],['Lake Saiko',35.5000,138.6850],['Fujiyoshida',35.4878,138.8035],['Oshino',35.4602,138.8327],['Mt. Fuji',35.3606,138.7274]]
+};
