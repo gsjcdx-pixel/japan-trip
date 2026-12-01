@@ -1073,7 +1073,7 @@ const MM={};let mmN=0;
 const mmXY=(ll,z)=>{const s=256*2**z,r=ll[0]*Math.PI/180;return[(ll[1]+180)/360*s,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*s]};
 function mapBox(pins,food,fitFood,h){
   const id='mm'+(++mmN);MM[id]={pins,food,fit:fitFood?pins.concat(food):pins};
-  return `<div class="mmw"><div class="mm" id="${id}" style="height:${h||280}px" dir="ltr"><div class="mm-t"></div><div class="mm-p"></div><span class="mm-at">© OpenStreetMap © CARTO</span></div><div class="mm-cap small"></div><div class="mm-food small"></div></div>`;
+  return `<div class="mmw"><div class="mm" id="${id}" style="height:${h||280}px" dir="ltr"><div class="mm-t"></div><div class="mm-p"></div><span class="mm-at">© Esri, HERE, Garmin, OpenStreetMap contributors</span></div><div class="mm-cap small"></div><div class="mm-food small"></div></div>`;
 }
 function mmDraw(el){
   const m=MM[el.id],W=el.clientWidth,H=el.clientHeight;if(!m||!W||!H)return false;
@@ -1084,7 +1084,7 @@ function mmDraw(el){
   let tiles='';
   for(let tx=Math.floor(o[0]/256);tx<=Math.floor((o[0]+W)/256);tx++)for(let ty=Math.floor(o[1]/256);ty<=Math.floor((o[1]+H)/256);ty++){
     if(ty<0||ty>=n)continue;
-    tiles+=`<img alt="" loading="lazy" decoding="async" draggable="false" src="https://${"abcd"[(tx+ty)&3]}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${(tx%n+n)%n}/${ty}@2x.png" style="left:${tx*256-o[0]}px;top:${ty*256-o[1]}px" onerror="this.remove()">`;
+    tiles+=`<img alt="" loading="lazy" decoding="async" draggable="false" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${ty}/${(tx%n+n)%n}" style="left:${tx*256-o[0]}px;top:${ty*256-o[1]}px" onerror="this.remove()">`;
   }
   const at=p=>{const q=mmXY(p.ll,z);return[q[0]-o[0],q[1]-o[1]]};
   const food=m.food.filter(p=>{const q=at(p);return q[0]>10&&q[0]<W-10&&q[1]>10&&q[1]<H-10});
