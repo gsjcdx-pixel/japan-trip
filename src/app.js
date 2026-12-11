@@ -628,6 +628,7 @@ function cycleTheme(){
 }
 
 /* ----- events ----- */
+document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.stay-h');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();h.click()}});
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   const l=e.target.closest('#lang [data-l]');if(l){setLang(l.dataset.l);return}
