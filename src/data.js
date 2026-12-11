@@ -33,15 +33,16 @@ const LEGS=[
 const CITY={
   tokyo:{n:{he:'טוקיו',ru:'Токио',en:'Tokyo'}},
   kyoto:{n:{he:'קיוטו',ru:'Киото',en:'Kyoto'}},
+  nagoya:{n:{he:'נגויה',ru:'Нагоя',en:'Nagoya'}},
   osaka:{n:{he:'אוסקה',ru:'Осака',en:'Osaka'}},
   kanazawa:{n:{he:'קאנאזאווה',ru:'Каназава',en:'Kanazawa'}},
   takayama:{n:{he:'טקאיאמה',ru:'Такаяма',en:'Takayama'}},
   fuji:{n:{he:'קאוואגוצ׳יקו',ru:'Кавагутико',en:'Kawaguchiko'}}
 };
-const ROUTE=[['tokyo',3],['kyoto',4],['osaka',2],['kanazawa',2],['takayama',2],['fuji',3],['tokyo',4]];
+let ROUTE=[['tokyo',3],['kyoto',4],['osaka',2],['kanazawa',2],['takayama',2],['fuji',3],['tokyo',4]];
 
 const D=(day,city,he,ru,en,xh,xr,xe,upd)=>({day,city,t:{he:he[0],ru:ru[0],en:en[0]},x:{he:he[1],ru:ru[1],en:en[1]},upd});
-const DAYS=[
+let DAYS=[
  D(1,'tokyo',['נוחתים בטוקיו',"נוחתים בנריטה ב-19:40. נוסעים לטוקיו ברכבת Narita Express (N'EX) או באוטובוס Airport Limousine (כ-60–90 דקות), נכנסים ל-ZAITO Tokyo (Shin-okachimachi) וישנים מוקדם."],['Прилёт в Токио',"Прилёт в Нарита в 19:40. До Токио — на Narita Express (N'EX) или автобусе Airport Limousine (около 60–90 мин), заселение в ZAITO Tokyo (Shin-okachimachi) и ранний отбой."],['Landing in Tokyo',"Land at Narita at 19:40. Take the Narita Express (N'EX) or the Airport Limousine Bus (~60–90 min) into Tokyo, check in to ZAITO Tokyo (Shin-okachimachi) and go to bed early."]),
  D(2,'tokyo',['סנסו-ג׳י וסקייטרי','הליכה מוקדמת ושטוחה במקדש Senso-ji וברחוב Nakamise-dori, ואז Tokyo Solamachi ו-Tokyo Skytree לנוף פנורמי וארוחת צהריים מקורה.'],['Сенсо-дзи и Скайтри','Ранняя спокойная прогулка по храму Senso-ji и улице Nakamise-dori (ровная мостовая), затем Tokyo Solamachi и Tokyo Skytree — панорамные виды и обед в помещении.'],['Senso-ji & Skytree','An early, flat walk at Senso-ji Temple and Nakamise-dori, then Tokyo Solamachi and Tokyo Skytree for panoramic views and an indoor lunch.']),
  D(3,'tokyo',['teamLab ואודאיבה','כניסה מוקדמת בשעה קבועה ל-teamLab Planets TOKYO DMM, משם במונורייל Yurikamome לאודאיבה (פסל ה-Unicorn Gundam, טיילת לחוף הים). עד כ-16:00 שולחים 4 מזוודות גדולות לקיוטו בשירות takkyubin.'],['teamLab и Одайба','Ранний вход по билету на определённое время в teamLab Planets TOKYO DMM, затем монорельс Yurikamome до Одайбы (статуя Unicorn Gundam, прогулка по набережной). Около 16:00 отправить 4 основных чемодана в Киото службой такюбин.'],['teamLab & Odaiba','Early timed entry to teamLab Planets TOKYO DMM, then the Yurikamome monorail to Odaiba (Unicorn Gundam statue, seaside walk). Ship 4 main suitcases to Kyoto by takkyubin by ~16:00.']),
@@ -69,7 +70,7 @@ const O=(n,he,ru,en)=>[n,{he,ru,en}];
 /* Booking.com wishlist hotel: price (₪, total for the stay, 4 adults + 3 children) and rating shown before the comment */
 const W=(n,p,r,he,ru,en)=>{const s='★ ₪'+p+' · '+r+' · ';return O(n,s+he,s+ru,s+en)};
 const ALTL={he:'חלופות (★ = מרשימת Booking.com, מחירים ל-7 אורחים):',ru:'Альтернативы (★ = из вашего списка Booking.com, цены для 7 гостей):',en:'Alternatives (★ = from your Booking.com wishlist, prices for 7 guests):'};
-const HOTELS=[
+let HOTELS=[
  {c:'tokyo',a:[2027,9,1],b:[2027,9,4],n:3,name:'ZAITO Tokyo (Shin-okachimachi)',ll:[35.7072,139.7826],x:{he:'₪2,665 · 9.9 (40) · כ-3 דקות מתחנת Shin-okachimachi: Tsukuba Express תחנה אחת ל-Asakusa, Ueno ברגל ל-Skyliner, תחנת Tokyo קרובה ב-Yamanote. האפשרות הזולה והחזקה — לבדוק שיש מקום ל-7',ru:'₪2,665 · 9.9 (40) · 3 минуты от станции Shin-okachimachi: Tsukuba Express — одна остановка до Асакусы, Уэно пешком для Skyliner, станция Tokyo рядом по Yamanote. Самый дешёвый сильный вариант — проверьте, что вмещает 7',en:'₪2,665 · 9.9 (40) · 3 min from Shin-okachimachi: Tsukuba Express one stop to Asakusa, Ueno on foot for the Skyliner, Tokyo Station close on the Yamanote. Cheapest strong pick — check it sleeps 7'},
   ox:ALTL,opts:[
    O('MIMARU Tokyo Shinjuku West','סוויטות דירה עם פינת מטבח ופינת אוכל','Апартаменты с мини-кухней и обеденной зоной','Apartment suites with kitchenettes and dining areas'),
@@ -163,58 +164,20 @@ const HOTELS=[
  ],x:{he:'₪3,485 · 9.9 (40) · Ueno ברגל ל-Skyliner לנריטה (כ-41 דקות), Akihabara ו-Ueno קרובות ליום 18, ותחנת Tokyo ליום 19. האפשרות הזולה והחזקה — לבדוק שיש מקום ל-7',ru:'₪3,485 · 9.9 (40) · Уэно пешком для Skyliner до Нариты (~41 мин), Акихабара и Уэно рядом для дня 18, станция Tokyo — для дня 19. Самый дешёвый сильный вариант — проверьте, что вмещает 7',en:'₪3,485 · 9.9 (40) · Ueno on foot for the Skyliner to Narita (~41 min), Akihabara and Ueno close for day 18, Tokyo Station for day 19. Cheapest strong pick — check it sleeps 7'}}
 ];
 
-/* budget-friendly alternatives (grouped by stop) */
-const STAY_BUDGET=[
- {c:'tokyo',o:[
-  O('Monday Apart Premium (Ueno / Akihabara / Nihombashi)','דירות עם מטבח ומכונת כביסה ל-6–7 אורחים, במחירי לילה נמוכים משמעותית מ-MIMARU','Апартаменты с кухней и стиральной машиной на 6–7 гостей, заметно дешевле MIMARU','Apartment-style rooms with kitchens and washers for 6–7 guests, noticeably cheaper than MIMARU'),
-  O('Sotetsu Fresa Inn (Ueno-Okachimachi / Higashi-Shinjuku)','רשת תקציבית מודרנית ליד תחנות metro; מזמינים 3 חדרים סמוכים, ילדים צעירים ישנים חינם במיטה משותפת','Современная бюджетная сеть у метро; берём 3 соседних номера, маленькие дети бесплатно на общей кровати','Modern budget chain by subway stations; book 3 adjacent rooms, young kids sharing a bed stay free'),
-  O('Super Hotel Premier Tokyo-eki Yaesu Chuo-guchi','מול תחנת Tokyo, עם אמבט חם טבעי ומשקאות קבלת פנים; זוג חדרים מחוברים + טווין אחד','Напротив станции Tokyo, с природным горячим источником и приветственными напитками; пара смежных номеров + один twin','Across from Tokyo Station with a natural hot-spring bath and welcome drinks; a connecting pair + 1 twin'),
-  O('Hotel Tavinos Asakusa / Hamamatsucho','מלון תקציבי בנושא מנגה, חדרי טריפל משפחתיים מרווחים ולחם וקפה חינם בבוקר','Бюджетный отель в стиле манги, просторные семейные трёхместные номера, бесплатные хлеб и кофе утром','Manga-themed budget hotel with roomy family triples and free morning bread and coffee')
- ]},
- {c:'kyoto',o:[
-  O('Stay Sakura Kyoto (Higashiyama / Nijo / Kyoto Station)','בלוקי דירות משופצים עם מטבחון ומכונת כביסה, בערך חצי ממחיר רשתות הדירות הגדולות. רוב הסניפים עם קבלה וירטואלית — שולחים מזוודות מ-7-Eleven','Обновлённые апарт-блоки с кухней и стиралкой, примерно вдвое дешевле крупных сетей. В большинстве филиалов виртуальная стойка — багаж отправляем из 7-Eleven','Renovated apartment blocks with kitchenettes and washers at roughly half the big chains’ price. Most have a virtual front desk — ship luggage from a nearby 7-Eleven'),
-  O('Sotetsu Fresa Inn Kyoto-Hachijoguchi','4 דקות הליכה ממוצא Hachijo של תחנת Kyoto, מול Don Quijote; משתלם עם 3 חדרים רגילים','4 минуты пешком от выхода Hachijo станции Kyoto, напротив Don Quijote; выгодно при 3 стандартных номерах','4-min walk from Kyoto Station’s Hachijo exit, across from Don Quijote; good value with 3 standard rooms'),
-  O('Hotel Imagine Kyoto','6 דקות הליכה מתחנת Kyoto, חדרי משפחה/קוואדרופל מעוצבים במחיר סביר','6 минут пешком от станции Kyoto, стильные семейные/четырёхместные номера по разумной цене','6 min on foot from Kyoto Station, stylish family/quad rooms at reasonable prices'),
-  O('Hotel Musse Kyoto Shijo Kawaramachi','חדרים מודרניים בסגנון יפני במרכז העיר, כביסה בשכר וארוחת בוקר בופה משתלמת','Современные номера в японском стиле в центре, монетная прачечная и выгодный шведский завтрак','Modern Japanese-style rooms downtown with coin laundry and a good-value breakfast buffet')
- ]},
- {c:'osaka',o:[
-  O('Karaksa Hotel Osaka Namba','חדרי משפחה מחוברים עד 7 אורחים (חדר ל-4 מיטות + חדר ל-3 עם מיטות קומתיים), שני שירותים, 5 דקות מ-Dotonbori — מציאה לקבוצה של 7','Смежные семейные номера до 7 гостей (4 кровати + комната с 3 койками), два санузла, 5 минут до Dotonbori — находка для группы из 7','Connecting family rooms sleeping up to 7 (a 4-bed room + a 3-bed bunk room), two bathrooms, 5 min from Dotonbori — a great find for 7'),
-  O('APA Hotel & Resort Osaka Namba Ekimae Tower','מחירים נמוכים ל-3 חדרים קומפקטיים (או זוגות טווין מחוברים), דקה מ-JR Namba, עם אמבטיות ציבוריות גדולות','Низкие цены на 3 компактных номера (или смежные твины), минута от JR Namba, большие общественные бани','Low rates for 3 compact rooms (or connecting twins), 1 min from JR Namba, with large public baths on site'),
-  O('Hotel Keihan Namba Grande','חדרי משפחה עם מיטות קומתיים ליד Namba Parks וגישה קלה לתחנה','Семейные номера с двухъярусными кроватями у Namba Parks, рядом со станцией','Family rooms with bunk beds near Namba Parks and easy station access')
- ]},
- {c:'kanazawa',o:[
-  O('Tokyu Stay Kanazawa','חדרים מרווחים עם מכונת כביסה-מייבש ומיקרוגל, ליד שוק Omicho וטירת Kanazawa','Просторные номера со стирально-сушильной машиной и микроволновкой, рядом с рынком Omicho и замком Kanazawa','Roomy rooms with in-room washer/dryer and microwave, near Omicho Market and Kanazawa Castle'),
-  O('HOTEL MYSTAYS PREMIER Kanazawa','5 דקות מתחנת Kanazawa; חדרים רגילים גדולים במיוחד (32+ מ״ר) שמתאימים ל-3–4 אורחים','5 минут от станции Kanazawa; необычно большие стандартные номера (32+ м²) на 3–4 гостей','5 min from Kanazawa Station; unusually large standard rooms (32+ m²) fitting 3–4 guests'),
-  O('Dormy Inn Kanazawa Natural Hot Spring','ליד תחנת Kanazawa; מי מעיינות חינם, ארטיק אחרי הרחצה ורמן לילי חינם (Yonaki Soba)','Рядом со станцией Kanazawa; бесплатный онсэн, мороженое после купания и ночной рамен (Yonaki Soba)','Beside Kanazawa Station; free hot spring, ice pops after bathing and free late-night ramen (Yonaki Soba)')
- ]},
- {c:'takayama',o:[
-  O('Super Hotel Hida Takayama','חדרים נקיים וזולים 3 דקות מתחנת Takayama, עם אמבט חם טבעי וארוחת בוקר חינם','Чистые недорогие номера в 3 минутах от станции Takayama, с природной баней и бесплатным завтраком','Clean, affordable rooms 3 min from Takayama Station with a hot-spring bath and free breakfast'),
-  O('Country Hotel Takayama','מול תחנת Takayama עם FamilyMart בקומת הכניסה; פשוט, אמין ותקציבי ל-3 חדרים','Напротив станции Takayama, на первом этаже FamilyMart; просто, надёжно и бюджетно на 3 номера','Opposite Takayama Station with a FamilyMart downstairs; simple, reliable and budget-priced for 3 rooms'),
-  O('fav HIDA TAKAYAMA','דירות מודרניות עם חדרי משפחה וקומתיים עד 6 אורחים ומטבחון, זול בהרבה מריוקאן','Современные апарт-номера с двухъярусными кроватями до 6 гостей и мини-кухней, гораздо дешевле рёкана','Modern apartment-style bunk-bed family rooms for up to 6 with kitchenettes, far cheaper than a ryokan')
- ]},
- {c:'fuji',o:[
-  O('Toyoko Inn Fuji Kawaguchiko Ohashi','חדרי עסקים נקיים (3 חדרים), ארוחת בוקר חינם, חניה חינם לרכב השכור ונוף לפוג׳י מהקומות העליונות','Чистые бизнес-номера (3 номера), бесплатный завтрак, бесплатная парковка для арендованного минивэна и вид на Фудзи с верхних этажей','Clean business rooms (book 3), free breakfast, free parking for the rental minivan and Fuji views from upper floors'),
-  O('HOTEL MYSTAYS Fuji Onsen Resort','ערך טוב: נוף לפוג׳י מהקומה העליונה, אמבט חם גדול, חניה חינם וחדרי משפחה מרווחים','Хорошее соотношение цены и качества: вид на Фудзи с верхнего этажа, большая баня, бесплатная парковка, просторные семейные номера','Good value: top-floor Fuji views, a large hot-spring bath, free parking and roomy family rooms'),
-  O('Tabist Cottage & Glamping / Kawaguchiko vacation rentals','כיוון שיש רכב שכור: בית נופש עם 2–3 חדרי שינה וחניה, לרוב זול מ-3 חדרי מלון, עם סלון ומטבח לכולם','Раз есть арендованная машина: дом на 2–3 спальни с парковкой часто дешевле 3 гостиничных номеров, с гостиной и кухней','With the rental minivan: a 2–3 bedroom house with parking often costs less than 3 hotel rooms, plus a living room and kitchen')
- ]},
- {c:'tokyo',h:{he:'נריטה (לילה אחרון, אופציונלי)',ru:'Нарита (последняя ночь, по желанию)',en:'Narita (last night, optional)'},o:[
-  O('Toyoko Inn Narita Airport Honkan / Shinkan','זול מאוד (לרוב כ-50–70$ לחדר), הסעה חינם לשדה וארוחת בוקר חינם. הטיסה ב-20:40, ולכן זה נחוץ רק אם רוצים לילה ליד השדה','Очень дёшево (обычно ~50–70 $ за номер), бесплатный шаттл в аэропорт и завтрак. Рейс в 20:40, так что нужно, только если хотите ночь у аэропорта','Very cheap (often ~$50–70 a room), free airport shuttle and breakfast. The flight is at 20:40, so only worth it if you want a night by the airport')
- ]}
-];
 const STAY_TIPS=[
  {t:{he:'שינה משותפת (Soine)',ru:'Совместный сон (Soine)',en:'Child bed-sharing (Soine)'},x:{he:'ברוב רשתות העסקים (Toyoko Inn, Dormy Inn, Sotetsu Fresa, Super Hotel) ילד בן 5 ומטה ישן חינם במיטה של מבוגר — משלמים על 6 אורחים במקום 7.',ru:'В большинстве бизнес-сетей (Toyoko Inn, Dormy Inn, Sotetsu Fresa, Super Hotel) ребёнок до 5 лет спит бесплатно на кровати взрослого — платите за 6 гостей вместо 7.',en:'Most business chains (Toyoko Inn, Dormy Inn, Sotetsu Fresa, Super Hotel) let a child aged 5 and under share an adult’s bed free — you pay for 6 guests, not 7.'}},
  {t:{he:'3 חדרי טווין או סוויטה אחת?',ru:'3 твина или один сьют?',en:'3 twins or 1 big suite?'},x:{he:'כדאי להשוות. שלושה חדרי טווין ברשת כמו Mystays או Sotetsu Fresa מסתכמים לרוב ב-32,000–45,000 ¥ ללילה ל-7 אנשים, וגם מקבלים 3 חדרי רחצה נפרדים.',ru:'Стоит сравнить. Три твина в сети вроде Mystays или Sotetsu Fresa обычно выходят в 32 000–45 000 ¥ за ночь на 7 человек, плюс три отдельных санузла.',en:'Worth comparing. Three twins at a chain like Mystays or Sotetsu Fresa often total ¥32,000–45,000 a night for all 7, plus 3 separate bathrooms.'}},
  {t:{he:'ארוחת בוקר וכביסה חינם',ru:'Бесплатные завтрак и стирка',en:'Free breakfast & laundry'},x:{he:'Toyoko Inn ו-Super Hotel כוללים ארוחת בוקר לכולם, וזה חוסך למשפחה של 7 כ-5,000–7,000 ¥ בבוקר. ברוב הרשתות יש גם כביסה בשכר.',ru:'Toyoko Inn и Super Hotel включают завтрак для всех — семье из 7 это экономит около 5 000–7 000 ¥ за утро. В большинстве сетей есть и монетная прачечная.',en:'Toyoko Inn and Super Hotel include breakfast for everyone, saving a family of 7 roughly ¥5,000–7,000 a morning. Most chains also have coin laundry.'}}
 ];
 
-const TRANSPORT=[
+let TRANSPORT=[
  {a:{he:'נריטה ← טוקיו',ru:'Нарита → Токио',en:'Narita → Tokyo'},n:{he:'לילות 1–3',ru:'Ночи 1–3',en:'Nights 1–3'},m:{he:'רכבת / אוטובוס שדה',ru:'Поезд / аэропортовый автобус',en:'Train / airport bus'},x:{he:"Narita Express (N'EX) או Airport Limousine Bus (כ-60–90 דקות).",ru:"Narita Express (N'EX) или Airport Limousine Bus (около 60–90 мин).",en:"Narita Express (N'EX) or Airport Limousine Bus (~60–90 min)."}},
  {a:{he:'טוקיו ← קיוטו ← אוסקה ← קאנאזאווה',ru:'Токио → Киото → Осака → Каназава',en:'Tokyo → Kyoto → Osaka → Kanazawa'},n:{he:'לילות 4–11',ru:'Ночи 4–11',en:'Nights 4–11'},m:{he:'רכבות (שינקנסן + אקספרס)',ru:'Поезда (синкансэн + экспресс)',en:'Trains (Shinkansen + express)'},x:{he:'שינקנסן Tokaido (טוקיו–קיוטו), רכבת פרברית (קיוטו–אוסקה), Thunderbird + שינקנסן Hokuriku (אוסקה–קאנאזאווה).',ru:'Токайдо-синкансэн (Токио–Киото), пригородная электричка (Киото–Осака), Thunderbird + Hokuriku-синкансэн (Осака–Каназава).',en:'Tokaido Shinkansen (Tokyo–Kyoto), commuter rail (Kyoto–Osaka), Thunderbird + Hokuriku Shinkansen (Osaka–Kanazawa).'}},
  {a:{he:'קאנאזאווה ← טקאיאמה ← הר פוג׳י',ru:'Каназава → Такаяма → Фудзи',en:'Kanazawa → Takayama → Mt. Fuji'},n:{he:'לילות 12–16',ru:'Ночи 12–16',en:'Nights 12–16'},m:{he:'מיניוואן שכור ל-8 (12–17 באוקטובר)',ru:'Арендованный 8-местный минивэн (12–17 октября)',en:'8-seat rental minivan (Oct 12–17)'},x:{he:'מכסה את Shirakawa-go, Takayama ו-Kawaguchiko מדלת לדלת.',ru:'Покрывает Shirakawa-go, Takayama и Kawaguchiko от двери до двери.',en:'Covers Shirakawa-go, Takayama and Kawaguchiko door to door.'}},
  {a:{he:'החזרת הרכב ← טוקיו ← נריטה',ru:'Сдача авто → Токио → Нарита',en:'Return car → Tokyo → Narita'},n:{he:'לילות 17–20',ru:'Ночи 17–20',en:'Nights 17–20'},m:{he:'רכבת / אוטובוס בין-עירוני / העברה לשדה',ru:'Поезд / междугородний автобус / трансфер',en:'Train / highway bus / airport transfer'},x:{he:'מחזירים את המיניוואן ליד Kawaguchiko/Mishima/Odawara (או בטוקיו) ב-17 באוקטובר, ומסיימים בלי רכב.',ru:'Сдаём минивэн рядом с Kawaguchiko/Mishima/Odawara (или в Токио) 17 октября и дальше обходимся без машины.',en:'Drop the minivan near Kawaguchiko/Mishima/Odawara (or at a Tokyo hub) on Oct 17, then finish car-free.'}}
 ];
 
-const LUGGAGE=[
+let LUGGAGE=[
  {w:{he:'3 באוק׳ · ~16:00',ru:'3 окт · ~16:00',en:'3 Oct · ~16:00'},x:{he:'טוקיו ← קיוטו: 4 מזוודות; את 2 התיקים הרכים לוקחים בשינקנסן.',ru:'Токио → Киото: 4 чемодана; 2 сумки берём с собой в синкансэн.',en:'Tokyo → Kyoto: 4 suitcases; carry the 2 duffels on the Shinkansen.'}},
  {w:{he:'7 באוק׳ · ~16:00',ru:'7 окт · ~16:00',en:'7 Oct · ~16:00'},x:{he:'קיוטו ← קאנאזאווה לאספקה ב-10 באוקטובר (באוסקה חיים מ-2 התיקים הרכים).',ru:'Киото → Каназава с доставкой 10 октября (в Осаке живём на 2 сумках).',en:'Kyoto → Kanazawa for Oct 10 delivery (live out of the 2 duffels in Osaka).'}},
  {w:{he:'12–16 באוק׳',ru:'12–16 окт',en:'12–16 Oct'},x:{he:'כל 4 המזוודות נוסעות במיניוואן.',ru:'Все 4 чемодана едут в минивэне.',en:'All 4 suitcases ride in the minivan.'}},
@@ -223,7 +186,7 @@ const LUGGAGE=[
 ];
 
 const FD=(n,q,he,ru,en)=>({n,q,x:{he,ru,en}});
-const FOOD=[
+let FOOD=[
  ['tokyo',[
   FD('Isetan Shinjuku','Isetan Shinjuku food hall Tokyo','מרתף האוכל (depachika)','Фуд-холл в подвале (depachika)','Basement food hall (depachika)'),
   FD('Daimaru Tokyo','Daimaru Tokyo Gransta Tokyo Station','Daimaru/Gransta בתחנת Tokyo','Daimaru/Gransta на станции Tokyo','Daimaru / Gransta at Tokyo Station'),
@@ -271,10 +234,11 @@ const BUDGET=[
  {k:{he:'משלוח מזוודות ו-eSIM',ru:'Пересылка багажа и eSIM',en:'Takkyubin shipping & eSIMs'},lo:70000,hi:100000}
 ];
 
-const CHECKS=[
- {id:'c1',due:'2027-01-31',w:{he:'ינואר 2027 · 9 חודשים לפני',ru:'Январь 2027 · за 9 месяцев',en:'Jan 2027 · 9 months out'},x:{he:'להזמין את כל 20 הלילות — סוויטות דירה / חדרים מחוברים ל-7 אנשים (כולל המלון האחרון בטוקיו, שעדיין לא נבחר).',ru:'Забронировать все 20 ночей — апартаменты / смежные номера на 7 человек (включая последний отель в Токио, который ещё не выбран).',en:'Book all 20 nights of 7-person apartment suites / connecting rooms (including the final Tokyo hotel, which is still to be chosen).'}},
+let CHECKS=[
+ {id:'c1',due:'2027-01-31',w:{he:'ינואר 2027 · 9 חודשים לפני',ru:'Январь 2027 · за 9 месяцев',en:'Jan 2027 · 9 months out'},x:{he:'להזמין את כל 20 הלילות — סוויטות דירה / חדרים מחוברים ל-7 אנשים.',ru:'Забронировать все 20 ночей — апартаменты / смежные номера на 7 человек.',en:'Book all 20 nights of 7-person apartment suites / connecting rooms.'}},
  {id:'c2',due:'2027-03-31',w:{he:'פברואר–מרץ 2027',ru:'Февраль–март 2027',en:'Feb–Mar 2027'},x:{he:'לבדוק מוקדם מחירי מיניוואן ל-8 באתרי השוואה; לפתוח חשבון SmartEX.',ru:'Заранее проверить 8-местные минивэны на агрегаторах; завести аккаунт SmartEX.',en:'Check early 8-seater minivan aggregators; set up a SmartEX account.'}},
  {id:'c3',due:'2027-07-12',w:{he:'~12 ביולי 2027 · 3 חודשים לפני',ru:'~12 июля 2027 · за 3 месяца',en:'~12 Jul 2027 · 3 months out'},x:{he:'להזמין ישירות ב-Toyota Rent a Car מיניוואן ל-8 + מושב ילד + כרטיס ETC.',ru:'Забронировать напрямую в Toyota Rent a Car 8-местный минивэн + детское кресло + карту ETC.',en:'Book the Toyota Rent a Car 8-seater minivan + child seat + ETC card directly.'}},
+ {id:'c11',due:'2027-07-12',w:{he:'~12 ביולי 2027 · אם בוחרים בקרויזאווה',ru:'~12 июля 2027 · если выбираете Каруидзаву',en:'~12 Jul 2027 · if choosing Karuizawa'},x:{he:'לבקש מ-Toyota Rent a Car הצעת מחיר להחזרת המיניוואן בקרויזאווה ב-16 באוקטובר (one-way) ולהזמין מושבי שינקנסן Hokuriku לטוקיו.',ru:'Запросить у Toyota Rent a Car цену на сдачу минивэна в Каруидзаве 16 октября (one-way) и забронировать места на Hokuriku-синкансэн до Токио.',en:'Ask Toyota Rent a Car for a one-way drop-off quote in Karuizawa on 16 Oct, and book Hokuriku Shinkansen seats to Tokyo.'}},
  {id:'c4',due:'2027-08-09',w:{he:'3–9 באוגוסט 2027',ru:'3–9 августа 2027',en:'3–9 Aug 2027'},x:{he:'להזמין כרטיסים ל-teamLab Planets ול-Universal Studios Japan + Express Pass.',ru:'Купить билеты в teamLab Planets и Universal Studios Japan + Express Pass.',en:'Book teamLab Planets and Universal Studios Japan passes + Express Passes.'}},
  {id:'c5',due:'2027-09-04',w:{he:'4 בספטמבר · 10:00 ביפן (04:00 בישראל)',ru:'4 сентября · 10:00 по Японии (04:00 в Израиле)',en:'4 Sep · 10:00 JST (04:00 Israel)'},x:{he:'מושבי שינקנסן טוקיו ← קיוטו ל-4 באוקטובר (בשתי הזמנות רצופות).',ru:'Места на синкансэн Токио → Киото на 4 октября (двумя подряд бронированиями).',en:'Shinkansen seats Tokyo → Kyoto for 4 Oct (two back-to-back bookings).'}},
  {id:'c6',due:'2027-09-10',w:{he:'10 בספטמבר · 10:00 ביפן',ru:'10 сентября · 10:00 по Японии',en:'10 Sep · 10:00 JST'},x:{he:'מושבי Thunderbird + Hokuriku אוסקה ← קאנאזאווה ל-10 באוקטובר.',ru:'Места Thunderbird + Hokuriku Осака → Каназава на 10 октября.',en:'Thunderbird + Hokuriku seats Osaka → Kanazawa for 10 Oct.'}},
@@ -284,6 +248,7 @@ const CHECKS=[
  {id:'c10',due:'2027-09-27',w:{he:'3 ימים לפני',ru:'За 3 дня',en:'3 days out'},add:1,x:{he:'לוודא שוב את שעות הטיסות (בכרטיסים כתוב "Please verify flight times prior to departure").',ru:'Ещё раз проверить время рейсов (в билетах: «Please verify flight times prior to departure»).',en:'Re-verify flight times (the tickets say "Please verify flight times prior to departure").'}}
 ];
 
+DAYS[15].opt={t:{he:'אופציה: קרויזאווה',ru:'Вариант: Каруидзава',en:'Option: Karuizawa'},x:{he:'במקום Oshino Hakkai: יוצאים מוקדם מ-Kawaguchiko במיניוואן לקרויזאווה (כ-3–3.5 שעות), מטיילים באגם Kumoba, ברחוב Old Karuizawa Ginza ובמפלי Shiraito, ומחזירים את הרכב בקרויזאווה (דמי החזרה בתחנה אחרת — לבדוק מראש). משם שינקנסן Hokuriku לטוקיו (כ-70 דקות), ויום 17 מתחיל בטוקיו בלי רכב. המזוודות כבר נשלחות למלון בטוקיו ביום הזה.',ru:'Вместо Oshino Hakkai: рано выезжаем из Kawaguchiko на минивэне в Каруидзаву (около 3–3,5 ч), гуляем у пруда Kumoba, по улице Old Karuizawa Ginza и к водопаду Shiraito, сдаём авто в Каруидзаве (плата за сдачу в другом пункте — уточнить заранее). Оттуда Hokuriku-синкансэн до Токио (около 70 мин), а день 17 начинается в Токио без машины. Чемоданы в этот день и так отправляются в токийский отель.',en:'Instead of Oshino Hakkai: leave Kawaguchiko early in the minivan for Karuizawa (~3–3.5h), stroll Kumoba Pond, Old Karuizawa Ginza and Shiraito Falls, and return the car in Karuizawa (one-way drop-off fee — check ahead). Then the Hokuriku Shinkansen to Tokyo (~70 min), so day 17 starts in Tokyo without the car. The suitcases are already shipped to the Tokyo hotel that day.'}};
 /* ----- places per day (lat,lng) for the itinerary maps; hotels come from HOTELS, food from FOOD ----- */
 const PL={
  nrt:['Narita Airport',35.7720,140.3929],
@@ -306,7 +271,7 @@ const PL={
  ueno:['Ueno Park & Zoo',35.7153,139.7710],akiba:['Akihabara',35.6992,139.7726],
  eastgarden:['Imperial Palace East Gardens',35.6867,139.7574],ginza:['Ginza',35.6695,139.7640],isetan:['Isetan Shinjuku (depachika)',35.6916,139.7043]
 };
-const DAYPL={1:['nrt'],2:['sensoji','skytree'],3:['teamlab','gundam','odaiba'],4:['kyotostn','nishiki','kamogawa'],5:['bamboo','tenryuji','togetsukyo'],
+let DAYPL={1:['nrt'],2:['sensoji','skytree'],3:['teamlab','gundam','odaiba'],4:['kyotostn','nishiki','kamogawa'],5:['bamboo','tenryuji','togetsukyo'],
  6:['fushimi','kiyomizu','sannenzaka','gion'],7:['nara','todaiji'],8:['kuromon','doton','oscastle'],9:['usj','kaiyukan'],
  10:['kanazawastn','omicho','nagamachi'],11:['kenroku','kcastle','chaya'],12:['kanazawastn','shirakawa','ogimachi'],13:['miyagawa','sanmachi','jinya','hida'],
  14:['matsumoto','oishi'],15:['ropeway','iyashi','oishi'],16:['oshino','chureito'],17:['shibuya','sky','meiji'],18:['ueno','akiba'],19:['eastgarden','ginza','isetan'],20:[],21:[]};
@@ -327,3 +292,48 @@ const CTX={ // context labels (stations, districts, landmarks) for the itinerary
  takayama:[['Takayama Station',36.1397,137.2520],['Miyagawa River',36.1440,137.2590],['Old Town',36.1409,137.2597],['Hida no Sato',36.1315,137.2357]],
  fuji:[['Kawaguchiko Station',35.4986,138.7683],['Lake Kawaguchi',35.5200,138.7650],['Lake Saiko',35.5000,138.6850],['Fujiyoshida',35.4878,138.8035],['Oshino',35.4602,138.8327],['Mt. Fuji',35.3606,138.7274]]
 };
+
+/* ----- Nagoya alternative to Kyoto (nights 4-7); swapped in live by applyPlan() ----- */
+Object.assign(PL,{
+ nagoyastn:['Nagoya Station',35.1709,136.8815],oasis21:['Oasis 21',35.1713,136.9087],sakae:['Sakae',35.1681,136.9066],
+ toyotamus:['Toyota Commemorative Museum',35.1840,136.8836],osu:['Osu Shotengai',35.1595,136.9013],
+ ngcastle:['Nagoya Castle',35.1856,136.8992],
+ legoland:['Legoland Japan Resort',35.0508,136.8497],maglev:['SCMaglev and Railway Park',35.0489,136.8514]
+});
+Object.assign(FLL,{
+ 'JR Nagoya Takashimaya':[35.1707,136.8847],'Meieki Underground (Esca)':[35.1700,136.8820],'Oasis 21':[35.1713,136.9087],'Osu Shotengai':[35.1595,136.9013]
+});
+CTX.nagoya=[['Nagoya Station',35.1709,136.8815],['Sakae',35.1681,136.9066],['Oasis 21',35.1713,136.9087],['Osu',35.1595,136.9013],['Nagoya Castle',35.1856,136.8992],['Kinjo Pier (Legoland)',35.0508,136.8497]];
+
+const NG={
+ days:{
+  4:D(4,'nagoya',['שינקנסן לנגויה','שינקנסן Tokaido מטוקיו לנגויה (כ-1 שעה ו-40 דקות עם Hikari). צ׳ק-אין ב-Oyadoya Kurokawa, ואז Oasis 21 עם גג הזכוכית ורובע Sakae — הליכה שטוחה וקלה.'],['Синкансэн в Нагою','Токайдо-синкансэн Токио → Нагоя (около 1 ч 40 мин на Hikari). Заселение в Oyadoya Kurokawa, затем Oasis 21 со стеклянной крышей и район Sakae — ровная лёгкая прогулка.'],['Shinkansen to Nagoya','Tokaido Shinkansen Tokyo → Nagoya (~1h 40m on the Hikari). Check in at Oyadoya Kurokawa, then Oasis 21 with its glass roof and the Sakae district — an easy flat walk.']),
+  5:D(5,'nagoya',['מוזיאון טויוטה ו-Osu','המוזיאון לתעשייה וטכנולוגיה של טויוטה (סגור בימי שני — היום יום שלישי) — מכונות אריגה ומכוניות, מתאים לכל הגילאים. אחר הצהריים שוק הרחוב Osu Shotengai עם אוכל רחוב וחנויות.'],['Музей Toyota и Осу','Мемориальный музей промышленности и технологий Toyota (закрыт по понедельникам — сегодня вторник) — ткацкие станки и автомобили, интересно всем возрастам. После обеда — торговая улица Osu Shotengai с уличной едой и магазинчиками.'],['Toyota Museum & Osu','Toyota Commemorative Museum of Industry and Technology (closed Mondays — today is Tuesday): looms and cars for every age. In the afternoon, the Osu Shotengai arcade with street food and shops.']),
+  6:D(6,'nagoya',['טירת נגויה','טירת Nagoya והגנים שלה (כדאי לבדוק מראש אילו חלקים פתוחים), ואחר כך ארוחת צהריים של מאכלי נגויה (hitsumabushi, miso katsu) ומנוחה.'],['Замок Нагои','Замок Nagoya и его сады (заранее проверьте, какие части открыты), затем обед с местными блюдами (hitsumabushi, miso katsu) и отдых.'],['Nagoya Castle','Nagoya Castle and its grounds (check ahead which parts are open), then a lunch of local specialties (hitsumabushi, miso katsu) and a rest.']),
+  7:D(7,'nagoya',['Legoland ו-SCMaglev','יום במתחם Legoland Japan (כ-30 דקות ברכבת Aonami Line מתחנת Nagoya) לילדים ולנוער. המבוגרים יכולים להתפצל למוזיאון SCMaglev and Railway Park הסמוך — קרונות שינקנסן ורכבת המגלב. בבוקר מוסרים 4 מזוודות בדלפק המלון לשילוח לקאנאזאווה.'],['Legoland и SCMaglev','День в Legoland Japan (около 30 мин на Aonami Line от станции Nagoya) для детей и подростков. Старшие могут разделиться и пойти в соседний музей SCMaglev and Railway Park — вагоны синкансэн и маглев. Утром сдать 4 чемодана на стойке отеля для отправки в Каназаву.'],['Legoland & SCMaglev','A day at Legoland Japan (~30 min on the Aonami Line from Nagoya Station) for the kids and teens. The seniors can split off to the neighbouring SCMaglev and Railway Park — Shinkansen cars and the maglev train. In the morning hand 4 suitcases to the hotel desk to ship to Kanazawa.']),
+  8:D(8,'osaka',['אוסקה ודוטונבורי','שינקנסן קצר מנגויה לאוסקה (כ-50 דקות), ואז שוק Kuromon Ichiba או פארק טירת אוסקה. בערב אוכל רחוב ב-Dotonbori.'],['Осака и Дотонбори','Короткий синкансэн Нагоя → Осака (около 50 мин), затем рынок Kuromon Ichiba или парк замка Осаки. Вечером — уличная еда в Dotonbori.'],['Osaka & Dotonbori','Short Shinkansen Nagoya → Osaka (~50 min), then Kuromon Ichiba Market or Osaka Castle Park. Street food in Dotonbori in the evening.'])
+ },
+ hotel:{c:'nagoya',a:[2027,9,4],b:[2027,9,8],n:4,name:'Oyadoya Kurokawa',ll:[35.1681,136.9066],x:{he:'₪5,098 (במקום ₪6,332) · 9.8 (22) · Genius · 1.9 ק״מ מהמרכז · ביטול חינם. המיקום המדויק לא אומת — הסיכה משוערת. לבדוק שיש מקום ל-7',ru:'₪5,098 (вместо ₪6,332) · 9.8 (22) · Genius · 1,9 км от центра · бесплатная отмена. Точное расположение не проверено — отметка примерная. Проверьте, что вмещает 7',en:'₪5,098 (was ₪6,332) · 9.8 (22) · Genius · 1.9 km from downtown · free cancellation. Exact location not verified — the pin is approximate. Check it sleeps 7'}},
+ route:[['tokyo',3],['nagoya',4],['osaka',2],['kanazawa',2],['takayama',2],['fuji',3],['tokyo',4]],
+ daypl:{4:['nagoyastn','oasis21','sakae'],5:['toyotamus','osu'],6:['ngcastle'],7:['legoland','maglev'],8:['kuromon','doton','oscastle']},
+ luggage:[null,{w:{he:'7 באוק׳ · בוקר',ru:'7 окт · утро',en:'7 Oct · AM'},x:{he:'נגויה ← קאנאזאווה לאספקה ב-10 באוקטובר: מוסרים בדלפק המלון בבוקר (באוסקה חיים מ-2 התיקים הרכים).',ru:'Нагоя → Каназава с доставкой 10 октября: сдать на стойке отеля утром (в Осаке живём на 2 сумках).',en:'Nagoya → Kanazawa for Oct 10 delivery: hand to the hotel desk in the morning (live out of the 2 duffels in Osaka).'}}],
+ transport:[{a:{he:'טוקיו ← נגויה ← אוסקה ← קאנאזאווה',ru:'Токио → Нагоя → Осака → Каназава',en:'Tokyo → Nagoya → Osaka → Kanazawa'},n:{he:'לילות 4–11',ru:'Ночи 4–11',en:'Nights 4–11'},m:{he:'רכבות (שינקנסן + אקספרס)',ru:'Поезда (синкансэн + экспресс)',en:'Trains (Shinkansen + express)'},x:{he:'שינקנסן Tokaido (טוקיו–נגויה–אוסקה), Thunderbird + שינקנסן Hokuriku (אוסקה–קאנאזאווה). Aonami Line ל-Legoland.',ru:'Токайдо-синкансэн (Токио–Нагоя–Осака), Thunderbird + Hokuriku-синкансэн (Осака–Каназава). Aonami Line до Legoland.',en:'Tokaido Shinkansen (Tokyo–Nagoya–Osaka), Thunderbird + Hokuriku Shinkansen (Osaka–Kanazawa). Aonami Line to Legoland.'}}],
+ checks:{c5:{x:{he:'מושבי שינקנסן טוקיו ← נגויה ל-4 באוקטובר (נסיעה קצרה, אפשר הזמנה אחת).',ru:'Места на синкансэн Токио → Нагоя на 4 октября (поездка короткая, хватит одного бронирования).',en:'Shinkansen seats Tokyo → Nagoya for 4 Oct (short ride, one booking is enough).'}}},
+ food:['nagoya',[
+  FD('JR Nagoya Takashimaya','JR Nagoya Takashimaya food hall','מרתף האוכל בתחנת Nagoya','Фуд-холл на станции Nagoya','Food hall at Nagoya Station'),
+  FD('Meieki Underground (Esca)','Esca underground mall Nagoya','מסעדות מתחת לתחנה — מאכלי נגויה','Рестораны под вокзалом — местная кухня','Restaurants under the station — local specialties'),
+  FD('Oasis 21','Oasis 21 Nagoya','אוכל וקפה סביב הגג הזכוכית','Еда и кафе вокруг стеклянной крыши','Food and cafés around the glass roof'),
+  FD('Osu Shotengai','Osu Shotengai Nagoya','אוכל רחוב ב-Osu','Уличная еда в Осу','Street food in Osu')]]
+};
+const BASE={DAYS,HOTELS,ROUTE,DAYPL,LUGGAGE,TRANSPORT,CHECKS,FOOD};
+function applyPlan(p){
+ const n=p==='nagoya';
+ DAYS=n?BASE.DAYS.map((d,i)=>NG.days[i+1]||d):BASE.DAYS;
+ HOTELS=n?BASE.HOTELS.map(h=>h.c==='kyoto'?NG.hotel:h):BASE.HOTELS;
+ ROUTE=n?NG.route:BASE.ROUTE;
+ DAYPL=n?{...BASE.DAYPL,...NG.daypl}:BASE.DAYPL;
+ LUGGAGE=n?BASE.LUGGAGE.map((r,i)=>NG.luggage[i]||r):BASE.LUGGAGE;
+ TRANSPORT=n?BASE.TRANSPORT.flatMap((r,i)=>i===1?NG.transport:[r]):BASE.TRANSPORT;
+ CHECKS=n?BASE.CHECKS.map(c=>NG.checks[c.id]?{...c,...NG.checks[c.id]}:c):BASE.CHECKS;
+ FOOD=n?BASE.FOOD.map(f=>f[0]==='kyoto'?NG.food:f):BASE.FOOD;
+}

@@ -52,6 +52,21 @@ const T={
  d_today:{he:'היום',ru:'сегодня',en:'today'},
  // stay
  s_h:{he:'איפה ישנים',ru:'Где спим',en:'Where we sleep'},
+ st_edit:{he:'עריכה',ru:'Изменить',en:'Edit'},
+ st_done:{he:'סיום עריכה',ru:'Готово',en:'Done'},
+ st_hint:{he:'סמנו "הוזמן" לכל מלון שסגרתם (אפשר כמה באותה עיר ולהחליט אחר כך). "זה הנבחר" משאיר רק אותו ומעביר את השאר לארכיון; מהארכיון תמיד אפשר לשחזר.',ru:'Отметьте «Забронировано» для каждого отеля, который вы закрыли (в городе можно несколько и решить позже). «Оставить этот» убирает остальные в архив; из архива всё можно вернуть.',en:'Mark each hotel you booked as “Booked” (several per city is fine — decide later). “Keep this one” archives all the others; anything in the archive can be restored.'},
+ st_course:{he:'המסלול שלכם כאן',ru:'Ваш маршрут здесь',en:'Your course here'},
+ st_day:{he:'יום',ru:'День',en:'Day'},
+ st_fit:{he:'התאמה למסלול',ru:'Как вписывается в маршрут',en:'Fit for your course'},
+ st_booked:{he:'הוזמן',ru:'Забронировано',en:'Booked'},
+ st_book:{he:'סמן כמוזמן',ru:'Забронирован',en:'Mark booked'},
+ st_unbook:{he:'בטל "הוזמן"',ru:'Снять отметку',en:'Unmark booked'},
+ st_only:{he:'זה הנבחר — השאר לארכיון',ru:'Оставить этот — остальные в архив',en:'Keep this one — archive the rest'},
+ st_arch:{he:'לארכיון',ru:'В архив',en:'Archive'},
+ st_restore:{he:'שחזור מהארכיון',ru:'Вернуть из архива',en:'Restore'},
+ st_archived:{he:'ארכיון',ru:'Архив',en:'Archive'},
+ st_multi:{he:'הוזמנו כמה מלונות בעיר הזו — כשתחליטו, בחרו "זה הנבחר — השאר לארכיון".',ru:'В этом городе забронировано несколько отелей — когда решите, нажмите «Оставить этот — остальные в архив».',en:'You booked more than one hotel here — when you decide, press “Keep this one — archive the rest”.'},
+ st_none:{he:'כל האפשרויות בארכיון.',ru:'Все варианты в архиве.',en:'Every option is archived.'},
  s_tbd:{he:'עדיין לא נבחר',ru:'не выбран',en:'not chosen yet'},
  s_in:{he:'כניסה',ru:'заезд',en:'in'},
  s_out:{he:'יציאה',ru:'выезд',en:'out'},
@@ -99,6 +114,7 @@ const T={
  m_rec:{he:'מיקום משוער',ru:'Примерное положение',en:'Approximate position'},
  fly_out:{he:'הלוך',ru:'Туда',en:'Outbound'},
  fly_back:{he:'חזור',ru:'Обратно',en:'Return'},
+ plan:{he:'ברירת מחדל לימים 4–7',ru:'Дни 4–7',en:'Days 4–7'},
  cur:{he:'מטבע',ru:'Валюта',en:'Currency'},
  rate:{he:'שערי המרה (ניתנים לעריכה)',ru:'Курсы (можно изменить)',en:'Exchange rates (editable)'},
  pp:{he:'לאדם (אמצע הטווח)',ru:'На человека (середина)',en:'Per person (mid-range)'},
@@ -143,6 +159,8 @@ function routeStrip(){
   const b=(c,n,x)=>`<button type="button" style="${x}" data-city="${c}" aria-label="${cityName(c)} ${n}">`;
   return `<div class="route">${ROUTE.map(([c,n])=>b(c,n,`flex:${n};--c:var(--c-${c})`)+`<i></i></button>`).join('')}</div><div class="rleg">${ROUTE.map(([c,n])=>b(c,n,`--c:var(--c-${c})`)+`<u></u>${cityName(c)} · ${n}</button>`).join('')}</div>`;
 }
+let plan=LS.g('jp27.plan','kyoto');if(plan!=='nagoya')plan='kyoto';applyPlan(plan);
+const planBar=()=>`<div class="curbar"><span class="small muted">${t('plan')}</span><div class="seg" role="group" aria-label="${t('plan')}">${['kyoto','nagoya'].map(c=>`<button type="button" data-plan="${c}" aria-pressed="${c===plan}">${cityName(c)}</button>`).join('')}</div></div>`;
 function vHome(){
   const td=tripDay(),over=tripOver();
   const cd=cdParts();
@@ -162,6 +180,7 @@ function vHome(){
   open.push(t('openBook'));
   return `
   <div class="hero"><span class="jp jp-big" aria-hidden="true">日本</span><h1>${t('hero1')}</h1><p>${t('hero2')}</p>${hero}${routeStrip()}</div>
+  ${planBar()}
   <div class="tiles">
     <div class="tile"><b>21</b><span>${t('tl.days')}</span></div>
     <div class="tile"><b>6</b><span>${t('tl.cities')}</span></div>
@@ -335,7 +354,7 @@ function dayCard(d,td){
   if(h)pins.push(hotelPin(h));
   const chips=pins.map(p=>`<a class="pchip c-${d.city}" href="${mapsUrl(p.n+', Japan')}" target="_blank" rel="noopener"><b>${p.tx}</b>${bdi(p.n)}</a>`).join('');
   const rt=pl.length&&h?`<a class="lk" href="https://www.google.com/maps/dir/?api=1&origin=${hotelLL(h).join(',')}&destination=${hotelLL(h).join(',')}&waypoints=${pl.slice(0,9).map(p=>p[1]+','+p[2]).join('|')}&travelmode=transit" target="_blank" rel="noopener">${ICO_PIN}${t('d_route')}</a>`:'';
-  return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3><p>${L(d.x)}</p>
+  return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3><p>${L(d.x)}</p>${d.opt?`<div class="callout"><b>${L(d.opt.t)}</b><br>${L(d.opt.x)}</div>`:''}
   <div class="pchips">${chips}</div>
   <details class="dmap"${td===d.day?' open':''}><summary>🗺 ${t('d_map')}</summary>${pins.length?mapBox(pins,foodPins(d.city),false,260,d.city,pl.length>0):''}<div class="dmap-r">${rt}</div></details></div></article>`;
 }
@@ -346,10 +365,10 @@ function stopHtml(s,td){
   const seen=new Set(),pins=[];
   s.days.forEach(d=>(DAYPL[d.day]||[]).forEach(id=>{
     if(seen.has(id))return;seen.add(id);const p=PL[id];
-    if(!h0||kmBetween(h0,[p[1],p[2]])<=12)pins.push({k:'s',n:p[0],ll:[p[1],p[2]],tx:d.day,c:s.city});
+    if(!h0||kmBetween(h0,[p[1],p[2]])<=20)pins.push({k:'s',n:p[0],ll:[p[1],p[2]],tx:d.day,c:s.city});
   }));
   hs.forEach(h=>pins.push(hotelPin(h)));
-  const food=h0?foodPins(s.city).filter(p=>kmBetween(h0,p.ll)<=12):[];
+  const food=h0?foodPins(s.city).filter(p=>kmBetween(h0,p.ll)<=20):[];
   return `<section class="stop c-${s.city}"><div class="stop-h"><h3>${dot(s.city)}${cityName(s.city)}</h3><span class="pill">${dt(dayDate(f),{day:'numeric',month:'short'})}${f===l?'':' – '+dt(dayDate(l),{day:'numeric',month:'short'})}${nights?` · ${nights} ${nights===1?t('night1'):t('nights')}`:''}</span></div>
   ${hs.length?`<div class="small muted stop-hotels">🏨 ${hs.map(h=>bdi(h.name||t('m_fin'))).join(' · ')}</div>`:''}
   <details class="smap" open><summary>🗺 ${t('d_cmap')}</summary>${pins.length?mapBox(pins,food,true,320,s.city,true):''}</details>
@@ -358,25 +377,57 @@ function stopHtml(s,td){
 function vDays(){
   for(const k in MM)delete MM[k];
   const td=tripDay();
-  const chips=['all',...Object.keys(CITY)].map(c=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${cityFilter===c}">${c==='all'?t('d_all'):dot(c)+cityName(c)}</button>`).join('');
-  return `<h2>${t('d_h')}</h2><div class="filters" id="flt">${chips}</div>${dayStops().filter(s=>cityFilter==='all'||s.city===cityFilter).map(s=>stopHtml(s,td)).join('')}`;
-}
-function hotelRow(n,desc){
-  return `<li><div class="nm">${bdi(n)}${links(n)}</div><div class="small muted">${desc}</div></li>`;
+  const chips=['all',...Object.keys(CITY).filter(c=>ROUTE.some(r=>r[0]===c))].map(c=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${cityFilter===c}">${c==='all'?t('d_all'):dot(c)+cityName(c)}</button>`).join('');
+  return `<h2>${t('d_h')}</h2>${planBar()}<div class="filters" id="flt">${chips}</div>${dayStops().filter(s=>cityFilter==='all'||s.city===cityFilter).map(s=>stopHtml(s,td)).join('')}`;
 }
 function vBudget(){
-  const g=STAY_BUDGET.map(b=>`<details class="bgt c-${b.c}"><summary>${dot(b.c)} <b>${b.h?L(b.h):cityName(b.c)}</b> <span class="pill">${b.o.length}</span></summary><ul class="clean small hlist">${b.o.map(o=>hotelRow(o[0],L(o[1]))).join('')}</ul></details>`).join('');
   const tips=STAY_TIPS.map(x=>`<div class="card"><h3>${L(x.t)}</h3><p class="small">${L(x.x)}</p></div>`).join('');
-  return `<div class="sec-title"><h2>${t('s_bh')}</h2></div><div class="callout">${t('s_bn')}</div><div class="bgts">${g}</div><div class="sec-title"><h2>${t('s_bt')}</h2></div><div class="grid g3">${tips}</div>`;
+  return `<div class="sec-title"><h2>${t('s_bt')}</h2></div><div class="grid g3">${tips}</div>`;
+}
+/* Stay: Booking.com candidates per city, with pros/cons and a local booked/archived state */
+let stayEdit=false;
+const stayState=()=>{try{return JSON.parse(LS.g('jp27.stay','{}'))||{}}catch(e){return{}}};
+const stayCands=i=>{const h=HOTELS[i];return h&&h.name?[{name:h.name,x:h.x},...(h.opts||[]).filter(o=>o[1].en.startsWith('★')).map(o=>({name:o[0],x:o[1]}))]:[]};
+function stayAct(a,k){
+  const [i]=k.split('|'),s=stayState();
+  if(a==='b'){if(s[k]==='b')delete s[k];else s[k]='b'}
+  else if(a==='a')s[k]='a';
+  else if(a==='r')delete s[k];
+  else if(a==='only')stayCands(+i).forEach(c=>{const kk=stayKey(i,c.name);if(kk===k)s[kk]='b';else s[kk]='a'});
+  LS.s('jp27.stay',JSON.stringify(s));
+}
+const bl=(a,cls)=>a.length?`<ul class="pcl ${cls}">${a.map(x=>`<li>${L(x)}</li>`).join('')}</ul>`:'';
+function stayCourse(h){
+  const days=DAYS.filter(d=>d.city===h.c&&d.day>=h.a[2]&&d.day<=h.b[2]);
+  if(!days.length)return '';
+  const rows=days.map(d=>{const pl=(DAYPL[d.day]||[]).map(id=>PL[id]&&PL[id][0]).filter(Boolean);
+    return `<li><b>${t('st_day')} ${d.day}</b> · ${L(d.t)}${pl.length?`<span class="muted"> — ${pl.map(bdi).join(' · ')}</span>`:''}</li>`}).join('');
+  return `<div class="course"><b>🗺 ${t('st_course')}</b><ul>${rows}</ul></div>`;
+}
+function stayCard(i,c,all,s,edit){
+  const b=stayBullets(i,c,all.map(o=>({f:stayFacts(o.x)}))),k=stayKey(i,c.name),st=s[k]||'',f=b.f,ek=encodeURIComponent(k);
+  const act=(a,lbl,cls)=>`<button type="button" class="${cls||'btn'}" data-st="${a}" data-k="${ek}">${t(lbl)}</button>`;
+  const chips=`${f.price!=null?`<span class="pill">₪${f.price.toLocaleString('en')}</span>`:''}${f.rating!=null?`<span class="pill">★ ${f.rating}${f.reviews!=null?` (${f.reviews.toLocaleString('en')})`:''}</span>`:''}`;
+  const acts=!edit?'':st==='a'?act('r','st_restore'):`<div class="stacts">${act('b',st==='b'?'st_unbook':'st_book',st==='b'?'btn':'btn on')}${act('only','st_only')}${act('a','st_arch')}</div>`;
+  return `<article class="card hotel sc${st==='b'?' booked':''}${st==='a'?' arch':''}"><div class="sc-h"><h3>${bdi(c.name)}</h3>${st==='b'?`<span class="pill ok">✔ ${t('st_booked')}</span>`:''}</div>
+    <div class="sc-chips">${chips}</div>${links(c.name)}
+    ${b.rp.length||b.rc.length?`<div class="pcsec rt"><div class="pch">🗺 ${t('st_fit')}</div><div class="pcg">${bl(b.rp,'pro')}${bl(b.rc,'con')}</div></div>`:''}
+    ${b.gp.length||b.gc.length?`<div class="pcsec"><div class="pcg">${bl(b.gp,'pro')}${bl(b.gc,'con')}</div></div>`:''}
+    ${acts}</article>`;
 }
 function vStay(){
-  const cards=HOTELS.map(h=>{
-    const tbd=!h.name;
-    return `<article class="card hotel c-${h.c}${tbd?' tbd':''}" style="border-top:5px solid var(--c)"><div class="dates">${dot(h.c)} ${cityName(h.c)} · ${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${h.n===1?t('night1'):t('nights')}</div>
-    <h3>${tbd?`<span class="pill warn">${t('s_tbd')}</span>`:bdi(h.name)}</h3>${tbd?'':links(h.name)}<p class="small">${L(h.x)}</p>
-    ${h.opts?`${h.ox?`<div class="small muted alt-h">${L(h.ox)}</div>`:''}<ul class="clean small hlist">${h.opts.map(o=>hotelRow(o[0],L(o[1]))).join('')}</ul>`:''}</article>`;
+  const s=stayState();
+  const stops=HOTELS.map((h,i)=>{
+    const all=stayCands(i),state=c=>s[stayKey(i,c.name)]||'';
+    const active=all.filter(c=>state(c)!=='a').sort((a,b)=>(state(b)==='b')-(state(a)==='b')),arch=all.filter(c=>state(c)==='a');
+    const nb=active.filter(c=>state(c)==='b').length;
+    return `<section class="stop stay-stop c-${h.c}"><div class="stop-h"><h3>${dot(h.c)}${cityName(h.c)}</h3><span class="pill">${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${h.n===1?t('night1'):t('nights')}</span></div>
+    ${stayCourse(h)}
+    ${nb>1?`<div class="callout">${t('st_multi')}</div>`:''}
+    ${active.length?`<div class="grid g2">${active.map(c=>stayCard(i,c,all,s,stayEdit)).join('')}</div>`:`<div class="small muted">${t('st_none')}</div>`}
+    ${arch.length?`<details class="archbox"><summary>${t('st_archived')} <span class="pill">${arch.length}</span></summary><div class="grid g2">${arch.map(c=>stayCard(i,c,all,s,true)).join('')}</div></details>`:''}</section>`;
   }).join('');
-  return `<h2>${t('s_h')}</h2><div class="callout">${t('s_note')}</div><div class="callout">${t('s_tip')}</div><div class="grid g2">${cards}</div>${vBudget()}`;
+  return `<div class="sec-title"><h2>${t('s_h')}</h2><button type="button" class="chip" data-stedit aria-pressed="${stayEdit}">✎ ${t(stayEdit?'st_done':'st_edit')}</button></div>${planBar()}${stayEdit?`<div class="callout">${t('st_hint')}</div>`:''}<div class="callout">${t('s_tip')}</div>${stops}${vBudget()}`;
 }
 function foodRow(f){
   return `<li><div class="nm">${bdi(f.n)}${links(f.n,f.q)}</div><div class="small muted">${L(f.x)}</div></li>`;
@@ -580,7 +631,10 @@ document.addEventListener('click',e=>{
   if(mmDrag.moved){mmDrag.moved=false;return}
   const mz=e.target.closest('[data-mz]');if(mz){mmZoom(mz);return}
   const mp=e.target.closest('.mp');if(mp){mmPick(mp);return}
-  const f=e.target.closest('#flt [data-f]');if(f){cityFilter=f.dataset.f;renderView('days');return}
+  const pl=e.target.closest('[data-plan]');if(pl){plan=pl.dataset.plan;LS.s('jp27.plan',plan);applyPlan(plan);cityFilter='all';renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();if(typeof WL!=='undefined')WL.text();return}
+  const se=e.target.closest('[data-stedit]');if(se){stayEdit=!stayEdit;renderView('stay');return}
+ const sa=e.target.closest('[data-st]');if(sa){stayAct(sa.dataset.st,decodeURIComponent(sa.dataset.k));renderView('stay');return}
+ const f=e.target.closest('#flt [data-f]');if(f){cityFilter=f.dataset.f;renderView('days');return}
   if(e.target.closest('#budtog')){budTable=!budTable;renderView('plan');return}
   const cu=e.target.closest('[data-cur]');if(cu){cur$=cu.dataset.cur;LS.s('jp27.cur',cur$);renderView('plan');return}
 });
