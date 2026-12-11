@@ -504,6 +504,7 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 [dir=rtl] .stay-h[aria-expanded="false"] .chev{transform:rotate(90deg)}
 .stay-body[hidden]{display:none}
 .sec-title .chip+.chip{margin-inline-start:6px}
+.btn.del{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
 
 </style>
 </head>
@@ -1190,6 +1191,10 @@ const T={
  st_only:{he:'זה הנבחר — השאר לארכיון',ru:'Оставить этот — остальные в архив',en:'Keep this one — archive the rest'},
  st_arch:{he:'לארכיון',ru:'В архив',en:'Archive'},
  st_restore:{he:'שחזור מהארכיון',ru:'Вернуть из архива',en:'Restore'},
+ st_del:{he:'מחיקה',ru:'Удалить',en:'Delete'},
+ st_delc:{he:'למחוק את המלון הזה מהרשימה?',ru:'Удалить этот отель из списка?',en:'Delete this hotel from the list?'},
+ st_deleted:{he:'נמחקו',ru:'Удалённые',en:'Deleted'},
+ st_undel:{he:'שחזור',ru:'Вернуть',en:'Undelete'},
  st_archived:{he:'ארכיון',ru:'Архив',en:'Archive'},
  st_expall:{he:'פתח הכל',ru:'Развернуть все',en:'Expand all'},
  st_colall:{he:'כווץ הכל',ru:'Свернуть все',en:'Collapse all'},
@@ -1521,8 +1526,9 @@ function stayAct(a,k){
   const [i]=k.split('|'),s=stayState();
   if(a==='b'){if(s[k]==='b')delete s[k];else s[k]='b'}
   else if(a==='a')s[k]='a';
-  else if(a==='r')delete s[k];
-  else if(a==='only')stayCands(+i).forEach(c=>{const kk=stayKey(i,c.name);if(kk===k)s[kk]='b';else s[kk]='a'});
+  else if(a==='r'||a==='u')delete s[k];
+  else if(a==='d')s[k]='d';
+  else if(a==='only')stayCands(+i).forEach(c=>{const kk=stayKey(i,c.name);if(s[kk]==='d')return;if(kk===k)s[kk]='b';else s[kk]='a'});
   LS.s('jp27.stay',JSON.stringify(s));
 }
 const bl=(a,cls)=>a.length?`<ul class="pcl ${cls}">${a.map(x=>`<li>${L(x)}</li>`).join('')}</ul>`:'';
@@ -1537,7 +1543,7 @@ function stayCard(i,c,all,s,edit){
   const b=stayBullets(i,c,all.map(o=>({f:stayFacts(o.x)}))),k=stayKey(i,c.name),st=s[k]||'',f=b.f,ek=encodeURIComponent(k);
   const act=(a,lbl,cls)=>`<button type="button" class="${cls||'btn'}" data-st="${a}" data-k="${ek}">${t(lbl)}</button>`;
   const chips=`${f.price!=null?`<span class="pill">₪${f.price.toLocaleString('en')}</span>`:''}${f.rating!=null?`<span class="pill">★ ${f.rating}${f.reviews!=null?` (${f.reviews.toLocaleString('en')})`:''}</span>`:''}`;
-  const acts=!edit?'':st==='a'?act('r','st_restore'):`<div class="stacts">${act('b',st==='b'?'st_unbook':'st_book',st==='b'?'btn':'btn on')}${act('only','st_only')}${act('a','st_arch')}</div>`;
+  const acts=!edit?'':st==='a'?`<div class="stacts">${act('r','st_restore')}${act('d','st_del','btn del')}</div>`:`<div class="stacts">${act('b',st==='b'?'st_unbook':'st_book',st==='b'?'btn':'btn on')}${act('only','st_only')}${act('a','st_arch')}${act('d','st_del','btn del')}</div>`;
   return `<article class="card hotel sc${st==='b'?' booked':''}${st==='a'?' arch':''}"><div class="sc-h"><h3>${bdi(c.name)}</h3>${st==='b'?`<span class="pill ok">✔ ${t('st_booked')}</span>`:''}</div>
     <div class="sc-chips">${chips}</div>${links(c.name)}
     ${b.rp.length||b.rc.length?`<div class="pcsec rt"><div class="pch">🗺 ${t('st_fit')}</div><div class="pcg">${bl(b.rp,'pro')}${bl(b.rc,'con')}</div></div>`:''}
@@ -1547,7 +1553,8 @@ function stayCard(i,c,all,s,edit){
 function vStay(){
   const s=stayState(),col=stayCol();
   const stops=HOTELS.map((h,i)=>{
-    const all=stayCands(i),state=c=>s[stayKey(i,c.name)]||'';
+    const every=stayCands(i),state=c=>s[stayKey(i,c.name)]||'';
+    const all=every.filter(c=>state(c)!=='d'),gone=every.filter(c=>state(c)==='d');
     const active=all.filter(c=>state(c)!=='a').sort((a,b)=>(state(b)==='b')-(state(a)==='b')),arch=all.filter(c=>state(c)==='a');
     const nb=active.filter(c=>state(c)==='b').length;
     return `<section class="stop stay-stop c-${h.c}"><div class="stop-h stay-h" data-stcol="${i}" role="button" tabindex="0" aria-expanded="${!col.includes(i)}"><span class="chev" aria-hidden="true">▾</span><h3>${dot(h.c)}${cityName(h.c)}</h3><span class="pill">${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${h.n===1?t('night1'):t('nights')}</span></div>
@@ -1555,7 +1562,8 @@ function vStay(){
     ${stayCourse(h)}
     ${nb>1?`<div class="callout">${t('st_multi')}</div>`:''}
     ${active.length?`<div class="grid g2">${active.map(c=>stayCard(i,c,all,s,stayEdit)).join('')}</div>`:`<div class="small muted">${t('st_none')}</div>`}
-    ${arch.length?`<details class="archbox"><summary>${t('st_archived')} <span class="pill">${arch.length}</span></summary><div class="grid g2">${arch.map(c=>stayCard(i,c,all,s,true)).join('')}</div></details>`:''}</div></section>`;
+    ${arch.length?`<details class="archbox"><summary>${t('st_archived')} <span class="pill">${arch.length}</span></summary><div class="grid g2">${arch.map(c=>stayCard(i,c,all,s,true)).join('')}</div></details>`:''}
+    ${stayEdit&&gone.length?`<details class="archbox"><summary>${t('st_deleted')} <span class="pill">${gone.length}</span></summary><ul class="clean">${gone.map(c=>`<li>${bdi(c.name)} <button type="button" class="btn" data-st="u" data-k="${encodeURIComponent(stayKey(i,c.name))}">${t('st_undel')}</button></li>`).join('')}</ul></details>`:''}</div></section>`;
   }).join('');
   return `<div class="sec-title"><h2>${t('s_h')}</h2><button type="button" class="chip" data-stall="${col.length?'x':'c'}">${t(col.length?'st_expall':'st_colall')}</button><button type="button" class="chip" data-stedit aria-pressed="${stayEdit}">✎ ${t(stayEdit?'st_done':'st_edit')}</button></div>${planBar()}${stayEdit?`<div class="callout">${t('st_hint')}</div>`:''}<div class="callout">${t('s_tip')}</div>${stops}${vBudget()}`;
 }
@@ -1766,7 +1774,7 @@ document.addEventListener('click',e=>{
   const sc=e.target.closest('[data-stcol]');if(sc){const i=+sc.dataset.stcol,c=stayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s('jp27.staycol',JSON.stringify(c));renderView('stay');return}
   const sl=e.target.closest('[data-stall]');if(sl){LS.s('jp27.staycol',JSON.stringify(sl.dataset.stall==='c'?HOTELS.map((h,i)=>i):[]));renderView('stay');return}
   const se=e.target.closest('[data-stedit]');if(se){stayEdit=!stayEdit;renderView('stay');return}
- const sa=e.target.closest('[data-st]');if(sa){stayAct(sa.dataset.st,decodeURIComponent(sa.dataset.k));renderView('stay');return}
+ const sa=e.target.closest('[data-st]');if(sa){if(sa.dataset.st==='d'&&!confirm(t('st_delc')))return;stayAct(sa.dataset.st,decodeURIComponent(sa.dataset.k));renderView('stay');return}
  const f=e.target.closest('#flt [data-f]');if(f){cityFilter=f.dataset.f;renderView('days');return}
   if(e.target.closest('#budtog')){budTable=!budTable;renderView('plan');return}
   const cu=e.target.closest('[data-cur]');if(cu){cur$=cu.dataset.cur;LS.s('jp27.cur',cur$);renderView('plan');return}

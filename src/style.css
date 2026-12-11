@@ -495,3 +495,4 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 [dir=rtl] .stay-h[aria-expanded="false"] .chev{transform:rotate(90deg)}
 .stay-body[hidden]{display:none}
 .sec-title .chip+.chip{margin-inline-start:6px}
+.btn.del{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
