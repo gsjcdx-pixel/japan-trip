@@ -63,14 +63,18 @@ const WL=(()=>{
     const {TLV,ADD,ICN,NRT}=pt;
     const xs=Object.values(pt).map(p=>p[0]),ys=Object.values(pt).map(p=>p[1]);
     const padX=(Math.max(...xs)-Math.min(...xs))*.12,padY=(Math.max(...ys)-Math.min(...ys))*.45;
-    const x0=Math.max(0,Math.min(...xs)-padX),y0=Math.max(0,Math.min(...ys)-padY*1.5),vw=Math.min(MAPWD.w,Math.max(...xs)+padX)-x0,vh=Math.min(MAPWD.h,Math.max(...ys)+padY)-y0;
+    let x0=Math.max(0,Math.min(...xs)-padX),y0=Math.max(0,Math.min(...ys)-padY*1.5),vw=Math.min(MAPWD.w,Math.max(...xs)+padX)-x0,vh=Math.min(MAPWD.h,Math.max(...ys)+padY)-y0;
+    /* the svg is height-capped in CSS; on a wide window the viewBox would letterbox into an empty strip (the map data ends east of Japan).
+       Widen the viewBox to the box's real aspect, growing westward, so the map always fills the width. */
+    const bw=$('#rintro').clientWidth,bh=Math.max(120,innerHeight-(innerWidth<=460?230:270));
+    if(bw>0&&vw/vh<bw/bh){const nw=vh*bw/bh;x0-=nw-vw;vw=nw}
     const d=`M${TLV} Q${TLV[0]-24} ${(TLV[1]+ADD[1])/2} ${ADD} Q${(ADD[0]+ICN[0])/2} ${ADD[1]-330} ${ICN} Q${ICN[0]+60} ${ICN[1]-26} ${NRT}`;
     const fs=vw*.032;
     const city=(k,dx,dy,anc,delay)=>`<g class="ri-c" style="animation-delay:${delay}s"><circle cx="${pt[k][0]}" cy="${pt[k][1]}" r="${fs*.3}"/><text x="${pt[k][0]+dx*fs}" y="${pt[k][1]+dy*fs}" text-anchor="${anc}" font-size="${fs}">${k}</text></g>`;
     $('#rintro').style.setProperty('--ox',((NRT[0]-x0)/vw*100).toFixed(1)+'%');
     $('#rintro').style.setProperty('--oy',((NRT[1]-y0)/vh*100).toFixed(1)+'%');
     $('#rintro').innerHTML=`<svg viewBox="${x0} ${y0} ${vw} ${vh}" preserveAspectRatio="xMidYMid meet">
-      <rect x="${x0}" y="${y0}" width="${vw}" height="${vh}" fill="#15233f"/><path d="${MAPWD.land}" fill="#22345a" stroke="#33466b" stroke-width=".8"/>
+      <rect x="${x0-3000}" y="${y0}" width="${vw+6000}" height="${vh}" fill="#15233f"/><path d="${MAPWD.land}" fill="#22345a" stroke="#33466b" stroke-width=".8"/>
       <path class="ri-route" d="${d}" pathLength="1"/>
       ${city('TLV',1,-.7,'start',.3)}${city('ADD',1,-.7,'start',1.0)}${city('ICN',-1,1.7,'end',2.1)}${city('NRT',1,1.9,'middle',3.0)}
       <g><g transform="rotate(90) scale(${fs*.07}) translate(-12 -12)" fill="#fff"><path d="${PLANE_D}"/></g>
@@ -150,6 +154,8 @@ const WL=(()=>{
   $('#img-couple').src=IMG.couple||'';
   $('#img-family').src=IMG.family||'';
   $('#img-still').src=IMG.vstill||'';
-  start();
+  /* the intro plays once per browser session: reloads (pull-to-refresh, update reload) go straight to the app; only the logo replays it */
+  let seen=false;try{seen=sessionStorage.getItem('jp27.intro')==='1'}catch(e){}
+  if(seen){el.hidden=true}else{try{sessionStorage.setItem('jp27.intro','1')}catch(e){}start()}
   return{text,start};
 })();

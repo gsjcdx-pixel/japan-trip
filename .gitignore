@@ -3,3 +3,6 @@ video-kit/
 build/*.png
 build/assets/
 build/__pycache__/
+
+# AIDE runtime state (per user, never committed)
+.aide/runtime/

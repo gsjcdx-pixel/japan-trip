@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "profile": "developer",
+  "platform": "github",
+  "commands": {
+    "build": "python build/build.py"
+  },
+  "git": {
+    "defaultBranch": "main"
+  },
+  "artefacts": {
+    "root": ".aide",
+    "plans": "plans"
+  },
+  "gates": {
+    "enabled": [
+      "pm",
+      "arch",
+      "ok",
+      "done"
+    ]
+  }
+}

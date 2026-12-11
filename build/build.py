@@ -40,6 +40,7 @@ window.INTRO_VIDEO={json.dumps(vid)};
 <script>
 {rd('src/data.js')}
 {rd('src/links.js')}
+{rd('src/stay.js')}
 {rd('src/geo-japan.js')}
 {rd('src/geo-world.js')}
 {rd('src/app.js')}

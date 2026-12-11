@@ -3,7 +3,7 @@
   --bg:#f4efe5; --surface:#fcfcfb; --surface2:#f7f3ea; --ink:#1b2236; --ink2:#4d5160; --muted:#85878f;
   --line:#e4ddcf; --accent:#c8372d; --accent-ink:#fff; --indigo:#1f2a44; --gold:#b8913a;
   --ok:#2d7a45; --warn:#a86a00; --bad:#b3261e;
-  --c-tokyo:#2a78d6; --c-kyoto:#eb6834; --c-osaka:#1baf7a; --c-kanazawa:#eda100; --c-takayama:#e87ba4; --c-fuji:#008300;
+  --c-tokyo:#2a78d6; --c-kyoto:#eb6834; --c-nagoya:#8a5cd6; --c-osaka:#1baf7a; --c-kanazawa:#eda100; --c-takayama:#e87ba4; --c-fuji:#008300;
   --series-1:#2a78d6; --shadow:0 1px 2px rgba(27,34,54,.06),0 6px 20px rgba(27,34,54,.07);
   --radius:16px;
 }
@@ -12,7 +12,7 @@
   --bg:#12151d; --surface:#1b1f2a; --surface2:#222736; --ink:#f0efec; --ink2:#c3c2b7; --muted:#8f929c;
   --line:#2c3242; --accent:#ef6a5d; --accent-ink:#1b1f2a; --indigo:#e8ecf8; --gold:#d8b45a;
   --ok:#5fc07e; --warn:#e0a13a; --bad:#f0827b;
-  --c-tokyo:#3987e5; --c-kyoto:#d95926; --c-osaka:#199e70; --c-kanazawa:#c98500; --c-takayama:#d55181; --c-fuji:#008300;
+  --c-tokyo:#3987e5; --c-kyoto:#d95926; --c-nagoya:#9b72e0; --c-osaka:#199e70; --c-kanazawa:#c98500; --c-takayama:#d55181; --c-fuji:#008300;
   --series-1:#3987e5; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
 }
 @media (prefers-color-scheme:dark){
@@ -21,7 +21,7 @@
     --bg:#12151d; --surface:#1b1f2a; --surface2:#222736; --ink:#f0efec; --ink2:#c3c2b7; --muted:#8f929c;
     --line:#2c3242; --accent:#ef6a5d; --accent-ink:#1b1f2a; --indigo:#e8ecf8; --gold:#d8b45a;
     --ok:#5fc07e; --warn:#e0a13a; --bad:#f0827b;
-    --c-tokyo:#3987e5; --c-kyoto:#d95926; --c-osaka:#199e70; --c-kanazawa:#c98500; --c-takayama:#d55181; --c-fuji:#008300;
+    --c-tokyo:#3987e5; --c-kyoto:#d95926; --c-nagoya:#9b72e0; --c-osaka:#199e70; --c-kanazawa:#c98500; --c-takayama:#d55181; --c-fuji:#008300;
     --series-1:#3987e5; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
   }
 }
@@ -74,7 +74,7 @@ main{max-width:1080px;margin:auto;padding:18px 16px}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--surface2);color:var(--ink2);white-space:nowrap}
 .pill.ok{color:var(--ok);border-color:currentColor}.pill.warn{color:var(--warn);border-color:currentColor}.pill.bad{color:var(--bad);border-color:currentColor}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
-.c-tokyo{--c:var(--c-tokyo)}.c-kyoto{--c:var(--c-kyoto)}.c-osaka{--c:var(--c-osaka)}.c-kanazawa{--c:var(--c-kanazawa)}.c-takayama{--c:var(--c-takayama)}.c-fuji{--c:var(--c-fuji)}
+.c-tokyo{--c:var(--c-tokyo)}.c-kyoto{--c:var(--c-kyoto)}.c-nagoya{--c:var(--c-nagoya)}.c-osaka{--c:var(--c-osaka)}.c-kanazawa{--c:var(--c-kanazawa)}.c-takayama{--c:var(--c-takayama)}.c-fuji{--c:var(--c-fuji)}
 .dot[class*="c-"]{background:var(--c)}
 
 /* hero */
@@ -293,7 +293,7 @@ footer{max-width:1080px;margin:10px auto 0;padding:0 16px;color:var(--muted);fon
 .plist li{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 .plist li:first-child{border-top:0;padding-top:0}
 .pg{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c-tokyo);font-size:.95rem}
-.pg.c-tokyo{background:var(--c-tokyo)}.pg.c-kyoto{background:var(--c-kyoto)}.pg.c-osaka{background:var(--c-osaka)}.pg.c-kanazawa{background:var(--c-kanazawa)}.pg.c-takayama{background:var(--c-takayama)}.pg.c-fuji{background:var(--c-fuji)}
+.pg.c-tokyo{background:var(--c-tokyo)}.pg.c-kyoto{background:var(--c-kyoto)}.pg.c-nagoya{background:var(--c-nagoya)}.pg.c-osaka{background:var(--c-osaka)}.pg.c-kanazawa{background:var(--c-kanazawa)}.pg.c-takayama{background:var(--c-takayama)}.pg.c-fuji{background:var(--c-fuji)}
 
 /* ---- map ---- */
 :root{--sea:#cfe0ee;--land:#f6f1e6;--coast:#a9a392;--lbl:#fff;--lbl-ink:#1b2236}
@@ -456,3 +456,36 @@ details[open]>summary::after{content:" ▴"}
 .mm{cursor:grab}.mm.zoomed{touch-action:none}
 .mmctl{inset-block-end:8px;inset-inline-end:8px;z-index:2}.mmctl button{width:32px;height:32px;font-size:1.05rem}
 .mm,.mm *{user-select:none;-webkit-user-select:none}
+
+/* ---- stay: candidate cards ---- */
+.sec-title .chip{margin-inline-start:auto;cursor:pointer}
+.stay-stop{margin-top:22px}
+.course{border-inline-start:5px solid var(--c);background:color-mix(in srgb,var(--c) 11%,var(--surface));border-radius:12px;padding:12px 16px;margin:10px 0 14px;box-shadow:var(--shadow)}
+.course>b{display:block;font-size:1.02rem;color:var(--indigo);margin-bottom:6px}
+.course ul{list-style:none;padding:0;margin:0;display:grid;gap:5px;font-size:.92rem}
+.sc{gap:8px}
+.sc.booked{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 35%,transparent),var(--shadow)}
+.sc.arch{opacity:.72}
+.sc-h{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.sc-h h3{margin:0}
+.sc-chips{display:flex;gap:6px;flex-wrap:wrap}
+.pcsec.rt{background:color-mix(in srgb,var(--c) 10%,var(--surface2));border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));border-radius:10px;padding:8px 10px}
+.pch{font-weight:700;font-size:.84rem;color:var(--indigo);margin-bottom:4px}
+.pcg{display:grid;gap:4px}
+.pcl{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:.88rem}
+.pcl li{position:relative;padding-inline-start:22px}
+.pcl li::before{position:absolute;inset-inline-start:0;top:0;font-weight:700}
+.pcl.pro li::before{content:"✔";color:var(--ok)}
+.pcl.con li::before{content:"✖";color:var(--bad)}
+.pcsec.rt .pcl li{font-weight:600}
+.stacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+.btn.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.archbox{margin-top:12px}.archbox>summary{cursor:pointer;font-weight:600;margin-bottom:10px}
+.archbox .btn{margin-top:4px}
+
+/* ---- welcome: keep the route map + faces inside the viewport on any screen; no page scrollbar behind the overlay ---- */
+.rintro{overflow:hidden;box-sizing:border-box;padding:56px 0 18px;gap:3vh}
+.rintro svg{width:100%;height:auto;max-height:calc(100vh - 270px);max-height:calc(100dvh - 270px);min-height:0}
+@media (max-width:460px){.rintro svg{max-height:calc(100dvh - 230px)}}
+html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidden}
