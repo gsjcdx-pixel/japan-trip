@@ -69,6 +69,7 @@ main{max-width:1080px;margin:auto;padding:18px 16px}
 .card>h3:first-child{margin-bottom:8px}
 .sec-title{display:flex;align-items:baseline;gap:10px;margin:26px 0 10px}
 .sec-title h2{margin:0}
+.sec-title:first-child{margin-top:0}
 .callout{border-inline-start:4px solid var(--gold);background:var(--surface2);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.94rem}
 .callout b{color:var(--indigo)}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--surface2);color:var(--ink2);white-space:nowrap}
@@ -496,3 +497,23 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 .stay-body[hidden]{display:none}
 .sec-title .chip+.chip{margin-inline-start:6px}
 .btn.del{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+
+.stay-map{margin:10px 0 14px}
+.stay-map .pch{font-weight:700;color:var(--indigo);margin-bottom:2px}
+.mapkey{margin-top:6px}
+.hlt{display:inline-grid;place-items:center;flex:none;width:1.5em;height:1.5em;border-radius:50%;background:#1f2a44;color:#fff;border:2px solid #fff;box-shadow:0 0 0 1px #1f2a44;font:700 .8rem/1 system-ui,sans-serif}
+.sc-h h3{display:flex;align-items:center;gap:8px}
+.mm .mp.k-h.dim{opacity:.3}
+.mm .mp.k-h.sel circle{fill:var(--accent)}
+.mm .mp.k-h.sel text{fill:var(--accent-ink)}
+.sc[data-hi]{cursor:pointer}
+.sc.sel{outline:3px solid var(--accent);outline-offset:1px}
+.sc.sel .hlt{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 1px var(--accent)}
+.sc.dimc{opacity:.5}
+.lk-bk{border-color:#003b95;color:#003b95;font-weight:600}
+.lk-bk:hover,.lk-bk:focus-visible{background:#003b95;color:#fff}
+:root[data-theme="dark"] .lk-bk{border-color:#6ea0ff;color:#9dbfff}:root[data-theme="dark"] .lk-bk:hover{background:#6ea0ff;color:#0b1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lk-bk{border-color:#6ea0ff;color:#9dbfff}:root:not([data-theme="light"]) .lk-bk:hover{background:#6ea0ff;color:#0b1220}}
+.soc-note{margin:0 0 12px;padding:10px 14px}
+.soc-note summary{cursor:pointer}
+.callout.soc{border-inline-start-color:var(--ok)}
