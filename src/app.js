@@ -21,7 +21,7 @@ const T={
  due:{he:'עד',ru:'до',en:'by'},
  allDone:{he:'כל המשימות סומנו — מצוין!',ru:'Все задачи отмечены — отлично!',en:'Every task is ticked — great!'},
  open:{he:'דברים שעדיין פתוחים',ru:'Что ещё не решено',en:'Still open'},
- openOsaka:{he:'לבחור מלון באוסקה (8–10 באוקטובר)',ru:'Выбрать отель в Осаке (8–10 октября)',en:'Pick a hotel in Osaka (8–10 Oct)'},
+ openOsaka:{he:'לבחור מלון באוסקה',ru:'Выбрать отель в Осаке',en:'Pick a hotel in Osaka'},
  openTokyo:{he:'לבחור את המלון האחרון בטוקיו (17–21 באוקטובר)',ru:'Выбрать последний отель в Токио (17–21 октября)',en:'Pick the final Tokyo hotel (17–21 Oct)'},
  openBook:{he:'חוץ מהטיסות — עדיין לא הוזמן דבר',ru:'Кроме рейсов, пока ничего не забронировано',en:'Besides the flights, nothing is booked yet'},
  album:{he:'אלבום משפחתי',ru:'Семейный альбом',en:'Family album'},
@@ -125,7 +125,11 @@ const T={
  m_rec:{he:'מיקום משוער',ru:'Примерное положение',en:'Approximate position'},
  fly_out:{he:'הלוך',ru:'Туда',en:'Outbound'},
  fly_back:{he:'חזור',ru:'Обратно',en:'Return'},
- plan:{he:'ברירת מחדל לימים 4–7',ru:'Дни 4–7',en:'Days 4–7'},
+ plan:{he:'תוכנית מסלול',ru:'План маршрута',en:'Route plan'},
+ plan_a:{he:'מסלול נגויה',ru:'Маршрут через Нагою',en:'Nagoya route'},
+ plan_b:{he:'גיבוי: קאנאזאווה + טקאיאמה',ru:'Запасной: Каназава + Такаяма',en:'Backup: Kanazawa + Takayama'},
+ openMatsu:{he:'לבחור מלון במטסומוטו (14–15 באוקטובר)',ru:'Выбрать отель в Мацумото (14–15 октября)',en:'Pick a hotel in Matsumoto (14–15 Oct)'},
+ st_nocand:{he:'עדיין אין מועמדים לעיר הזו — הוסיפו מלונות לרשימת המשאלות ב-Booking.',ru:'Для этого города пока нет кандидатов — добавьте отели в список желаний Booking.',en:'No candidates for this city yet — add hotels to your Booking wishlist.'},
  cur:{he:'מטבע',ru:'Валюта',en:'Currency'},
  rate:{he:'שערי המרה (ניתנים לעריכה)',ru:'Курсы (можно изменить)',en:'Exchange rates (editable)'},
  pp:{he:'לאדם (אמצע הטווח)',ru:'На человека (середина)',en:'Per person (mid-range)'},
@@ -170,8 +174,8 @@ function routeStrip(){
   const b=(c,n,x)=>`<button type="button" style="${x}" data-city="${c}" aria-label="${cityName(c)} ${n}">`;
   return `<div class="route">${ROUTE.map(([c,n])=>b(c,n,`flex:${n};--c:var(--c-${c})`)+`<i></i></button>`).join('')}</div><div class="rleg">${ROUTE.map(([c,n])=>b(c,n,`--c:var(--c-${c})`)+`<u></u>${cityName(c)} · ${n}</button>`).join('')}</div>`;
 }
-let plan=LS.g('jp27.plan','kyoto');if(plan!=='nagoya')plan='kyoto';applyPlan(plan);
-const planBar=()=>`<div class="curbar"><span class="small muted">${t('plan')}</span><div class="seg" role="group" aria-label="${t('plan')}">${['kyoto','nagoya'].map(c=>`<button type="button" data-plan="${c}" aria-pressed="${c===plan}">${cityName(c)}</button>`).join('')}</div></div>`;
+let plan=LS.g('jp27.plan','a');if(plan!=='b')plan='a';applyPlan(plan);
+const planBar=()=>`<div class="curbar"><span class="small muted">${t('plan')}</span><div class="seg" role="group" aria-label="${t('plan')}">${['a','b'].map(c=>`<button type="button" data-plan="${c}" aria-pressed="${c===plan}">${t('plan_'+c)}</button>`).join('')}</div></div>`;
 function vHome(){
   const td=tripDay(),over=tripOver();
   const cd=cdParts();
@@ -187,6 +191,7 @@ function vHome(){
   else nextCard=`<div class="card"><h3>${t('next')}</h3><p>${t('allDone')}</p></div>`;
   const open=[];
   if(HOTELS.some(h=>h.c==='osaka'&&!h.name))open.push(t('openOsaka'));
+  if(HOTELS.some(h=>h.c==='matsumoto'&&!h.name))open.push(t('openMatsu'));
   if(HOTELS.some(h=>h.c==='tokyo'&&!h.name))open.push(t('openTokyo'));
   open.push(t('openBook'));
   return `
@@ -279,7 +284,7 @@ function vFlights(){
 let cityFilter='all';
 const hotelFor=n=>HOTELS.find(h=>n>=h.a[2]&&n<h.b[2])||HOTELS.find(h=>h.b[2]===n);
 const hotelLL=h=>(h.name&&LK[h.name]&&LK[h.name].ll)||h.ll;
-const hotelPin=h=>({k:'h',n:h.name||t('m_fin'),ll:hotelLL(h),tx:'🏨',c:h.c});
+const hotelPin=h=>({k:'h',n:h.name||(h.c==='tokyo'?t('m_fin'):cityName(h.c)),ll:hotelLL(h),tx:'🏨',c:h.c});
 const foodPins=c=>{const f=FOOD.find(x=>x[0]===c);return f?f[1].filter(i=>FLL[i.n]).map(i=>({k:'f',n:i.n,q:i.q,ll:FLL[i.n],tx:'🍜',c})):[]};
 const kmBetween=(a,b)=>Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*91);
 const MM={};let mmN=0;
@@ -396,7 +401,7 @@ function stopHtml(s,td){
   const col=dayCol().includes(f);
   return `<section class="stop c-${s.city}"><div class="stop-h stay-h" data-dcol="${f}" role="button" tabindex="0" aria-expanded="${!col}"><span class="chev" aria-hidden="true">▾</span><h3>${dot(s.city)}${cityName(s.city)}</h3><span class="pill">${dt(dayDate(f),{day:'numeric',month:'short'})}${f===l?'':' – '+dt(dayDate(l),{day:'numeric',month:'short'})}${nights?` · ${nights} ${nights===1?t('night1'):t('nights')}`:''}</span></div>
   <div class="stay-body"${col?' hidden':''}>
-  ${hs.length?`<div class="small muted stop-hotels">🏨 ${hs.map(h=>bdi(h.name||t('m_fin'))).join(' · ')}</div>`:''}
+  ${hs.length?`<div class="small muted stop-hotels">🏨 ${hs.map(h=>bdi(h.name||(h.c==='tokyo'?t('m_fin'):cityName(h.c)))).join(' · ')}</div>`:''}
   <details class="smap" open><summary>🗺 ${t('d_cmap')}</summary>${pins.length?mapBox(pins,food,true,320,s.city,true):''}</details>
   <div class="days">${s.days.map(d=>dayCard(d,td)).join('')}</div></div></section>`;
 }
@@ -474,7 +479,7 @@ function vStay(){
     ${stayCourse(h)}
     ${stayMap(i,h,active)}
     ${nb>1?`<div class="callout">${t('st_multi')}</div>`:''}
-    ${active.length?`<div class="grid g2">${active.map((c,j)=>stayCard(i,c,all,s,stayEdit,String.fromCharCode(65+j))).join('')}</div>`:`<div class="small muted">${t('st_none')}</div>`}
+    ${active.length?`<div class="grid g2">${active.map((c,j)=>stayCard(i,c,all,s,stayEdit,String.fromCharCode(65+j))).join('')}</div>`:`<div class="small muted">${t(every.length?'st_none':'st_nocand')}</div>`}
     ${arch.length?`<details class="archbox"><summary>${t('st_archived')} <span class="pill">${arch.length}</span></summary><div class="grid g2">${arch.map(c=>stayCard(i,c,all,s,true)).join('')}</div></details>`:''}
     ${stayEdit&&gone.length?`<details class="archbox"><summary>${t('st_deleted')} <span class="pill">${gone.length}</span></summary><ul class="clean">${gone.map(c=>`<li>${bdi(c.name)} <button type="button" class="btn" data-st="u" data-k="${encodeURIComponent(stayKey(i,c.name))}">${t('st_undel')}</button></li>`).join('')}</ul></details>`:''}</div></section>`;
   }).join('');
