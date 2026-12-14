@@ -973,7 +973,6 @@ const HOPS={
  'osaka>nagoya':{g:'🚄',he:'כ-50 דק׳ (שינקנסן Tokaido)',ru:'~50 мин (синкансэн Токайдо)',en:'~50 min (Tokaido Shinkansen)'},
  'nagoya>matsumoto':{g:'🚆',he:'כ-2 שעות 10 דק׳ (Limited Express Shinano)',ru:'~2 ч 10 мин (Limited Express Shinano)',en:'~2h 10m (Limited Express Shinano)'},
  'matsumoto>fuji':{g:'🚐',he:'כ-2 שעות 45 דק׳ עד 3 שעות נסיעה (מיניוואן)',ru:'~2 ч 45 мин – 3 ч в пути (минивэн)',en:'~2h45–3h driving (minivan)'},
- 'nagoya>fuji':{g:'🚆',he:'כ-4 שעות 15 דק׳ דרך Matsumoto (Shinano כ-2 שעות 10 דק׳ + מיניוואן כ-2 שעות)',ru:'~4 ч 15 мин через Matsumoto (Shinano ~2 ч 10 мин + минивэн ~2 ч)',en:'~4h 15m via Matsumoto (Shinano ~2h 10m + minivan ~2h)'},
  'osaka>kanazawa':{g:'🚄',he:'כ-2 שעות 15 דק׳ (Thunderbird + שינקנסן Hokuriku)',ru:'~2 ч 15 мин (Thunderbird + синкансэн Hokuriku)',en:'~2h 15m (Thunderbird + Hokuriku Shinkansen)'},
  'kanazawa>takayama':{g:'🚐',he:'כ-2 שעות נסיעה, עם עצירה ב-Shirakawa-go',ru:'~2 ч в пути, с остановкой в Сиракава-го',en:'~2h driving, with a Shirakawa-go stop'},
  'takayama>fuji':{g:'🚐',he:'כ-3.5–4 שעות נסיעה (דרך Matsumoto)',ru:'~3,5–4 ч в пути (через Мацумото)',en:'~3.5–4h driving (via Matsumoto)'},
@@ -1369,6 +1368,7 @@ const T={
  m_hint:{he:'גררו להזזה, צבתו או השתמשו בכפתורים לזום, ולחצו על סמן לפרטים.',ru:'Перетаскивайте карту, масштабируйте кнопками и нажимайте на метки.',en:'Drag to pan, use the buttons to zoom, tap a pin for details.'},
  m_air:{he:'שדה התעופה נריטה',ru:'Аэропорт Нарита',en:'Narita Airport'},
  m_usj:{he:'Universal Studios Japan',ru:'Universal Studios Japan',en:'Universal Studios Japan'},
+ m_mtm:{he:'מטסומוטו (עצירה בדרך, 14 באוק׳)',ru:'Мацумото (остановка по пути, 14 окт)',en:'Matsumoto (stop on the way, Oct 14)'},
  m_stn:{he:'תחנת קאוואגוצ׳יקו (איסוף/החזרת רכב סביב)',ru:'Станция Кавагутико',en:'Kawaguchiko Station'},
  m_fin:{he:'המלון האחרון בטוקיו (טרם נבחר)',ru:'Последний отель в Токио (не выбран)',en:'Final Tokyo hotel (TBD)'},
  m_names:{he:'הצג שמות',ru:'Показать названия',en:'Show names'},
@@ -1769,18 +1769,20 @@ function mapPins(){
   a.forEach(p=>{if(!p.hs&&p.h)p.hs=[p.h]});
   a.push({id:'usj',kind:'park',c:'osaka',name:'Universal Studios Japan',label:t('m_usj'),ll:[34.6654,135.4323]});
   a.push({id:'kwg',kind:'stn',c:'fuji',name:'Kawaguchiko Station',label:t('m_stn'),ll:[35.4986,138.7683]});
+  if(!HOTELS.some(h=>h.c==='matsumoto'))a.push({id:'mtm',kind:'stn',c:'matsumoto',name:'Matsumoto Station',label:t('m_mtm'),ll:[36.2300,137.9640]}); // pass-through stop of Plan A (no overnight)
   a.forEach(p=>{const k=LK[p.name];if(k&&k.ll)p.ll=k.ll;});
   return a;
 }
 /* ordered stops of the route (flight in, hotels, flight out) with the leg between each pair */
 function mapLegs(){
   const ids=['h0','h1','h2','h3','h4','h5','h6'].filter(id=>MAP.pins.some(p=>p.id===id));
+  if(MAP.pins.some(p=>p.id==='mtm'))ids.splice(ids.indexOf('h5')<0?ids.length:ids.indexOf('h5'),0,'mtm'); // Plan A goes through Matsumoto between Nagoya and Kawaguchiko
   if(!ids.includes('h6'))ids.push('h0'); // single Tokyo pin: the route returns to it before the flight home
   const seq=['nrt',...ids,'nrt'].map(id=>MAP.pins.find(p=>p.id===id));
   const key=p=>p.id==='nrt'?'air':p.c,nm=p=>p.id==='nrt'?t('m_air'):cityName(p.c);
   return seq.slice(1).map((q,i)=>{const p=seq[i],l=HOPS[key(p)+'>'+key(q)];return {p,q,from:nm(p),to:nm(q),l}});
 }
-const LABDY={h0:-4,h6:20,h1:-20,h2:12,usj:30,nrt:0,h3:0,h4:0,h5:-6,kwg:14};
+const LABDY={h0:-4,h6:20,h1:-20,h2:12,usj:30,nrt:0,h3:0,h4:0,h5:-6,kwg:14,mtm:0};
 const PIN_G={air:'✈',hotel:'🏨',park:'🎢',stn:'🚉'};
 let MAP={pins:[],vb:null,sel:null,names:false};
 function vMap(){
