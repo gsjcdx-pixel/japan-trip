@@ -154,7 +154,7 @@ const PC={
 };
 
 /* ----- derived facts + bullets ----- */
-const stayKey=(i,name)=>i+'|'+name;
+const stayKey=(i,name)=>(HOTELS[i]&&HOTELS[i].k!=null?HOTELS[i].k:i)+'|'+name;
 function stayFacts(x){
   const en=x.en||'',pm=en.match(/₪([\d,]+)/),rm=en.match(/(\d\.\d)\s*\(([\d,]+)\)/);
   return{price:pm?+pm[1].replace(/,/g,''):null,rating:rm?+rm[1]:null,reviews:rm?+rm[2].replace(/,/g,''):null,

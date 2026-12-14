@@ -128,7 +128,6 @@ const T={
  plan:{he:'תוכנית מסלול',ru:'План маршрута',en:'Route plan'},
  plan_a:{he:'מסלול נגויה',ru:'Маршрут через Нагою',en:'Nagoya route'},
  plan_b:{he:'גיבוי: קאנאזאווה + טקאיאמה',ru:'Запасной: Каназава + Такаяма',en:'Backup: Kanazawa + Takayama'},
- openMatsu:{he:'לבחור מלון במטסומוטו (14–15 באוקטובר)',ru:'Выбрать отель в Мацумото (14–15 октября)',en:'Pick a hotel in Matsumoto (14–15 Oct)'},
  st_nocand:{he:'עדיין אין מועמדים לעיר הזו — הוסיפו מלונות לרשימת המשאלות ב-Booking.',ru:'Для этого города пока нет кандидатов — добавьте отели в список желаний Booking.',en:'No candidates for this city yet — add hotels to your Booking wishlist.'},
  cur:{he:'מטבע',ru:'Валюта',en:'Currency'},
  rate:{he:'שערי המרה (ניתנים לעריכה)',ru:'Курсы (можно изменить)',en:'Exchange rates (editable)'},
@@ -191,7 +190,6 @@ function vHome(){
   else nextCard=`<div class="card"><h3>${t('next')}</h3><p>${t('allDone')}</p></div>`;
   const open=[];
   if(HOTELS.some(h=>h.c==='osaka'&&!h.name))open.push(t('openOsaka'));
-  if(HOTELS.some(h=>h.c==='matsumoto'&&!h.name))open.push(t('openMatsu'));
   if(HOTELS.some(h=>h.c==='tokyo'&&!h.name))open.push(t('openTokyo'));
   open.push(t('openBook'));
   return `
@@ -510,8 +508,8 @@ function mapPins(){
   const ss=stayState();
   HOTELS.forEach((h,i)=>{
     const bk=stayCands(i).find(c=>ss[stayKey(i,c.name)]==='b');
-    if(bk)a.push({id:'h'+i,kind:'hotel',c:h.c,name:bk.name,label:bk.name,ll:stayLL(bk.name)||h.ll,h,dx:0,dy:0});
-    else a.push({id:'h'+i,kind:'hotel',c:h.c,name:cityName(h.c),label:cityName(h.c),tbd:true,ll:h.ll,h,dx:0,dy:0});
+    if(bk)a.push({id:'h'+(h.k??i),kind:'hotel',c:h.c,name:bk.name,label:bk.name,ll:stayLL(bk.name)||h.ll,h,dx:0,dy:0});
+    else a.push({id:'h'+(h.k??i),kind:'hotel',c:h.c,name:cityName(h.c),label:cityName(h.c),tbd:true,ll:h.ll,h,dx:0,dy:0});
   });
   /* Tokyo is visited twice: show one pin when both stays are the same (both unbooked, or the same hotel booked), two otherwise */
   const t0=a.find(p=>p.id==='h0'),t6=a.find(p=>p.id==='h6');
