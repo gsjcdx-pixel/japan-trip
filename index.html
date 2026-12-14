@@ -1688,6 +1688,10 @@ function mapPins(){
     if(bk)a.push({id:'h'+i,kind:'hotel',c:h.c,name:bk.name,label:bk.name,ll:stayLL(bk.name)||h.ll,h,dx:0,dy:0});
     else a.push({id:'h'+i,kind:'hotel',c:h.c,name:cityName(h.c),label:cityName(h.c),tbd:true,ll:h.ll,h,dx:0,dy:0});
   });
+  /* Tokyo is visited twice: show one pin when both stays are the same (both unbooked, or the same hotel booked), two otherwise */
+  const t0=a.find(p=>p.id==='h0'),t6=a.find(p=>p.id==='h6');
+  if(t0&&t6&&t0.name===t6.name){a.splice(a.indexOf(t6),1);t0.hs=[t0.h,t6.h]}
+  a.forEach(p=>{if(!p.hs&&p.h)p.hs=[p.h]});
   a.push({id:'usj',kind:'park',c:'osaka',name:'Universal Studios Japan',label:t('m_usj'),ll:[34.6654,135.4323]});
   a.push({id:'kwg',kind:'stn',c:'fuji',name:'Kawaguchiko Station',label:t('m_stn'),ll:[35.4986,138.7683]});
   a.forEach(p=>{const k=LK[p.name];if(k&&k.ll)p.ll=k.ll;});
@@ -1698,7 +1702,7 @@ const PIN_G={air:'✈',hotel:'🏨',park:'🎢',stn:'🚉'};
 let MAP={pins:[],vb:null,sel:null,names:false};
 function vMap(){
   MAP.pins=mapPins();
-  const list=MAP.pins.map(p=>`<li data-pin="${p.id}"><span class="pg c-${p.c}">${PIN_G[p.kind]}</span><div class="nm"><b>${bdi(p.label)}</b>${p.h?`<span class="small muted"> · ${dt(p.h.a,{day:'numeric',month:'short'})} → ${dt(p.h.b,{day:'numeric',month:'short'})}</span>`:''}${p.tbd?'':links(p.name,p.name+', Japan')}</div></li>`).join('');
+  const list=MAP.pins.map(p=>`<li data-pin="${p.id}"><span class="pg c-${p.c}">${PIN_G[p.kind]}</span><div class="nm"><b>${bdi(p.label)}</b>${p.hs?`<span class="small muted"> · ${p.hs.map(h=>dt(h.a,{day:'numeric',month:'short'})+' → '+dt(h.b,{day:'numeric',month:'short'})).join(' · ')}</span>`:''}${p.tbd?'':links(p.name,p.name+', Japan')}</div></li>`).join('');
   return `<h2>${t('m_h')}</h2>
   <p class="small muted" style="margin-bottom:10px">${t('m_hint')}</p>
   <div class="mapwrap"><svg id="jmap" role="img" aria-label="${t('m_h')}"></svg>
@@ -1720,7 +1724,8 @@ function mapDraw(){
   const svg=$('#jmap');if(!svg||!MAP.vb)return;
   const W=svg.clientWidth||360,v=MAP.vb,s=v.w/W; // user units per px
   svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);
-  const order=['h0','h1','h2','h3','h4','h5','h6'];
+  const order=['h0','h1','h2','h3','h4','h5','h6'].filter(id=>MAP.pins.some(p=>p.id===id));
+  if(!order.includes('h6'))order.push('h0'); // single Tokyo pin: the route returns to it before the flight home
   const route=order.map(id=>mpx(MAP.pins.find(p=>p.id===id).ll)),nrt=mpx(MAP.pins[0].ll);
   const rd='M'+route.concat([nrt]).map(p=>p.map(n=>n.toFixed(1)).join(' ')).join('L');
   const pins=MAP.pins.map(p=>{
@@ -1737,7 +1742,7 @@ function mapInfo(){
   const p=MAP.pins.find(q=>q.id===MAP.sel);
   if(!p){box.innerHTML=`<p class="small muted">${t('m_hint')}</p>`;return}
   let sub='';
-  if(p.h)sub=`<p class="small muted">${dot(p.h.c)} ${cityName(p.h.c)} · ${dt(p.h.a,{day:'numeric',month:'short'})} → ${dt(p.h.b,{day:'numeric',month:'short'})} · ${p.h.n} ${t('nights')}</p>`;
+  if(p.hs)sub=p.hs.map(h=>`<p class="small muted">${dot(h.c)} ${cityName(h.c)} · ${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${t('nights')}</p>`).join('');
   box.innerHTML=`<h3>${PIN_G[p.kind]} ${bdi(p.label)}</h3>${sub}${p.tbd?'':links(p.name,p.name+', Japan')}<p class="small muted" style="margin-top:6px">${t('m_rec')}</p>`;
 }
 function mapZoom(f,cx,cy){
