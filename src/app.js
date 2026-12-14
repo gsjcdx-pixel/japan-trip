@@ -564,13 +564,18 @@ function mapDraw(){
     const a=mpx(g.p.ll),b=mpx(g.q.ll),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,tx=L(g.l).split(' (')[0],w=Math.round(tx.length*6.2+34);
     return `<g class="leg" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10"/><text y="4" text-anchor="middle">${g.l.g} ${tx}</text></g>`;
   }).join('');
+  const arrows=legs.map(g=>{ // small triangle just before each destination pin, pointing the way of travel
+    const a=mpx(g.p.ll),b=mpx(g.q.ll),dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(len<1)return '';
+    const f=Math.min(0.85,Math.max(0.55,1-34*s/len)),x=a[0]+dx*f,y=a[1]+dy*f,ang=Math.atan2(dy,dx)*180/Math.PI;
+    return `<path class="m-arrow" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${s.toFixed(4)})" d="M7 0L-6 -6.5L-3 0L-6 6.5Z"/>`;
+  }).join('');
   const pins=MAP.pins.map(p=>{
     const [x,y]=mpx(p.ll),on=MAP.sel===p.id,show=MAP.names||on||1/s>1.9;
     const lw=Math.round(p.label.length*6.8+18),ldy=LABDY[p.id]||0;
     const lab=show?`<g class="pl" transform="translate(0 ${ldy})"><rect x="22" y="-11" width="${lw}" height="22" rx="11"/><text x="31" y="4">${p.label}</text></g>`:'';
     return `<g class="pin${on?' on':''}${p.tbd?' tbd':''}" data-pin="${p.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})" style="--c:var(--c-${p.c})"><circle r="${on?19:16}" class="pc"/><text class="pe" y="5.5" text-anchor="middle">${PIN_G[p.kind]}</text>${lab}</g>`;
   }).join('');
-  svg.innerHTML=`<rect class="m-sea" x="-5000" y="-5000" width="10000" height="10000"/><path class="m-land" d="${MAPJP.jp}" stroke-width="${(1*s).toFixed(2)}"/><path class="m-route" d="${rd}" stroke-width="${(2.5*s).toFixed(2)}" stroke-dasharray="${(7*s).toFixed(1)} ${(6*s).toFixed(1)}"/>${pills}${pins}`;
+  svg.innerHTML=`<rect class="m-sea" x="-5000" y="-5000" width="10000" height="10000"/><path class="m-land" d="${MAPJP.jp}" stroke-width="${(1*s).toFixed(2)}"/><path class="m-route" d="${rd}" stroke-width="${(2.5*s).toFixed(2)}" stroke-dasharray="${(7*s).toFixed(1)} ${(6*s).toFixed(1)}"/>${arrows}${pills}${pins}`;
   mapInfo();
 }
 function mapInfo(){
