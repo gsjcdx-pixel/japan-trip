@@ -147,7 +147,7 @@ const PC={
   rc:[B('8.1 ק״מ מהמרכז; Skytree לא במסלול החלק הזה — מתאים פחות','8,1 км от центра; Skytree не в этой части маршрута — подходит хуже','8.1 km out; Skytree is not on this part of the route, so it fits less well')]},
 
  /* ----- Nagoya plan ----- */
- '1|Oyadoya Kurokawa':{
+ '3|Oyadoya Kurokawa':{
   rp:[B('1.9 ק״מ מהמרכז','1,9 км от центра','1.9 km from downtown')],
   gp:[B('הנחת Genius (במקום ₪6,332)','Скидка Genius (вместо ₪6,332)','Genius discount (was ₪6,332)')],
   gc:[B('המיקום המדויק לא אומת — הסיכה משוערת','Точное расположение не проверено — отметка примерная','Exact location not verified — the pin is approximate'),B('לוודא שיש מקום ל-7','Проверить, что вмещает 7','Check it sleeps 7')]}

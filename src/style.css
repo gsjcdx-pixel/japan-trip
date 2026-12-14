@@ -3,7 +3,7 @@
   --bg:#f4efe5; --surface:#fcfcfb; --surface2:#f7f3ea; --ink:#1b2236; --ink2:#4d5160; --muted:#85878f;
   --line:#e4ddcf; --accent:#c8372d; --accent-ink:#fff; --indigo:#1f2a44; --gold:#b8913a;
   --ok:#2d7a45; --warn:#a86a00; --bad:#b3261e;
-  --c-tokyo:#2a78d6; --c-kyoto:#eb6834; --c-nagoya:#8a5cd6; --c-osaka:#1baf7a; --c-kanazawa:#eda100; --c-takayama:#e87ba4; --c-fuji:#008300;
+  --c-tokyo:#2a78d6; --c-kyoto:#eb6834; --c-nagoya:#8a5cd6; --c-osaka:#1baf7a; --c-kanazawa:#eda100; --c-takayama:#e87ba4; --c-matsumoto:#6e8b3d; --c-fuji:#008300;
   --series-1:#2a78d6; --shadow:0 1px 2px rgba(27,34,54,.06),0 6px 20px rgba(27,34,54,.07);
   --radius:16px;
 }
@@ -12,7 +12,7 @@
   --bg:#12151d; --surface:#1b1f2a; --surface2:#222736; --ink:#f0efec; --ink2:#c3c2b7; --muted:#8f929c;
   --line:#2c3242; --accent:#ef6a5d; --accent-ink:#1b1f2a; --indigo:#e8ecf8; --gold:#d8b45a;
   --ok:#5fc07e; --warn:#e0a13a; --bad:#f0827b;
-  --c-tokyo:#3987e5; --c-kyoto:#d95926; --c-nagoya:#9b72e0; --c-osaka:#199e70; --c-kanazawa:#c98500; --c-takayama:#d55181; --c-fuji:#008300;
+  --c-tokyo:#3987e5; --c-kyoto:#d95926; --c-nagoya:#9b72e0; --c-osaka:#199e70; --c-kanazawa:#c98500; --c-takayama:#d55181; --c-matsumoto:#7d9a4a; --c-fuji:#008300;
   --series-1:#3987e5; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
 }
 @media (prefers-color-scheme:dark){
@@ -21,7 +21,7 @@
     --bg:#12151d; --surface:#1b1f2a; --surface2:#222736; --ink:#f0efec; --ink2:#c3c2b7; --muted:#8f929c;
     --line:#2c3242; --accent:#ef6a5d; --accent-ink:#1b1f2a; --indigo:#e8ecf8; --gold:#d8b45a;
     --ok:#5fc07e; --warn:#e0a13a; --bad:#f0827b;
-    --c-tokyo:#3987e5; --c-kyoto:#d95926; --c-nagoya:#9b72e0; --c-osaka:#199e70; --c-kanazawa:#c98500; --c-takayama:#d55181; --c-fuji:#008300;
+    --c-tokyo:#3987e5; --c-kyoto:#d95926; --c-nagoya:#9b72e0; --c-osaka:#199e70; --c-kanazawa:#c98500; --c-takayama:#d55181; --c-matsumoto:#7d9a4a; --c-fuji:#008300;
     --series-1:#3987e5; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
   }
 }
@@ -75,7 +75,7 @@ main{max-width:1080px;margin:auto;padding:18px 16px}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--surface2);color:var(--ink2);white-space:nowrap}
 .pill.ok{color:var(--ok);border-color:currentColor}.pill.warn{color:var(--warn);border-color:currentColor}.pill.bad{color:var(--bad);border-color:currentColor}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
-.c-tokyo{--c:var(--c-tokyo)}.c-kyoto{--c:var(--c-kyoto)}.c-nagoya{--c:var(--c-nagoya)}.c-osaka{--c:var(--c-osaka)}.c-kanazawa{--c:var(--c-kanazawa)}.c-takayama{--c:var(--c-takayama)}.c-fuji{--c:var(--c-fuji)}
+.c-tokyo{--c:var(--c-tokyo)}.c-kyoto{--c:var(--c-kyoto)}.c-nagoya{--c:var(--c-nagoya)}.c-osaka{--c:var(--c-osaka)}.c-kanazawa{--c:var(--c-kanazawa)}.c-takayama{--c:var(--c-takayama)}.c-matsumoto{--c:var(--c-matsumoto)}.c-fuji{--c:var(--c-fuji)}
 .dot[class*="c-"]{background:var(--c)}
 
 /* hero */
@@ -294,7 +294,7 @@ footer{max-width:1080px;margin:10px auto 0;padding:0 16px;color:var(--muted);fon
 .plist li{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 .plist li:first-child{border-top:0;padding-top:0}
 .pg{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c-tokyo);font-size:.95rem}
-.pg.c-tokyo{background:var(--c-tokyo)}.pg.c-kyoto{background:var(--c-kyoto)}.pg.c-nagoya{background:var(--c-nagoya)}.pg.c-osaka{background:var(--c-osaka)}.pg.c-kanazawa{background:var(--c-kanazawa)}.pg.c-takayama{background:var(--c-takayama)}.pg.c-fuji{background:var(--c-fuji)}
+.pg.c-tokyo{background:var(--c-tokyo)}.pg.c-kyoto{background:var(--c-kyoto)}.pg.c-nagoya{background:var(--c-nagoya)}.pg.c-osaka{background:var(--c-osaka)}.pg.c-kanazawa{background:var(--c-kanazawa)}.pg.c-takayama{background:var(--c-takayama)}.pg.c-matsumoto{background:var(--c-matsumoto)}.pg.c-fuji{background:var(--c-fuji)}
 
 /* ---- map ---- */
 :root{--sea:#cfe0ee;--land:#f6f1e6;--coast:#a9a392;--lbl:#fff;--lbl-ink:#1b2236}
