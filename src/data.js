@@ -291,6 +291,12 @@ CTX.matsumoto=[['Matsumoto Station',36.2300,137.9640],['Matsumoto Castle',36.238
 /* ----- Plan A (default): Kyoto 4n, Osaka 3n, Nagoya 3n, Matsumoto 1n, Kawaguchiko 2n. The base arrays above are Plan B (backup); applyPlan() patches them ----- */
 const ALTS={he:ALTL.he+' ⚠ המחירים נבדקו לתאריכים הקודמים — לבדוק מחדש ב-Booking.',ru:ALTL.ru+' ⚠ Цены проверены на прежние даты — перепроверьте в Booking.',en:ALTL.en+' ⚠ Prices were checked for the previous dates — recheck on Booking.'};
 const stale=(h,he,ru,en)=>({...h,x:{he:h.x.he+' · ⚠ '+he,ru:h.x.ru+' · ⚠ '+ru,en:h.x.en+' · ⚠ '+en}});
+/* Osaka re-priced for 3 nights, Oct 8-11 (Booking, 4 adults + 3 children): name -> [price, rating, reviews] */
+const OSAKA3={'最大15名 大阪中心部 築浅 難波 心斎橋':['2,725','9.6','71'],'桜の舞3号館 Sakura Dance 3':['3,774','9.1','44'],'ESLEAD HOTEL Namba East':['3,417','9.2','110'],'鶴Inn 鶴橋駅徒歩5分':['5,118','9.8','85'],'Apartment Hotel 11 Villa Hanazonocho':['4,242','9.1','144']};
+const osakaA=()=>{
+ const h=HOTELS[2],fix=(x,star,n)=>{const v=OSAKA3[n],re=star?/^★ ₪[\d,]+ · [\d.]+ \([\d,]+\)/:/^₪[\d,]+ · [\d.]+ \([\d,]+\)/,pre=(star?'★ ':'')+'₪'+v[0]+' · '+v[1]+' ('+v[2]+')';return{he:x.he.replace(re,pre),ru:x.ru.replace(re,pre),en:x.en.replace(re,pre)}};
+ return {...h,a:[2027,9,8],b:[2027,9,11],n:3,x:fix(h.x,0,h.name),opts:h.opts.map(o=>[o[0],fix(o[1],1,o[0])])};
+};
 const PA={
  days:{
   8:D(8,'osaka',['אוסקה ודוטונבורי','רכבת קצרה מקיוטו לאוסקה (כ-30 דקות), משאירים את התיקים במלון ונחים קצת. בערב אוכל רחוב ואורות ב-Dotonbori — הליכה שטוחה, בלי לדחוס אתרים נוספים ביום המעבר.'],['Осака и Дотонбори','Короткая поездка Киото → Осака (около 30 мин), оставляем сумки в отеле и немного отдыхаем. Вечером — уличная еда и огни Dotonbori: ровная прогулка, без лишних пунктов в день переезда.'],['Osaka & Dotonbori','Short train from Kyoto to Osaka (~30 min), drop the bags at the hotel and rest a little. In the evening, street food and the neon of Dotonbori — a flat walk, with no extra sights on the travel day.']),
@@ -306,7 +312,7 @@ const PA={
   17:D(17,'tokyo',['החזרת המיניוואן וחזרה לטוקיו','מחזירים את המיניוואן ליד Kawaguchiko, Mishima או Odawara (או בנקודה בטוקיו; החזרה בעיר שונה מנקודת האיסוף ב-Matsumoto — לבדוק דמי one-way), עוברים לטוקיו, ואז Shibuya Crossing, Shibuya Sky בשקיעה או Meiji Jingu.'],['Сдаём минивэн и возвращаемся в Токио','Сдаём минивэн рядом с Kawaguchiko, Mishima или Odawara (или в Токио; сдача в другом городе, чем выдача в Matsumoto — уточните плату one-way), добираемся до Токио, затем Shibuya Crossing, Shibuya Sky на закате или Meiji Jingu.'],['Return the minivan & back to Tokyo','Return the minivan near Kawaguchiko, Mishima or Odawara (or at a Tokyo hub; it is dropped in a different city from the Matsumoto pickup — check the one-way fee), transfer to Tokyo, then Shibuya Crossing, Shibuya Sky at sunset, or Meiji Jingu.'])
  },
  hotels:{
-  2:{...stale(HOTELS[2],'המחיר ל-2 לילות — לבדוק ל-3 לילות (8–11 באוק׳)','цена за 2 ночи — проверьте на 3 ночи (8–11 окт)','price is for 2 nights — recheck for 3 nights (8–11 Oct)'),a:[2027,9,8],b:[2027,9,11],n:3,ox:ALTS},
+  2:osakaA(),
   3:{c:'nagoya',a:[2027,9,11],b:[2027,9,14],n:3,name:'Oyadoya Kurokawa',ll:[35.1681,136.9066],x:{he:'₪3,765.41 ל-3 לילות (11–14 באוק׳) · הוזמן · 9.8 (22) · 1.9 ק״מ מהמרכז. המיקום המדויק לא אומת — הסיכה משוערת',ru:'₪3,765.41 за 3 ночи (11–14 окт) · забронирован · 9.8 (22) · 1,9 км от центра. Точное расположение не проверено — отметка примерная',en:'₪3,765.41 for 3 nights (11–14 Oct) · booked · 9.8 (22) · 1.9 km from downtown. Exact location not verified — the pin is approximate'}},
  },
  route:[['tokyo',3],['kyoto',4],['osaka',3],['nagoya',3],['fuji',3],['tokyo',4]],
