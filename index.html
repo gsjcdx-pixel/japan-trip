@@ -1704,6 +1704,7 @@ function vMap(){
   MAP.pins=mapPins();
   const list=MAP.pins.map(p=>`<li data-pin="${p.id}"><span class="pg c-${p.c}">${PIN_G[p.kind]}</span><div class="nm"><b>${bdi(p.label)}</b>${p.hs?`<span class="small muted"> · ${p.hs.map(h=>dt(h.a,{day:'numeric',month:'short'})+' → '+dt(h.b,{day:'numeric',month:'short'})).join(' · ')}</span>`:''}${p.tbd?'':links(p.name,p.name+', Japan')}</div></li>`).join('');
   return `<h2>${t('m_h')}</h2>
+  ${planBar()}
   <p class="small muted" style="margin-bottom:10px">${t('m_hint')}</p>
   <div class="mapwrap"><svg id="jmap" role="img" aria-label="${t('m_h')}"></svg>
    <div class="mapctl"><button type="button" data-z="1" aria-label="+">+</button><button type="button" data-z="-1" aria-label="−">−</button><button type="button" data-z="0" aria-label="reset">⌖</button></div>
