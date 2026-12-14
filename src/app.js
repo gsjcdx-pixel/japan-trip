@@ -120,6 +120,7 @@ const T={
  m_stn:{he:'תחנת קאוואגוצ׳יקו (איסוף/החזרת רכב סביב)',ru:'Станция Кавагутико',en:'Kawaguchiko Station'},
  m_fin:{he:'המלון האחרון בטוקיו (טרם נבחר)',ru:'Последний отель в Токио (не выбран)',en:'Final Tokyo hotel (TBD)'},
  m_names:{he:'הצג שמות',ru:'Показать названия',en:'Show names'},
+ m_legs:{he:'זמני נסיעה בין הנקודות',ru:'Время в пути между точками',en:'Travel time between stops'},
  m_list:{he:'כל הנקודות',ru:'Все точки',en:'All places'},
  m_rec:{he:'מיקום משוער',ru:'Примерное положение',en:'Approximate position'},
  fly_out:{he:'הלוך',ru:'Туда',en:'Outbound'},
@@ -516,6 +517,14 @@ function mapPins(){
   a.forEach(p=>{const k=LK[p.name];if(k&&k.ll)p.ll=k.ll;});
   return a;
 }
+/* ordered stops of the route (flight in, hotels, flight out) with the leg between each pair */
+function mapLegs(){
+  const ids=['h0','h1','h2','h3','h4','h5','h6'].filter(id=>MAP.pins.some(p=>p.id===id));
+  if(!ids.includes('h6'))ids.push('h0'); // single Tokyo pin: the route returns to it before the flight home
+  const seq=['nrt',...ids,'nrt'].map(id=>MAP.pins.find(p=>p.id===id));
+  const key=p=>p.id==='nrt'?'air':p.c,nm=p=>p.id==='nrt'?t('m_air'):cityName(p.c);
+  return seq.slice(1).map((q,i)=>{const p=seq[i],l=HOPS[key(p)+'>'+key(q)];return {p,q,from:nm(p),to:nm(q),l}});
+}
 const LABDY={h0:-4,h6:20,h1:-20,h2:12,usj:30,nrt:0,h3:0,h4:0,h5:-6,kwg:14};
 const PIN_G={air:'✈',hotel:'🏨',park:'🎢',stn:'🚉'};
 let MAP={pins:[],vb:null,sel:null,names:false};
@@ -529,7 +538,8 @@ function vMap(){
    <div class="mapctl"><button type="button" data-z="1" aria-label="+">+</button><button type="button" data-z="-1" aria-label="−">−</button><button type="button" data-z="0" aria-label="reset">⌖</button></div>
    <label class="mapnames"><input type="checkbox" id="mnames" ${MAP.names?'checked':''}> ${t('m_names')}</label></div>
   <div class="card mapinfo" id="mapinfo"></div>
-  <div class="sec-title"><h2>${t('m_list')}</h2></div><div class="card"><ul class="clean plist">${list}</ul></div>`;
+  <div class="sec-title"><h2>${t('m_list')}</h2></div><div class="card"><ul class="clean plist">${list}</ul></div>
+  <div class="sec-title"><h2>${t('m_legs')}</h2></div><div class="card"><ul class="clean plist">${mapLegs().map(g=>`<li><span class="pg">${g.l?g.l.g:'➜'}</span><div class="nm"><b>${bdi(g.from)} → ${bdi(g.to)}</b><span class="small muted"> · ${g.l?L(g.l):''}</span></div></li>`).join('')}</ul></div>`;
 }
 function mapFit(){
   const svg=$('#jmap');if(!svg)return;
@@ -544,17 +554,19 @@ function mapDraw(){
   const svg=$('#jmap');if(!svg||!MAP.vb)return;
   const W=svg.clientWidth||360,v=MAP.vb,s=v.w/W; // user units per px
   svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);
-  const order=['h0','h1','h2','h3','h4','h5','h6'].filter(id=>MAP.pins.some(p=>p.id===id));
-  if(!order.includes('h6'))order.push('h0'); // single Tokyo pin: the route returns to it before the flight home
-  const route=order.map(id=>mpx(MAP.pins.find(p=>p.id===id).ll)),nrt=mpx(MAP.pins[0].ll);
-  const rd='M'+route.concat([nrt]).map(p=>p.map(n=>n.toFixed(1)).join(' ')).join('L');
+  const legs=mapLegs();
+  const rd='M'+[legs[0].p].concat(legs.map(g=>g.q)).map(p=>mpx(p.ll).map(n=>n.toFixed(1)).join(' ')).join('L');
+  const pills=legs.filter(g=>g.l).map(g=>{
+    const a=mpx(g.p.ll),b=mpx(g.q.ll),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,tx=L(g.l).split(' (')[0],w=Math.round(tx.length*6.2+34);
+    return `<g class="leg" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10"/><text y="4" text-anchor="middle">${g.l.g} ${tx}</text></g>`;
+  }).join('');
   const pins=MAP.pins.map(p=>{
     const [x,y]=mpx(p.ll),on=MAP.sel===p.id,show=MAP.names||on||1/s>1.9;
     const lw=Math.round(p.label.length*6.8+18),ldy=LABDY[p.id]||0;
     const lab=show?`<g class="pl" transform="translate(0 ${ldy})"><rect x="22" y="-11" width="${lw}" height="22" rx="11"/><text x="31" y="4">${p.label}</text></g>`:'';
     return `<g class="pin${on?' on':''}${p.tbd?' tbd':''}" data-pin="${p.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})" style="--c:var(--c-${p.c})"><circle r="${on?19:16}" class="pc"/><text class="pe" y="5.5" text-anchor="middle">${PIN_G[p.kind]}</text>${lab}</g>`;
   }).join('');
-  svg.innerHTML=`<rect class="m-sea" x="-5000" y="-5000" width="10000" height="10000"/><path class="m-land" d="${MAPJP.jp}" stroke-width="${(1*s).toFixed(2)}"/><path class="m-route" d="${rd}" stroke-width="${(2.5*s).toFixed(2)}" stroke-dasharray="${(7*s).toFixed(1)} ${(6*s).toFixed(1)}"/>${pins}`;
+  svg.innerHTML=`<rect class="m-sea" x="-5000" y="-5000" width="10000" height="10000"/><path class="m-land" d="${MAPJP.jp}" stroke-width="${(1*s).toFixed(2)}"/><path class="m-route" d="${rd}" stroke-width="${(2.5*s).toFixed(2)}" stroke-dasharray="${(7*s).toFixed(1)} ${(6*s).toFixed(1)}"/>${pills}${pins}`;
   mapInfo();
 }
 function mapInfo(){

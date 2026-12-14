@@ -310,6 +310,8 @@ footer{max-width:1080px;margin:10px auto 0;padding:0 16px;color:var(--muted);fon
 .pin.tbd .pc{stroke-dasharray:4 3}
 .pin.on .pc{stroke:var(--gold);stroke-width:4}
 .pin .pe{font-size:16px;pointer-events:none}
+.leg rect{fill:var(--lbl);opacity:.94;stroke:var(--accent);stroke-width:1}
+.leg text{fill:var(--lbl-ink);font:600 11px system-ui,"Noto Sans Hebrew",Arial,sans-serif;pointer-events:none}
 .pin .pl rect{fill:var(--lbl);opacity:.94}
 .pin .pl text{fill:var(--lbl-ink);font:600 12px system-ui,"Noto Sans Hebrew",Arial,sans-serif;pointer-events:none}
 .mapctl{position:absolute;inset-block-end:12px;inset-inline-end:12px;display:grid;gap:6px}

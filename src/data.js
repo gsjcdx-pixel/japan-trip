@@ -296,6 +296,19 @@ const NG={
   FD('Oasis 21','Oasis 21 Nagoya','אוכל וקפה סביב הגג הזכוכית','Еда и кафе вокруг стеклянной крыши','Food and cafés around the glass roof'),
   FD('Osu Shotengai','Osu Shotengai Nagoya','אוכל רחוב ב-Osu','Уличная еда в Осу','Street food in Osu')]]
 };
+/* ----- travel time between consecutive map points, by the recommended transport ----- */
+const HOPS={
+ 'air>tokyo':{g:'🚆',he:'כ-60–90 דק׳ (Narita Express / אוטובוס שדה)',ru:'~60–90 мин (Narita Express / автобус)',en:'~60–90 min (Narita Express / airport bus)'},
+ 'tokyo>kyoto':{g:'🚄',he:'כ-2 שעות 15 דק׳ (שינקנסן Tokaido)',ru:'~2 ч 15 мин (синкансэн Токайдо)',en:'~2h 15m (Tokaido Shinkansen)'},
+ 'tokyo>nagoya':{g:'🚄',he:'כ-1 שעה 40 דק׳ (שינקנסן Tokaido Hikari)',ru:'~1 ч 40 мин (синкансэн Токайдо Hikari)',en:'~1h 40m (Tokaido Shinkansen, Hikari)'},
+ 'kyoto>osaka':{g:'🚆',he:'כ-30 דק׳ (רכבת פרברית)',ru:'~30 мин (электричка)',en:'~30 min (JR rapid train)'},
+ 'nagoya>osaka':{g:'🚄',he:'כ-50 דק׳ (שינקנסן)',ru:'~50 мин (синкансэн)',en:'~50 min (Shinkansen)'},
+ 'osaka>kanazawa':{g:'🚄',he:'כ-2 שעות 15 דק׳ (Thunderbird + שינקנסן Hokuriku)',ru:'~2 ч 15 мин (Thunderbird + синкансэн Hokuriku)',en:'~2h 15m (Thunderbird + Hokuriku Shinkansen)'},
+ 'kanazawa>takayama':{g:'🚐',he:'כ-2 שעות נסיעה, עם עצירה ב-Shirakawa-go',ru:'~2 ч в пути, с остановкой в Сиракава-го',en:'~2h driving, with a Shirakawa-go stop'},
+ 'takayama>fuji':{g:'🚐',he:'כ-3.5–4 שעות נסיעה (דרך Matsumoto)',ru:'~3,5–4 ч в пути (через Мацумото)',en:'~3.5–4h driving (via Matsumoto)'},
+ 'fuji>tokyo':{g:'🚐',he:'כ-2 שעות (החזרת הרכב והעברה לטוקיו)',ru:'~2 ч (сдача авто и трансфер в Токио)',en:'~2h (return the car, transfer to Tokyo)'},
+ 'tokyo>air':{g:'🚆',he:'כ-60–90 דק׳ (Narita Express / אוטובוס שדה)',ru:'~60–90 мин (Narita Express / автобус)',en:'~60–90 min (Narita Express / airport bus)'}
+};
 const BASE={DAYS,HOTELS,ROUTE,DAYPL,LUGGAGE,TRANSPORT,CHECKS,FOOD};
 function applyPlan(p){
  const n=p==='nagoya';
