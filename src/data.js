@@ -353,6 +353,7 @@ const HOPS={
  'osaka>nagoya':{g:'🚄',he:'כ-50 דק׳ (שינקנסן Tokaido)',ru:'~50 мин (синкансэн Токайдо)',en:'~50 min (Tokaido Shinkansen)'},
  'nagoya>matsumoto':{g:'🚆',he:'כ-2 שעות 10 דק׳ (Limited Express Shinano)',ru:'~2 ч 10 мин (Limited Express Shinano)',en:'~2h 10m (Limited Express Shinano)'},
  'matsumoto>fuji':{g:'🚐',he:'כ-2 שעות 45 דק׳ עד 3 שעות נסיעה (מיניוואן)',ru:'~2 ч 45 мин – 3 ч в пути (минивэн)',en:'~2h45–3h driving (minivan)'},
+ 'nagoya>fuji':{g:'🚆',he:'כ-4 שעות 15 דק׳ דרך Matsumoto (Shinano כ-2 שעות 10 דק׳ + מיניוואן כ-2 שעות)',ru:'~4 ч 15 мин через Matsumoto (Shinano ~2 ч 10 мин + минивэн ~2 ч)',en:'~4h 15m via Matsumoto (Shinano ~2h 10m + minivan ~2h)'},
  'osaka>kanazawa':{g:'🚄',he:'כ-2 שעות 15 דק׳ (Thunderbird + שינקנסן Hokuriku)',ru:'~2 ч 15 мин (Thunderbird + синкансэн Hokuriku)',en:'~2h 15m (Thunderbird + Hokuriku Shinkansen)'},
  'kanazawa>takayama':{g:'🚐',he:'כ-2 שעות נסיעה, עם עצירה ב-Shirakawa-go',ru:'~2 ч в пути, с остановкой в Сиракава-го',en:'~2h driving, with a Shirakawa-go stop'},
  'takayama>fuji':{g:'🚐',he:'כ-3.5–4 שעות נסיעה (דרך Matsumoto)',ru:'~3,5–4 ч в пути (через Мацумото)',en:'~3.5–4h driving (via Matsumoto)'},

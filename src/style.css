@@ -305,6 +305,7 @@ footer{max-width:1080px;margin:10px auto 0;padding:0 16px;color:var(--muted);fon
 #jmap:active{cursor:grabbing}
 .m-sea{fill:var(--sea)}.m-land{fill:var(--land);stroke:var(--coast);stroke-linejoin:round}
 .m-route{fill:none;stroke:var(--accent);stroke-linecap:round;opacity:.85}
+.m-arrow{fill:var(--accent);stroke:var(--lbl);stroke-width:1.2;stroke-linejoin:round;pointer-events:none}
 .pin{cursor:pointer}
 .pin .pc{fill:var(--c);stroke:#fff;stroke-width:2.5}
 .pin.tbd .pc{stroke-dasharray:4 3}
