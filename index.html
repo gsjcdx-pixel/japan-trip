@@ -78,6 +78,7 @@ main{max-width:1080px;margin:auto;padding:18px 16px}
 .card>h3:first-child{margin-bottom:8px}
 .sec-title{display:flex;align-items:baseline;gap:10px;margin:26px 0 10px}
 .sec-title h2{margin:0}
+.sec-title:first-child{margin-top:0}
 .callout{border-inline-start:4px solid var(--gold);background:var(--surface2);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.94rem}
 .callout b{color:var(--indigo)}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--surface2);color:var(--ink2);white-space:nowrap}
@@ -506,6 +507,26 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 .sec-title .chip+.chip{margin-inline-start:6px}
 .btn.del{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
 
+.stay-map{margin:10px 0 14px}
+.stay-map .pch{font-weight:700;color:var(--indigo);margin-bottom:2px}
+.mapkey{margin-top:6px}
+.hlt{display:inline-grid;place-items:center;flex:none;width:1.5em;height:1.5em;border-radius:50%;background:#1f2a44;color:#fff;border:2px solid #fff;box-shadow:0 0 0 1px #1f2a44;font:700 .8rem/1 system-ui,sans-serif}
+.sc-h h3{display:flex;align-items:center;gap:8px}
+.mm .mp.k-h.dim{opacity:.3}
+.mm .mp.k-h.sel circle{fill:var(--accent)}
+.mm .mp.k-h.sel text{fill:var(--accent-ink)}
+.sc[data-hi]{cursor:pointer}
+.sc.sel{outline:3px solid var(--accent);outline-offset:1px}
+.sc.sel .hlt{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 1px var(--accent)}
+.sc.dimc{opacity:.5}
+.lk-bk{border-color:#003b95;color:#003b95;font-weight:600}
+.lk-bk:hover,.lk-bk:focus-visible{background:#003b95;color:#fff}
+:root[data-theme="dark"] .lk-bk{border-color:#6ea0ff;color:#9dbfff}:root[data-theme="dark"] .lk-bk:hover{background:#6ea0ff;color:#0b1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lk-bk{border-color:#6ea0ff;color:#9dbfff}:root:not([data-theme="light"]) .lk-bk:hover{background:#6ea0ff;color:#0b1220}}
+.soc-note{margin:0 0 12px;padding:10px 14px}
+.soc-note summary{cursor:pointer}
+.callout.soc{border-inline-start-color:var(--ok)}
+
 </style>
 </head>
 <body>
@@ -639,27 +660,27 @@ let ROUTE=[['tokyo',3],['kyoto',4],['osaka',2],['kanazawa',2],['takayama',2],['f
 
 const D=(day,city,he,ru,en,xh,xr,xe,upd)=>({day,city,t:{he:he[0],ru:ru[0],en:en[0]},x:{he:he[1],ru:ru[1],en:en[1]},upd});
 let DAYS=[
- D(1,'tokyo',['נוחתים בטוקיו',"נוחתים בנריטה ב-19:40. נוסעים לטוקיו ברכבת Narita Express (N'EX) או באוטובוס Airport Limousine (כ-60–90 דקות), נכנסים ל-ZAITO Tokyo (Shin-okachimachi) וישנים מוקדם."],['Прилёт в Токио',"Прилёт в Нарита в 19:40. До Токио — на Narita Express (N'EX) или автобусе Airport Limousine (около 60–90 мин), заселение в ZAITO Tokyo (Shin-okachimachi) и ранний отбой."],['Landing in Tokyo',"Land at Narita at 19:40. Take the Narita Express (N'EX) or the Airport Limousine Bus (~60–90 min) into Tokyo, check in to ZAITO Tokyo (Shin-okachimachi) and go to bed early."]),
+ D(1,'tokyo',['נוחתים בטוקיו',"נוחתים בנריטה ב-19:40. נוסעים לטוקיו ברכבת Narita Express (N'EX) או באוטובוס Airport Limousine (כ-60–90 דקות), נכנסים ל-新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel וישנים מוקדם."],['Прилёт в Токио',"Прилёт в Нарита в 19:40. До Токио — на Narita Express (N'EX) или автобусе Airport Limousine (около 60–90 мин), заселение в 新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel и ранний отбой."],['Landing in Tokyo',"Land at Narita at 19:40. Take the Narita Express (N'EX) or the Airport Limousine Bus (~60–90 min) into Tokyo, check in to 新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel and go to bed early."]),
  D(2,'tokyo',['סנסו-ג׳י וסקייטרי','הליכה מוקדמת ושטוחה במקדש Senso-ji וברחוב Nakamise-dori, ואז Tokyo Solamachi ו-Tokyo Skytree לנוף פנורמי וארוחת צהריים מקורה.'],['Сенсо-дзи и Скайтри','Ранняя спокойная прогулка по храму Senso-ji и улице Nakamise-dori (ровная мостовая), затем Tokyo Solamachi и Tokyo Skytree — панорамные виды и обед в помещении.'],['Senso-ji & Skytree','An early, flat walk at Senso-ji Temple and Nakamise-dori, then Tokyo Solamachi and Tokyo Skytree for panoramic views and an indoor lunch.']),
- D(3,'tokyo',['teamLab ואודאיבה','כניסה מוקדמת בשעה קבועה ל-teamLab Planets TOKYO DMM, משם במונורייל Yurikamome לאודאיבה (פסל ה-Unicorn Gundam, טיילת לחוף הים). עד כ-16:00 שולחים 4 מזוודות גדולות לקיוטו בשירות takkyubin.'],['teamLab и Одайба','Ранний вход по билету на определённое время в teamLab Planets TOKYO DMM, затем монорельс Yurikamome до Одайбы (статуя Unicorn Gundam, прогулка по набережной). Около 16:00 отправить 4 основных чемодана в Киото службой такюбин.'],['teamLab & Odaiba','Early timed entry to teamLab Planets TOKYO DMM, then the Yurikamome monorail to Odaiba (Unicorn Gundam statue, seaside walk). Ship 4 main suitcases to Kyoto by takkyubin by ~16:00.']),
+ D(3,'tokyo',['teamLab ואודאיבה','כניסה מוקדמת בשעה קבועה ל-teamLab Planets TOKYO DMM, משם במונורייל Yurikamome לאודאיבה (פסל ה-Unicorn Gundam, טיילת לחוף הים). עד כ-16:00 שולחים 4 מזוודות גדולות לקיוטו בשירות takkyubin. שימו לב: ב-teamLab Planets הולכים יחפים במים עד הברך ועל רצפות מראה חלקות — קשה לוותיקים ועלול להיות קר ללירון; חלופה יבשה עם נעליים: teamLab Borderless.'],['teamLab и Одайба','Ранний вход по билету на определённое время в teamLab Planets TOKYO DMM, затем монорельс Yurikamome до Одайбы (статуя Unicorn Gundam, прогулка по набережной). Около 16:00 отправить 4 основных чемодана в Киото службой такюбин. Внимание: в teamLab Planets ходят босиком по воде по колено и скользким зеркальным полам — тяжело старшим, а Лирону может быть холодно; сухая альтернатива в обуви — teamLab Borderless.'],['teamLab & Odaiba','Early timed entry to teamLab Planets TOKYO DMM, then the Yurikamome monorail to Odaiba (Unicorn Gundam statue, seaside walk). Ship 4 main suitcases to Kyoto by takkyubin by ~16:00. Heads-up: teamLab Planets is barefoot through knee-deep water and slippery mirrored floors — hard for the seniors and chilly for Liron; a dry, shoes-on alternative is teamLab Borderless.']),
  D(4,'kyoto',['שינקנסן לקיוטו','שינקנסן Tokaido מטוקיו לקיוטו (כ-2 שעות ו-15 דקות; כדאי להזמין מושבים D ו-E בצד ימין לנוף להר פוג׳י). צ׳ק-אין ב-Kyoto Four Sisters Residence, ואז טיול בשוק Nishiki ובנהר Kamogawa.'],['Синкансэн в Киото','Токайдо-синкансэн Токио → Киото (около 2 ч 15 мин; бронируйте места D и E справа — вид на Фудзи). Заселение в Kyoto Four Sisters Residence, прогулка по рынку Nishiki и вдоль реки Камо.'],['Shinkansen to Kyoto','Tokaido Shinkansen Tokyo → Kyoto (~2h 15m; reserve seats D & E on the right side for Mt. Fuji views). Check in at Kyoto Four Sisters Residence, then stroll Nishiki Market and the Kamogawa River.']),
  D(5,'kyoto',['ארשיימה','הליכה מוקדמת ושטוחה ביער הבמבוק של Arashiyama, בגן Tenryu-ji ובגשר Togetsukyo, ואחר הצהריים הפסקת מנוחה.'],['Арасияма','Ранняя ровная прогулка по бамбуковой роще Arashiyama, саду Tenryu-ji и мосту Togetsukyo, затем отдых во второй половине дня.'],['Arashiyama','Early flat walk through the Arashiyama Bamboo Forest, Tenryu-ji Garden and Togetsukyo Bridge, then an afternoon rest break.']),
  D(6,'kyoto',['פושימי אינארי וקיומיזו-דרה','ביקור מוקדם ב-Fushimi Inari Taisha — הולכים רק במנהרות ה-torii התחתונות וחוזרים לפני העלייה התלולה. במונית עולים ל-Kiyomizu-dera ואז יורדים ברגל דרך Sannenzaka/Ninenzaka ו-Gion.'],['Фусими Инари и Киёмидзу-дэра','Ранний визит в Fushimi Inari Taisha — только нижние тоннели тории, разворот до крутого подъёма. На такси вверх к Kiyomizu-dera, затем пешком вниз по Sannenzaka/Ninenzaka и через Gion.'],['Fushimi Inari & Kiyomizu-dera','Early visit to Fushimi Inari Taisha — walk only the lower torii tunnels and turn back before the steep climb. Taxi uphill to Kiyomizu-dera, then stroll downhill through Sannenzaka/Ninenzaka and Gion.']),
  D(7,'kyoto',['נארה','טיול חצי יום ברכבת לפארק Nara (כ-45 דקות): מאכילים את האיילים שמרכינים ראש ורואים את הבודהה הגדול ב-Todai-ji. עד כ-16:00 שולחים 4 מזוודות גדולות לקאנאזאווה (אספקה ב-10 באוקטובר).'],['Нара','Полдня в парке Nara (поездом около 45 мин): кормим кланяющихся оленей и смотрим на Большого Будду в Todai-ji. Около 16:00 отправить 4 основных чемодана в Каназаву (доставка 10 октября).'],['Nara','Half-day trip by train to Nara Park (~45 min): feed the bowing deer and see the Great Buddha at Todai-ji. By ~16:00 ship 4 main suitcases to Kanazawa (delivery Oct 10).']),
  D(8,'osaka',['אוסקה ודוטונבורי','רכבת קצרה לאוסקה (כ-30 דקות), ואז שוק Kuromon Ichiba או פארק טירת אוסקה. בערב אוכל רחוב ב-Dotonbori.'],['Осака и Дотонбори','Короткая поездка в Осаку (около 30 мин), затем рынок Kuromon Ichiba или парк замка Осаки. Вечером — уличная еда в Dotonbori.'],['Osaka & Dotonbori','Short train to Osaka (~30 min), then Kuromon Ichiba Market or Osaka Castle Park. Street food in Dotonbori in the evening.']),
- D(9,'osaka',['יוניברסל או האקווריום','יום בשני קצבים: Universal Studios Japan (בני נוער ומבוגרים) ו/או אקווריום Kaiyukan באוסקה — הרמפה הספירלית סביב מיכל כריש הלוויתן מתאימה מאוד למבוגרים ולילד בן 5.'],['Universal или аквариум','День в двух темпах: Universal Studios Japan (подростки и взрослые) и/или аквариум Kaiyukan — спиральный пандус вокруг бассейна с китовой акулой отлично подходит старшим и пятилетнему.'],['Universal or the aquarium','A split-pace day: Universal Studios Japan (teens and adults) and/or Osaka Aquarium Kaiyukan — the spiral ramp around the whale shark tank is great for the seniors and the 5-year-old.']),
+ D(9,'osaka',['יוניברסל או האקווריום','יום בשני קצבים: Universal Studios Japan (בני נוער ומבוגרים) ו/או אקווריום Kaiyukan באוסקה — הרמפה הספירלית סביב מיכל כריש הלוויתן מתאימה מאוד למבוגרים ולילד בן 5. ב-USJ לרבות רכבות הרים ב-Super Nintendo World יש מגבלת גובה (כ-122 ס״מ, לבדוק), ובסתיו יש אירועי ליל כל הקדושים מפחידים — לשלב: לירון והוותיקים באקווריום, אלון וליאם עם הורה ב-USJ.'],['Universal или аквариум','День в двух темпах: Universal Studios Japan (подростки и взрослые) и/или аквариум Kaiyukan — спиральный пандус вокруг бассейна с китовой акулой отлично подходит старшим и пятилетнему. В USJ у многих аттракционов Super Nintendo World есть ограничение по росту (около 122 см, проверьте), а осенью идут страшные хэллоуинские шоу — лучше разделиться: Лирон и старшие в аквариум, Алон и Лиам с родителем в USJ.'],['Universal or the aquarium','A split-pace day: Universal Studios Japan (teens and adults) and/or Osaka Aquarium Kaiyukan — the spiral ramp around the whale shark tank is great for the seniors and the 5-year-old. At USJ many Super Nintendo World rides have a height minimum (about 122 cm, verify) and autumn brings scary Halloween shows — split up: Liron and the seniors at the aquarium, Alon and Liam with a parent at USJ.']),
  D(10,'kanazawa',['רכבת לקאנאזאווה','Thunderbird + שינקנסן Hokuriku מאוסקה לקאנאזאווה (כ-2 שעות ו-15 דקות), ואז שוק Omicho והסמטאות השטוחות של רובע הסמוראים Nagamachi.'],['Поезд в Каназаву','Thunderbird + Hokuriku-синкансэн Осака → Каназава (около 2 ч 15 мин), затем рынок Omicho и ровные улочки квартала самураев Nagamachi.'],['Train to Kanazawa','Thunderbird + Hokuriku Shinkansen Osaka → Kanazawa (~2h 15m), then Omicho Market and the flat lanes of the Nagamachi Samurai District.']),
  D(11,'kanazawa',['קנרוקו-אן והיגאשי צ׳איה','טיול בגן Kenroku-en ובפארק טירת Kanazawa, ואז רובע Higashi Chaya לגלידה עם עלי זהב.'],['Кэнроку-эн и Хигаси-тяя','Прогулка по саду Kenroku-en и парку замка Kanazawa, затем квартал Higashi Chaya — мороженое с золотым листом.'],['Kenroku-en & Higashi Chaya','Stroll Kenroku-en Garden and Kanazawa Castle Park, then Higashi Chaya District for gold-leaf ice cream.']),
  D(12,'takayama',['יום הרכב: שירקאווה-גו וטקאיאמה','אוספים את המיניוואן בן 8 המושבים בתחנת Kanazawa, נוסעים כשעה ל-Shirakawa-go (הסעה לנקודת התצפית Shiroyama), ועוד כשעה ל-Takayama וצ׳ק-אין ב-Relax Hotel Takayama Station.'],['День с минивэном: Сиракава-го и Такаяма','Забираем 8-местный минивэн на станции Kanazawa, едем около часа в Shirakawa-go (шаттл к смотровой Shiroyama), затем ещё около часа до Takayama и заселение в Relax Hotel Takayama Station.'],['Minivan day: Shirakawa-go & Takayama','Pick up the 8-seat minivan at Kanazawa Station, drive ~1h to Shirakawa-go (shuttle to Shiroyama Viewpoint), then ~1h on to Takayama and check in to Relax Hotel Takayama Station.']),
- D(13,'takayama',['טקאיאמה העתיקה','שוק הבוקר Miyagawa, הרחובות העתיקים מעץ של Sanmachi Suji, ואז Takayama Jinya או כפר העם Hida no Sato.'],['Старая Такаяма','Утренний рынок Miyagawa, деревянные улочки Sanmachi Suji, затем Takayama Jinya или музей-деревня Hida no Sato.'],['Old Takayama','Miyagawa Morning Market, the wooden streets of Sanmachi Suji, then Takayama Jinya or the Hida no Sato Folk Village.']),
- D(14,'fuji',['נסיעה לאגם קאוואגוצ׳י','נסיעה נופית מ-Takayama לאגם Kawaguchi / Fujikawaguchiko (כ-3.5–4 שעות דרך Matsumoto וכביש Chuo), ושקיעה על שפת האגם.'],['Дорога к озеру Кавагутико','Живописная дорога Takayama → озеро Kawaguchi / Fujikawaguchiko (около 3,5–4 ч через Matsumoto и скоростную трассу Chuo), закат на берегу озера.'],['Drive to Lake Kawaguchi','Scenic drive Takayama → Lake Kawaguchi / Fujikawaguchiko (~3.5–4h via Matsumoto and the Chuo Expressway), then sunset by the lake.']),
+ D(13,'takayama',['טקאיאמה העתיקה','שוק הבוקר Miyagawa, הרחובות העתיקים מעץ של Sanmachi Suji, ואז Takayama Jinya או כפר העם Hida no Sato. ל-Hida no Sato שבילים הרריים וחצץ ומדרגות תלולות בבתים — קשה לוותיקים; Takayama Jinya שטוח וקל יותר (חולצים נעליים).'],['Старая Такаяма','Утренний рынок Miyagawa, деревянные улочки Sanmachi Suji, затем Takayama Jinya или музей-деревня Hida no Sato. В Hida no Sato холмистые гравийные дорожки и крутые лестницы в домах — тяжело старшим; Takayama Jinya ровнее и проще (обувь снимают).'],['Old Takayama','Miyagawa Morning Market, the wooden streets of Sanmachi Suji, then Takayama Jinya or the Hida no Sato Folk Village. Hida no Sato has hilly gravel paths and steep stairs inside the houses — hard for the seniors; Takayama Jinya is flatter and easier (shoes off).']),
+ D(14,'fuji',['נסיעה לאגם קאוואגוצ׳י','נסיעה נופית מ-Takayama לאגם Kawaguchi / Fujikawaguchiko (כ-3.5–4 שעות דרך Matsumoto וכביש Chuo), ושקיעה על שפת האגם. טירת Matsumoto בדרך: בתוך המגדל מדרגות תלולות מאוד ללא מעלית — קשה לוותיקים וללירון, אז מסתפקים בחצר ובחפיר מבחוץ.'],['Дорога к озеру Кавагутико','Живописная дорога Takayama → озеро Kawaguchi / Fujikawaguchiko (около 3,5–4 ч через Matsumoto и скоростную трассу Chuo), закат на берегу озера. Замок Matsumoto по пути: внутри очень крутые лестницы без лифта — тяжело старшим и Лирону, поэтому достаточно осмотреть двор и ров снаружи.'],['Drive to Lake Kawaguchi','Scenic drive Takayama → Lake Kawaguchi / Fujikawaguchiko (~3.5–4h via Matsumoto and the Chuo Expressway), then sunset by the lake. Matsumoto Castle on the way: the keep has very steep stairs and no lift — hard for the seniors and Liron, so stick to the grounds and moat from outside.']),
  D(15,'fuji',['נופי פוג׳י ושייט באגם','בבוקר רכבל Mt. Fuji Panoramic ושייט באגם, ואז פארק Oishi או Iyashi no Sato Nenba.'],['Виды на Фудзи и круиз по озеру','Утром — канатная дорога Mt. Fuji Panoramic и круиз по озеру, затем парк Oishi или Iyashi no Sato Nenba.'],['Fuji views & lake cruise','Morning Mt. Fuji Panoramic Ropeway and a lake cruise, then Oishi Park or Iyashi no Sato Nenba.']),
- D(16,'fuji',['אושינו האקאי','הליכה שטוחה ליד בריכות המעיינות של Oshino Hakkai (אופציונלי: פארק Arakurayama Sengen / פגודת Chureito לבני נוער ומבוגרים). עד כ-16:00 שולחים 3–4 מזוודות גדולות למלון האחרון בטוקיו.'],['Осино-хаккай','Ровная прогулка у прудов Oshino Hakkai (по желанию — парк Arakurayama Sengen / пагода Chureito для подростков и взрослых). Около 16:00 отправить 3–4 основных чемодана в последний отель в Токио.'],['Oshino Hakkai','A flat walk at the Oshino Hakkai spring ponds (optional Arakurayama Sengen Park / Chureito Pagoda for teens and adults). Ship 3–4 main suitcases to the final Tokyo hotel by ~16:00.']),
+ D(16,'fuji',['אושינו האקאי','הליכה שטוחה ליד בריכות המעיינות של Oshino Hakkai (אופציונלי: פארק Arakurayama Sengen / פגודת Chureito — כ-400 מדרגות, רק לבני נוער ומבוגרים צעירים; לא לוותיקים ולירון). עד כ-16:00 שולחים 3–4 מזוודות גדולות למלון האחרון בטוקיו.'],['Осино-хаккай','Ровная прогулка у прудов Oshino Hakkai (по желанию — парк Arakurayama Sengen / пагода Chureito: около 400 ступенек, только для подростков и молодых взрослых; не для старших и Лирона). Около 16:00 отправить 3–4 основных чемодана в последний отель в Токио.'],['Oshino Hakkai','A flat walk at the Oshino Hakkai spring ponds (optional Arakurayama Sengen Park / Chureito Pagoda: ~400 steps, only for teens and the younger adults; not for the seniors or Liron). Ship 3–4 main suitcases to the final Tokyo hotel by ~16:00.']),
  D(17,'tokyo',['חוזרים לטוקיו','מחזירים את המיניוואן ליד Kawaguchiko, Mishima או Odawara (או בנקודה בטוקיו), עוברים לטוקיו, ואז Shibuya Crossing, Shibuya Sky בשקיעה או Meiji Jingu.'],['Возвращение в Токио','Сдаём минивэн рядом с Kawaguchiko, Mishima или Odawara (или в Токио), добираемся до Токио, затем Shibuya Crossing, Shibuya Sky на закате или Meiji Jingu.'],['Back to Tokyo','Return the minivan near Kawaguchiko, Mishima or Odawara (or at a Tokyo hub), transfer to Tokyo, then Shibuya Crossing, Shibuya Sky at sunset, or Meiji Jingu.']),
- D(18,'tokyo',['אואנו ואקיהברה','פארק Ueno / גן החיות של Ueno, ואז משחקיות וחנויות אנימה ב-Akihabara.'],['Уэно и Акихабара','Парк Ueno / зоопарк Ueno, затем игровые автоматы и аниме-магазины в Akihabara.'],['Ueno & Akihabara','Ueno Park / Ueno Zoo, then Akihabara arcades and anime shops.']),
+ D(18,'tokyo',['אואנו ואקיהברה','פארק Ueno ו-Ameyoko, ואז משחקיות וחנויות אנימה ב-Akihabara. גן החיות סגור בימי שני (היום יום שני) — עבר ליום 20. משחקיות: ביום בלבד, ילדים מתחת לגיל 16 לא נכנסים אחרי 18:00 וחלק מהקומות לגיל 18+.'],['Уэно и Акихабара','Парк Ueno и Ameyoko, затем игровые автоматы и аниме-магазины в Akihabara. Зоопарк по понедельникам закрыт (сегодня понедельник) — перенесён на день 20. Игровые залы — только днём: детям до 16 после 18:00 вход закрыт, часть этажей 18+.'],['Ueno & Akihabara','Ueno Park and Ameyoko, then Akihabara arcades and anime shops. Ueno Zoo is closed on Mondays (today is Monday) — moved to day 20. Arcades daytime only: under-16s are not admitted after 18:00 and some floors are 18+.']),
  D(19,'tokyo',['גני הארמון וגינזה','גני הארמון הקיסרי המזרחיים, ואז אולמות האוכל (depachika) בגינזה או שינג׳וקו. אופציונלי: לשלוח מזוודות לשדה התעופה נריטה כבר בבוקר (לפחות יומיים לפני הטיסה).'],['Сады дворца и Гинза','Восточные сады Императорского дворца, затем фуд-холлы depachika в Гинзе или Синдзюку. По желанию: отправить чемоданы в аэропорт Нарита сегодня утром (не позднее чем за 2 дня до рейса).'],['Palace gardens & Ginza','Imperial Palace East Gardens, then the Ginza depachika food halls or Shinjuku. Optional: ship suitcases to Narita Airport this morning (at least 2 days before the flight).']),
- D(20,'tokyo',['קניות אחרונות ואריזה','קניות אחרונות בקלילות ואריזה, בקרבת המלון.'],['Последние покупки и сборы','Неспешные последние покупки и сборы недалеко от отеля.'],['Last shopping & packing','Light final shopping and packing, staying close to the hotel.']),
- D(21,'tokyo',['יום הטיסה (המראה ב-20:40)','עושים צ׳ק-אאוט ומשאירים את המזוודות במלון. הטיסה ב-20:40, ולכן נשאר יום רגוע בטוקיו. יוצאים לנריטה בסביבות 16:30–17:00 כדי להגיע כ-3 שעות לפני ההמראה.'],['День вылета (рейс в 20:40)','Выселяемся и оставляем багаж в отеле. Рейс в 20:40, поэтому в Токио остаётся спокойный день. Выезжаем в Нарита около 16:30–17:00, чтобы приехать примерно за 3 часа до вылета.'],['Departure day (flight 20:40)','Check out and leave the bags at the hotel. The flight is at 20:40, so there is a relaxed day left in Tokyo. Head to Narita around 16:30–17:00 to arrive about 3 hours before departure.'],0,0,0,true)
+ D(20,'tokyo',['קניות אחרונות ואריזה','בבוקר גן החיות של Ueno (פתוח ביום רביעי), ואז קניות אחרונות בקלילות ואריזה, בקרבת המלון.'],['Последние покупки и сборы','Утром — зоопарк Ueno (по средам открыт), затем неспешные последние покупки и сборы недалеко от отеля.'],['Last shopping & packing','Morning at Ueno Zoo (open on Wednesdays), then light final shopping and packing, staying close to the hotel.']),
+ D(21,'tokyo',['יום הטיסה (המראה ב-20:40)','עושים צ׳ק-אאוט ומשאירים את המזוודות במלון. הטיסה ב-20:40, ולכן נשאר יום רגוע בטוקיו. יוצאים לנריטה בסביבות 16:30–17:00 כדי להגיע כ-3 שעות לפני ההמראה.'],['День вылета (рейс в 20:40)','Выселяемся и оставляем багаж в отеле. Рейс в 20:40, поэтому в Токио остаётся спокойный день. Выезжаем в Нарита около 16:30–17:00, чтобы приехать примерно за 3 часа до вылета.'],['Departure day (flight 20:40)','Check out and leave the bags at the hotel. The flight is at 20:40, so there is a relaxed day left in Tokyo. Head to Narita around 16:30–17:00 to arrive about 3 hours before departure.'],0,0,0)
 ];
 
 const O=(n,he,ru,en)=>[n,{he,ru,en}];
@@ -667,7 +688,7 @@ const O=(n,he,ru,en)=>[n,{he,ru,en}];
 const W=(n,p,r,he,ru,en)=>{const s='★ ₪'+p+' · '+r+' · ';return O(n,s+he,s+ru,s+en)};
 const ALTL={he:'חלופות (★ = מרשימת Booking.com, מחירים ל-7 אורחים):',ru:'Альтернативы (★ = из вашего списка Booking.com, цены для 7 гостей):',en:'Alternatives (★ = from your Booking.com wishlist, prices for 7 guests):'};
 let HOTELS=[
- {c:'tokyo',a:[2027,9,1],b:[2027,9,4],n:3,name:'ZAITO Tokyo (Shin-okachimachi)',ll:[35.7072,139.7826],x:{he:'₪2,665 · 9.9 (40) · כ-3 דקות מתחנת Shin-okachimachi: Tsukuba Express תחנה אחת ל-Asakusa, Ueno ברגל ל-Skyliner, תחנת Tokyo קרובה ב-Yamanote. האפשרות הזולה והחזקה — לבדוק שיש מקום ל-7',ru:'₪2,665 · 9.9 (40) · 3 минуты от станции Shin-okachimachi: Tsukuba Express — одна остановка до Асакусы, Уэно пешком для Skyliner, станция Tokyo рядом по Yamanote. Самый дешёвый сильный вариант — проверьте, что вмещает 7',en:'₪2,665 · 9.9 (40) · 3 min from Shin-okachimachi: Tsukuba Express one stop to Asakusa, Ueno on foot for the Skyliner, Tokyo Station close on the Yamanote. Cheapest strong pick — check it sleeps 7'},
+ {c:'tokyo',a:[2027,9,1],b:[2027,9,4],n:3,name:'新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel',ll:[35.7072,139.7826],x:{he:'₪2,665 · 9.9 (40) · כ-3 דקות מתחנת Shin-okachimachi: Tsukuba Express תחנה אחת ל-Asakusa, Ueno ברגל ל-Skyliner, תחנת Tokyo קרובה ב-Yamanote. האפשרות הזולה והחזקה — לבדוק שיש מקום ל-7',ru:'₪2,665 · 9.9 (40) · 3 минуты от станции Shin-okachimachi: Tsukuba Express — одна остановка до Асакусы, Уэно пешком для Skyliner, станция Tokyo рядом по Yamanote. Самый дешёвый сильный вариант — проверьте, что вмещает 7',en:'₪2,665 · 9.9 (40) · 3 min from Shin-okachimachi: Tsukuba Express one stop to Asakusa, Ueno on foot for the Skyliner, Tokyo Station close on the Yamanote. Cheapest strong pick — check it sleeps 7'},
   ox:ALTL,opts:[
    O('MIMARU Tokyo Shinjuku West','סוויטות דירה עם פינת מטבח ופינת אוכל','Апартаменты с мини-кухней и обеденной зоной','Apartment suites with kitchenettes and dining areas'),
    W('Section L Tsukiji','5,001','9.2 (538)','הכי מתאים לימים 3–4: Toyosu (teamLab) קפיצה קצרה, תחנת Tokyo קרובה לשינקנסן, ו-Asakusa דרך קו Ginza','Лучше всего для дней 3–4: Toyosu (teamLab) рядом, станция Tokyo близко для синкансэн, до Асакусы через линию Ginza','Best fit for days 3–4: Toyosu (teamLab) is a short hop, Tokyo Station is close for the Shinkansen, Asakusa via the Ginza line'),
@@ -737,7 +758,7 @@ let HOTELS=[
    W('Retreat Camp Mahoroba','4,090','9.2 (1,233)','4.9 ק״מ מהמרכז, בסגנון קמפינג/גלמפינג עם נוף לפוג׳י בשקיעה — קל עם המיניוואן, אבל מרוחק; הכי הרבה ביקורות. יש אפשרות לביטול חינם','4,9 км от центра, формат кемпинга/глэмпинга с видом на Фудзи на закате — легко на минивэне, но уединённо; больше всего отзывов. Есть вариант с бесплатной отменой','4.9 km from downtown, camping/glamping style with Fuji views at sunset — easy with the minivan, but remote; the most reviews. A free-cancellation option is available'),
    W('インザ富士 (In the Fuji)','3,249','9.2 (242)','Fujiyoshida, 1.3 ק״מ מהמרכז, נוף לפוג׳י בתמונות. עיר אחרת מ-Kawaguchiko — ליד פארק Arakurayama Sengen/Chureito (יום 16 האופציונלי) אבל רחוק יותר מהאגם והרכבל. יש אפשרות לביטול חינם','Fujiyoshida, 1,3 км от центра, на фото вид на Фудзи. Другой город, не Kawaguchiko — ближе к парку Arakurayama Sengen/Chureito (необязательный день 16), но дальше от озера и канатной дороги. Есть вариант с бесплатной отменой','Fujiyoshida, 1.3 km from downtown, Fuji views in the photos. A different town from Kawaguchiko — closer to Arakurayama Sengen Park/Chureito (optional day 16) but farther from the lake and ropeway. A free-cancellation option is available')
   ]},
- {c:'tokyo',a:[2027,9,17],b:[2027,9,21],n:4,name:'ZAITO Tokyo (Shin-okachimachi)',ll:[35.7072,139.7826],ox:ALTL,opts:[
+ {c:'tokyo',a:[2027,9,17],b:[2027,9,21],n:4,name:'新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel',ll:[35.7072,139.7826],ox:ALTL,opts:[
    W('Hotel Resol Stay Akihabara','7,284','9.1 (2,268)','על מסלול יום 18 (Ueno ו-Akihabara), קרוב ל-Palace ול-Ginza ביום 19; Skyliner דרך Ueno. ביטול חינם והכי הרבה ביקורות, אבל היקר ביותר','На маршруте дня 18 (Уэно и Акихабара), рядом с дворцом и Гинзой в день 19; Skyliner через Уэно. Бесплатная отмена и больше всего отзывов, но самый дорогой','On the day-18 route (Ueno and Akihabara), close to the Palace and Ginza on day 19; Skyliner via Ueno. Free cancellation and the most reviews, but the priciest'),
    W('Section L Tsukiji','5,955','9.2 (538)','Ginza ברגל ליום 19, קו Hibiya ישיר ל-Akihabara ול-Ueno ליום 18; לנריטה דרך Ueno או Tokyo','Гинза пешком для дня 19, линия Hibiya напрямую до Акихабары и Уэно для дня 18; до Нариты через Уэно или Tokyo','Ginza on foot for day 19, direct Hibiya line to Akihabara and Ueno for day 18; to Narita via Ueno or Tokyo'),
    W('Hotel Tomos Asakusa','6,475','9.4 (959)','בסדר: Ueno ו-Akihabara במרחק נסיעה קצרה, אבל Asakusa לא על המסלול בימים 17–19','Нормально: Уэно и Акихабара в короткой поездке, но Асакуса не входит в маршрут дней 17–19','OK: Ueno and Akihabara a short ride away, but Asakusa is not on the day 17–19 route'),
@@ -760,12 +781,6 @@ let HOTELS=[
  ],x:{he:'₪3,485 · 9.9 (40) · Ueno ברגל ל-Skyliner לנריטה (כ-41 דקות), Akihabara ו-Ueno קרובות ליום 18, ותחנת Tokyo ליום 19. האפשרות הזולה והחזקה — לבדוק שיש מקום ל-7',ru:'₪3,485 · 9.9 (40) · Уэно пешком для Skyliner до Нариты (~41 мин), Акихабара и Уэно рядом для дня 18, станция Tokyo — для дня 19. Самый дешёвый сильный вариант — проверьте, что вмещает 7',en:'₪3,485 · 9.9 (40) · Ueno on foot for the Skyliner to Narita (~41 min), Akihabara and Ueno close for day 18, Tokyo Station for day 19. Cheapest strong pick — check it sleeps 7'}}
 ];
 
-const STAY_TIPS=[
- {t:{he:'שינה משותפת (Soine)',ru:'Совместный сон (Soine)',en:'Child bed-sharing (Soine)'},x:{he:'ברוב רשתות העסקים (Toyoko Inn, Dormy Inn, Sotetsu Fresa, Super Hotel) ילד בן 5 ומטה ישן חינם במיטה של מבוגר — משלמים על 6 אורחים במקום 7.',ru:'В большинстве бизнес-сетей (Toyoko Inn, Dormy Inn, Sotetsu Fresa, Super Hotel) ребёнок до 5 лет спит бесплатно на кровати взрослого — платите за 6 гостей вместо 7.',en:'Most business chains (Toyoko Inn, Dormy Inn, Sotetsu Fresa, Super Hotel) let a child aged 5 and under share an adult’s bed free — you pay for 6 guests, not 7.'}},
- {t:{he:'3 חדרי טווין או סוויטה אחת?',ru:'3 твина или один сьют?',en:'3 twins or 1 big suite?'},x:{he:'כדאי להשוות. שלושה חדרי טווין ברשת כמו Mystays או Sotetsu Fresa מסתכמים לרוב ב-32,000–45,000 ¥ ללילה ל-7 אנשים, וגם מקבלים 3 חדרי רחצה נפרדים.',ru:'Стоит сравнить. Три твина в сети вроде Mystays или Sotetsu Fresa обычно выходят в 32 000–45 000 ¥ за ночь на 7 человек, плюс три отдельных санузла.',en:'Worth comparing. Three twins at a chain like Mystays or Sotetsu Fresa often total ¥32,000–45,000 a night for all 7, plus 3 separate bathrooms.'}},
- {t:{he:'ארוחת בוקר וכביסה חינם',ru:'Бесплатные завтрак и стирка',en:'Free breakfast & laundry'},x:{he:'Toyoko Inn ו-Super Hotel כוללים ארוחת בוקר לכולם, וזה חוסך למשפחה של 7 כ-5,000–7,000 ¥ בבוקר. ברוב הרשתות יש גם כביסה בשכר.',ru:'Toyoko Inn и Super Hotel включают завтрак для всех — семье из 7 это экономит около 5 000–7 000 ¥ за утро. В большинстве сетей есть и монетная прачечная.',en:'Toyoko Inn and Super Hotel include breakfast for everyone, saving a family of 7 roughly ¥5,000–7,000 a morning. Most chains also have coin laundry.'}}
-];
-
 let TRANSPORT=[
  {a:{he:'נריטה ← טוקיו',ru:'Нарита → Токио',en:'Narita → Tokyo'},n:{he:'לילות 1–3',ru:'Ночи 1–3',en:'Nights 1–3'},m:{he:'רכבת / אוטובוס שדה',ru:'Поезд / аэропортовый автобус',en:'Train / airport bus'},x:{he:"Narita Express (N'EX) או Airport Limousine Bus (כ-60–90 דקות).",ru:"Narita Express (N'EX) или Airport Limousine Bus (около 60–90 мин).",en:"Narita Express (N'EX) or Airport Limousine Bus (~60–90 min)."}},
  {a:{he:'טוקיו ← קיוטו ← אוסקה ← קאנאזאווה',ru:'Токио → Киото → Осака → Каназава',en:'Tokyo → Kyoto → Osaka → Kanazawa'},n:{he:'לילות 4–11',ru:'Ночи 4–11',en:'Nights 4–11'},m:{he:'רכבות (שינקנסן + אקספרס)',ru:'Поезда (синкансэн + экспресс)',en:'Trains (Shinkansen + express)'},x:{he:'שינקנסן Tokaido (טוקיו–קיוטו), רכבת פרברית (קיוטו–אוסקה), Thunderbird + שינקנסן Hokuriku (אוסקה–קאנאזאווה).',ru:'Токайдо-синкансэн (Токио–Киото), пригородная электричка (Киото–Осака), Thunderbird + Hokuriku-синкансэн (Осака–Каназава).',en:'Tokaido Shinkansen (Tokyo–Kyoto), commuter rail (Kyoto–Osaka), Thunderbird + Hokuriku Shinkansen (Osaka–Kanazawa).'}},
@@ -779,6 +794,16 @@ let LUGGAGE=[
  {w:{he:'12–16 באוק׳',ru:'12–16 окт',en:'12–16 Oct'},x:{he:'כל 4 המזוודות נוסעות במיניוואן.',ru:'Все 4 чемодана едут в минивэне.',en:'All 4 suitcases ride in the minivan.'}},
  {w:{he:'16 באוק׳ · ~16:00',ru:'16 окт · ~16:00',en:'16 Oct · ~16:00'},x:{he:'Kawaguchiko ← המלון האחרון בטוקיו (3–4 מזוודות).',ru:'Kawaguchiko → последний отель в Токио (3–4 чемодана).',en:'Kawaguchiko → final Tokyo hotel (3–4 suitcases).'}},
  {w:{he:'19 באוק׳ · בבוקר (אופציונלי)',ru:'19 окт · утро (по желанию)',en:'19 Oct · AM (optional)'},x:{he:'טוקיו ← שדה התעופה נריטה (חייבים לשלוח לפחות יומיים לפני הטיסה; הטיסות שלכם יוצאות מטרמינל 1).',ru:'Токио → аэропорт Нарита (отправлять не позднее чем за 2 дня до рейса; ваши рейсы — из терминала 1).',en:'Tokyo → Narita Airport (must ship at least 2 days before the flight; your flights use Terminal 1).'}}
+];
+
+/* Alternative to takkyubin: carry the bags, pack ~5 days of clothes and do laundry along the route */
+let LAUNDRY=[
+ {w:{he:'3–4 באוק׳ · טוקיו',ru:'3–4 окт · Токио',en:'3–4 Oct · Tokyo'},x:{he:'לא שולחים מזוודות: כל אחד אורז כ-5 ימי בגדים (בדים מתייבשים מהר) במזוודה אחת קטנה ובתיק יום. לשינקנסן עם מזוודות גדולות (סכום מידות 160–250 ס״מ) צריך להזמין מושב עם מקום למטען.',ru:'Чемоданы не отправляем: каждый берёт одежду примерно на 5 дней (быстросохнущие ткани) в один небольшой чемодан и дневной рюкзак. Для синкансэн с большими чемоданами (сумма сторон 160–250 см) нужно бронировать место с багажным отсеком.',en:'No shipping: everyone packs about 5 days of quick-dry clothes in one small suitcase plus a daypack. Big bags on the Shinkansen (sum of sides 160–250 cm) need a seat reserved with oversized-luggage space.'}},
+ {w:{he:'5 באוק׳ · קיוטו/נגויה (ערב)',ru:'5 окт · Киото/Нагоя (вечер)',en:'5 Oct · Kyoto/Nagoya (evening)'},x:{he:'כביסה ראשונה אחרי יום ההליכה: מכבסת מטבעות או מכונה במלון (בדירות/סוויטות MIMARU יש מכונה בחדר). כ-¥300–500 לכביסה ועוד ~¥100 לכל 30 דקות ייבוש; אבקה במכונה אוטומטית.',ru:'Первая стирка после дня прогулок: самообслуживание или машина в отеле (в апартаментах/люксах MIMARU машина в номере). Около ¥300–500 за стирку и ~¥100 за 30 минут сушки; порошок из автомата.',en:'First wash after a walking day: coin laundry or the hotel machine (MIMARU suites have one in the room). About ¥300–500 a wash plus ~¥100 per 30 min of drying; detergent from a vending machine.'}},
+ {w:{he:'9 באוק׳ · אוסקה (ערב)',ru:'9 окт · Осака (вечер)',en:'9 Oct · Osaka (evening)'},x:{he:'אחרי USJ/Kaiyukan: ב-MIMARU Osaka Namba יש מכונת כביסה עם מייבש בחדר — מכבסים בלילה ויוצאים עם בגדים נקיים לקאנאזאווה.',ru:'После USJ/Kaiyukan: в MIMARU Osaka Namba в номере стиральная машина с сушкой — стираем вечером и едем в Каназаву с чистой одеждой.',en:'After USJ/Kaiyukan: MIMARU Osaka Namba has an in-room washer-dryer — wash overnight and head to Kanazawa with clean clothes.'}},
+ {w:{he:'11 באוק׳ · קאנאזאווה (ערב)',ru:'11 окт · Каназава (вечер)',en:'11 Oct · Kanazawa (evening)'},x:{he:'כביסה לפני המיניוואן: מכבסת מטבעות קרובה למלון (לבדוק במפות). במיניוואן אפשר לסחוב הכל, אז אין צורך לשלוח.',ru:'Стирка перед минивэном: прачечная самообслуживания рядом с отелем (найти на карте). В минивэне поместится весь багаж, отправлять ничего не нужно.',en:'Wash before the minivan leg: a coin laundry near the hotel (check the map). The minivan carries everything, so nothing needs shipping.'}},
+ {w:{he:'15 באוק׳ · קאוואגוצ׳יקו',ru:'15 окт · Кавагутико',en:'15 Oct · Kawaguchiko'},x:{he:'כביסה אחרונה לפני טוקיו: לבדוק אם בקוטג׳ יש מכונה, אחרת מכבסת מטבעות בעיר. את המיניוואן אפשר לפרוק ישירות במלון האחרון בטוקיו או לקחת במונית/רכבת.',ru:'Последняя стирка перед Токио: проверьте, есть ли машина в коттедже, иначе прачечная в городе. Багаж из минивэна удобно сразу довезти до последнего отеля в Токио либо взять такси/поезд.',en:'Last wash before Tokyo: check whether the cottage has a machine, otherwise a coin laundry in town. The minivan can take the bags straight to the final Tokyo hotel, or use a taxi/train.'}},
+ {w:{he:'17 באוק׳ · טוקיו',ru:'17 окт · Токио',en:'17 Oct · Tokyo'},x:{he:'הנחיות אחרונות: אם צריך עוד כביסה, מכבסת מטבעות ליד המלון או שירות כביסה במלון (יקר יותר). שולחים לנריטה רק אם רוצים — אין צורך.',ru:'Последний этап: при необходимости ещё стирка — самообслуживание рядом с отелем или услуга отеля (дороже). Отправка в Нариту необязательна.',en:'Final stretch: one more wash if needed — coin laundry near the hotel or the hotel service (pricier). Shipping to Narita is optional.'}}
 ];
 
 const FD=(n,q,he,ru,en)=>({n,q,x:{he,ru,en}});
@@ -870,7 +895,7 @@ const PL={
 let DAYPL={1:['nrt'],2:['sensoji','skytree'],3:['teamlab','gundam','odaiba'],4:['kyotostn','nishiki','kamogawa'],5:['bamboo','tenryuji','togetsukyo'],
  6:['fushimi','kiyomizu','sannenzaka','gion'],7:['nara','todaiji'],8:['kuromon','doton','oscastle'],9:['usj','kaiyukan'],
  10:['kanazawastn','omicho','nagamachi'],11:['kenroku','kcastle','chaya'],12:['kanazawastn','shirakawa','ogimachi'],13:['miyagawa','sanmachi','jinya','hida'],
- 14:['matsumoto','oishi'],15:['ropeway','iyashi','oishi'],16:['oshino','chureito'],17:['shibuya','sky','meiji'],18:['ueno','akiba'],19:['eastgarden','ginza','isetan'],20:[],21:[]};
+ 14:['matsumoto','oishi'],15:['ropeway','iyashi','oishi'],16:['oshino','chureito'],17:['shibuya','sky','meiji'],18:['ueno','akiba'],19:['eastgarden','ginza','isetan'],20:['ueno'],21:[]};
 const FLL={ // food coordinates, keyed by FOOD item name
  'Isetan Shinjuku':[35.6916,139.7043],'Daimaru Tokyo':[35.6808,139.7685],'Tokyo Solamachi':[35.7101,139.8107],'Aqua City Odaiba':[35.6277,139.7745],
  'JR Kyoto Isetan':[34.9856,135.7587],'Kyoto Porta':[34.9868,135.7586],'Kyoto Ramen Koji':[34.9855,135.7590],'Nishiki Market':[35.0050,135.7646],
@@ -905,8 +930,8 @@ const NG={
  days:{
   4:D(4,'nagoya',['שינקנסן לנגויה','שינקנסן Tokaido מטוקיו לנגויה (כ-1 שעה ו-40 דקות עם Hikari). צ׳ק-אין ב-Oyadoya Kurokawa, ואז Oasis 21 עם גג הזכוכית ורובע Sakae — הליכה שטוחה וקלה.'],['Синкансэн в Нагою','Токайдо-синкансэн Токио → Нагоя (около 1 ч 40 мин на Hikari). Заселение в Oyadoya Kurokawa, затем Oasis 21 со стеклянной крышей и район Sakae — ровная лёгкая прогулка.'],['Shinkansen to Nagoya','Tokaido Shinkansen Tokyo → Nagoya (~1h 40m on the Hikari). Check in at Oyadoya Kurokawa, then Oasis 21 with its glass roof and the Sakae district — an easy flat walk.']),
   5:D(5,'nagoya',['מוזיאון טויוטה ו-Osu','המוזיאון לתעשייה וטכנולוגיה של טויוטה (סגור בימי שני — היום יום שלישי) — מכונות אריגה ומכוניות, מתאים לכל הגילאים. אחר הצהריים שוק הרחוב Osu Shotengai עם אוכל רחוב וחנויות.'],['Музей Toyota и Осу','Мемориальный музей промышленности и технологий Toyota (закрыт по понедельникам — сегодня вторник) — ткацкие станки и автомобили, интересно всем возрастам. После обеда — торговая улица Osu Shotengai с уличной едой и магазинчиками.'],['Toyota Museum & Osu','Toyota Commemorative Museum of Industry and Technology (closed Mondays — today is Tuesday): looms and cars for every age. In the afternoon, the Osu Shotengai arcade with street food and shops.']),
-  6:D(6,'nagoya',['טירת נגויה','טירת Nagoya והגנים שלה (כדאי לבדוק מראש אילו חלקים פתוחים), ואחר כך ארוחת צהריים של מאכלי נגויה (hitsumabushi, miso katsu) ומנוחה.'],['Замок Нагои','Замок Nagoya и его сады (заранее проверьте, какие части открыты), затем обед с местными блюдами (hitsumabushi, miso katsu) и отдых.'],['Nagoya Castle','Nagoya Castle and its grounds (check ahead which parts are open), then a lunch of local specialties (hitsumabushi, miso katsu) and a rest.']),
-  7:D(7,'nagoya',['Legoland ו-SCMaglev','יום במתחם Legoland Japan (כ-30 דקות ברכבת Aonami Line מתחנת Nagoya) לילדים ולנוער. המבוגרים יכולים להתפצל למוזיאון SCMaglev and Railway Park הסמוך — קרונות שינקנסן ורכבת המגלב. בבוקר מוסרים 4 מזוודות בדלפק המלון לשילוח לקאנאזאווה.'],['Legoland и SCMaglev','День в Legoland Japan (около 30 мин на Aonami Line от станции Nagoya) для детей и подростков. Старшие могут разделиться и пойти в соседний музей SCMaglev and Railway Park — вагоны синкансэн и маглев. Утром сдать 4 чемодана на стойке отеля для отправки в Каназаву.'],['Legoland & SCMaglev','A day at Legoland Japan (~30 min on the Aonami Line from Nagoya Station) for the kids and teens. The seniors can split off to the neighbouring SCMaglev and Railway Park — Shinkansen cars and the maglev train. In the morning hand 4 suitcases to the hotel desk to ship to Kanazawa.']),
+  6:D(6,'nagoya',['טירת נגויה','טירת Nagoya והגנים שלה (המגדל הראשי סגור לשחזור — רק ארמון Honmaru והגנים פתוחים, הכל שטוח וקל), ואחר כך ארוחת צהריים של מאכלי נגויה (hitsumabushi, miso katsu) ומנוחה.'],['Замок Нагои','Замок Nagoya и его сады (главная башня закрыта на реконструкцию — открыты дворец Honmaru и сады, всё ровно и легко), затем обед с местными блюдами (hitsumabushi, miso katsu) и отдых.'],['Nagoya Castle','Nagoya Castle and its grounds (the main keep is closed for reconstruction — the Honmaru Palace and grounds are open, all flat and easy), then a lunch of local specialties (hitsumabushi, miso katsu) and a rest.']),
+  7:D(7,'nagoya',['Legoland ו-SCMaglev','יום במתחם Legoland Japan (כ-30 דקות ברכבת Aonami Line מתחנת Nagoya) לילדים (Legoland מיועד לגילאי 2–12, ליאם בן 17 ואולי גם אלון עלולים להשתעמם; חלופות לכולם: אקווריום נמל Nagoya או Ghibli Park בכרטיס מוקדם). המבוגרים יכולים להתפצל למוזיאון SCMaglev and Railway Park הסמוך — קרונות שינקנסן ורכבת המגלב. בבוקר מוסרים 4 מזוודות בדלפק המלון לשילוח לקאנאזאווה.'],['Legoland и SCMaglev','День в Legoland Japan (около 30 мин на Aonami Line от станции Nagoya) для детей (Legoland рассчитан на 2–12 лет, Лиаму 17 и, возможно, Алону будет скучно; альтернативы для всех: аквариум порта Нагои или Ghibli Park по билетам заранее). Старшие могут разделиться и пойти в соседний музей SCMaglev and Railway Park — вагоны синкансэн и маглев. Утром сдать 4 чемодана на стойке отеля для отправки в Каназаву.'],['Legoland & SCMaglev','A day at Legoland Japan (~30 min on the Aonami Line from Nagoya Station) for the kids (Legoland targets ages 2–12, so Liam, 17, and maybe Alon may be bored; all-ages alternatives: Nagoya Port Aquarium or Ghibli Park with advance tickets). The seniors can split off to the neighbouring SCMaglev and Railway Park — Shinkansen cars and the maglev train. In the morning hand 4 suitcases to the hotel desk to ship to Kanazawa.']),
   8:D(8,'osaka',['אוסקה ודוטונבורי','שינקנסן קצר מנגויה לאוסקה (כ-50 דקות), ואז שוק Kuromon Ichiba או פארק טירת אוסקה. בערב אוכל רחוב ב-Dotonbori.'],['Осака и Дотонбори','Короткий синкансэн Нагоя → Осака (около 50 мин), затем рынок Kuromon Ichiba или парк замка Осаки. Вечером — уличная еда в Dotonbori.'],['Osaka & Dotonbori','Short Shinkansen Nagoya → Osaka (~50 min), then Kuromon Ichiba Market or Osaka Castle Park. Street food in Dotonbori in the evening.'])
  },
  hotel:{c:'nagoya',a:[2027,9,4],b:[2027,9,8],n:4,name:'Oyadoya Kurokawa',ll:[35.1681,136.9066],x:{he:'₪5,098 (במקום ₪6,332) · 9.8 (22) · Genius · 1.9 ק״מ מהמרכז · ביטול חינם. המיקום המדויק לא אומת — הסיכה משוערת. לבדוק שיש מקום ל-7',ru:'₪5,098 (вместо ₪6,332) · 9.8 (22) · Genius · 1,9 км от центра · бесплатная отмена. Точное расположение не проверено — отметка примерная. Проверьте, что вмещает 7',en:'₪5,098 (was ₪6,332) · 9.8 (22) · Genius · 1.9 km from downtown · free cancellation. Exact location not verified — the pin is approximate. Check it sleeps 7'}},
@@ -936,13 +961,75 @@ function applyPlan(p){
 
 const LK={"MIMARU Tokyo Shinjuku West": {"url": "https://mimaruhotels.com/en/hotel/shinjuku-west", "ll": [35.6938, 139.6943]}, "MIMARU Kyoto Shinmachi Sanjo": {"url": "https://mimaruhotels.com/en/hotel/shinmachi-sanjo", "ll": [35.0087, 135.7597]}, "MIMARU Osaka Namba Station": {"url": "https://mimaruhotels.com/en/hotel/namba-station", "ll": [34.6663, 135.4999]}, "MIMARU Osaka Namba Station Annex": {"url": "https://mimaruhotels.com/en/hotel/namba-station-annex", "ll": [34.6665, 135.5006]}, "MIMARU Osaka Shinsaibashi Central": {"url": "https://mimaruhotels.com/en/hotel/shinsaibashi-central", "ll": [34.6738, 135.5005]}, "Swissotel Nankai Osaka": {"url": "https://www.swissotel.com/hotels/nankai-osaka/", "ll": [34.666, 135.5012]}, "Hotel New Otani Osaka": {"url": "https://www.newotani.co.jp/en/osaka/", "ll": [34.6893, 135.5329]}, "Liber Hotel Osaka (Universal City area)": {"url": "https://hotel-liber.jp/", "ll": [34.6652, 135.4338]}, "Hotel Universal Port": {"url": "https://universalport.orixhotelsandresorts.com/english/", "ll": [34.6665, 135.4345]}, "The Sanraku Hotel Kanazawa": {"url": "https://sanraku.kenhotels.com/kanazawa/en/", "ll": [36.5775, 136.6475]}, "Residence Hotel Takayama Station": {"url": "https://rh-takayama.com/english/index.html", "ll": [36.1393, 137.2519]}, "Fuji View Hotel (Fujikawaguchiko)": {"url": "https://www.fujiview.jp/", "ll": [35.497, 138.7675]}, "Narita Tobu Hotel Airport": {"url": "https://www.tobuhotel.co.jp/narita/", "ll": [35.7787, 140.3813]}, "Hotel Nikko Narita": {"url": "https://www.nikko-narita.com/", "ll": [35.7735, 140.3846]}, "MIMARU Tokyo Ueno East": {"url": "https://mimaruhotels.com/en/hotel/ueno-east", "ll": [35.7102, 139.7824]}, "&Here TOKYO UENO": {"url": "https://andherehotels.jp/tokyoueno/en/", "ll": [35.7118, 139.779]}, "Karaksa Hotel TOKYO STATION": {"url": "https://karaksahotels.com/en/tokyostation/", "ll": [35.682, 139.774]}, "MIMARU Tokyo Hatchobori": {"url": "https://mimaruhotels.com/en/hotel/hatchobori", "ll": [35.6746, 139.7778]}, "MIMARU Tokyo Ginza East": {"url": "https://mimaruhotels.com/en/hotel/ginza-east", "ll": [35.67, 139.774]}, "Narita International Airport": {"url": "https://www.narita-airport.jp/en/", "ll": [35.772, 140.3929]}, "Universal Studios Japan": {"url": "https://www.usj.co.jp/web/en/us", "ll": [34.6654, 135.4323]}, "Kawaguchiko Station": {"ll": [35.498, 138.7686]}, "Kanazawa Station": {"ll": [36.5781, 136.6478]}, "Kyoto Station": {"ll": [34.9858, 135.7588]}, "Isetan Shinjuku (food hall)": {"url": "https://cp.mistore.jp/global/en/shinjuku.html", "ll": [35.6916, 139.7043]}, "Daimaru Tokyo / Gransta Tokyo": {"url": "https://www.gransta.jp/en/", "ll": [35.6808, 139.7685]}, "Tokyo Solamachi": {"url": "https://en.www.tokyo-solamachi.jp/", "ll": [35.71, 139.8107]}, "Aqua City Odaiba": {"url": "https://www.aquacity.jp/", "ll": [35.6277, 139.7745]}, "JR Kyoto Isetan": {"url": "https://www.mistore.jp/store/kyoto.html", "ll": [34.9856, 135.7587]}, "Kyoto Porta": {"url": "https://www.porta.co.jp/", "ll": [34.9868, 135.7586]}, "Kyoto Ramen Koji": {"url": "https://www.kyoto-station-building.co.jp/ramen_koji/", "ll": [34.9855, 135.759]}, "Nishiki Market": {"url": "https://www.nishikimarket.com/", "ll": [35.005, 135.7646]}, "Hankyu Umeda main store": {"url": "https://global.hankyu-hanshin-dept.co.jp/store/hankyuhonten/", "ll": [34.7052, 135.4988]}, "Kuromon Ichiba Market": {"url": "https://kuromon.com/en/", "ll": [34.6623, 135.5069]}, "Chibo Dotonbori okonomiyaki": {"url": "http://www.chibo.com/", "ll": [34.6687, 135.5018]}, "Mizuno Dotonbori okonomiyaki": {"url": "http://www.mizuno-osaka.com/", "ll": [34.6683, 135.5013]}, "Universal CityWalk Osaka": {"url": "https://ucw.jp/global/en/", "ll": [34.6658, 135.434]}, "Omicho Market Kanazawa": {"url": "https://ohmicho-ichiba.com/", "ll": [36.571, 136.6577]}, "Mori Mori Sushi (Kanazawa Forus)": {"ll": [36.5716, 136.6547]}, "Ajikura Tengoku (Takayama)": {"ll": [36.1415, 137.252]}, "Maruaki (Takayama, Hida beef)": {"ll": [36.142, 137.259]}, "Miyagawa Morning Market": {"url": "http://www.asaichi.net/", "ll": [36.1445, 137.2578]}, "Houtou Fudou (Kawaguchiko)": {"url": "http://www.houtou-fudou.jp/english.html", "ll": [35.5029, 138.7655]}, "Ogino supermarket (Kawaguchiko)": {"url": "https://www.ogino.co.jp/spotsearch/826", "ll": [35.4985, 138.7635]}, "Sushiro": {"url": "https://www.akindo-sushiro.co.jp/"}, "Kura Sushi": {"url": "https://www.kurasushi.co.jp/en/"}, "Hama Sushi": {"url": "https://www.hama-sushi.co.jp/"}, "Royal Host": {"url": "https://www.royalhost.jp/"}, "Ootoya": {"url": "https://www.ootoya.com/english/"}};
 
+/* ---------- Hotel locations for the Stay maps (key = candidate name, same as in HOTELS) ----------
+   ll   = [lat, lng]
+   exact = a map entry whose name matches the property; area = neighbourhood/station-level estimate (~600 m)
+   bk   = direct Booking.com property URL, only when one was actually seen (none yet: the Stay cards fall back to a dated Booking search)
+   Candidates missing here have no confirmed location and are listed under the map instead of pinned. */
+const HGEO={
+ '新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel':{ll:[35.7075,139.7818],q:'area'},
+ 'Section L Tsukiji':{ll:[35.6665,139.7706],q:'area'},
+ 'Section L Shimbashi West':{ll:[35.6665,139.7565],q:'area'},
+ 'Hotel Resol Stay Akihabara':{ll:[35.6975,139.7790],q:'area'},
+ 'Section L Akihabara':{ll:[35.6990,139.7745],q:'area'},
+ 'Section L Hamamatsucho':{ll:[35.6554,139.7570],q:'area'},
+ 'Section L Ginza East':{ll:[35.6705,139.7695],q:'area'},
+ 'Hotel Tomos Asakusa':{ll:[35.7135,139.7935],q:'area'},
+ 'Stay SAKURA Tokyo Asakusa ART':{ll:[35.7130,139.7915],q:'area'},
+ '銀座線徒歩9分 松が谷アパート':{ll:[35.7157,139.7905],q:'area'},
+ 'Vacances Skytree Plaza':{ll:[35.7105,139.8135],q:'area'},
+ 'Kyoto Four Sisters Residence':{ll:[35.0055,135.7650],q:'area'},
+ 'RESI STAY Hotel SUN CHLORELLA':{ll:[34.9887,135.7494],q:'exact'},
+ 'Kyoto Sanjo Ohashi':{ll:[35.0095,135.7715],q:'area'},
+ 'HIZ HOTEL Kyoto-Nijo Castle':{ll:[35.0137,135.7571],q:'exact'},
+ 'EnSe Kiyomizu Villa':{ll:[34.9950,135.7810],q:'area'},
+ '最大15名 大阪中心部 築浅 難波 心斎橋':{ll:[34.6670,135.5000],q:'area'},
+ '桜の舞3号館 Sakura Dance 3':{ll:[34.6560,135.5000],q:'area'},
+ 'ESLEAD HOTEL Namba East':{ll:[34.6650,135.5075],q:'area'},
+ '鶴Inn 鶴橋駅徒歩5分':{ll:[34.6650,135.5330],q:'area'},
+ 'Apartment Hotel 11 Villa Hanazonocho':{ll:[34.6443,135.4965],q:'area'},
+ 'INOVA Kanazawa':{ll:[36.5731,136.6441],q:'area'},
+ 'RUFF - Hosai -':{ll:[36.5613,136.6633],q:'area'},
+ 'SOKI Kanazawa':{ll:[36.5721,136.6572],q:'area'},
+ 'Relax Hotel Takayama Station':{ll:[36.1413,137.2524],q:'area'}
+};
+
+/* ---------- Optional J-League match while in Tokyo ----------
+   The 2027-28 fixture list is not published yet, so the likelihood per trip day is an estimate from the Oct 2024-2026 home matches
+   of the Tokyo-area clubs (FC Tokyo, Tokyo Verdy, FC Machida Zelvia, Kawasaki Frontale, Yokohama F. Marinos / FC), read from jleague.jp:
+   42 home matches in those Octobers: Sat 15, Wed 14 (cups + midweek rounds), Sun 10, Fri 2, Tue 1.
+   The FIFA window 20 Sep - 5 Oct 2027 most likely pauses the league around Oct 1-3 (as in 2026: league resumed Fri 9 Oct).
+   Keyed by trip day (Tokyo days only): hi = best chance, mid = possible. Unlikely days (2, 3: FIFA break) are left unmarked, as are 1, 18, 19, 21. */
+const SOC={
+ days:{17:'hi',20:'mid'},
+ lbl:{
+  hi:{he:'הסיכוי הטוב ביותר',ru:'лучший шанс',en:'best chance'},
+  mid:{he:'אפשרי',ru:'возможно',en:'possible'}
+ },
+ x:{
+  hi:{
+   he:'יום ראשון הוא היום הסביר ביותר בטיול. בסוף השבוע של 16–17 באוקטובר היו משחקי בית של קבוצות באזור טוקיו ב-2024, 2025 ו-2026 (משחקי ליגה בימי ראשון מתחילים בדרך כלל ב-14:00–16:00). שימו לב: זה יום החזרה מפוג׳י והחזרת הרכב, אז הלו״ז צפוף; אם המשחק ב-14:00 עדיף לדלג על שיבויה. ייתכן גם שהמשחק יהיה בשבת (יום 16), כשאתם בפוג׳י.',
+   ru:'Воскресенье — самый вероятный день поездки. В выходные 16–17 октября в 2024, 2025 и 2026 годах у токийских клубов были домашние матчи (воскресные матчи лиги обычно в 14:00–16:00). Но это день возвращения из Фудзи и сдачи машины, расписание плотное; при матче в 14:00 лучше пропустить Сибую. Матч может оказаться и в субботу (день 16), когда вы у Фудзи.',
+   en:'Sunday is the most likely day of the trip. The 16–17 Oct weekend had Tokyo-area home matches in 2024, 2025 and 2026 (Sunday league kickoffs are usually 14:00–16:00). Note it is also the Fuji return and car drop-off day, so the schedule is tight; with a 14:00 kickoff skip Shibuya. The match could also fall on Saturday (day 16) while you are at Fuji.'},
+  mid:{
+   he:'ייתכן משחק אמצע שבוע בערב (בדרך כלל 19:00): ב-21 באוקטובר 2026 שלוש קבוצות מטוקיו ומסביבה שיחקו בבית, וב-30 באוקטובר 2024 קבוצה אחת. זה יום קניות קל, אז הוא מתאים טוב אם יש משחק.',
+   ru:'Возможен вечерний матч в середине недели (обычно 19:00): 21 октября 2026 дома играли три клуба Токио и окрестностей, 30 октября 2024 — один. Это лёгкий день с покупками, так что матч в него хорошо вписывается.',
+   en:'A midweek evening match is possible (usually 19:00): three Tokyo-area clubs played at home on Wed 21 Oct 2026, and one on Wed 30 Oct 2024. This is the light shopping day, so a match fits well if there is one.'}
+ },
+ h:{he:'⚽ משחק כדורגל בטוקיו (אופציה)',ru:'⚽ Футбольный матч в Токио (по желанию)',en:'⚽ Soccer match in Tokyo (optional)'},
+ note:{
+  he:'לוח המשחקים של עונת 2027-28 עדיין לא פורסם, אז אלה הערכות לפי משחקי הבית של קבוצות אזור טוקיו (FC Tokyo, Tokyo Verdy, FC Machida Zelvia, Kawasaki Frontale, Yokohama F. Marinos) באוקטובר 2024–2026: שבת ומשחקי אמצע שבוע (רביעי) הנפוצים ביותר, ואחריהם ראשון. הליגה היפנית עברה לעונה של אוגוסט–יוני, כך שאוקטובר 2027 הוא באמצע העונה. עם פרסום הלוח (בדרך כלל באמצע השנה) כדאי לבדוק ב-jleague.jp. משחקי ליגה מתחילים בדרך כלל ב-14:00–16:00 בסוף השבוע וב-19:00 באמצע השבוע. FC Tokyo ו-Verdy משחקות באצטדיון Ajinomoto בצ׳ופו (קו Keio), מצ׳ידה ב-Machida GION, וקוואסאקי ב-Todoroki. כרטיסים: J.League Ticket, Ticket Pia, Lawson או אתרי המועדונים — לא בדקתי את התהליך.',
+  ru:'Расписание сезона 2027-28 пока не опубликовано, поэтому это оценка по домашним матчам клубов Токио и окрестностей (FC Tokyo, Tokyo Verdy, FC Machida Zelvia, Kawasaki Frontale, Yokohama F. Marinos) в октябре 2024–2026: чаще всего суббота и среда (матчи в середине недели), затем воскресенье. Лига перешла на сезон август–июнь, поэтому октябрь 2027 — середина сезона. Когда расписание выйдет (обычно в середине года), проверьте jleague.jp. Матчи лиги обычно в 14:00–16:00 по выходным и в 19:00 в будни. FC Tokyo и Verdy играют на Ajinomoto Stadium в Тёфу (линия Keio), Machida — на Machida GION, Kawasaki — на Todoroki. Билеты: J.League Ticket, Ticket Pia, Lawson или сайты клубов — процесс не проверял.',
+  en:'The 2027-28 fixture list is not published yet, so this is an estimate from the home matches of the Tokyo-area clubs (FC Tokyo, Tokyo Verdy, FC Machida Zelvia, Kawasaki Frontale, Yokohama F. Marinos) in October 2024–2026: Saturday and midweek (Wednesday) matches were the most common, then Sunday. The league moved to an August–June season, so October 2027 is mid-season. Check jleague.jp when the schedule comes out (usually mid-year). League kickoffs are typically 14:00–16:00 on weekends and 19:00 midweek. FC Tokyo and Verdy play at Ajinomoto Stadium in Chofu (Keio line), Machida at Machida GION Stadium, Kawasaki at Todoroki. Tickets: J.League Ticket, Ticket Pia, Lawson or the club sites — I have not checked the purchase process.'}
+};
+
 /* ---------- STAY: pros / cons per Booking.com candidate (key = stop index | hotel name) ----------
    rp / rc = pros / cons that depend on the itinerary of that city (shown first, highlighted)
    gp / gc = general pros / cons. Price, rating, reviews and cancellation bullets are derived from the data text. */
 const B=(he,ru,en)=>({he,ru,en});
 const PC={
  /* ----- Tokyo, days 1–3 (arrival, Asakusa, teamLab/Odaiba, Shinkansen on day 4) ----- */
- '0|ZAITO Tokyo (Shin-okachimachi)':{
+ '0|新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel':{
   rp:[B('Ueno ברגל ל-Skyliner מנריטה (יום 1)','Уэно пешком до Skyliner из Нариты (день 1)','Ueno on foot for the Skyliner from Narita (day 1)'),B('Tsukuba Express תחנה אחת ל-Asakusa (יום 2)','Tsukuba Express — одна остановка до Асакусы (день 2)','Tsukuba Express one stop to Asakusa (day 2)'),B('תחנת Tokyo קרובה ב-Yamanote לשינקנסן (יום 4)','Станция Tokyo рядом по Yamanote для синкансэн (день 4)','Tokyo Station close on the Yamanote for the Shinkansen (day 4)')],
   gc:[B('לוודא שיש מקום ל-7','Проверить, что вмещает 7','Check it sleeps 7')]},
  '0|Section L Tsukiji':{
@@ -1056,7 +1143,7 @@ const PC={
   gp:[B('נוף ל-Fuji לפי התמונות','Вид на Фудзи по фото','Fuji views in the photos')]},
 
  /* ----- Tokyo, days 17–20 (final hotel; Skyliner from Ueno on day 21) ----- */
- '6|ZAITO Tokyo (Shin-okachimachi)':{
+ '6|新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel':{
   rp:[B('Ueno ברגל ל-Skyliner לנריטה (~41 דק׳)','Уэно пешком до Skyliner в Нариту (~41 мин)','Ueno on foot for the Skyliner to Narita (~41 min)'),B('Akihabara ו-Ueno קרובים ליום 18','Акихабара и Уэно рядом для дня 18','Akihabara and Ueno close for day 18'),B('תחנת Tokyo ליום 19','Станция Tokyo для дня 19','Tokyo Station for day 19')],
   gc:[B('לוודא שיש מקום ל-7','Проверить, что вмещает 7','Check it sleeps 7')]},
  '6|Hotel Resol Stay Akihabara':{
@@ -1182,6 +1269,11 @@ const T={
  st_edit:{he:'עריכה',ru:'Изменить',en:'Edit'},
  st_done:{he:'סיום עריכה',ru:'Готово',en:'Done'},
  st_hint:{he:'סמנו "הוזמן" לכל מלון שסגרתם (אפשר כמה באותה עיר ולהחליט אחר כך). "זה הנבחר" משאיר רק אותו ומעביר את השאר לארכיון; מהארכיון תמיד אפשר לשחזר.',ru:'Отметьте «Забронировано» для каждого отеля, который вы закрыли (в городе можно несколько и решить позже). «Оставить этот» убирает остальные в архив; из архива всё можно вернуть.',en:'Mark each hotel you booked as “Booked” (several per city is fine — decide later). “Keep this one” archives all the others; anything in the archive can be restored.'},
+ st_map:{he:'מפה: המלונות והמסלול',ru:'Карта: отели и маршрут',en:'Map: hotels & course'},
+ st_mapk:{he:'אותיות = מלונות · מספרים = יום במסלול · הקו המקווקו = סדר הביקורים. לחצו על מלון כדי להדגיש אותו, ועל המפה כדי להציג את כולם. המיקומים משוערים (עד כ-600 מ׳).',ru:'Буквы = отели · цифры = день маршрута · пунктир = порядок посещений. Нажмите на отель, чтобы выделить его, на карту — чтобы показать все. Положение приблизительное (до ~600 м).',en:'Letters = hotels · numbers = itinerary day · dashed line = visiting order. Tap a hotel to highlight it, tap the map to show all. Positions are approximate (up to ~600 m).'},
+ st_all:{he:'הצג את כל המלונות',ru:'Показать все отели',en:'Show all hotels'},
+ st_nomap:{he:'לא על המפה (מיקום לא מאושר):',ru:'Не на карте (положение не подтверждено):',en:'Not on the map (location not confirmed):'},
+ st_bk:{he:'Booking.com',ru:'Booking.com',en:'Booking.com'},
  st_course:{he:'המסלול שלכם כאן',ru:'Ваш маршрут здесь',en:'Your course here'},
  st_day:{he:'יום',ru:'День',en:'Day'},
  st_fit:{he:'התאמה למסלול',ru:'Как вписывается в маршрут',en:'Fit for your course'},
@@ -1207,12 +1299,13 @@ const T={
  s_tip:{he:'טיפ להזמנה ל-7: בדקו היטב את תפוסת החדר המקסימלית — בחדרים רבים ביפן מותר 2–4 מבוגרים וגובים תוספת על אורחים או מיטות נוספים. שני חדרים/סוויטות סמוכים (או דירה ל-6–8) נוחים ופחות מגבילים מדחיסת 7 לחדרים רגילים.',ru:'Совет по бронированию на 7 человек: внимательно проверяйте максимальную вместимость номера — во многих японских номерах не более 2–4 взрослых, за доп. гостей и кровати берут плату. Два соседних номера/сьюта (или апартаменты на 6–8) удобнее и проще, чем 7 человек в стандартных номерах.',en:'Booking tip for 7: check the maximum occupancy per room carefully — many Japanese rooms cap adults at 2–4 and charge extra for additional guests or beds. Two adjacent rooms/suites (or a 6–8 person apartment suite) is usually cleaner and less restrictive than squeezing 7 into standard rooms.'},
  s_bh:{he:'לינה בתקציב נמוך',ru:'Бюджетные варианты',en:'Budget-friendly options'},
  s_bn:{he:'כדי להוריד משמעותית את עלות הלינה בלי לוותר על נוחות לוותיקים ולילד בן 5: מזמינים 2–3 חדרים ברשתות עסקים/משפחה יפניות מודרניות (Sotetsu Fresa Inn, Dormy Inn, Tokyu Stay, Mystays) או בבלוקי דירות משופצים (Stay Sakura, Monday Apart). המלונות האלה נקיים, בטוחים וצמודים לתחנות, ולרוב כוללים כביסה בשכר. חדר טריפל/קוואד + חדר טווין (או שלושה טווינים) עולה לרוב 30%–45% פחות מסוויטת MIMARU גדולה.',ru:'Чтобы заметно снизить расходы, не жертвуя комфортом старших и пятилетнего: берём 2–3 номера в современных японских бизнес- и семейных сетях (Sotetsu Fresa Inn, Dormy Inn, Tokyu Stay, Mystays) или в обновлённых апарт-блоках (Stay Sakura, Monday Apart). Там чисто, безопасно, рядом со станциями, часто есть монетная прачечная. Трёхместный/четырёхместный + twin (или три твина) обычно на 30–45% дешевле большого сьюта MIMARU.',en:'To cut the hotel bill without losing comfort for the seniors and the 5-year-old: book 2–3 rooms at modern Japanese business/family chains (Sotetsu Fresa Inn, Dormy Inn, Tokyu Stay, Mystays) or renovated apartment blocks (Stay Sakura, Monday Apart). They are spotless, safe, right by stations and often have coin laundry. One triple/quad + one twin (or three twins) typically costs 30–45% less than a large MIMARU suite.'},
- s_bt:{he:'3 טיפים לחיסכון',ru:'3 совета по экономии',en:'3 money-saving tips'},
  // tips
  t_tr:{he:'תחבורה',ru:'Транспорт',en:'Transport'},
  t_days:{he:'ימים',ru:'Дни',en:'Days'},
  t_how:{he:'איך',ru:'Как',en:'How'},
  t_lg:{he:'שליחת מזוודות (takkyubin)',ru:'Пересылка багажа (такюбин)',en:'Luggage shipping (takkyubin)'},
+ t_ld:{he:'חלופה: כביסה במקום שליחת מזוודות',ru:'Альтернатива: стирка вместо пересылки багажа',en:'Alternative: laundry instead of shipping bags'},
+ t_ldn:{he:'מי שמעדיף לא לשלוח מזוודות: אורזים קל (כ-5 ימי בגדים לאדם) ומכבסים בדרך. ביתרון — אין הוצאה על takkyubin ואין צורך לתאם משלוחים; בחסרון — סוחבים מזוודות ברכבות (קשה לוותיקים).',ru:'Если не хочется пересылать багаж: берём меньше вещей (на ~5 дней на человека) и стираем по пути. Плюс — нет расходов и согласования такюбина; минус — чемоданы приходится возить в поездах (тяжело старшим).',en:'If you would rather not ship bags: pack light (about 5 days of clothes each) and wash along the way. Upside: no takkyubin cost or scheduling; downside: you haul suitcases on trains (hard for the seniors).'},
  t_lgn:{he:'במקום לסחוב 4 מזוודות ברכבות, שולחים אותן קדימה בשירות takkyubin ונוסעים עם תיקים קלים.',ru:'Вместо того чтобы таскать 4 чемодана по поездам, отправляем их вперёд такюбином и едем с лёгкими сумками.',en:'Instead of dragging 4 suitcases onto trains, ship them ahead by takkyubin and travel light.'},
  t_fd:{he:'אוכל לפי עיר',ru:'Еда по городам',en:'Food by city'},
  // plan
@@ -1345,9 +1438,9 @@ document.addEventListener('keydown',e=>{
 const mapsUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const ICO_WEB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/></svg>';
 const ICO_PIN='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>';
-function links(name,q){
+function links(name,q,extra){
   const u=LK[name]&&LK[name].url;
-  return `<span class="lks">${u?`<a class="lk" href="${u}" target="_blank" rel="noopener">${ICO_WEB}${t('web')}</a>`:''}<a class="lk" href="${mapsUrl(q||name+', Japan')}" target="_blank" rel="noopener">${ICO_PIN}${t('maps')}</a></span>`;
+  return `<span class="lks">${u?`<a class="lk" href="${u}" target="_blank" rel="noopener">${ICO_WEB}${t('web')}</a>`:''}<a class="lk" href="${mapsUrl(q||name+', Japan')}" target="_blank" rel="noopener">${ICO_PIN}${t('maps')}</a>${extra||''}</span>`;
 }
 
 function cabin(l){
@@ -1429,12 +1522,14 @@ function mmDraw(el){
     if(k){const a=k*2.2;x+=Math.cos(a)*14*s;y+=Math.sin(a)*14*s}
     placed.push([x,y]);
     const r=p.k==='h'?15:p.k==='f'?10:12,fs=p.k==='s'?12:p.k==='h'?15:11;
-    return `<g class="mp k-${p.k}" data-i="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})" style="--c:var(--c-${p.c})"><circle r="${r}"/><text y="${fs*.36}" text-anchor="middle" style="font-size:${fs}px">${p.tx}</text></g>`;
-  }).join('');
+    return `<g class="mp k-${p.k}${p.k==='h'&&m.sel!=null?(i===m.sel?' sel':' dim'):''}" data-i="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})" style="--c:var(--c-${p.c})"><circle r="${r}"/><text y="${fs*.36}" text-anchor="middle" style="font-size:${fs}px">${p.tx}</text></g>`;
+  });
+  if(m.sel!=null&&pins[m.sel])pins.push(pins.splice(m.sel,1)[0]); // selected hotel on top
+  const pinSvg=pins.join('');
   // route, grid, labels
   const sx=ll=>{const q=mpx(ll);return[(q[0]-vx)/s,(q[1]-vy)/s]}; // px in viewport
   let route='';
-  if(m.route){const seq=m.pins.filter(p=>p.k==='s'),hp=m.pins.find(p=>p.k==='h'),pts=(hp?[hp]:[]).concat(seq,hp?[hp]:[]).map(p=>mpx(p.ll));
+  if(m.route&&(m.route!=='seq'||m.pins.filter(p=>p.k==='s').length>1)){const seq=m.pins.filter(p=>p.k==='s'),hp=m.route==='seq'?null:m.pins.find(p=>p.k==='h'),pts=(hp?[hp]:[]).concat(seq,hp?[hp]:[]).map(p=>mpx(p.ll));
     route=`<path class="m-route" d="M${pts.map(q=>q.map(n=>n.toFixed(1)).join(' ')).join('L')}" stroke-width="${(2.5*s).toFixed(2)}" stroke-dasharray="${(7*s).toFixed(1)} ${(6*s).toFixed(1)}"/>`}
   const gk=[.2,.5,1,2,5,10,20,50,100,200].find(k=>k*MM_U/s>=70)||200,gs=gk*MM_U;let grid='';
   for(let gx=Math.ceil(vx/gs)*gs;gx<vx+w;gx+=gs)grid+=`M${gx.toFixed(1)} ${vy.toFixed(1)}V${(vy+h).toFixed(1)}`;
@@ -1444,7 +1539,7 @@ function mmDraw(el){
   const lab=(txt,x,y,r,cls)=>{const tw=txt.length*6.4+4;let ax='start',lx=x+r+4,b;
     b=[lx,y-8,lx+tw,y+8];if(b[2]>W-4||hit(b)){ax='end';lx=x-r-4;b=[lx-tw,y-8,lx,y+8];if(b[0]<4||hit(b))return''}
     boxes.push(b);return `<text class="${cls}" x="${(vx+lx*s).toFixed(1)}" y="${(vy+(y+4)*s).toFixed(1)}" text-anchor="${ax}" style="font-size:${(11*s).toFixed(2)}px;stroke-width:${(3*s).toFixed(2)}px">${txt}</text>`};
-  let labs=m.pins.filter(p=>p.k!=='f').map(p=>{const[x,y]=sx(p.ll);return lab(p.n.replace(/ \(.*\)$/,''),x,y,p.k==='h'?15:12,'ml')}).join('');
+  let labs=m.pins.filter(p=>p.k!=='f'&&!(m.route==='seq'&&p.k==='h'&&m.pins[m.sel]!==p)).map(p=>{const[x,y]=sx(p.ll);return lab(p.n.replace(/ \(.*\)$/,''),x,y,p.k==='h'?15:12,'ml')}).join('');
   const ctx=(CTX[m.city]||[]).map(c=>{const[x,y]=sx([c[1],c[2]]);if(x<8||x>W-8||y<8||y>H-8)return'';
     const L2=lab(c[0],x,y,3,'ml ctx');return L2?`<circle class="ctxd" cx="${(vx+x*s).toFixed(1)}" cy="${(vy+y*s).toFixed(1)}" r="${(3*s).toFixed(2)}"/>`+L2:''}).join('');
   // scale bar
@@ -1452,7 +1547,7 @@ function mmDraw(el){
   const sb=`<g transform="translate(${(vx+14*s).toFixed(1)} ${(vy+h-14*s).toFixed(1)}) scale(${s.toFixed(4)})" class="mm-sb"><path d="M0 -5V0H${(bw/s).toFixed(0)}V-5"/><text x="${(bw/s/2).toFixed(0)}" y="-8" text-anchor="middle">${km<1?km*1000+' m':km+' km'}</text></g>`;
   const svg=el.querySelector('svg');
   svg.setAttribute('viewBox',`${vx.toFixed(1)} ${vy.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
-  svg.innerHTML=`<rect class="m-sea" x="-5000" y="-5000" width="10000" height="10000"/><path class="m-land" d="${MAPJP.jp}" stroke-width="${(1*s).toFixed(2)}"/><path class="mm-grid" d="${grid}" stroke-width="${s.toFixed(2)}"/>${route}${ctx}${sb}${pins}${labs}`;
+  svg.innerHTML=`<rect class="m-sea" x="-5000" y="-5000" width="10000" height="10000"/><path class="m-land" d="${MAPJP.jp}" stroke-width="${(1*s).toFixed(2)}"/><path class="mm-grid" d="${grid}" stroke-width="${s.toFixed(2)}"/>${route}${ctx}${sb}${pinSvg}${labs}`;
   const fb=el.parentNode.querySelector('.mm-food');
   fb.innerHTML=food.length?`<b>🍜 ${t('d_food')}:</b> ${food.map(f=>`<a class="fchip" href="${mapsUrl(f.q)}" target="_blank" rel="noopener">${bdi(f.n)}</a>`).join('')}`:'';
   return true;
@@ -1474,23 +1569,34 @@ function mmZoom(b){
   const end=()=>{d=null;setTimeout(()=>mmDrag.moved=false,0)};
   document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
 })();
+function mmSel(w,i){ // stay maps: highlight one hotel (pin + card, moved to the front of the list); null = show all again, original order
+  const el=w.querySelector('.mm'),m=MM[el.id],p=i==null?null:m.pins[i];
+  m.sel=p?i:null;mmDraw(el);
+  const body=w.closest('.stay-body'),cards=body?[...body.querySelectorAll('.sc[data-hi]')]:[],grid=cards[0]&&cards[0].parentNode;
+  if(grid){if(!grid._o)grid._o=[...grid.children];grid._o.forEach(c=>grid.appendChild(c))} // back to original order
+  cards.forEach(c=>{const on=p&&c.dataset.hi===String(p.tx);c.classList.toggle('sel',!!on);c.classList.toggle('dimc',!!p&&!on);if(on)grid.prepend(c)});
+  if(!p&&grid)grid._o=null;
+}
 function mmPick(b){
   const w=b.closest('.mmw'),m=MM[w.querySelector('.mm').id],p=m&&m.all[+b.dataset.i];if(!p)return;
+  if(m.route==='seq'&&p.k==='h'){mmSel(w,+b.dataset.i);return}
   w.querySelector('.mm-cap').innerHTML=`<b>${p.tx} ${bdi(p.n)}</b> <a class="lk" href="${mapsUrl(p.q||p.n+', Japan')}" target="_blank" rel="noopener">${ICO_PIN}${t('maps')}</a>`;
 }
 function dayStops(){
   const g=[];DAYS.forEach(d=>{const l=g[g.length-1];if(l&&l.city===d.city)l.days.push(d);else g.push({city:d.city,days:[d]})});return g;
 }
+const socLv=d=>d.city==='tokyo'&&SOC.days[d.day]||'';
 function dayCard(d,td){
   const pl=(DAYPL[d.day]||[]).map(id=>PL[id]),h=hotelFor(d.day);
   const pins=pl.map((p,i)=>({k:'s',n:p[0],ll:[p[1],p[2]],tx:i+1,c:d.city}));
   if(h)pins.push(hotelPin(h));
   const chips=pins.map(p=>`<a class="pchip c-${d.city}" href="${mapsUrl(p.n+', Japan')}" target="_blank" rel="noopener"><b>${p.tx}</b>${bdi(p.n)}</a>`).join('');
   const rt=pl.length&&h?`<a class="lk" href="https://www.google.com/maps/dir/?api=1&origin=${hotelLL(h).join(',')}&destination=${hotelLL(h).join(',')}&waypoints=${pl.slice(0,9).map(p=>p[1]+','+p[2]).join('|')}&travelmode=transit" target="_blank" rel="noopener">${ICO_PIN}${t('d_route')}</a>`:'';
-  return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3><p>${L(d.x)}</p>${d.opt?`<div class="callout"><b>${L(d.opt.t)}</b><br>${L(d.opt.x)}</div>`:''}
+  return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${socLv(d)?`<span class="pill ${{hi:'ok',mid:'warn',low:''}[socLv(d)]}">⚽ ${L(SOC.lbl[socLv(d)])}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3><p>${L(d.x)}</p>${d.opt?`<div class="callout"><b>${L(d.opt.t)}</b><br>${L(d.opt.x)}</div>`:''}${socLv(d)?`<div class="callout soc"><b>${L(SOC.h)} · ${L(SOC.lbl[socLv(d)])}</b><br>${L(SOC.x[socLv(d)])}</div>`:''}
   <div class="pchips">${chips}</div>
   <details class="dmap"${td===d.day?' open':''}><summary>🗺 ${t('d_map')}</summary>${pins.length?mapBox(pins,foodPins(d.city),false,260,d.city,pl.length>0):''}<div class="dmap-r">${rt}</div></details></div></article>`;
 }
+const dayCol=()=>{try{const a=JSON.parse(LS.g('jp27.daycol','[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
 function stopHtml(s,td){
   const f=s.days[0].day,l=s.days[s.days.length-1].day;
   const hs=HOTELS.filter(h=>h.c===s.city&&h.a[2]>=f&&h.a[2]<=l);
@@ -1502,25 +1608,24 @@ function stopHtml(s,td){
   }));
   hs.forEach(h=>pins.push(hotelPin(h)));
   const food=h0?foodPins(s.city).filter(p=>kmBetween(h0,p.ll)<=20):[];
-  return `<section class="stop c-${s.city}"><div class="stop-h"><h3>${dot(s.city)}${cityName(s.city)}</h3><span class="pill">${dt(dayDate(f),{day:'numeric',month:'short'})}${f===l?'':' – '+dt(dayDate(l),{day:'numeric',month:'short'})}${nights?` · ${nights} ${nights===1?t('night1'):t('nights')}`:''}</span></div>
+  const col=dayCol().includes(f);
+  return `<section class="stop c-${s.city}"><div class="stop-h stay-h" data-dcol="${f}" role="button" tabindex="0" aria-expanded="${!col}"><span class="chev" aria-hidden="true">▾</span><h3>${dot(s.city)}${cityName(s.city)}</h3><span class="pill">${dt(dayDate(f),{day:'numeric',month:'short'})}${f===l?'':' – '+dt(dayDate(l),{day:'numeric',month:'short'})}${nights?` · ${nights} ${nights===1?t('night1'):t('nights')}`:''}</span></div>
+  <div class="stay-body"${col?' hidden':''}>
   ${hs.length?`<div class="small muted stop-hotels">🏨 ${hs.map(h=>bdi(h.name||t('m_fin'))).join(' · ')}</div>`:''}
   <details class="smap" open><summary>🗺 ${t('d_cmap')}</summary>${pins.length?mapBox(pins,food,true,320,s.city,true):''}</details>
-  <div class="days">${s.days.map(d=>dayCard(d,td)).join('')}</div></section>`;
+  <div class="days">${s.days.map(d=>dayCard(d,td)).join('')}</div></div></section>`;
 }
 function vDays(){
   for(const k in MM)delete MM[k];
   const td=tripDay();
   const chips=['all',...Object.keys(CITY).filter(c=>ROUTE.some(r=>r[0]===c))].map(c=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${cityFilter===c}">${c==='all'?t('d_all'):dot(c)+cityName(c)}</button>`).join('');
-  return `<h2>${t('d_h')}</h2>${planBar()}<div class="filters" id="flt">${chips}</div>${dayStops().filter(s=>cityFilter==='all'||s.city===cityFilter).map(s=>stopHtml(s,td)).join('')}`;
-}
-function vBudget(){
-  const tips=STAY_TIPS.map(x=>`<div class="card"><h3>${L(x.t)}</h3><p class="small">${L(x.x)}</p></div>`).join('');
-  return `<div class="sec-title"><h2>${t('s_bt')}</h2></div><div class="grid g3">${tips}</div>`;
+  const dc=dayCol();
+  return `<div class="sec-title"><h2>${t('d_h')}</h2><button type="button" class="chip" data-dall="${dc.length?'x':'c'}">${t(dc.length?'st_expall':'st_colall')}</button></div>${planBar()}<details class="card soc-note"><summary><b>${L(SOC.h)}</b></summary><p class="small">${L(SOC.note)}</p></details><div class="filters" id="flt">${chips}</div>${dayStops().filter(s=>cityFilter==='all'||s.city===cityFilter).map(s=>stopHtml(s,td)).join('')}`;
 }
 /* Stay: Booking.com candidates per city, with pros/cons and a local booked/archived state */
 let stayEdit=false;
 const stayCol=()=>{try{const a=JSON.parse(LS.g('jp27.staycol','[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
-const stayState=()=>{try{return JSON.parse(LS.g('jp27.stay','{}'))||{}}catch(e){return{}}};
+const stayState=()=>{try{const s=JSON.parse(LS.g('jp27.stay','{}'))||{};for(const k in s)if(k.endsWith('|ZAITO Tokyo (Shin-okachimachi)')){s[k.replace('ZAITO Tokyo (Shin-okachimachi)','新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel')]=s[k];delete s[k]} /* renamed hotel: keep its booked/archived mark */return s}catch(e){return{}}};
 const stayCands=i=>{const h=HOTELS[i];return h&&h.name?[{name:h.name,x:h.x},...(h.opts||[]).filter(o=>o[1].en.startsWith('★')).map(o=>({name:o[0],x:o[1]}))]:[]};
 function stayAct(a,k){
   const [i]=k.split('|'),s=stayState();
@@ -1539,13 +1644,35 @@ function stayCourse(h){
     return `<li><b>${t('st_day')} ${d.day}</b> · ${L(d.t)}${pl.length?`<span class="muted"> — ${pl.map(bdi).join(' · ')}</span>`:''}</li>`}).join('');
   return `<div class="course"><b>🗺 ${t('st_course')}</b><ul>${rows}</ul></div>`;
 }
-function stayCard(i,c,all,s,edit){
+/* Booking.com: a direct property URL when we have one (HGEO.bk), otherwise a search for the exact name on the stay dates for the whole group */
+const isoD=a=>new Date(Date.UTC(a[0],a[1],a[2])).toISOString().slice(0,10);
+const bookUrl=(name,h)=>{
+  const g=HGEO[name];if(g&&g.bk)return g.bk;
+  const kids=ORDER.map(k=>+PEOPLE[k].age).filter(a=>a<18),adults=ORDER.length-kids.length;
+  return 'https://www.booking.com/searchresults.html?ss='+encodeURIComponent(name)+'&checkin='+isoD(h.a)+'&checkout='+isoD(h.b)
+    +'&group_adults='+adults+'&group_children='+kids.length+kids.map(a=>'&age='+a).join('')+'&no_rooms=2';
+};
+const stayLL=n=>(HGEO[n]&&HGEO[n].ll)||(LK[n]&&LK[n].ll)||null;
+/* Map of one city's stay: lettered candidate hotels + the days' sights (numbered by itinerary day, joined in visiting order) */
+function stayMap(i,h,cands){
+  const ids=[],pins=[];
+  DAYS.filter(d=>d.city===h.c&&d.day>=h.a[2]&&d.day<=h.b[2]).forEach(d=>(DAYPL[d.day]||[]).forEach(id=>{
+    if(ids.includes(id)||!PL[id])return;ids.push(id);
+    if(kmBetween(h.ll,[PL[id][1],PL[id][2]])<=25)pins.push({k:'s',n:PL[id][0],ll:[PL[id][1],PL[id][2]],tx:d.day,c:h.c});
+  }));
+  const miss=[];
+  cands.forEach((c,j)=>{const ll=stayLL(c.name);
+    if(ll)pins.push({k:'h',n:c.name,ll,tx:String.fromCharCode(65+j),c:h.c,bk:bookUrl(c.name,h)});else miss.push(String.fromCharCode(65+j)+' '+c.name)});
+  if(!pins.some(p=>p.k==='h'))return miss.length?`<div class="small muted">${t('st_nomap')} ${miss.map(bdi).join(' · ')}</div>`:'';
+  return `<div class="stay-map"><div class="pch">🗺 ${t('st_map')}</div>${mapBox(pins,[],false,340,h.c,'seq')}<div class="small muted mapkey">${t('st_mapk')}</div>${miss.length?`<div class="small muted">${t('st_nomap')} ${miss.map(bdi).join(' · ')}</div>`:''}</div>`;
+}
+function stayCard(i,c,all,s,edit,letter){
   const b=stayBullets(i,c,all.map(o=>({f:stayFacts(o.x)}))),k=stayKey(i,c.name),st=s[k]||'',f=b.f,ek=encodeURIComponent(k);
   const act=(a,lbl,cls)=>`<button type="button" class="${cls||'btn'}" data-st="${a}" data-k="${ek}">${t(lbl)}</button>`;
   const chips=`${f.price!=null?`<span class="pill">₪${f.price.toLocaleString('en')}</span>`:''}${f.rating!=null?`<span class="pill">★ ${f.rating}${f.reviews!=null?` (${f.reviews.toLocaleString('en')})`:''}</span>`:''}`;
   const acts=!edit?'':st==='a'?`<div class="stacts">${act('r','st_restore')}${act('d','st_del','btn del')}</div>`:`<div class="stacts">${act('b',st==='b'?'st_unbook':'st_book',st==='b'?'btn':'btn on')}${act('only','st_only')}${act('a','st_arch')}${act('d','st_del','btn del')}</div>`;
-  return `<article class="card hotel sc${st==='b'?' booked':''}${st==='a'?' arch':''}"><div class="sc-h"><h3>${bdi(c.name)}</h3>${st==='b'?`<span class="pill ok">✔ ${t('st_booked')}</span>`:''}</div>
-    <div class="sc-chips">${chips}</div>${links(c.name)}
+  return `<article class="card hotel sc${st==='b'?' booked':''}${st==='a'?' arch':''}"${letter?` data-hi="${letter}"`:''}><div class="sc-h"><h3>${letter?`<span class="hlt">${letter}</span>`:''}${bdi(c.name)}</h3>${st==='b'?`<span class="pill ok">✔ ${t('st_booked')}</span>`:''}</div>
+    <div class="sc-chips">${chips}</div>${links(c.name,null,`<a class="lk lk-bk" href="${bookUrl(c.name,HOTELS[i])}" target="_blank" rel="noopener">${ICO_WEB}${t('st_bk')}</a>`)}
     ${b.rp.length||b.rc.length?`<div class="pcsec rt"><div class="pch">🗺 ${t('st_fit')}</div><div class="pcg">${bl(b.rp,'pro')}${bl(b.rc,'con')}</div></div>`:''}
     ${b.gp.length||b.gc.length?`<div class="pcsec"><div class="pcg">${bl(b.gp,'pro')}${bl(b.gc,'con')}</div></div>`:''}
     ${acts}</article>`;
@@ -1560,12 +1687,13 @@ function vStay(){
     return `<section class="stop stay-stop c-${h.c}"><div class="stop-h stay-h" data-stcol="${i}" role="button" tabindex="0" aria-expanded="${!col.includes(i)}"><span class="chev" aria-hidden="true">▾</span><h3>${dot(h.c)}${cityName(h.c)}</h3><span class="pill">${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${h.n===1?t('night1'):t('nights')}</span></div>
     <div class="stay-body"${col.includes(i)?' hidden':''}>
     ${stayCourse(h)}
+    ${stayMap(i,h,active)}
     ${nb>1?`<div class="callout">${t('st_multi')}</div>`:''}
-    ${active.length?`<div class="grid g2">${active.map(c=>stayCard(i,c,all,s,stayEdit)).join('')}</div>`:`<div class="small muted">${t('st_none')}</div>`}
+    ${active.length?`<div class="grid g2">${active.map((c,j)=>stayCard(i,c,all,s,stayEdit,String.fromCharCode(65+j))).join('')}</div>`:`<div class="small muted">${t('st_none')}</div>`}
     ${arch.length?`<details class="archbox"><summary>${t('st_archived')} <span class="pill">${arch.length}</span></summary><div class="grid g2">${arch.map(c=>stayCard(i,c,all,s,true)).join('')}</div></details>`:''}
     ${stayEdit&&gone.length?`<details class="archbox"><summary>${t('st_deleted')} <span class="pill">${gone.length}</span></summary><ul class="clean">${gone.map(c=>`<li>${bdi(c.name)} <button type="button" class="btn" data-st="u" data-k="${encodeURIComponent(stayKey(i,c.name))}">${t('st_undel')}</button></li>`).join('')}</ul></details>`:''}</div></section>`;
   }).join('');
-  return `<div class="sec-title"><h2>${t('s_h')}</h2><button type="button" class="chip" data-stall="${col.length?'x':'c'}">${t(col.length?'st_expall':'st_colall')}</button><button type="button" class="chip" data-stedit aria-pressed="${stayEdit}">✎ ${t(stayEdit?'st_done':'st_edit')}</button></div>${planBar()}${stayEdit?`<div class="callout">${t('st_hint')}</div>`:''}<div class="callout">${t('s_tip')}</div>${stops}${vBudget()}`;
+  return `<div class="sec-title"><h2>${t('s_h')}</h2><button type="button" class="chip" data-stall="${col.length?'x':'c'}">${t(col.length?'st_expall':'st_colall')}</button><button type="button" class="chip" data-stedit aria-pressed="${stayEdit}">✎ ${t(stayEdit?'st_done':'st_edit')}</button></div>${planBar()}${stayEdit?`<div class="callout">${t('st_hint')}</div>`:''}<div class="callout">${t('s_tip')}</div>${stops}`;
 }
 function foodRow(f){
   return `<li><div class="nm">${bdi(f.n)}${links(f.n,f.q)}</div><div class="small muted">${L(f.x)}</div></li>`;
@@ -1573,9 +1701,11 @@ function foodRow(f){
 function vTips(){
   const tr=TRANSPORT.map(r=>`<tr><td><b>${L(r.a)}</b></td><td>${L(r.n)}</td><td>${L(r.m)}<div class="small muted">${L(r.x)}</div></td></tr>`).join('');
   const lg=LUGGAGE.map(r=>`<tr><td><b>${L(r.w)}</b></td><td>${L(r.x)}</td></tr>`).join('');
+  const ld=LAUNDRY.map(r=>`<tr><td><b>${L(r.w)}</b></td><td>${L(r.x)}</td></tr>`).join('');
   const fd=FOOD.map(f=>`<div class="card"><h3>${dot(f[0])} ${cityName(f[0])}</h3><ul class="clean flist">${f[1].map(foodRow).join('')}</ul></div>`).join('');
   return `<h2>${t('t_tr')}</h2><div class="card tscroll"><table class="table"><thead><tr><th></th><th>${t('t_days')}</th><th>${t('t_how')}</th></tr></thead><tbody>${tr}</tbody></table></div>
   <div class="sec-title"><h2>${t('t_lg')}</h2></div><div class="callout">${t('t_lgn')}</div><div class="card tscroll"><table class="table"><tbody>${lg}</tbody></table></div>
+  <div class="sec-title"><h2>${t('t_ld')}</h2></div><div class="callout">${t('t_ldn')}</div><div class="card tscroll"><table class="table"><tbody>${ld}</tbody></table></div>
   <div class="sec-title"><h2>${t('t_fd')}</h2></div><div class="callout">${t('t_fdn')}</div><div class="grid g2">${fd}</div>
   <div class="card" style="margin-top:14px"><h3>${t('t_chain')}</h3><ul class="clean flist cols">${CHAINS.map(foodRow).join('')}</ul></div>`;
 }
@@ -1736,7 +1866,7 @@ function renderNav(){
   $('#foot').textContent=t('foot');
   $('#theme').setAttribute('aria-label',t('theme'));
 }
-function renderView(k){$('#v-'+k).innerHTML=VIEWS[k]();if(k==='days')mmScan($('#v-days'))}
+function renderView(k){$('#v-'+k).innerHTML=VIEWS[k]();if(k==='days'||k==='stay')mmScan($('#v-'+k))}
 function renderAll(){renderNav();TABS.forEach(renderView)}
 function go(k,scroll=true){
   if(!VIEWS[k])k='home';cur=k;
@@ -1762,16 +1892,21 @@ function cycleTheme(){
 }
 
 /* ----- events ----- */
-document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.stay-h');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();h.click()}});
+document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.stay-h,[data-dcol]');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();h.click()}});
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   const l=e.target.closest('#lang [data-l]');if(l){setLang(l.dataset.l);return}
   const c=e.target.closest('[data-city]');if(c){cityFilter=c.dataset.city;renderView('days');go('days');return}
   if(mmDrag.moved){mmDrag.moved=false;return}
   const mz=e.target.closest('[data-mz]');if(mz){mmZoom(mz);return}
+  const ha=e.target.closest('[data-hall]');if(ha){mmSel(ha.closest('.mmw'),null);return}
   const mp=e.target.closest('.mp');if(mp){mmPick(mp);return}
+  const mb=e.target.closest('.mm');if(mb&&MM[mb.id]&&MM[mb.id].route==='seq'&&MM[mb.id].sel!=null){mmSel(mb.closest('.mmw'),null);return}
+  const hc=e.target.closest('.sc[data-hi]');if(hc&&!e.target.closest('a,button')){const w=hc.closest('.stay-body').querySelector('.mmw');if(w){const m=MM[w.querySelector('.mm').id],j=m.pins.findIndex(p=>p.k==='h'&&String(p.tx)===hc.dataset.hi);if(j>=0){mmSel(w,hc.classList.contains('sel')?null:j);return}}}
   const pl=e.target.closest('[data-plan]');if(pl){plan=pl.dataset.plan;LS.s('jp27.plan',plan);applyPlan(plan);cityFilter='all';renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();if(typeof WL!=='undefined')WL.text();return}
   const sc=e.target.closest('[data-stcol]');if(sc){const i=+sc.dataset.stcol,c=stayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s('jp27.staycol',JSON.stringify(c));renderView('stay');return}
+  const dg=e.target.closest('[data-dcol]');if(dg){const i=+dg.dataset.dcol,c=dayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s('jp27.daycol',JSON.stringify(c));renderView('days');return}
+  const da=e.target.closest('[data-dall]');if(da){LS.s('jp27.daycol',JSON.stringify(da.dataset.dall==='c'?dayStops().map(x=>x.days[0].day):[]));renderView('days');return}
   const sl=e.target.closest('[data-stall]');if(sl){LS.s('jp27.staycol',JSON.stringify(sl.dataset.stall==='c'?HOTELS.map((h,i)=>i):[]));renderView('stay');return}
   const se=e.target.closest('[data-stedit]');if(se){stayEdit=!stayEdit;renderView('stay');return}
  const sa=e.target.closest('[data-st]');if(sa){if(sa.dataset.st==='d'&&!confirm(t('st_delc')))return;stayAct(sa.dataset.st,decodeURIComponent(sa.dataset.k));renderView('stay');return}

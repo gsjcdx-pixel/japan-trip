@@ -4,7 +4,7 @@
 const B=(he,ru,en)=>({he,ru,en});
 const PC={
  /* ----- Tokyo, days 1–3 (arrival, Asakusa, teamLab/Odaiba, Shinkansen on day 4) ----- */
- '0|ZAITO Tokyo (Shin-okachimachi)':{
+ '0|新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel':{
   rp:[B('Ueno ברגל ל-Skyliner מנריטה (יום 1)','Уэно пешком до Skyliner из Нариты (день 1)','Ueno on foot for the Skyliner from Narita (day 1)'),B('Tsukuba Express תחנה אחת ל-Asakusa (יום 2)','Tsukuba Express — одна остановка до Асакусы (день 2)','Tsukuba Express one stop to Asakusa (day 2)'),B('תחנת Tokyo קרובה ב-Yamanote לשינקנסן (יום 4)','Станция Tokyo рядом по Yamanote для синкансэн (день 4)','Tokyo Station close on the Yamanote for the Shinkansen (day 4)')],
   gc:[B('לוודא שיש מקום ל-7','Проверить, что вмещает 7','Check it sleeps 7')]},
  '0|Section L Tsukiji':{
@@ -118,7 +118,7 @@ const PC={
   gp:[B('נוף ל-Fuji לפי התמונות','Вид на Фудзи по фото','Fuji views in the photos')]},
 
  /* ----- Tokyo, days 17–20 (final hotel; Skyliner from Ueno on day 21) ----- */
- '6|ZAITO Tokyo (Shin-okachimachi)':{
+ '6|新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel':{
   rp:[B('Ueno ברגל ל-Skyliner לנריטה (~41 דק׳)','Уэно пешком до Skyliner в Нариту (~41 мин)','Ueno on foot for the Skyliner to Narita (~41 min)'),B('Akihabara ו-Ueno קרובים ליום 18','Акихабара и Уэно рядом для дня 18','Akihabara and Ueno close for day 18'),B('תחנת Tokyo ליום 19','Станция Tokyo для дня 19','Tokyo Station for day 19')],
   gc:[B('לוודא שיש מקום ל-7','Проверить, что вмещает 7','Check it sleeps 7')]},
  '6|Hotel Resol Stay Akihabara':{
