@@ -23,6 +23,7 @@ const T={
  open:{he:'דברים שעדיין פתוחים',ru:'Что ещё не решено',en:'Still open'},
  openOsaka:{he:'לבחור מלון באוסקה',ru:'Выбрать отель в Осаке',en:'Pick a hotel in Osaka'},
  openTokyo:{he:'לבחור את המלון האחרון בטוקיו (17–21 באוקטובר)',ru:'Выбрать последний отель в Токио (17–21 октября)',en:'Pick the final Tokyo hotel (17–21 Oct)'},
+ openBookA:{he:'חוץ מהטיסות ומלון נגויה — עדיין לא הוזמן דבר',ru:'Кроме рейсов и отеля в Нагое, пока ничего не забронировано',en:'Besides the flights and the Nagoya hotel, nothing is booked yet'},
  openBook:{he:'חוץ מהטיסות — עדיין לא הוזמן דבר',ru:'Кроме рейсов, пока ничего не забронировано',en:'Besides the flights, nothing is booked yet'},
  album:{he:'אלבום משפחתי',ru:'Семейный альбом',en:'Family album'},
  crew:{he:'המשפחה',ru:'Семья',en:'The family'},
@@ -191,7 +192,7 @@ function vHome(){
   const open=[];
   if(HOTELS.some(h=>h.c==='osaka'&&!h.name))open.push(t('openOsaka'));
   if(HOTELS.some(h=>h.c==='tokyo'&&!h.name))open.push(t('openTokyo'));
-  open.push(t('openBook'));
+  open.push(t(plan==='b'?'openBook':'openBookA'));
   return `
   <div class="hero"><span class="jp jp-big" aria-hidden="true">日本</span><h1>${t('hero1')}</h1><p>${t('hero2')}</p>${hero}${routeStrip()}</div>
   ${planBar()}
@@ -413,10 +414,10 @@ function vDays(){
 /* Stay: Booking.com candidates per city, with pros/cons and a local booked/archived state */
 let stayEdit=false;
 const stayCol=()=>{try{const a=JSON.parse(LS.g('jp27.staycol','[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
-const stayState=()=>{try{const s=JSON.parse(LS.g('jp27.stay','{}'))||{};for(const k in s)if(k.endsWith('|ZAITO Tokyo (Shin-okachimachi)')){s[k.replace('ZAITO Tokyo (Shin-okachimachi)','新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel')]=s[k];delete s[k]} /* renamed hotel: keep its booked/archived mark */return s}catch(e){return{}}};
+const stayState=()=>{try{const s=JSON.parse(LS.g('jp27.stay','{}'))||{};if(!LS.g('jp27.stay.seed','')){if(!s['3|Oyadoya Kurokawa'])s['3|Oyadoya Kurokawa']='b';LS.s('jp27.stay',JSON.stringify(s));LS.s('jp27.stay.seed','1')} /* Nagoya hotel is already booked (Plan A): seed once, the user can still unmark it */for(const k in s)if(k.endsWith('|ZAITO Tokyo (Shin-okachimachi)')){s[k.replace('ZAITO Tokyo (Shin-okachimachi)','新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel')]=s[k];delete s[k]} /* renamed hotel: keep its booked/archived mark */return s}catch(e){return{}}};
 const stayCands=i=>{const h=HOTELS[i];return h&&h.name?[{name:h.name,x:h.x},...(h.opts||[]).filter(o=>o[1].en.startsWith('★')).map(o=>({name:o[0],x:o[1]}))]:[]};
 function stayAct(a,k){
-  const [i]=k.split('|'),s=stayState();
+  const [ki]=k.split('|'),s=stayState(),i=HOTELS.findIndex((h,j)=>(h.k??j)===+ki); // key index is the stable hotel id, not the position in HOTELS
   if(a==='b'){if(s[k]==='b')delete s[k];else s[k]='b'}
   else if(a==='a')s[k]='a';
   else if(a==='r'||a==='u')delete s[k];
