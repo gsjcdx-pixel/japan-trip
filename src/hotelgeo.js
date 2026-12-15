@@ -29,5 +29,9 @@ const HGEO={
  'RUFF - Hosai -':{ll:[36.5613,136.6633],q:'area'},
  'SOKI Kanazawa':{ll:[36.5721,136.6572],q:'area'},
  'Relax Hotel Takayama Station':{ll:[36.1413,137.2524],q:'area'},
- 'Oyadoya Kurokawa':{ll:[35.1681,136.9066],q:'area'}
+ 'Oyadoya Kurokawa':{ll:[35.1925,136.9060],q:'area'},
+ 'Habitacion Cottage Suzu':{ll:[35.4942,138.7609],q:'area'},
+ '宝栄villas house A棟B棟':{ll:[35.5019,138.7493],q:'area'},
+ 'Retreat Camp Mahoroba':{ll:[35.5363,138.7740],q:'area'},
+ 'インザ富士 (In the Fuji)':{ll:[35.4868,138.7935],q:'area'}
 };

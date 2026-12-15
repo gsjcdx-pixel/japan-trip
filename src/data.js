@@ -365,7 +365,7 @@ const PA={
  },
  hotels:{
   2:osakaA(),
-  3:{c:'nagoya',a:[2027,9,11],b:[2027,9,14],n:3,name:'Oyadoya Kurokawa',ll:[35.1681,136.9066],x:{he:'₪3,765.41 ל-3 לילות (11–14 באוק׳) · הוזמן · 9.8 (22) · 1.9 ק״מ מהמרכז. המיקום המדויק לא אומת — הסיכה משוערת',ru:'₪3,765.41 за 3 ночи (11–14 окт) · забронирован · 9.8 (22) · 1,9 км от центра. Точное расположение не проверено — отметка примерная',en:'₪3,765.41 for 3 nights (11–14 Oct) · booked · 9.8 (22) · 1.9 km from downtown. Exact location not verified — the pin is approximate'}},
+  3:{c:'nagoya',a:[2027,9,11],b:[2027,9,14],n:3,name:'Oyadoya Kurokawa',ll:[35.1925,136.9060],x:{he:'₪3,765.41 ל-3 לילות (11–14 באוק׳) · הוזמן · 9.8 (22) · 1.9 ק״מ מהמרכז. הסיכה לפי מפת Booking, ליד תחנת Kurokawa',ru:'₪3,765.41 за 3 ночи (11–14 окт) · забронирован · 9.8 (22) · 1,9 км от центра. Отметка по карте Booking, рядом со станцией Kurokawa',en:'₪3,765.41 for 3 nights (11–14 Oct) · booked · 9.8 (22) · 1.9 km from downtown. Pin taken from the Booking map, near Kurokawa Station'}},
  },
  route:[['tokyo',3],['kyoto',4],['osaka',3],['nagoya',3],['fuji',3],['tokyo',4]],
  daypl:{8:['doton'],9:['usj','kaiyukan'],10:['kuromon','oscastle','umeda'],11:['nagoyastn','ngcastle','kinshachi'],12:['toyotamus','sakae','oasis21'],13:['maglev'],14:['matsustn','matsumoto'],15:['ropeway','iyashi','oishi'],16:['oshino']},
