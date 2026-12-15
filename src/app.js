@@ -567,7 +567,7 @@ function mapDraw(){
   const rd='M'+[legs[0].p].concat(legs.map(g=>g.q)).map(p=>mpx(p.ll).map(n=>n.toFixed(1)).join(' ')).join('L');
   legs.forEach((g,i)=>{g.rev=legs.slice(0,i).some(h=>h.p===g.q&&h.q===g.p)}); // the way back over the same line (Kawaguchiko -> Mishima): shift its pill and arrow aside
   const side=(g,a,b,px)=>{if(!g.rev)return[0,0];const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1;return[-dy/n*px*s,dx/n*px*s]};
-  const pl=legs.filter(g=>g.l).map(g=>{
+  const pl=legs.filter(g=>g.l&&!(g.rev&&legs.some(h=>h.p===g.q&&h.q===g.p&&h.l&&L(h.l).split(' (')[0]===L(g.l).split(' (')[0]))).map(g=>{ // one pill per pair when both ways take the same time
     const a=mpx(g.p.ll),b=mpx(g.q.ll),o=side(g,a,b,26),tx=L(g.l).split(' (')[0];
     return {g,tx,w:Math.round(tx.length*6.2+34),x:(a[0]+b[0])/2+o[0],y:(a[1]+b[1])/2+o[1]};
   });
