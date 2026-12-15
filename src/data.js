@@ -269,18 +269,51 @@ const CTX={ // context labels (stations, districts, landmarks) for the itinerary
 /* ----- stations used by the day legs below: id -> name,lat,lng ----- */
 const ST={
  kyotostn:['Kyoto Station',34.9858,135.7588],shijo:['Shijo Stn (Karasuma Line)',35.0014,135.7592],saga:['JR Saga-Arashiyama Stn',35.0143,135.6816],
- inari:['Inari Stn (JR / Keihan)',34.9671,135.7706],kiyomizugojo:['Kiyomizu-Gojo Stn (Keihan)',34.9966,135.7695],kintetsunara:['Kintetsu Nara Stn',34.6838,135.8277]
+ inari:['Inari Stn (JR / Keihan)',34.9671,135.7706],kiyomizugojo:['Kiyomizu-Gojo Stn (Keihan)',34.9966,135.7695],kintetsunara:['Kintetsu Nara Stn',34.6838,135.8277],
+ keiseiueno:['Keisei Ueno Stn',35.7113,139.7737],shinokachi:['Shin-okachimachi Stn',35.7077,139.7823],asakusatx:['Asakusa Stn (Tsukuba Express)',35.7137,139.7978],
+ oshiage:['Oshiage Stn (Skytree)',35.7109,139.8135],shintoyosu:['Shin-toyosu Stn (teamLab)',35.6492,139.7926],daiba:['Daiba Stn (Odaiba)',35.6270,139.7717],
+ tokyostn:['Tokyo Station',35.6812,139.7671],shibuyastn:['Shibuya Stn',35.6580,139.7016],harajuku:['Harajuku Stn',35.6702,139.7027],
+ uenostn:['Ueno Stn',35.7141,139.7774],akibastn:['Akihabara Stn',35.6984,139.7731],ginzastn:['Ginza Stn',35.6717,139.7640],shinjuku3:['Shinjuku-sanchome Stn',35.6906,139.7062],
+ nambastn:['Namba Stn',34.6659,135.5013],nipponbashi:['Nipponbashi Stn',34.6660,135.5058],tanimachi4:['Tanimachi 4-chome Stn',34.6812,135.5215],
+ osakastn:['Osaka / Umeda Stn',34.7025,135.4959],shinosaka:['Shin-Osaka Stn',34.7335,135.5002],usjstn:['Universal City Stn',34.6654,135.4337],osakako:['Osakako Stn (Kaiyukan)',34.6547,135.4287],
+ ngstn:['Nagoya Station',35.1709,136.8815],matsustn:['Matsumoto Station',36.2300,137.9640]
 };
-/* Day legs, one per step of the sequence hotel → stops (DAYPL order) → hotel.
+/* Day legs, one per step of the sequence [start hotel] → stops (DAYPL order) → hotel. The start hotel is the previous night's hotel on a
+   transfer day (new city) and the same hotel otherwise; day 1 starts at the airport.
    [mode, minutes, line, board station, alight station, walk min before boarding, walk min after alighting]
-   mode: walk | rail | bus | shin | car | tbd (hotel not chosen yet, so the leg is unknown).
+   mode: walk | rail | taxi | bus | shin | car | tbd (hotel not chosen yet, so the leg is unknown).
    A walk of null on the hotel side means "depends on the hotel". Times are estimates; the Google Maps link has live ones.
+   A day with variants (the two plans) is an object keyed by its stops (DAYPL joined with ",").
    A day without an entry (or whose stop count changed) falls back to walk / generic transit by distance. */
 const DLEGS={
- 4:[['tbd'],['taxi',10],['walk',8],['tbd']],
+ 1:[['rail',45,'Keisei Skyliner (to Ueno)',null,'keiseiueno',0,12]],
+ 2:[['rail',4,'Tsukuba Express','shinokachi','asakusatx',3,5],['walk',22],['rail',14,'Toei Asakusa + Oedo Line','oshiage','shinokachi',3,3]],
+ 3:[['rail',35,'Metro + Yurikamome (via Toyosu)','shinokachi','shintoyosu',3,5],['rail',12,'Yurikamome','shintoyosu','daiba',0,6],['walk',10],['rail',45,'Yurikamome + Metro (via Shimbashi)','daiba','shinokachi',6,3]],
+ 4:[['shin',135,'Tokaido Shinkansen Hikari','tokyostn','kyotostn',null,0],['taxi',12],['walk',8],['taxi',8]],
  5:[['rail',16,'JR Sagano Line','kyotostn','saga',null,17],['taxi',5],['taxi',8],['rail',16,'JR Sagano Line','saga','kyotostn',15,null]],
  6:[['rail',5,'JR Nara Line','kyotostn','inari',null,2],['taxi',15],['walk',5],['walk',10],['bus',20,'City bus 206 / 100',null,'kyotostn',null,null]],
- 7:[['rail',40,'Kintetsu Limited Express','kyotostn','kintetsunara',null,7],['taxi',10],['rail',40,'Kintetsu Limited Express','kintetsunara','kyotostn',15,null]]
+ 7:[['rail',40,'Kintetsu Limited Express','kyotostn','kintetsunara',null,7],['taxi',10],['rail',40,'Kintetsu Limited Express','kintetsunara','kyotostn',15,null]],
+ 8:{'doton':[['rail',50,'JR Special Rapid + Midosuji Line','kyotostn','nambastn',null,8],['walk',6]],
+    'kuromon,doton,oscastle':[['rail',50,'JR Special Rapid + Midosuji Line','kyotostn','nambastn',null,8],['walk',10],['rail',25,'Metro Sennichimae + Chuo Line','nipponbashi','tanimachi4',8,10],['rail',30,'Metro Tanimachi + Midosuji Line','tanimachi4','nambastn',10,null]]},
+ 9:[['rail',35,'JR Loop + Yumesaki Line','nambastn','usjstn',null,5],['rail',25,'Yumesaki + Chuo Line','usjstn','osakako',0,8],['rail',30,'Chuo + Midosuji Line','osakako','nambastn',8,null]],
+ 10:{'kuromon,oscastle,umeda':[['walk',12],['rail',20,'Metro Sakaisuji + Tanimachi Line','nipponbashi','tanimachi4',5,12],['rail',18,'Metro Tanimachi Line','tanimachi4','osakastn',12,10],['rail',20,'Midosuji Line (Umeda → Namba)','osakastn','nambastn',10,null]],
+     'kanazawastn,omicho,nagamachi':[['shin',135,'Thunderbird + Hokuriku Shinkansen','osakastn',null,null,0],['taxi',8],['walk',12],['taxi',8]]},
+ 11:{'nagoyastn,ngcastle,kinshachi':[['shin',50,'Tokaido Shinkansen','shinosaka',null,null,0],['taxi',12],['walk',8],['taxi',15]],
+     'kenroku,kcastle,chaya':[['taxi',8],['walk',5],['walk',15],['taxi',10]]},
+ 12:{'toyotamus,sakae,oasis21':[['rail',25,'Subway Higashiyama + Meijo Line'],['rail',20,'Subway Meijo Line'],['walk',8],['walk',12]],
+     'kanazawastn,shirakawa,ogimachi':[['taxi',8],['car',60,'Minivan (Tokai-Hokuriku Expwy)'],['car',5,'Minivan / shuttle'],['car',60,'Minivan']]},
+ 13:{'maglev':[['rail',24,'Subway + Aonami Line','ngstn',null,null,5],['rail',24,'Aonami Line + Subway','ngstn',null,5,null]],
+     'miyagawa,sanmachi,jinya,hida':[['walk',15],['walk',8],['walk',5],['taxi',10],['taxi',12]]},
+ 14:{'matsustn,matsumoto':[['rail',130,'Limited Express Shinano','ngstn','matsustn',null,0],['car',8,'Minivan (pickup at the station)'],['car',160,'Minivan (Chuo Expwy)']],
+     'mishimastn':[['shin',60,'Tokaido Shinkansen Hikari','ngstn',null,null,0],['car',100,'Minivan (Mishima → Kawaguchiko)']],
+     'matsumoto,oishi':[['car',100,'Minivan (Route 158)'],['car',150,'Minivan (Chuo Expwy)'],['car',12,'Minivan']]},
+ 15:[['car',6,'Minivan'],['car',25,'Minivan'],['car',20,'Minivan'],['car',8,'Minivan']],
+ 16:{'oshino':[['car',40,'Minivan'],['car',40,'Minivan']],
+     'oshino,chureito':[['car',40,'Minivan'],['car',25,'Minivan'],['car',30,'Minivan']]},
+ 17:[['rail',150,'Return minivan → train / bus to Tokyo'],['walk',3],['rail',10,'JR Yamanote','shibuyastn','harajuku',3,12],['rail',28,'JR Yamanote → Okachimachi','harajuku','shinokachi',10,3]],
+ 18:[['walk',18],['rail',6,'JR Yamanote','uenostn','akibastn',4,3],['walk',15]],
+ 19:[['rail',12,'JR Yamanote / Keihin-Tohoku','shinokachi','tokyostn',3,12],['walk',22],['rail',18,'Metro Marunouchi Line','ginzastn','shinjuku3',3,5],['rail',25,'Metro / Toei Oedo Line','shinjuku3','shinokachi',5,3]],
+ 20:[['walk',18],['walk',18]]
 };
 
 /* ----- Nagoya places ----- */
@@ -335,7 +368,7 @@ const PA={
   3:{c:'nagoya',a:[2027,9,11],b:[2027,9,14],n:3,name:'Oyadoya Kurokawa',ll:[35.1681,136.9066],x:{he:'₪3,765.41 ל-3 לילות (11–14 באוק׳) · הוזמן · 9.8 (22) · 1.9 ק״מ מהמרכז. המיקום המדויק לא אומת — הסיכה משוערת',ru:'₪3,765.41 за 3 ночи (11–14 окт) · забронирован · 9.8 (22) · 1,9 км от центра. Точное расположение не проверено — отметка примерная',en:'₪3,765.41 for 3 nights (11–14 Oct) · booked · 9.8 (22) · 1.9 km from downtown. Exact location not verified — the pin is approximate'}},
  },
  route:[['tokyo',3],['kyoto',4],['osaka',3],['nagoya',3],['fuji',3],['tokyo',4]],
- daypl:{8:['doton'],9:['usj','kaiyukan'],10:['kuromon','oscastle','umeda'],11:['ngcastle','kinshachi'],12:['toyotamus','sakae','oasis21'],13:['maglev'],14:['matsustn','matsumoto'],15:['ropeway','iyashi','oishi'],16:['oshino']},
+ daypl:{8:['doton'],9:['usj','kaiyukan'],10:['kuromon','oscastle','umeda'],11:['nagoyastn','ngcastle','kinshachi'],12:['toyotamus','sakae','oasis21'],13:['maglev'],14:['matsustn','matsumoto'],15:['ropeway','iyashi','oishi'],16:['oshino']},
  luggage:[null,{w:{he:'7 באוק׳ · ~16:00',ru:'7 окт · ~16:00',en:'7 Oct · ~16:00'},x:{he:'קיוטו ← נגויה לאספקה ב-11 באוקטובר (באוסקה חיים מ-2 התיקים הרכים).',ru:'Киото → Нагоя с доставкой 11 октября (в Осаке живём на 2 сумках).',en:'Kyoto → Nagoya for Oct 11 delivery (live out of the 2 duffels in Osaka).'}},{w:{he:'12 באוק׳ · בבוקר',ru:'12 окт · утро',en:'12 Oct · AM'},x:{he:'נגויה ← Kawaguchiko לאספקה ב-14 באוקטובר: מוסרים בדלפק המלון בבוקר, והמזוודות מחכות לכם במלון כשמגיעים (בליל 12 ובליל 13 חיים מ-2 התיקים הרכים).',ru:'Нагоя → Kawaguchiko с доставкой 14 октября: сдать на стойке отеля утром, чемоданы будут ждать вас в отеле по приезде (в ночи 12 и 13 октября живём на 2 сумках).',en:'Nagoya → Kawaguchiko for Oct 14 delivery: hand to the hotel desk in the morning, and the suitcases wait at the hotel when you arrive (live out of the 2 duffels on the nights of Oct 12 and 13).'}}],
  transport:[
   {a:{he:'טוקיו ← קיוטו ← אוסקה ← נגויה ← מטסומוטו',ru:'Токио → Киото → Осака → Нагоя → Мацумото',en:'Tokyo → Kyoto → Osaka → Nagoya → Matsumoto'},n:{he:'ימים 4–14',ru:'Дни 4–14',en:'Days 4–14'},m:{he:'רכבות (שינקנסן + אקספרס)',ru:'Поезда (синкансэн + экспресс)',en:'Trains (Shinkansen + express)'},x:{he:'שינקנסן Tokaido (טוקיו–קיוטו), רכבת פרברית (קיוטו–אוסקה), שינקנסן Tokaido (Shin-Osaka–נגויה, כ-50 דקות), Aonami Line ל-SCMaglev, ו-Limited Express Shinano (נגויה–Matsumoto, כ-2 שעות 10 דקות).',ru:'Токайдо-синкансэн (Токио–Киото), пригородная электричка (Киото–Осака), Токайдо-синкансэн (Shin-Osaka–Нагоя, около 50 мин), Aonami Line до SCMaglev и Limited Express Shinano (Нагоя–Matsumoto, около 2 ч 30 мин).',en:'Tokaido Shinkansen (Tokyo–Kyoto), commuter rail (Kyoto–Osaka), Tokaido Shinkansen (Shin-Osaka–Nagoya, ~50 min), the Aonami Line to the SCMaglev museum, and the Limited Express Shinano (Nagoya–Matsumoto, ~2h10).'}},
