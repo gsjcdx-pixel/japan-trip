@@ -40,8 +40,7 @@ const PC={
   rp:[B('Nakagyo: שוק Nishiki (יום 4) ואזור Kamogawa המרכזי','Nakagyo: рынок Nishiki (день 4) и центр у реки Kamogawa','Nakagyo: Nishiki Market (day 4) and the central Kamogawa district')],
   gc:[B('נראה כמו מגורים בסגנון דירה — לוודא שיש מקום ל-7','Похоже на апартаменты — проверить, что вмещает 7','Looks like an apartment-style residence — check it sleeps 7')]},
  '1|RESI STAY Hotel SUN CHLORELLA':{
-  rp:[B('כנראה הקרוב ביותר לתחנת Kyoto — נוח בימים 4, 5, 7 ו-8','Вероятно, ближе всех к станции Kyoto — удобно в дни 4, 5, 7 и 8','Probably the closest to Kyoto Station — handy on days 4, 5, 7 and 8')],
-  gc:[B('לבדוק מהי התחנה הקרובה','Уточнить ближайшую станцию','Check the nearest station')]},
+  rp:[B('כנראה הקרוב ביותר לתחנת Kyoto — נוח בימים 4, 5, 7 ו-8','Вероятно, ближе всех к станции Kyoto — удобно в дни 4, 5, 7 и 8','Probably the closest to Kyoto Station — handy on days 4, 5, 7 and 8')]},
  '1|Kyoto Sanjo Ohashi':{
   rp:[B('ליד Gion ו-Kiyomizu-dera; קו Keihan ישיר ל-Fushimi Inari (יום 6)','Рядом с Гионом и Киёмидзу-дэра; прямая линия Keihan до Фусими Инари (день 6)','Near Gion and Kiyomizu-dera; direct Keihan line to Fushimi Inari (day 6)')],
   rc:[B('יותר החלפות בימי השינקנסן, נארה ואוסקה','Больше пересадок в дни синкансэн, Нары и Осаки','More transfers on the Shinkansen, Nara and Osaka days')]},
