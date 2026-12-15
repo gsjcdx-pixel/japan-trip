@@ -117,7 +117,6 @@ const T={
  m_h:{he:'מפת הטיול',ru:'Карта поездки',en:'Trip map'},
  m_hint:{he:'גררו להזזה, צבתו או השתמשו בכפתורים לזום, ולחצו על סמן לפרטים.',ru:'Перетаскивайте карту, масштабируйте кнопками и нажимайте на метки.',en:'Drag to pan, use the buttons to zoom, tap a pin for details.'},
  m_air:{he:'שדה התעופה נריטה',ru:'Аэропорт Нарита',en:'Narita Airport'},
- m_usj:{he:'Universal Studios Japan',ru:'Universal Studios Japan',en:'Universal Studios Japan'},
  m_mtm:{he:'מטסומוטו (עצירה בדרך, 14 באוק׳)',ru:'Мацумото (остановка по пути, 14 окт)',en:'Matsumoto (stop on the way, Oct 14)'},
  mtm_l:{he:'עצירה במטסומוטו ב-14 באוק׳',ru:'Остановка в Мацумото 14 окт',en:'Matsumoto stop on Oct 14'},
  mtm_on:{he:'עם מטסומוטו',ru:'С Мацумото',en:'With Matsumoto'},
@@ -520,7 +519,6 @@ function mapPins(){
   const t0=a.find(p=>p.id==='h0'),t6=a.find(p=>p.id==='h6');
   if(t0&&t6&&t0.name===t6.name){a.splice(a.indexOf(t6),1);t0.hs=[t0.h,t6.h]}
   a.forEach(p=>{if(!p.hs&&p.h)p.hs=[p.h]});
-  a.push({id:'usj',kind:'park',c:'osaka',name:'Universal Studios Japan',label:t('m_usj'),ll:[34.6654,135.4323]});
   if(MSM)a.push({id:'msm',kind:'stn',c:'fuji',name:'Mishima Station',label:t('m_msm'),ll:[35.1264,138.9108]}); // minivan pickup and return point (no Matsumoto stop)
   if(MTM)a.push({id:'mtm',kind:'stn',c:'matsumoto',name:'Matsumoto Station',label:t('m_mtm'),ll:[36.2300,137.9640]}); // pass-through stop of Plan A (no overnight)
   a.forEach(p=>{const k=LK[p.name];if(k&&k.ll)p.ll=k.ll;});
@@ -536,7 +534,7 @@ function mapLegs(){
   const key=p=>p.id==='nrt'?'air':p.id==='msm'?'mishima':p.c,nm=p=>p.id==='nrt'?t('m_air'):p.id==='msm'?'Mishima':cityName(p.c);
   return seq.slice(1).map((q,i)=>{const p=seq[i],l=HOPS[key(p)+'>'+key(q)];return {p,q,from:nm(p),to:nm(q),l}});
 }
-const LABDY={h0:-4,h6:20,h1:-20,h2:12,usj:30,nrt:0,h3:0,h4:0,h5:-6,mtm:0,msm:14};
+const LABDY={h0:-4,h6:20,h1:-20,h2:12,nrt:0,h3:0,h4:0,h5:-6,mtm:0,msm:14};
 const PIN_G={air:'✈',hotel:'🏨',park:'🎢',stn:'🚉'};
 let MAP={pins:[],vb:null,sel:null,names:false};
 function vMap(){
