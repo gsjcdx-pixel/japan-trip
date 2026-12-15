@@ -1785,9 +1785,9 @@ function stopHtml(s,td){
   s.days.forEach(d=>{(DAYPL[d.day]||[]).forEach(id=>{
     const p=PL[id];if(!p)return;
     if(seen[id]){seen[id].ds.push(d.day);return}
-    if(!h0||kmBetween(h0,[p[1],p[2]])<=20)pins.push(seen[id]={k:'s',n:p[0],ll:[p[1],p[2]],tx:d.day,c:s.city,dc:dcolor(d.day),ds:[d.day]});
+    if(!h0||kmBetween(h0,[p[1],p[2]])<=45)pins.push(seen[id]={k:'s',n:p[0],ll:[p[1],p[2]],tx:d.day,c:s.city,dc:dcolor(d.day),ds:[d.day]});
   });
-    const LP=dayLoop(d.day,hotelRef(hotelFor(d.day)),{maxKm:20});
+    const LP=dayLoop(d.day,hotelRef(hotelFor(d.day)),{maxKm:45});
     LP.sts.forEach(x=>{const o=sts.find(y=>y.id===x.id);if(o)o.ds.push(d.day);else sts.push({id:x.id,k:'t',n:x.n,ll:x.ll,tx:'🚉',c:s.city,ds:[d.day]})});
   });
   hs.forEach(h=>pins.push(hotelPin(h)));
@@ -1797,7 +1797,7 @@ function stopHtml(s,td){
   return `<section class="stop c-${s.city}"><div class="stop-h stay-h" data-dcol="${f}" role="button" tabindex="0" aria-expanded="${!col}"><span class="chev" aria-hidden="true">▾</span><h3>${dot(s.city)}${cityName(s.city)}</h3><span class="pill">${dt(dayDate(f),{day:'numeric',month:'short'})}${f===l?'':' – '+dt(dayDate(l),{day:'numeric',month:'short'})}${nights?` · ${nights} ${nights===1?t('night1'):t('nights')}`:''}</span></div>
   <div class="stay-body"${col?' hidden':''}>
   ${hs.length?`<div class="small muted stop-hotels">🏨 ${hs.map(h=>bdi(h.name||(h.c==='tokyo'?t('m_fin'):cityName(h.c)))).join(' · ')}</div>`:''}
-  <details class="smap" open><summary>🗺 ${t('d_cmap')}</summary>${pins.length?mapBox(pins,food,true,320,s.city,true,{days,h:d=>hotelRef(hotelFor(d)),maxKm:20}):''}</details>
+  <details class="smap" open><summary>🗺 ${t('d_cmap')}</summary>${pins.length?mapBox(pins,food,true,320,s.city,true,{days,h:d=>hotelRef(hotelFor(d)),maxKm:45}):''}</details>
   <div class="days">${s.days.map(d=>dayCard(d,td)).join('')}</div></div></section>`;
 }
 function vDays(){
