@@ -1689,9 +1689,9 @@ function mmDraw(el){
   if(m.lp){
     const sel=m.lp.sel?(m.sel!=null&&m.pins[m.sel]?{ll:m.pins[m.sel].ll}:null):null;
     route=m.lp.days.filter(dd=>m.dsel==null||dd===m.dsel).map(dd=>{
-      const L=dayLoop(dd,m.lp.sel?sel:m.lp.h(dd),{maxKm:m.lp.maxKm,legs:!m.lp.sel});
-      return L.segs.map(g=>{const a=mpx(g.p),b=mpx(g.q),y=MSTY[g.m]||MSTY.rail;
-        return `<path class="m-leg" d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="${L.col}" stroke-width="${(y.w*s).toFixed(2)}" stroke-dasharray="${y.d.length?y.d.map(v=>(v*s).toFixed(2)).join(' '):'none'}" opacity="${y.o}"/>`}).join('')}).join('')}
+      const LP=dayLoop(dd,m.lp.sel?sel:m.lp.h(dd),{maxKm:m.lp.maxKm,legs:!m.lp.sel});
+      return LP.segs.map(g=>{const a=mpx(g.p),b=mpx(g.q),y=MSTY[g.m]||MSTY.rail;
+        return `<path class="m-leg" d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="${LP.col}" stroke-width="${(y.w*s).toFixed(2)}" stroke-dasharray="${y.d.length?y.d.map(v=>(v*s).toFixed(2)).join(' '):'none'}" opacity="${y.o}"/>`}).join('')}).join('')}
   const gk=[.2,.5,1,2,5,10,20,50,100,200].find(k=>k*MM_U/s>=70)||200,gs=gk*MM_U;let grid='';
   for(let gx=Math.ceil(vx/gs)*gs;gx<vx+w;gx+=gs)grid+=`M${gx.toFixed(1)} ${vy.toFixed(1)}V${(vy+h).toFixed(1)}`;
   for(let gy=Math.ceil(vy/gs)*gs;gy<vy+h;gy+=gs)grid+=`M${vx.toFixed(1)} ${gy.toFixed(1)}H${(vx+w).toFixed(1)}`;
@@ -1759,15 +1759,15 @@ function dayStops(){
 const socLv=d=>d.city==='tokyo'&&SOC.days[d.day]||'';
 const hotelRef=h=>h?{ll:hotelLL(h),apx:!h.name}:null;
 function dayCard(d,td){
-  const h=hotelFor(d.day),L=dayLoop(d.day,hotelRef(h)),col=L.col;
+  const h=hotelFor(d.day),LP=dayLoop(d.day,hotelRef(h)),col=LP.col;
   const pins=[];let n=0;
-  const strip=L.nodes.map((nd,i)=>{
-    const leg=i?dlegHtml(L.items[i-1]):'';
+  const strip=LP.nodes.map((nd,i)=>{
+    const leg=i?dlegHtml(LP.items[i-1]):'';
     if(nd.h){const hp=hotelPin(h);return leg+`<span class="pchip hot">🏨 ${bdi(hp.n)}${hp.apx?' ≈':''}</span>`}
     n++;pins.push({k:'s',n:nd.n,ll:nd.ll,tx:n,c:d.city,dc:col});
     return leg+`<a class="pchip" style="--c:${col}" href="${mapsUrl(nd.n+', Japan')}" target="_blank" rel="noopener"><b>${n}</b>${bdi(nd.n)}</a>`}).join('');
   if(h)pins.push(hotelPin(h));
-  L.sts.forEach(x=>pins.push({k:'t',n:x.n,ll:x.ll,tx:'🚉',c:d.city,dc:col}));
+  LP.sts.forEach(x=>pins.push({k:'t',n:x.n,ll:x.ll,tx:'🚉',c:d.city,dc:col}));
   const pl=(DAYPL[d.day]||[]).map(id=>PL[id]).filter(Boolean);
   const rt=pl.length&&h?`<a class="lk" href="https://www.google.com/maps/dir/?api=1&origin=${hotelLL(h).join(',')}&destination=${hotelLL(h).join(',')}&waypoints=${pl.slice(0,9).map(p=>p[1]+','+p[2]).join('|')}&travelmode=transit" target="_blank" rel="noopener">${ICO_PIN}${t('d_route')}</a>`:'';
   return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum" style="--dc:${col}"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${socLv(d)?`<span class="pill ${{hi:'ok',mid:'warn',low:''}[socLv(d)]}">⚽ ${L(SOC.lbl[socLv(d)])}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3><p>${L(d.x)}</p>${d.opt?`<div class="callout"><b>${L(d.opt.t)}</b><br>${L(d.opt.x)}</div>`:''}${socLv(d)?`<div class="callout soc"><b>${L(SOC.h)} · ${L(SOC.lbl[socLv(d)])}</b><br>${L(SOC.x[socLv(d)])}</div>`:''}
@@ -1785,8 +1785,8 @@ function stopHtml(s,td){
     if(seen[id]){seen[id].ds.push(d.day);return}
     if(!h0||kmBetween(h0,[p[1],p[2]])<=20)pins.push(seen[id]={k:'s',n:p[0],ll:[p[1],p[2]],tx:d.day,c:s.city,dc:dcolor(d.day),ds:[d.day]});
   });
-    const L=dayLoop(d.day,hotelRef(hotelFor(d.day)),{maxKm:20});
-    L.sts.forEach(x=>{const o=sts.find(y=>y.id===x.id);if(o)o.ds.push(d.day);else sts.push({id:x.id,k:'t',n:x.n,ll:x.ll,tx:'🚉',c:s.city,ds:[d.day]})});
+    const LP=dayLoop(d.day,hotelRef(hotelFor(d.day)),{maxKm:20});
+    LP.sts.forEach(x=>{const o=sts.find(y=>y.id===x.id);if(o)o.ds.push(d.day);else sts.push({id:x.id,k:'t',n:x.n,ll:x.ll,tx:'🚉',c:s.city,ds:[d.day]})});
   });
   hs.forEach(h=>pins.push(hotelPin(h)));
   sts.forEach(x=>pins.push(x));
