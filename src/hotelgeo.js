@@ -28,5 +28,6 @@ const HGEO={
  'INOVA Kanazawa':{ll:[36.5731,136.6441],q:'area'},
  'RUFF - Hosai -':{ll:[36.5613,136.6633],q:'area'},
  'SOKI Kanazawa':{ll:[36.5721,136.6572],q:'area'},
- 'Relax Hotel Takayama Station':{ll:[36.1413,137.2524],q:'area'}
+ 'Relax Hotel Takayama Station':{ll:[36.1413,137.2524],q:'area'},
+ 'Oyadoya Kurokawa':{ll:[35.1681,136.9066],q:'area'}
 };
