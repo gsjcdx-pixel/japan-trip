@@ -1883,11 +1883,11 @@ const bookUrl=(name,h)=>{
 };
 const stayLL=n=>(HGEO[n]&&HGEO[n].ll)||(LK[n]&&LK[n].ll)||null;
 /* Map of one city's stay: lettered candidate hotels + the days' sights (numbered by itinerary day, joined in visiting order) */
-/* Commute facts per candidate hotel: nearest known station, and the trip to each day's first stop (walk if under ~1.2 km, otherwise taxi / transit ≈ 10 min + 2.5 min per km). Straight-line estimates. */
+/* Commute facts per candidate hotel: nearest known station, and the trip to each day's first stop (walk if under ~1.2 km, otherwise taxi / transit ≈ 12 min + 1.6 min per km). Straight-line estimates. */
 function stayCommute(c,h){
   const ll=stayLL(c.name);if(!ll)return '';
   let ns=null;Object.keys(ST).forEach(id=>{const k=kmBetween(ll,stLL(id));if(k<=2.5&&(!ns||k<ns.k))ns={id,k}});
-  const est=k=>k<1.2?`🚶 ${Math.max(1,Math.round(k*12.5))}′`:`🚕/🚆 ~${Math.round(10+k*2.5)}′`;
+  const est=k=>k<1.2?`🚶 ${Math.max(1,Math.round(k*12.5))}′`:`🚕/🚆 ~${Math.round(12+k*1.6)}′`;
   const rows=DAYS.filter(d=>d.city===h.c&&d.day>=h.a[2]&&d.day<h.b[2]).map(d=>{
     const id=(DAYPL[d.day]||[]).find(x=>PL[x]);if(!id)return '';
     const k=kmBetween(ll,[PL[id][1],PL[id][2]]);
