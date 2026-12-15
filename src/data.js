@@ -266,6 +266,23 @@ const CTX={ // context labels (stations, districts, landmarks) for the itinerary
  fuji:[['Kawaguchiko Station',35.4986,138.7683],['Lake Kawaguchi',35.5200,138.7650],['Lake Saiko',35.5000,138.6850],['Fujiyoshida',35.4878,138.8035],['Oshino',35.4602,138.8327],['Mt. Fuji',35.3606,138.7274]]
 };
 
+/* ----- stations used by the day legs below: id -> name,lat,lng ----- */
+const ST={
+ kyotostn:['Kyoto Station',34.9858,135.7588],shijo:['Shijo Stn (Karasuma Line)',35.0014,135.7592],saga:['JR Saga-Arashiyama Stn',35.0143,135.6816],
+ inari:['Inari Stn (JR / Keihan)',34.9671,135.7706],kiyomizugojo:['Kiyomizu-Gojo Stn (Keihan)',34.9966,135.7695],kintetsunara:['Kintetsu Nara Stn',34.6838,135.8277]
+};
+/* Day legs, one per step of the sequence hotel → stops (DAYPL order) → hotel.
+   [mode, minutes, line, board station, alight station, walk min before boarding, walk min after alighting]
+   mode: walk | rail | bus | shin | car | tbd (hotel not chosen yet, so the leg is unknown).
+   A walk of null on the hotel side means "depends on the hotel". Times are estimates; the Google Maps link has live ones.
+   A day without an entry (or whose stop count changed) falls back to walk / generic transit by distance. */
+const DLEGS={
+ 4:[['tbd'],['rail',5,'Karasuma Line (subway)','kyotostn','shijo',0,7],['walk',8],['tbd']],
+ 5:[['rail',16,'JR Sagano Line','kyotostn','saga',null,17],['walk',3],['walk',12],['rail',16,'JR Sagano Line','saga','kyotostn',15,null]],
+ 6:[['rail',5,'JR Nara Line','kyotostn','inari',null,2],['rail',10,'Keihan Main Line','inari','kiyomizugojo',2,20],['walk',5],['walk',10],['bus',20,'City bus 206 / 100',null,'kyotostn',null,null]],
+ 7:[['rail',40,'Kintetsu Limited Express','kyotostn','kintetsunara',null,7],['walk',8],['rail',40,'Kintetsu Limited Express','kintetsunara','kyotostn',15,null]]
+};
+
 /* ----- Nagoya places ----- */
 Object.assign(PL,{
  nagoyastn:['Nagoya Station',35.1709,136.8815],oasis21:['Oasis 21',35.1713,136.9087],sakae:['Sakae',35.1681,136.9066],
