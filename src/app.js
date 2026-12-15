@@ -119,6 +119,9 @@ const T={
  m_air:{he:'שדה התעופה נריטה',ru:'Аэропорт Нарита',en:'Narita Airport'},
  m_usj:{he:'Universal Studios Japan',ru:'Universal Studios Japan',en:'Universal Studios Japan'},
  m_mtm:{he:'מטסומוטו (עצירה בדרך, 14 באוק׳)',ru:'Мацумото (остановка по пути, 14 окт)',en:'Matsumoto (stop on the way, Oct 14)'},
+ mtm_l:{he:'עצירה במטסומוטו ב-14 באוק׳',ru:'Остановка в Мацумото 14 окт',en:'Matsumoto stop on Oct 14'},
+ mtm_on:{he:'עם מטסומוטו',ru:'С Мацумото',en:'With Matsumoto'},
+ mtm_off:{he:'בלי (שינקנסן למישימה)',ru:'Без (синкансэн до Мисимы)',en:'Without (Shinkansen to Mishima)'},
  m_stn:{he:'תחנת קאוואגוצ׳יקו (איסוף/החזרת רכב סביב)',ru:'Станция Кавагутико',en:'Kawaguchiko Station'},
  m_fin:{he:'המלון האחרון בטוקיו (טרם נבחר)',ru:'Последний отель в Токио (не выбран)',en:'Final Tokyo hotel (TBD)'},
  m_names:{he:'הצג שמות',ru:'Показать названия',en:'Show names'},
@@ -175,8 +178,8 @@ function routeStrip(){
   const b=(c,n,x)=>`<button type="button" style="${x}" data-city="${c}" aria-label="${cityName(c)} ${n}">`;
   return `<div class="route">${ROUTE.map(([c,n])=>b(c,n,`flex:${n};--c:var(--c-${c})`)+`<i></i></button>`).join('')}</div><div class="rleg">${ROUTE.map(([c,n])=>b(c,n,`--c:var(--c-${c})`)+`<u></u>${cityName(c)} · ${n}</button>`).join('')}</div>`;
 }
-let plan=LS.g('jp27.plan','a');if(plan!=='b')plan='a';applyPlan(plan);
-const planBar=()=>`<div class="curbar"><span class="small muted">${t('plan')}</span><div class="seg" role="group" aria-label="${t('plan')}">${['a','b'].map(c=>`<button type="button" data-plan="${c}" aria-pressed="${c===plan}">${t('plan_'+c)}</button>`).join('')}</div></div>`;
+let plan=LS.g('jp27.plan','a');if(plan!=='b')plan='a';let mtm=LS.g('jp27.mtm','1')!=='0';applyPlan(plan,mtm);
+const planBar=()=>`<div class="curbar"><span class="small muted">${t('plan')}</span><div class="seg" role="group" aria-label="${t('plan')}">${['a','b'].map(c=>`<button type="button" data-plan="${c}" aria-pressed="${c===plan}">${t('plan_'+c)}</button>`).join('')}</div></div>${plan==='b'?'':`<div class="curbar"><span class="small muted">${t('mtm_l')}</span><div class="seg" role="group" aria-label="${t('mtm_l')}">${[['1','mtm_on'],['0','mtm_off']].map(([v,k])=>`<button type="button" data-mtm="${v}" aria-pressed="${(v==='1')===mtm}">${t(k)}</button>`).join('')}</div></div>`}`;
 function vHome(){
   const td=tripDay(),over=tripOver();
   const cd=cdParts();
@@ -519,7 +522,7 @@ function mapPins(){
   a.forEach(p=>{if(!p.hs&&p.h)p.hs=[p.h]});
   a.push({id:'usj',kind:'park',c:'osaka',name:'Universal Studios Japan',label:t('m_usj'),ll:[34.6654,135.4323]});
   a.push({id:'kwg',kind:'stn',c:'fuji',name:'Kawaguchiko Station',label:t('m_stn'),ll:[35.4986,138.7683]});
-  if(!HOTELS.some(h=>h.c==='matsumoto'))a.push({id:'mtm',kind:'stn',c:'matsumoto',name:'Matsumoto Station',label:t('m_mtm'),ll:[36.2300,137.9640]}); // pass-through stop of Plan A (no overnight)
+  if(MTM)a.push({id:'mtm',kind:'stn',c:'matsumoto',name:'Matsumoto Station',label:t('m_mtm'),ll:[36.2300,137.9640]}); // pass-through stop of Plan A (no overnight)
   a.forEach(p=>{const k=LK[p.name];if(k&&k.ll)p.ll=k.ll;});
   return a;
 }
@@ -723,7 +726,8 @@ document.addEventListener('click',e=>{
   const mp=e.target.closest('.mp');if(mp){mmPick(mp);return}
   const mb=e.target.closest('.mm');if(mb&&MM[mb.id]&&MM[mb.id].route==='seq'&&MM[mb.id].sel!=null){mmSel(mb.closest('.mmw'),null);return}
   const hc=e.target.closest('.sc[data-hi]');if(hc&&!e.target.closest('a,button')){const w=hc.closest('.stay-body').querySelector('.mmw');if(w){const m=MM[w.querySelector('.mm').id],j=m.pins.findIndex(p=>p.k==='h'&&String(p.tx)===hc.dataset.hi);if(j>=0){mmSel(w,hc.classList.contains('sel')?null:j);return}}}
-  const pl=e.target.closest('[data-plan]');if(pl){plan=pl.dataset.plan;LS.s('jp27.plan',plan);applyPlan(plan);cityFilter='all';renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();if(typeof WL!=='undefined')WL.text();return}
+  const mt=e.target.closest('[data-mtm]');if(mt){mtm=mt.dataset.mtm==='1';LS.s('jp27.mtm',mtm?'1':'0');applyPlan(plan,mtm);renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();if(typeof WL!=='undefined')WL.text();return}
+  const pl=e.target.closest('[data-plan]');if(pl){plan=pl.dataset.plan;LS.s('jp27.plan',plan);applyPlan(plan,mtm);cityFilter='all';renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();if(typeof WL!=='undefined')WL.text();return}
   const sc=e.target.closest('[data-stcol]');if(sc){const i=+sc.dataset.stcol,c=stayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s('jp27.staycol',JSON.stringify(c));renderView('stay');return}
   const dg=e.target.closest('[data-dcol]');if(dg){const i=+dg.dataset.dcol,c=dayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s('jp27.daycol',JSON.stringify(c));renderView('days');return}
   const da=e.target.closest('[data-dall]');if(da){LS.s('jp27.daycol',JSON.stringify(da.dataset.dall==='c'?dayStops().map(x=>x.days[0].day):[]));renderView('days');return}
