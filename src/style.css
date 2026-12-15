@@ -539,3 +539,7 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 .mm-leg .mks{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--ink2)}
 .mk i{display:inline-block;width:26px;height:0;border-top:3px dotted var(--ink2);vertical-align:middle;margin-inline-end:4px}
 .mk i.k-rail{border-top-style:dashed}.mk i.k-shin{border-top-style:dashed;border-top-width:5px}.mk i.k-car,.mk i.k-taxi{border-top-style:solid}
+
+.pcsec.cm{font-size:.82rem;margin-top:6px}
+.cml{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 12px}
+

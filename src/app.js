@@ -66,6 +66,7 @@ const T={
  st_bk:{he:'Booking.com',ru:'Booking.com',en:'Booking.com'},
  st_course:{he:'המסלול שלכם כאן',ru:'Ваш маршрут здесь',en:'Your course here'},
  st_day:{he:'יום',ru:'День',en:'Day'},
+ st_cm:{he:'הגעה מהמלון (הערכה לפי קו אווירי)',ru:'Дорога от отеля (оценка по прямой)',en:'Getting around from here (straight-line estimate)'},st_nst:{he:'התחנה הקרובה',ru:'Ближайшая станция',en:'Nearest station'},st_1st:{he:'ליעד הראשון',ru:'до первой точки',en:'to first stop'},
  st_fit:{he:'התאמה למסלול',ru:'Как вписывается в маршрут',en:'Fit for your course'},
  st_booked:{he:'הוזמן',ru:'Забронировано',en:'Booked'},
  st_book:{he:'סמן כמוזמן',ru:'Забронирован',en:'Mark booked'},
@@ -524,12 +525,24 @@ const bookUrl=(name,h)=>{
 };
 const stayLL=n=>(HGEO[n]&&HGEO[n].ll)||(LK[n]&&LK[n].ll)||null;
 /* Map of one city's stay: lettered candidate hotels + the days' sights (numbered by itinerary day, joined in visiting order) */
+/* Commute facts per candidate hotel: nearest known station, and the trip to each day's first stop (walk if under ~1.2 km, otherwise taxi / transit ≈ 10 min + 2.5 min per km). Straight-line estimates. */
+function stayCommute(c,h){
+  const ll=stayLL(c.name);if(!ll)return '';
+  let ns=null;Object.keys(ST).forEach(id=>{const k=kmBetween(ll,stLL(id));if(k<=2.5&&(!ns||k<ns.k))ns={id,k}});
+  const est=k=>k<1.2?`🚶 ${Math.max(1,Math.round(k*12.5))}′`:`🚕/🚆 ~${Math.round(10+k*2.5)}′`;
+  const rows=DAYS.filter(d=>d.city===h.c&&d.day>=h.a[2]&&d.day<h.b[2]).map(d=>{
+    const id=(DAYPL[d.day]||[]).find(x=>PL[x]);if(!id)return '';
+    const k=kmBetween(ll,[PL[id][1],PL[id][2]]);
+    return `<li><b style="color:${dcolor(d.day)}">${d.day}</b> ${est(k)} <span class="muted">${bdi(PL[id][0])}</span></li>`}).join('');
+  if(!ns&&!rows)return '';
+  return `<div class="pcsec cm"><div class="pch">🧭 ${t('st_cm')}</div>${ns?`<div>🚉 ${t('st_nst')}: ${bdi(ST[ns.id][0])} · ${est(ns.k)}</div>`:''}${rows?`<ul class="cml">${rows}</ul>`:''}</div>`;
+}
 function stayMap(i,h,cands){
   const seen={},pins=[],days=[];
   DAYS.filter(d=>d.city===h.c&&d.day>=h.a[2]&&d.day<=h.b[2]).forEach(d=>{days.push(d.day);(DAYPL[d.day]||[]).forEach(id=>{
     if(!PL[id])return;
     if(seen[id]){seen[id].ds.push(d.day);return}
-    if(kmBetween(h.ll,[PL[id][1],PL[id][2]])<=25)pins.push(seen[id]={k:'s',n:PL[id][0],ll:[PL[id][1],PL[id][2]],tx:d.day,c:h.c,dc:dcolor(d.day),ds:[d.day]});
+    pins.push(seen[id]={k:'s',n:PL[id][0],ll:[PL[id][1],PL[id][2]],tx:d.day,c:h.c,dc:dcolor(d.day),ds:[d.day]});
   })});
   const miss=[];
   cands.forEach((c,j)=>{const ll=stayLL(c.name);
@@ -544,6 +557,7 @@ function stayCard(i,c,all,s,edit,letter){
   const acts=!edit?'':st==='a'?`<div class="stacts">${act('r','st_restore')}${act('d','st_del','btn del')}</div>`:`<div class="stacts">${act('b',st==='b'?'st_unbook':'st_book',st==='b'?'btn':'btn on')}${act('only','st_only')}${act('a','st_arch')}${act('d','st_del','btn del')}</div>`;
   return `<article class="card hotel sc${st==='b'?' booked':''}${st==='a'?' arch':''}"${letter?` data-hi="${letter}"`:''}><div class="sc-h"><h3>${letter?`<span class="hlt">${letter}</span>`:''}${bdi(c.name)}</h3>${st==='b'?`<span class="pill ok">✔ ${t('st_booked')}</span>`:''}</div>
     <div class="sc-chips">${chips}</div>${links(c.name,null,`<a class="lk lk-bk" href="${bookUrl(c.name,HOTELS[i])}" target="_blank" rel="noopener">${ICO_WEB}${t('st_bk')}</a>`)}
+    ${stayCommute(c,HOTELS[i])}
     ${b.rp.length||b.rc.length?`<div class="pcsec rt"><div class="pch">🗺 ${t('st_fit')}</div><div class="pcg">${bl(b.rp,'pro')}${bl(b.rc,'con')}</div></div>`:''}
     ${b.gp.length||b.gc.length?`<div class="pcsec"><div class="pcg">${bl(b.gp,'pro')}${bl(b.gc,'con')}</div></div>`:''}
     ${acts}</article>`;
