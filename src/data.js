@@ -281,7 +281,8 @@ CTX.nagoya=[['Nagoya Station',35.1709,136.8815],['Sakae',35.1681,136.9066],['Oas
 Object.assign(PL,{
  umeda:['Umeda Sky Building',34.7053,135.4904],
  kinshachi:['Kinshachi Yokocho (Seimon)',35.1876,136.8970],
- matsustn:['Matsumoto Station',36.2300,137.9640]
+ matsustn:['Matsumoto Station',36.2300,137.9640],
+ mishimastn:['Mishima Station (minivan pickup)',35.1264,138.9108]
 });
 Object.assign(FLL,{
  'Kinshachi Yokocho':[35.1876,136.8970],'Nawate-dori':[36.2345,137.9675],'Nakamachi Street':[36.2331,137.9708]
@@ -352,17 +353,32 @@ const HOPS={
  'kyoto>osaka':{g:'🚆',he:'כ-30 דק׳ (רכבת פרברית)',ru:'~30 мин (электричка)',en:'~30 min (JR rapid train)'},
  'osaka>nagoya':{g:'🚄',he:'כ-50 דק׳ (שינקנסן Tokaido)',ru:'~50 мин (синкансэн Токайдо)',en:'~50 min (Tokaido Shinkansen)'},
  'nagoya>matsumoto':{g:'🚆',he:'כ-2 שעות 10 דק׳ (Limited Express Shinano)',ru:'~2 ч 10 мин (Limited Express Shinano)',en:'~2h 10m (Limited Express Shinano)'},
- 'matsumoto>fuji':{g:'🚐',he:'כ-2 שעות 45 דק׳ עד 3 שעות נסיעה (מיניוואן)',ru:'~2 ч 45 мин – 3 ч в пути (минивэн)',en:'~2h45–3h driving (minivan)'},
+ 'matsumoto>fuji':{g:'🚐',he:'כ-2 עד 2.5 שעות נסיעה (מיניוואן)',ru:'~2–2,5 ч в пути (минивэн)',en:'~2–2.5h driving (minivan)'},
+ 'nagoya>fuji':{g:'🚄',he:'כ-3 שעות (Hikari למישימה כ-1 שעה 15 דק׳ + מיניוואן כ-1.5–2 שעות)',ru:'~3 ч (Hikari до Мисимы ~1 ч 15 мин + минивэн ~1,5–2 ч)',en:'~3h (Hikari to Mishima ~1h15 + minivan ~1.5–2h)'},
  'osaka>kanazawa':{g:'🚄',he:'כ-2 שעות 15 דק׳ (Thunderbird + שינקנסן Hokuriku)',ru:'~2 ч 15 мин (Thunderbird + синкансэн Hokuriku)',en:'~2h 15m (Thunderbird + Hokuriku Shinkansen)'},
  'kanazawa>takayama':{g:'🚐',he:'כ-2 שעות נסיעה, עם עצירה ב-Shirakawa-go',ru:'~2 ч в пути, с остановкой в Сиракава-го',en:'~2h driving, with a Shirakawa-go stop'},
  'takayama>fuji':{g:'🚐',he:'כ-3.5–4 שעות נסיעה (דרך Matsumoto)',ru:'~3,5–4 ч в пути (через Мацумото)',en:'~3.5–4h driving (via Matsumoto)'},
  'fuji>tokyo':{g:'🚐',he:'כ-2 שעות (החזרת הרכב והעברה לטוקיו)',ru:'~2 ч (сдача авто и трансфер в Токио)',en:'~2h (return the car, transfer to Tokyo)'},
  'tokyo>air':{g:'🚆',he:'כ-60–90 דק׳ (Narita Express / אוטובוס שדה)',ru:'~60–90 мин (Narita Express / автобус)',en:'~60–90 min (Narita Express / airport bus)'}
 };
+/* ----- Plan A without the Matsumoto stop: Shinkansen Nagoya -> Mishima, minivan from there to Kawaguchiko (applied over Plan A by applyPlan) ----- */
+const PM={
+ day14:D(14,'fuji',['שינקנסן למישימה ונסיעה לאגם','בבוקר שינקנסן Tokaido (Hikari) מנגויה ל-Mishima, כ-1 שעה 15 דקות; להזמין מושבים. ליד התחנה מאספים את המיניוואן בן 8 המושבים (עם מושב ילד ללירון וכרטיס ETC) ונוסעים כ-1.5–2 שעות אל אגם Kawaguchi דרך Gotemba. צ׳ק-אין, ואחר הצהריים חופשי: הליכה שטוחה על שפת האגם. בלי עצירה ובלי לינה במטסומוטו.'],['Синкансэн до Мисимы и дорога к озеру','Утром синкансэн Токайдо (Hikari) Нагоя → Mishima, около 1 ч 15 мин; бронируйте места. У станции забираем 8-местный минивэн (с детским креслом для Лирона и картой ETC) и едем около 1,5–2 часов к озеру Kawaguchi через Gotemba. Заселение, вторая половина дня свободна: ровная прогулка у озера. Без остановки и без ночёвки в Мацумото.'],['Shinkansen to Mishima, then the drive to the lake','Morning Tokaido Shinkansen (Hikari) from Nagoya to Mishima, ~1h 15m; reserve seats. Pick up the 8-seat minivan near the station (with a child seat for Liron and an ETC card) and drive ~1.5–2 hours to Lake Kawaguchi via Gotemba. Check in, then a free afternoon: a flat walk along the lake. No Matsumoto stop and no overnight there.']),
+ transport:[
+  {a:{he:'טוקיו ← קיוטו ← אוסקה ← נגויה ← מישימה',ru:'Токио → Киото → Осака → Нагоя → Мисима',en:'Tokyo → Kyoto → Osaka → Nagoya → Mishima'},n:{he:'ימים 4–14',ru:'Дни 4–14',en:'Days 4–14'},m:{he:'רכבות (שינקנסן)',ru:'Поезда (синкансэн)',en:'Trains (Shinkansen)'},x:{he:'שינקנסן Tokaido (טוקיו–קיוטו), רכבת פרברית (קיוטו–אוסקה), שינקנסן Tokaido (Shin-Osaka–נגויה, כ-50 דקות), Aonami Line ל-SCMaglev, ושינקנסן Hikari (נגויה–Mishima, כ-1 שעה 15 דקות).',ru:'Токайдо-синкансэн (Токио–Киото), пригородная электричка (Киото–Осака), Токайдо-синкансэн (Shin-Osaka–Нагоя, около 50 мин), Aonami Line до SCMaglev и синкансэн Hikari (Нагоя–Mishima, около 1 ч 15 мин).',en:'Tokaido Shinkansen (Tokyo–Kyoto), commuter rail (Kyoto–Osaka), Tokaido Shinkansen (Shin-Osaka–Nagoya, ~50 min), the Aonami Line to the SCMaglev museum, and the Hikari Shinkansen (Nagoya–Mishima, ~1h 15m).'}},
+  {a:{he:'מישימה ← הר פוג׳י',ru:'Мисима → Фудзи',en:'Mishima → Mt. Fuji'},n:{he:'ימים 14–17',ru:'Дни 14–17',en:'Days 14–17'},m:{he:'מיניוואן שכור ל-8 (14–17 באוקטובר)',ru:'Арендованный 8-местный минивэн (14–17 октября)',en:'8-seat rental minivan (Oct 14–17)'},x:{he:'איסוף ליד תחנת Mishima ב-14 באוקטובר, נסיעה של כ-1.5–2 שעות ל-Kawaguchiko, והרכב נשאר איתכם בימי האגם: רכבל, Oshino Hakkai ו-Oishi Park. לוודא שיש משרד השכרה עם מיניוואן ל-8 ליד התחנה.',ru:'Получение у станции Mishima 14 октября, дорога около 1,5–2 часов до Kawaguchiko, машина остаётся с вами в дни у озера: канатная дорога, Oshino Hakkai и парк Oishi. Проверьте, что у станции есть пункт проката с 8-местным минивэном.',en:'Pick up near Mishima Station on Oct 14, drive ~1.5–2 hours to Kawaguchiko, and keep the car for the lake days: ropeway, Oshino Hakkai and Oishi Park. Check there is a rental office near the station with an 8-seater.'}}
+ ],
+ checks:{
+  c2:{x:{he:'לבדוק מוקדם מחירי מיניוואן ל-8 באיסוף ב-Mishima (14 באוקטובר) ובהחזרה ב-Kawaguchiko או בטוקיו (one-way) באתרי השוואה; לפתוח חשבון SmartEX.',ru:'Заранее проверить 8-местные минивэны с выдачей в Mishima (14 октября) и сдачей в Kawaguchiko или Токио (one-way) на агрегаторах; завести аккаунт SmartEX.',en:'Check early 8-seater minivan aggregators for a Mishima pickup (14 Oct) and a Kawaguchiko or Tokyo drop-off (one-way); set up a SmartEX account.'}},
+  c3:{x:{he:'להזמין ישירות ב-Toyota Rent a Car מיניוואן ל-8 (איסוף Mishima ב-14 באוקטובר, החזרה ב-17 באוקטובר בעיר אחרת — one-way, 4 ימים) + מושב ילד + כרטיס ETC.',ru:'Забронировать напрямую в Toyota Rent a Car 8-местный минивэн (выдача в Mishima 14 октября, сдача 17 октября в другом городе — one-way, 4 дня) + детское кресло + карту ETC.',en:'Book the Toyota Rent a Car 8-seater minivan directly (pickup Mishima 14 Oct, one-way drop-off in another city 17 Oct, 4 days) + child seat + ETC card.'}},
+  c6:{x:{he:'מושבי שינקנסן Hikari נגויה ← Mishima ל-14 באוקטובר (ההזמנה נפתחת חודש לפני). מושבי שינקנסן Shin-Osaka ← נגויה ל-11 באוקטובר.',ru:'Места на синкансэн Hikari Нагоя → Mishima на 14 октября (бронирование открывается за месяц). Места на синкансэн Shin-Osaka → Нагоя на 11 октября.',en:'Hikari Shinkansen seats Nagoya → Mishima for 14 Oct (booking opens a month ahead). Shinkansen seats Shin-Osaka → Nagoya for 11 Oct.'}}
+ }
+};
 const BASE={DAYS,HOTELS,ROUTE,DAYPL,LUGGAGE,TRANSPORT,CHECKS,FOOD,LAUNDRY,BUDGET};
 /* 'a' = new primary plan (patched over the base), 'b' = backup plan (the base itself: Kanazawa + Takayama) */
-function applyPlan(p){
- const a=p!=='b';
+let MTM=true; // Plan A with the Matsumoto stop on Oct 14 (default); false = Shinkansen to Mishima instead
+function applyPlan(p,m){
+ const a=p!=='b';MTM=a&&m!==false;
  DAYS=a?BASE.DAYS.map((d,i)=>PA.days[i+1]||d):BASE.DAYS;
  HOTELS=a?[0,1,2,3,5,6].map(k=>({...(PA.hotels[k]||BASE.HOTELS[k]),k})):BASE.HOTELS; // k = stable index, so Stay keys and map pin ids do not shift between plans
  ROUTE=a?PA.route:BASE.ROUTE;
@@ -373,4 +389,11 @@ function applyPlan(p){
  FOOD=a?BASE.FOOD.flatMap(f=>f[0]==='kanazawa'?[PA.food[0]]:f[0]==='takayama'?[PA.food[1]]:[f]):BASE.FOOD;
  LAUNDRY=a?BASE.LAUNDRY.map((r,i)=>PA.laundry[i]||r):BASE.LAUNDRY;
  BUDGET=a?BASE.BUDGET.map((b,i)=>i===4?PA.minivan:b):BASE.BUDGET;
+ if(a&&!MTM){ // overlay: no Matsumoto stop
+  DAYS=DAYS.map((x,i)=>i===13?PM.day14:x);
+  DAYPL={...DAYPL,14:['mishimastn']};
+  TRANSPORT=TRANSPORT.map(r=>r===PA.transport[0]?PM.transport[0]:r===PA.transport[1]?PM.transport[1]:r);
+  CHECKS=CHECKS.map(c=>PM.checks[c.id]?{...c,...PM.checks[c.id]}:c);
+  FOOD=FOOD.filter(f=>f[0]!=='matsumoto');
+ }
 }
