@@ -149,8 +149,7 @@ const PC={
  /* ----- Nagoya plan ----- */
  '3|Oyadoya Kurokawa':{
   rp:[B('1.9 ק״מ מהמרכז','1,9 км от центра','1.9 km from downtown')],
-  gp:[B('הוזמן ל-3 לילות','Забронирован на 3 ночи','Booked for 3 nights')],
-  gc:[B('המיקום המדויק לא אומת — הסיכה משוערת','Точное расположение не проверено — отметка примерная','Exact location not verified — the pin is approximate')]}
+  gp:[B('הוזמן ל-3 לילות','Забронирован на 3 ночи','Booked for 3 nights')]}
 };
 
 /* ----- derived facts + bullets ----- */
