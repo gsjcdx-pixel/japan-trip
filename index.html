@@ -974,7 +974,10 @@ const HOPS={
  'osaka>nagoya':{g:'🚄',he:'כ-50 דק׳ (שינקנסן Tokaido)',ru:'~50 мин (синкансэн Токайдо)',en:'~50 min (Tokaido Shinkansen)'},
  'nagoya>matsumoto':{g:'🚆',he:'כ-2 שעות 10 דק׳ (Limited Express Shinano)',ru:'~2 ч 10 мин (Limited Express Shinano)',en:'~2h 10m (Limited Express Shinano)'},
  'matsumoto>fuji':{g:'🚐',he:'כ-2 עד 2.5 שעות נסיעה (מיניוואן)',ru:'~2–2,5 ч в пути (минивэн)',en:'~2–2.5h driving (minivan)'},
- 'nagoya>fuji':{g:'🚄',he:'כ-3 שעות (Hikari למישימה כ-1 שעה 15 דק׳ + מיניוואן כ-1.5–2 שעות)',ru:'~3 ч (Hikari до Мисимы ~1 ч 15 мин + минивэн ~1,5–2 ч)',en:'~3h (Hikari to Mishima ~1h15 + minivan ~1.5–2h)'},
+ 'nagoya>mishima':{g:'🚄',he:'כ-1 שעה 15 דק׳ (שינקנסן Hikari)',ru:'~1 ч 15 мин (синкансэн Hikari)',en:'~1h 15m (Hikari Shinkansen)'},
+ 'mishima>fuji':{g:'🚐',he:'כ-1.5–2 שעות נסיעה (מיניוואן, איסוף הרכב בתחנה)',ru:'~1,5–2 ч в пути (минивэн, получение у станции)',en:'~1.5–2h driving (minivan, picked up at the station)'},
+ 'fuji>mishima':{g:'🚐',he:'כ-1.5–2 שעות נסיעה (החזרת הרכב באותה תחנה)',ru:'~1,5–2 ч в пути (сдача авто на той же станции)',en:'~1.5–2h driving (return the car at the same station)'},
+ 'mishima>tokyo':{g:'🚄',he:'כ-50 דק׳ עד שעה (שינקנסן Tokaido)',ru:'~50 мин – 1 ч (синкансэн Токайдо)',en:'~50 min to 1h (Tokaido Shinkansen)'},
  'osaka>kanazawa':{g:'🚄',he:'כ-2 שעות 15 דק׳ (Thunderbird + שינקנסן Hokuriku)',ru:'~2 ч 15 мин (Thunderbird + синкансэн Hokuriku)',en:'~2h 15m (Thunderbird + Hokuriku Shinkansen)'},
  'kanazawa>takayama':{g:'🚐',he:'כ-2 שעות נסיעה, עם עצירה ב-Shirakawa-go',ru:'~2 ч в пути, с остановкой в Сиракава-го',en:'~2h driving, with a Shirakawa-go stop'},
  'takayama>fuji':{g:'🚐',he:'כ-3.5–4 שעות נסיעה (דרך Matsumoto)',ru:'~3,5–4 ч в пути (через Мацумото)',en:'~3.5–4h driving (via Matsumoto)'},
@@ -985,7 +988,6 @@ const HOPS={
 const PM={
  day17:D(17,'tokyo',['החזרת המיניוואן במישימה וחזרה לטוקיו','נוסעים כ-1.5–2 שעות מ-Kawaguchiko חזרה ל-Mishima Train Station ומחזירים שם את המיניוואן — אותה תחנה שבה אספתם אותו ב-14 באוקטובר, ולכן בלי דמי one-way. משם שינקנסן Tokaido לטוקיו (כ-50 דקות עד שעה), ואז Shibuya Crossing, Shibuya Sky בשקיעה או Meiji Jingu.'],['Сдаём минивэн в Мисиме и возвращаемся в Токио','Около 1,5–2 часов за рулём от Kawaguchiko обратно к Mishima Train Station и сдача минивэна там же — на той станции, где его брали 14 октября, поэтому платы one-way нет. Оттуда синкансэн Токайдо до Токио (около 50 минут – часа), затем Shibuya Crossing, Shibuya Sky на закате или Meiji Jingu.'],['Return the minivan at Mishima & back to Tokyo','Drive ~1.5–2 hours from Kawaguchiko back to Mishima Train Station and return the minivan there — the same station where you picked it up on Oct 14, so no one-way fee. From there the Tokaido Shinkansen to Tokyo (~50 min to an hour), then Shibuya Crossing, Shibuya Sky at sunset, or Meiji Jingu.']),
  retRow:{a:{he:'החזרת הרכב במישימה ← טוקיו ← נריטה',ru:'Сдача авто в Мисиме → Токио → Нарита',en:'Return car at Mishima → Tokyo → Narita'},n:{he:'לילות 17–20',ru:'Ночи 17–20',en:'Nights 17–20'},m:{he:'שינקנסן / רכבת / העברה לשדה',ru:'Синкансэн / поезд / трансфер',en:'Shinkansen / train / airport transfer'},x:{he:'מחזירים את המיניוואן ב-Mishima Train Station ב-17 באוקטובר (אותה תחנה שבה אספתם אותו, בלי דמי one-way), ממשיכים בשינקנסן לטוקיו (כ-50 דקות עד שעה) ומסיימים בלי רכב.',ru:'Сдаём минивэн на Mishima Train Station 17 октября (на той же станции, где брали, без платы one-way), едем синкансэном в Токио (около 50 минут – часа) и дальше обходимся без машины.',en:'Return the minivan at Mishima Train Station on Oct 17 (the same station where you picked it up, no one-way fee), take the Shinkansen to Tokyo (~50 min to an hour), then finish car-free.'}},
- hopRet:{g:'🚐',he:'כ-1.5–2 שעות נסיעה ל-Mishima (החזרת הרכב באותה תחנה) + שינקנסן לטוקיו כ-50 דק׳ עד שעה',ru:'~1,5–2 ч в пути до Mishima (сдача авто на той же станции) + синкансэн до Токио ~50 мин – 1 ч',en:'~1.5–2h driving to Mishima (return the car at the same station) + Shinkansen to Tokyo ~50 min to 1h'},
  minivanK:{he:'מיניוואן, אגרות ודלק (4 ימים, איסוף והחזרה באותה תחנה)',ru:'Минивэн, дороги и топливо (4 дня, получение и сдача на одной станции)',en:'Minivan, tolls & fuel (4 days, same-station pickup and return)'},
  day14:D(14,'fuji',['שינקנסן למישימה ונסיעה לאגם','בבוקר שינקנסן Tokaido (Hikari) מנגויה ל-Mishima, כ-1 שעה 15 דקות; להזמין מושבים. ב-Mishima Train Station מאספים את המיניוואן בן 8 המושבים (מחזירים אותו לאותה תחנה ב-17 באוקטובר) (עם מושב ילד ללירון וכרטיס ETC) ונוסעים כ-1.5–2 שעות אל אגם Kawaguchi דרך Gotemba. צ׳ק-אין, ואחר הצהריים חופשי: הליכה שטוחה על שפת האגם. בלי עצירה ובלי לינה במטסומוטו.'],['Синкансэн до Мисимы и дорога к озеру','Утром синкансэн Токайдо (Hikari) Нагоя → Mishima, около 1 ч 15 мин; бронируйте места. На Mishima Train Station забираем 8-местный минивэн (сдаём его на той же станции 17 октября) (с детским креслом для Лирона и картой ETC) и едем около 1,5–2 часов к озеру Kawaguchi через Gotemba. Заселение, вторая половина дня свободна: ровная прогулка у озера. Без остановки и без ночёвки в Мацумото.'],['Shinkansen to Mishima, then the drive to the lake','Morning Tokaido Shinkansen (Hikari) from Nagoya to Mishima, ~1h 15m; reserve seats. Pick up the 8-seat minivan at Mishima Train Station (you return it to the same station on Oct 17) (with a child seat for Liron and an ETC card) and drive ~1.5–2 hours to Lake Kawaguchi via Gotemba. Check in, then a free afternoon: a flat walk along the lake. No Matsumoto stop and no overnight there.']),
  transport:[
@@ -1000,10 +1002,10 @@ const PM={
 };
 const BASE={DAYS,HOTELS,ROUTE,DAYPL,LUGGAGE,TRANSPORT,CHECKS,FOOD,LAUNDRY,BUDGET};
 /* 'a' = new primary plan (patched over the base), 'b' = backup plan (the base itself: Kanazawa + Takayama) */
-const HOP_FT=HOPS['fuji>tokyo'];
+let MSM=false; // Mishima Station pin on the map: Plan A without the Matsumoto stop (minivan picked up and returned there)
 let MTM=true; // Plan A with the Matsumoto stop on Oct 14 (default); false = Shinkansen to Mishima instead
 function applyPlan(p,m){
- const a=p!=='b';MTM=a&&m!==false;
+ const a=p!=='b';MTM=a&&m!==false;MSM=a&&!MTM;
  DAYS=a?BASE.DAYS.map((d,i)=>PA.days[i+1]||d):BASE.DAYS;
  HOTELS=a?[0,1,2,3,5,6].map(k=>({...(PA.hotels[k]||BASE.HOTELS[k]),k})):BASE.HOTELS; // k = stable index, so Stay keys and map pin ids do not shift between plans
  ROUTE=a?PA.route:BASE.ROUTE;
@@ -1014,7 +1016,6 @@ function applyPlan(p,m){
  FOOD=a?BASE.FOOD.flatMap(f=>f[0]==='kanazawa'?[PA.food[0]]:f[0]==='takayama'?[PA.food[1]]:[f]):BASE.FOOD;
  LAUNDRY=a?BASE.LAUNDRY.map((r,i)=>PA.laundry[i]||r):BASE.LAUNDRY;
  BUDGET=a?BASE.BUDGET.map((b,i)=>i===4?PA.minivan:b):BASE.BUDGET;
- HOPS['fuji>tokyo']=a&&!MTM?PM.hopRet:HOP_FT;
  if(a&&!MTM){ // overlay: no Matsumoto stop
   DAYS=DAYS.map((x,i)=>i===13?PM.day14:x);
   DAYPL={...DAYPL,14:['mishimastn']};
@@ -1404,6 +1405,7 @@ const T={
  mtm_l:{he:'עצירה במטסומוטו ב-14 באוק׳',ru:'Остановка в Мацумото 14 окт',en:'Matsumoto stop on Oct 14'},
  mtm_on:{he:'עם מטסומוטו',ru:'С Мацумото',en:'With Matsumoto'},
  mtm_off:{he:'בלי (שינקנסן למישימה)',ru:'Без (синкансэн до Мисимы)',en:'Without (Shinkansen to Mishima)'},
+ m_msm:{he:'תחנת מישימה (איסוף והחזרת המיניוואן)',ru:'Станция Мисима (получение и сдача минивэна)',en:'Mishima Station (minivan pickup & return)'},
  m_stn:{he:'תחנת קאוואגוצ׳יקו (איסוף/החזרת רכב סביב)',ru:'Станция Кавагутико',en:'Kawaguchiko Station'},
  m_fin:{he:'המלון האחרון בטוקיו (טרם נבחר)',ru:'Последний отель в Токио (не выбран)',en:'Final Tokyo hotel (TBD)'},
  m_names:{he:'הצג שמות',ru:'Показать названия',en:'Show names'},
@@ -1804,6 +1806,7 @@ function mapPins(){
   a.forEach(p=>{if(!p.hs&&p.h)p.hs=[p.h]});
   a.push({id:'usj',kind:'park',c:'osaka',name:'Universal Studios Japan',label:t('m_usj'),ll:[34.6654,135.4323]});
   a.push({id:'kwg',kind:'stn',c:'fuji',name:'Kawaguchiko Station',label:t('m_stn'),ll:[35.4986,138.7683]});
+  if(MSM)a.push({id:'msm',kind:'stn',c:'fuji',name:'Mishima Station',label:t('m_msm'),ll:[35.1264,138.9108]}); // minivan pickup and return point (no Matsumoto stop)
   if(MTM)a.push({id:'mtm',kind:'stn',c:'matsumoto',name:'Matsumoto Station',label:t('m_mtm'),ll:[36.2300,137.9640]}); // pass-through stop of Plan A (no overnight)
   a.forEach(p=>{const k=LK[p.name];if(k&&k.ll)p.ll=k.ll;});
   return a;
@@ -1813,11 +1816,12 @@ function mapLegs(){
   const ids=['h0','h1','h2','h3','h4','h5','h6'].filter(id=>MAP.pins.some(p=>p.id===id));
   if(MAP.pins.some(p=>p.id==='mtm'))ids.splice(ids.indexOf('h5')<0?ids.length:ids.indexOf('h5'),0,'mtm'); // Plan A goes through Matsumoto between Nagoya and Kawaguchiko
   if(!ids.includes('h6'))ids.push('h0'); // single Tokyo pin: the route returns to it before the flight home
+  if(MAP.pins.some(p=>p.id==='msm')){ids.splice(ids.indexOf('h5'),0,'msm');ids.splice(ids.length-1,0,'msm')} // minivan is picked up at Mishima and returned there: Nagoya -> Mishima -> Kawaguchiko -> Mishima -> Tokyo
   const seq=['nrt',...ids,'nrt'].map(id=>MAP.pins.find(p=>p.id===id));
-  const key=p=>p.id==='nrt'?'air':p.c,nm=p=>p.id==='nrt'?t('m_air'):cityName(p.c);
+  const key=p=>p.id==='nrt'?'air':p.id==='msm'?'mishima':p.c,nm=p=>p.id==='nrt'?t('m_air'):p.id==='msm'?'Mishima':cityName(p.c);
   return seq.slice(1).map((q,i)=>{const p=seq[i],l=HOPS[key(p)+'>'+key(q)];return {p,q,from:nm(p),to:nm(q),l}});
 }
-const LABDY={h0:-4,h6:20,h1:-20,h2:12,usj:30,nrt:0,h3:0,h4:0,h5:-6,kwg:14,mtm:0};
+const LABDY={h0:-4,h6:20,h1:-20,h2:12,usj:30,nrt:0,h3:0,h4:0,h5:-6,kwg:14,mtm:0,msm:14};
 const PIN_G={air:'✈',hotel:'🏨',park:'🎢',stn:'🚉'};
 let MAP={pins:[],vb:null,sel:null,names:false};
 function vMap(){
@@ -1848,13 +1852,15 @@ function mapDraw(){
   svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);
   const legs=mapLegs();
   const rd='M'+[legs[0].p].concat(legs.map(g=>g.q)).map(p=>mpx(p.ll).map(n=>n.toFixed(1)).join(' ')).join('L');
+  legs.forEach((g,i)=>{g.rev=legs.slice(0,i).some(h=>h.p===g.q&&h.q===g.p)}); // the way back over the same line (Kawaguchiko -> Mishima): shift its pill and arrow aside
+  const side=(g,a,b,px)=>{if(!g.rev)return[0,0];const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1;return[-dy/n*px*s,dx/n*px*s]};
   const pills=legs.filter(g=>g.l).map(g=>{
-    const a=mpx(g.p.ll),b=mpx(g.q.ll),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,tx=L(g.l).split(' (')[0],w=Math.round(tx.length*6.2+34);
+    const a=mpx(g.p.ll),b=mpx(g.q.ll),o=side(g,a,b,26),x=(a[0]+b[0])/2+o[0],y=(a[1]+b[1])/2+o[1],tx=L(g.l).split(' (')[0],w=Math.round(tx.length*6.2+34);
     return `<g class="leg" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10"/><text y="4" text-anchor="middle">${g.l.g} ${tx}</text></g>`;
   }).join('');
   const arrows=legs.map(g=>{ // small triangle just before each destination pin, pointing the way of travel
     const a=mpx(g.p.ll),b=mpx(g.q.ll),dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(len<1)return '';
-    const f=Math.min(0.85,Math.max(0.55,1-34*s/len)),x=a[0]+dx*f,y=a[1]+dy*f,ang=Math.atan2(dy,dx)*180/Math.PI;
+    const f=Math.min(0.85,Math.max(0.55,1-34*s/len)),o=side(g,a,b,7),x=a[0]+dx*f+o[0],y=a[1]+dy*f+o[1],ang=Math.atan2(dy,dx)*180/Math.PI;
     return `<path class="m-arrow" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${s.toFixed(4)})" d="M7 0L-6 -6.5L-3 0L-6 6.5Z"/>`;
   }).join('');
   const pins=MAP.pins.map(p=>{

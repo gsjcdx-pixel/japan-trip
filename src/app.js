@@ -122,6 +122,7 @@ const T={
  mtm_l:{he:'עצירה במטסומוטו ב-14 באוק׳',ru:'Остановка в Мацумото 14 окт',en:'Matsumoto stop on Oct 14'},
  mtm_on:{he:'עם מטסומוטו',ru:'С Мацумото',en:'With Matsumoto'},
  mtm_off:{he:'בלי (שינקנסן למישימה)',ru:'Без (синкансэн до Мисимы)',en:'Without (Shinkansen to Mishima)'},
+ m_msm:{he:'תחנת מישימה (איסוף והחזרת המיניוואן)',ru:'Станция Мисима (получение и сдача минивэна)',en:'Mishima Station (minivan pickup & return)'},
  m_stn:{he:'תחנת קאוואגוצ׳יקו (איסוף/החזרת רכב סביב)',ru:'Станция Кавагутико',en:'Kawaguchiko Station'},
  m_fin:{he:'המלון האחרון בטוקיו (טרם נבחר)',ru:'Последний отель в Токио (не выбран)',en:'Final Tokyo hotel (TBD)'},
  m_names:{he:'הצג שמות',ru:'Показать названия',en:'Show names'},
@@ -522,6 +523,7 @@ function mapPins(){
   a.forEach(p=>{if(!p.hs&&p.h)p.hs=[p.h]});
   a.push({id:'usj',kind:'park',c:'osaka',name:'Universal Studios Japan',label:t('m_usj'),ll:[34.6654,135.4323]});
   a.push({id:'kwg',kind:'stn',c:'fuji',name:'Kawaguchiko Station',label:t('m_stn'),ll:[35.4986,138.7683]});
+  if(MSM)a.push({id:'msm',kind:'stn',c:'fuji',name:'Mishima Station',label:t('m_msm'),ll:[35.1264,138.9108]}); // minivan pickup and return point (no Matsumoto stop)
   if(MTM)a.push({id:'mtm',kind:'stn',c:'matsumoto',name:'Matsumoto Station',label:t('m_mtm'),ll:[36.2300,137.9640]}); // pass-through stop of Plan A (no overnight)
   a.forEach(p=>{const k=LK[p.name];if(k&&k.ll)p.ll=k.ll;});
   return a;
@@ -531,11 +533,12 @@ function mapLegs(){
   const ids=['h0','h1','h2','h3','h4','h5','h6'].filter(id=>MAP.pins.some(p=>p.id===id));
   if(MAP.pins.some(p=>p.id==='mtm'))ids.splice(ids.indexOf('h5')<0?ids.length:ids.indexOf('h5'),0,'mtm'); // Plan A goes through Matsumoto between Nagoya and Kawaguchiko
   if(!ids.includes('h6'))ids.push('h0'); // single Tokyo pin: the route returns to it before the flight home
+  if(MAP.pins.some(p=>p.id==='msm')){ids.splice(ids.indexOf('h5'),0,'msm');ids.splice(ids.length-1,0,'msm')} // minivan is picked up at Mishima and returned there: Nagoya -> Mishima -> Kawaguchiko -> Mishima -> Tokyo
   const seq=['nrt',...ids,'nrt'].map(id=>MAP.pins.find(p=>p.id===id));
-  const key=p=>p.id==='nrt'?'air':p.c,nm=p=>p.id==='nrt'?t('m_air'):cityName(p.c);
+  const key=p=>p.id==='nrt'?'air':p.id==='msm'?'mishima':p.c,nm=p=>p.id==='nrt'?t('m_air'):p.id==='msm'?'Mishima':cityName(p.c);
   return seq.slice(1).map((q,i)=>{const p=seq[i],l=HOPS[key(p)+'>'+key(q)];return {p,q,from:nm(p),to:nm(q),l}});
 }
-const LABDY={h0:-4,h6:20,h1:-20,h2:12,usj:30,nrt:0,h3:0,h4:0,h5:-6,kwg:14,mtm:0};
+const LABDY={h0:-4,h6:20,h1:-20,h2:12,usj:30,nrt:0,h3:0,h4:0,h5:-6,kwg:14,mtm:0,msm:14};
 const PIN_G={air:'✈',hotel:'🏨',park:'🎢',stn:'🚉'};
 let MAP={pins:[],vb:null,sel:null,names:false};
 function vMap(){
@@ -566,13 +569,15 @@ function mapDraw(){
   svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);
   const legs=mapLegs();
   const rd='M'+[legs[0].p].concat(legs.map(g=>g.q)).map(p=>mpx(p.ll).map(n=>n.toFixed(1)).join(' ')).join('L');
+  legs.forEach((g,i)=>{g.rev=legs.slice(0,i).some(h=>h.p===g.q&&h.q===g.p)}); // the way back over the same line (Kawaguchiko -> Mishima): shift its pill and arrow aside
+  const side=(g,a,b,px)=>{if(!g.rev)return[0,0];const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1;return[-dy/n*px*s,dx/n*px*s]};
   const pills=legs.filter(g=>g.l).map(g=>{
-    const a=mpx(g.p.ll),b=mpx(g.q.ll),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,tx=L(g.l).split(' (')[0],w=Math.round(tx.length*6.2+34);
+    const a=mpx(g.p.ll),b=mpx(g.q.ll),o=side(g,a,b,26),x=(a[0]+b[0])/2+o[0],y=(a[1]+b[1])/2+o[1],tx=L(g.l).split(' (')[0],w=Math.round(tx.length*6.2+34);
     return `<g class="leg" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10"/><text y="4" text-anchor="middle">${g.l.g} ${tx}</text></g>`;
   }).join('');
   const arrows=legs.map(g=>{ // small triangle just before each destination pin, pointing the way of travel
     const a=mpx(g.p.ll),b=mpx(g.q.ll),dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(len<1)return '';
-    const f=Math.min(0.85,Math.max(0.55,1-34*s/len)),x=a[0]+dx*f,y=a[1]+dy*f,ang=Math.atan2(dy,dx)*180/Math.PI;
+    const f=Math.min(0.85,Math.max(0.55,1-34*s/len)),o=side(g,a,b,7),x=a[0]+dx*f+o[0],y=a[1]+dy*f+o[1],ang=Math.atan2(dy,dx)*180/Math.PI;
     return `<path class="m-arrow" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${s.toFixed(4)})" d="M7 0L-6 -6.5L-3 0L-6 6.5Z"/>`;
   }).join('');
   const pins=MAP.pins.map(p=>{
