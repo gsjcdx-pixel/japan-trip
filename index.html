@@ -1850,10 +1850,21 @@ function mapDraw(){
   const rd='M'+[legs[0].p].concat(legs.map(g=>g.q)).map(p=>mpx(p.ll).map(n=>n.toFixed(1)).join(' ')).join('L');
   legs.forEach((g,i)=>{g.rev=legs.slice(0,i).some(h=>h.p===g.q&&h.q===g.p)}); // the way back over the same line (Kawaguchiko -> Mishima): shift its pill and arrow aside
   const side=(g,a,b,px)=>{if(!g.rev)return[0,0];const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1;return[-dy/n*px*s,dx/n*px*s]};
-  const pills=legs.filter(g=>g.l).map(g=>{
-    const a=mpx(g.p.ll),b=mpx(g.q.ll),o=side(g,a,b,26),x=(a[0]+b[0])/2+o[0],y=(a[1]+b[1])/2+o[1],tx=L(g.l).split(' (')[0],w=Math.round(tx.length*6.2+34);
-    return `<g class="leg" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10"/><text y="4" text-anchor="middle">${g.l.g} ${tx}</text></g>`;
-  }).join('');
+  const pl=legs.filter(g=>g.l).map(g=>{
+    const a=mpx(g.p.ll),b=mpx(g.q.ll),o=side(g,a,b,26),tx=L(g.l).split(' (')[0];
+    return {g,tx,w:Math.round(tx.length*6.2+34),x:(a[0]+b[0])/2+o[0],y:(a[1]+b[1])/2+o[1]};
+  });
+  for(let it=0;it<40;it++){ // collision pass: push overlapping pills apart vertically (pill is 20px tall)
+    let moved=false;
+    for(let i=0;i<pl.length;i++)for(let j=i+1;j<pl.length;j++){
+      const A=pl[i],B=pl[j],ox=(A.w+B.w)/2+4-Math.abs(A.x-B.x)/s,oy=24-Math.abs(A.y-B.y)/s;
+      if(ox>0&&oy>0){const d=(oy/2+1)*s*(A.y<=B.y?1:-1);A.y-=d;B.y+=d;moved=true}
+    }
+    if(!moved)break;
+  }
+  const pills=pl.map(({g,tx,w,x,y})=>
+    `<g class="leg" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10"/><text y="4" text-anchor="middle">${g.l.g} ${tx}</text></g>`
+  ).join('');
   const arrows=legs.map(g=>{ // small triangle just before each destination pin, pointing the way of travel
     const a=mpx(g.p.ll),b=mpx(g.q.ll),dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(len<1)return '';
     const f=Math.min(0.85,Math.max(0.55,1-34*s/len)),o=side(g,a,b,7),x=a[0]+dx*f+o[0],y=a[1]+dy*f+o[1],ang=Math.atan2(dy,dx)*180/Math.PI;
