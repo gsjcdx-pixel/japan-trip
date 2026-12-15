@@ -342,7 +342,8 @@ function mapBox(pins,food,fitFood,h,city,route,lp){
 const mmU=()=>Math.abs(mpx([35,139])[1]-mpx([35.01,139])[1])/1.11; // map units per km
 function mmDraw(el){
   const m=MM[el.id],W=el.clientWidth,H=el.clientHeight;if(!m||!W||!H)return false;
-  const F=m.fit.map(p=>mpx(p.ll)),xs=F.map(a=>a[0]),ys=F.map(a=>a[1]);
+  const fs0=m.dsel==null?m.fit:m.fit.filter(p=>p.k==='h'?(m.sel==null||m.pins[m.sel]===p):(p.k==='f'?false:!p.ds||p.ds.includes(m.dsel)));
+  const F=(fs0.length?fs0:m.fit).map(p=>mpx(p.ll)),xs=F.map(a=>a[0]),ys=F.map(a=>a[1]);
   let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const MM_U=mmU(),cx=(x0+x1)/2,cy=(y0+y1)/2,minW=3*MM_U,ar=W/H;
   let w=Math.max(x1-x0,minW),h=Math.max(y1-y0,minW/ar);
@@ -464,9 +465,9 @@ function stopHtml(s,td){
   s.days.forEach(d=>{(DAYPL[d.day]||[]).forEach(id=>{
     const p=PL[id];if(!p)return;
     if(seen[id]){seen[id].ds.push(d.day);return}
-    if(!h0||kmBetween(h0,[p[1],p[2]])<=45)pins.push(seen[id]={k:'s',n:p[0],ll:[p[1],p[2]],tx:d.day,c:s.city,dc:dcolor(d.day),ds:[d.day]});
+    pins.push(seen[id]={k:'s',n:p[0],ll:[p[1],p[2]],tx:d.day,c:s.city,dc:dcolor(d.day),ds:[d.day]});
   });
-    const LP=dayLoop(d.day,hotelRef(hotelFor(d.day)),{maxKm:45});
+    const LP=dayLoop(d.day,hotelRef(hotelFor(d.day)));
     LP.sts.forEach(x=>{const o=sts.find(y=>y.id===x.id);if(o)o.ds.push(d.day);else sts.push({id:x.id,k:'t',n:x.n,ll:x.ll,tx:'🚉',c:s.city,ds:[d.day]})});
   });
   hs.forEach(h=>pins.push(hotelPin(h)));
@@ -476,7 +477,7 @@ function stopHtml(s,td){
   return `<section class="stop c-${s.city}"><div class="stop-h stay-h" data-dcol="${f}" role="button" tabindex="0" aria-expanded="${!col}"><span class="chev" aria-hidden="true">▾</span><h3>${dot(s.city)}${cityName(s.city)}</h3><span class="pill">${dt(dayDate(f),{day:'numeric',month:'short'})}${f===l?'':' – '+dt(dayDate(l),{day:'numeric',month:'short'})}${nights?` · ${nights} ${nights===1?t('night1'):t('nights')}`:''}</span></div>
   <div class="stay-body"${col?' hidden':''}>
   ${hs.length?`<div class="small muted stop-hotels">🏨 ${hs.map(h=>bdi(h.name||(h.c==='tokyo'?t('m_fin'):cityName(h.c)))).join(' · ')}</div>`:''}
-  <details class="smap" open><summary>🗺 ${t('d_cmap')}</summary>${pins.length?mapBox(pins,food,true,320,s.city,true,{days,h:d=>hotelRef(hotelFor(d)),maxKm:45}):''}</details>
+  <details class="smap" open><summary>🗺 ${t('d_cmap')}</summary>${pins.length?mapBox(pins,food,true,320,s.city,true,{days,h:d=>hotelRef(hotelFor(d))}):''}</details>
   <div class="days">${s.days.map(d=>dayCard(d,td)).join('')}</div></div></section>`;
 }
 function vDays(){
@@ -529,7 +530,7 @@ function stayMap(i,h,cands){
   cands.forEach((c,j)=>{const ll=stayLL(c.name);
     if(ll)pins.push({k:'h',n:c.name,ll,tx:String.fromCharCode(65+j),c:h.c,bk:bookUrl(c.name,h)});else miss.push(String.fromCharCode(65+j)+' '+c.name)});
   if(!pins.some(p=>p.k==='h'))return miss.length?`<div class="small muted">${t('st_nomap')} ${miss.map(bdi).join(' · ')}</div>`:'';
-  return `<div class="stay-map"><div class="pch">🗺 ${t('st_map')}</div>${mapBox(pins,[],false,340,h.c,'seq',{days,sel:true,maxKm:25})}<div class="small muted mapkey">${t('st_mapk')}</div>${miss.length?`<div class="small muted">${t('st_nomap')} ${miss.map(bdi).join(' · ')}</div>`:''}</div>`;
+  return `<div class="stay-map"><div class="pch">🗺 ${t('st_map')}</div>${mapBox(pins,[],false,340,h.c,'seq',{days,sel:true})}<div class="small muted mapkey">${t('st_mapk')}</div>${miss.length?`<div class="small muted">${t('st_nomap')} ${miss.map(bdi).join(' · ')}</div>`:''}</div>`;
 }
 function stayCard(i,c,all,s,edit,letter){
   const b=stayBullets(i,c,all.map(o=>({f:stayFacts(o.x)}))),k=stayKey(i,c.name),st=s[k]||'',f=b.f,ek=encodeURIComponent(k);
@@ -808,7 +809,7 @@ document.addEventListener('click',e=>{
   if(mmDrag.moved){mmDrag.moved=false;return}
   const mz=e.target.closest('[data-mz]');if(mz){mmZoom(mz);return}
   const ha=e.target.closest('[data-hall]');if(ha){mmSel(ha.closest('.mmw'),null);return}
-  const dl=e.target.closest('[data-dl]');if(dl){const w=dl.closest('.mmw'),el=w.querySelector('.mm'),m=MM[el.id],d=+dl.dataset.dl;m.dsel=m.dsel===d?null:d;w.querySelectorAll('[data-dl]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.dl===m.dsel)));mmDraw(el);return}
+  const dl=e.target.closest('[data-dl]');if(dl){const w=dl.closest('.mmw'),el=w.querySelector('.mm'),m=MM[el.id],d=+dl.dataset.dl;m.dsel=m.dsel===d?null:d;m.f=1;m.c=null;w.querySelectorAll('[data-dl]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.dl===m.dsel)));mmDraw(el);return}
   const mp=e.target.closest('.mp');if(mp){mmPick(mp);return}
   const mb=e.target.closest('.mm');if(mb&&MM[mb.id]&&MM[mb.id].route==='seq'&&MM[mb.id].sel!=null){mmSel(mb.closest('.mmw'),null);return}
   const hc=e.target.closest('.sc[data-hi]');if(hc&&!e.target.closest('a,button')){const w=hc.closest('.stay-body').querySelector('.mmw');if(w){const m=MM[w.querySelector('.mm').id],j=m.pins.findIndex(p=>p.k==='h'&&String(p.tx)===hc.dataset.hi);if(j>=0){mmSel(w,hc.classList.contains('sel')?null:j);return}}}
