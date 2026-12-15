@@ -23,10 +23,10 @@ const PC={
   rc:[B('קצת רחוק יותר מ-Toyosu (יום 3)','Чуть дальше от Toyosu (день 3)','A bit farther from Toyosu (day 3)')]},
  '0|Hotel Tomos Asakusa':{
   rp:[B('Senso-ji ברגל (יום 2)','Сэнсо-дзи пешком (день 2)','Senso-ji on foot (day 2)')],
-  rc:[B('בימים 3–4 חוצים את העיר עם מזוודות','В дни 3–4 придётся пересекать город с багажом','Days 3–4 mean crossing town with luggage')]},
+  rc:[B('יום 3 חוצים את העיר ל-Toyosu; ביום 4 חוצים אותה עם מזוודות לשינקנסן','День 3 — поездка через весь город в Toyosu; в день 4 — через город с багажом на синкансэн','Day 3 is a cross-town trip to Toyosu; day 4 means crossing town with luggage for the Shinkansen')]},
  '0|Stay SAKURA Tokyo Asakusa ART':{
   rp:[B('Senso-ji ברגל (יום 2)','Сэнсо-дзи пешком (день 2)','Senso-ji on foot (day 2)')],
-  rc:[B('בימים 3–4 חוצים את העיר עם מזוודות','В дни 3–4 придётся пересекать город с багажом','Days 3–4 mean crossing town with luggage')]},
+  rc:[B('יום 3 חוצים את העיר ל-Toyosu; ביום 4 חוצים אותה עם מזוודות לשינקנסן','День 3 — поездка через весь город в Toyosu; в день 4 — через город с багажом на синкансэн','Day 3 is a cross-town trip to Toyosu; day 4 means crossing town with luggage for the Shinkansen')]},
  '0|銀座線徒歩9分 松が谷アパート':{
   rp:[B('9 דקות הליכה לקו Ginza (Tawaramachi), אפשר ללכת ל-Asakusa','9 минут пешком до линии Ginza (Tawaramachi), до Асакусы можно дойти','9-min walk to the Ginza line (Tawaramachi), walkable to Asakusa')]},
  '0|Vacances Skytree Plaza':{
