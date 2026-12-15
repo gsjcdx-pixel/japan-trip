@@ -277,10 +277,10 @@ const ST={
    A walk of null on the hotel side means "depends on the hotel". Times are estimates; the Google Maps link has live ones.
    A day without an entry (or whose stop count changed) falls back to walk / generic transit by distance. */
 const DLEGS={
- 4:[['tbd'],['rail',5,'Karasuma Line (subway)','kyotostn','shijo',0,7],['walk',8],['tbd']],
- 5:[['rail',16,'JR Sagano Line','kyotostn','saga',null,17],['walk',3],['walk',12],['rail',16,'JR Sagano Line','saga','kyotostn',15,null]],
- 6:[['rail',5,'JR Nara Line','kyotostn','inari',null,2],['rail',10,'Keihan Main Line','inari','kiyomizugojo',2,20],['walk',5],['walk',10],['bus',20,'City bus 206 / 100',null,'kyotostn',null,null]],
- 7:[['rail',40,'Kintetsu Limited Express','kyotostn','kintetsunara',null,7],['walk',8],['rail',40,'Kintetsu Limited Express','kintetsunara','kyotostn',15,null]]
+ 4:[['tbd'],['taxi',10],['walk',8],['tbd']],
+ 5:[['rail',16,'JR Sagano Line','kyotostn','saga',null,17],['taxi',5],['taxi',8],['rail',16,'JR Sagano Line','saga','kyotostn',15,null]],
+ 6:[['rail',5,'JR Nara Line','kyotostn','inari',null,2],['taxi',15],['walk',5],['walk',10],['bus',20,'City bus 206 / 100',null,'kyotostn',null,null]],
+ 7:[['rail',40,'Kintetsu Limited Express','kyotostn','kintetsunara',null,7],['taxi',10],['rail',40,'Kintetsu Limited Express','kintetsunara','kyotostn',15,null]]
 };
 
 /* ----- Nagoya places ----- */

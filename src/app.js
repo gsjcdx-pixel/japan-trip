@@ -49,7 +49,7 @@ const T={
  d_map:{he:'מפת היום: אתרים, מלון ואוכל בסביבה',ru:'Карта дня: места, отель и еда рядом',en:'Day map: sights, hotel & food nearby'},
  d_cmap:{he:'מפת העיר: אתרים, מלון ואוכל',ru:'Карта города: места, отель и еда',en:'City map: sights, hotel & food'},
  d_leg:{he:'ימים (לחצו להדגשה)',ru:'Дни (нажмите, чтобы выделить)',en:'Days (tap to isolate)'},
- lg_walk:{he:'הליכה',ru:'пешком',en:'walk'},lg_rail:{he:'רכבת/מטרו',ru:'поезд/метро',en:'train / metro'},lg_bus:{he:'אוטובוס',ru:'автобус',en:'bus'},lg_shin:{he:'שינקנסן',ru:'синкансэн',en:'Shinkansen'},lg_car:{he:'מיניוואן',ru:'минивэн',en:'minivan'},lg_tbd:{he:'תלוי במלון',ru:'зависит от отеля',en:'depends on hotel'},lg_tr:{he:'תחבורה',ru:'транспорт',en:'transit'},
+ lg_walk:{he:'הליכה',ru:'пешком',en:'walk'},lg_rail:{he:'רכבת/מטרו',ru:'поезд/метро',en:'train / metro'},lg_bus:{he:'אוטובוס',ru:'автобус',en:'bus'},lg_shin:{he:'שינקנסן',ru:'синкансэн',en:'Shinkansen'},lg_taxi:{he:'מונית',ru:'такси',en:'taxi'},lg_car:{he:'מיניוואן',ru:'минивэн',en:'minivan'},lg_tbd:{he:'תלוי במלון',ru:'зависит от отеля',en:'depends on hotel'},lg_tr:{he:'תחבורה',ru:'транспорт',en:'transit'},
  d_apx:{he:'סמל מלון ריק = אזור משוער עד שמסמנים מלון כ״הוזמן״ בלשונית לינה.',ru:'Пустой значок отеля = примерный район, пока во вкладке «Отели» ничего не отмечено как забронированное.',en:'Hollow hotel pin = approximate area until you mark a hotel booked in the Stay tab.'},
  d_food:{he:'אוכל בסביבה',ru:'Еда рядом',en:'Food nearby'},
  d_route:{he:'מסלול ב-Google Maps',ru:'Маршрут в Google Maps',en:'Route in Google Maps'},
@@ -295,7 +295,7 @@ const kmBetween=(a,b)=>Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*91);
 /* ----- one colour per day; line style = how you travel (walk dotted, transit dashed, Shinkansen thick, minivan solid) ----- */
 const DCL=['#d6336c','#2f9e44','#1971c2','#f08c00','#7048e8','#0c8599','#e8590c','#5c940d'];
 const dcolor=d=>DCL[(d-1)%DCL.length];
-const MSTY={walk:{w:3,d:[.1,6],o:.95},rail:{w:3.2,d:[10,6],o:.95},bus:{w:3.2,d:[5,4],o:.95},shin:{w:5.5,d:[14,6],o:.95},car:{w:3.2,d:[],o:.95},tbd:{w:2,d:[.1,8],o:.45}};
+const MSTY={walk:{w:3,d:[.1,6],o:.95},rail:{w:3.2,d:[10,6],o:.95},bus:{w:3.2,d:[5,4],o:.95},shin:{w:5.5,d:[14,6],o:.95},car:{w:3.2,d:[],o:.95},taxi:{w:3.2,d:[],o:.95},tbd:{w:2,d:[.1,8],o:.45}};
 const stLL=id=>[ST[id][1],ST[id][2]];
 /* One day as a loop hotel → stops → hotel (day 1: airport → hotel), split into legs. h = {ll,apx} or null (no hotel end). */
 function dayLoop(d,h,o){
@@ -323,15 +323,17 @@ function dayLoop(d,h,o){
   return {d,col:dcolor(d),segs,sts,items,nodes};
 }
 const dlegHtml=it=>{
-  const mi={walk:'🚶',rail:'🚆',bus:'🚌',shin:'🚄',car:'🚐',tbd:'🏨'}[it.m]||'🚆',w=x=>x?`🚶 ${x}′ `:'';
+  const mi={walk:'🚶',rail:'🚆',bus:'🚌',shin:'🚄',car:'🚐',taxi:'🚕',tbd:'🏨'}[it.m]||'🚆',w=x=>x?`🚶 ${x}′ `:'';
   let x;
   if(it.m==='tbd')x=t('lg_tbd');
   else if(it.m==='walk')x=`🚶 ${it.t?it.t+'′':''}`;
+  else if(it.m==='taxi')x=`🚕 ${it.t?'~'+it.t+'′':t('lg_taxi')}`;
   else if(it.A||it.B)x=`${w(it.w0)}${it.A?`🚉 ${bdi(it.A.n)} `:''}${mi} ${it.l?bdi(it.l)+' ':''}${it.t?it.t+'′':''}${it.B?` 🚉 ${bdi(it.B.n)}`:''}${it.w1?` ${w(it.w1)}`:''}`;
   else x=`${mi} ${it.l?bdi(it.l):t('lg_tr')} ${it.t?it.t+'′':''}`;
-  return `<span class="lg lg-${it.m}">${x}</span>`;
+  const hh=(it.m!=='tbd'&&it.m!=='walk'&&((it.A&&it.w0==null)||(it.B&&it.w1==null)))?` <span title="${t('lg_tbd')}">🏨⋯</span>`:'';
+  return `<span class="lg lg-${it.m}"${it.m==='tbd'?'':' dir="ltr"'}>${x}${hh}</span>`;
 };
-const legKey=()=>['walk','rail','shin','car'].map(k=>`<span class="mk"><i class="k-${k}"></i>${{walk:'🚶',rail:'🚆',shin:'🚄',car:'🚐'}[k]} ${t('lg_'+k)}</span>`).join('');
+const legKey=()=>['walk','rail','taxi','shin','car'].map(k=>`<span class="mk"><i class="k-${k}"></i>${{walk:'🚶',rail:'🚆',taxi:'🚕',shin:'🚄',car:'🚐'}[k]} ${t('lg_'+k)}</span>`).join('');
 const MM={};let mmN=0;
 function mapBox(pins,food,fitFood,h,city,route,lp){
   const id='mm'+(++mmN);MM[id]={f:1,c:null,pins,food,city,route,lp,dsel:null,fit:fitFood?pins.concat(food):pins};
