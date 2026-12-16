@@ -502,15 +502,24 @@ function vDays(){
 /* Stay: Booking.com candidates per city, with pros/cons and a local booked/archived state */
 let stayEdit=false;
 const stayCol=()=>{try{const a=JSON.parse(LS.g(('jp27.staycol.'+plan),'[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
-let staySeeded=false; // in-memory guard so an unavailable localStorage does not re-seed Nagoya on every read
+/* Stay marks (b booked, a archived, d erased) live in the committed file stay-state.json, embedded at build time as STAY_BASE.
+   On localhost (python serve.py) the file is the single source of truth and every change is written back to it, so a build commits it.
+   On the published site the file is the baseline and each browser keeps only its own differences in localStorage ('' = cleared locally). */
+const STAY_BASE=window.STAY_BASE||{};
+const DEV=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 let stayMem=null; // fallback copy when localStorage is unavailable
-const stayState=()=>{try{const raw=LS.g('jp27.stay',null);if(raw==null&&stayMem)return stayMem;const s=JSON.parse(raw||'{}')||{};let dirty=false;
-  if(!staySeeded&&!LS.g('jp27.stay.seed','')){if(!s['3|Oyadoya Kurokawa'])s['3|Oyadoya Kurokawa']='b';dirty=true;try{LS.s('jp27.stay.seed','1')}catch(e){}} /* Nagoya hotel is already booked (Plan A): seed once, the user can still unmark it */
-  staySeeded=true;
+const stayLocal=()=>{if(DEV)return {};try{const raw=LS.g('jp27.stay',null);if(raw==null&&stayMem)return stayMem;const l=JSON.parse(raw||'{}')||{};let dirty=false;
   const OLD='ZAITO Tokyo (Shin-okachimachi)',NEW='新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel';
-  for(const k of Object.keys(s))if(k.endsWith('|'+OLD)){const nk=k.replace(OLD,NEW);if(!(nk in s))s[nk]=s[k];delete s[k];dirty=true} /* renamed hotel: keep its booked/archived mark; the new key wins if both exist */
-  if(dirty){LS.s('jp27.stay',JSON.stringify(s));if(LS.g('jp27.stay',null)==null)stayMem=s}
-  return s}catch(e){return stayMem||{}}};
+  for(const k of Object.keys(l))if(k.endsWith('|'+OLD)){const nk=k.replace(OLD,NEW);if(!(nk in l))l[nk]=l[k];delete l[k];dirty=true} /* renamed hotel: keep its mark; the new key wins if both exist */
+  if(dirty){LS.s('jp27.stay',JSON.stringify(l));if(LS.g('jp27.stay',null)==null)stayMem=l}
+  return l}catch(e){return stayMem||{}}};
+const stayState=()=>{const s=Object.assign({},STAY_BASE),l=stayLocal();for(const k in l){if(l[k]==='')delete s[k];else s[k]=l[k]}return s};
+function stayCommit(s){ // s = desired merged state
+  if(DEV){for(const k in STAY_BASE)delete STAY_BASE[k];Object.assign(STAY_BASE,s);
+    fetch('/api/stay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(s)}).then(r=>{if(!r.ok)throw 0}).catch(()=>console.warn('stay-state.json was not saved: run "python serve.py" instead of a plain file server'));return}
+  const l={};for(const k of new Set([...Object.keys(STAY_BASE),...Object.keys(s)]))if(s[k]!==STAY_BASE[k])l[k]=(k in s)?s[k]:'';
+  LS.s('jp27.stay',JSON.stringify(l));if(LS.g('jp27.stay',null)==null)stayMem=l;
+}
 const stayCands=i=>{const h=HOTELS[i];return h&&h.name?[{name:h.name,x:h.x},...(h.opts||[]).filter(o=>o[1].en.startsWith('★')).map(o=>({name:o[0],x:o[1]}))]:[]};
 function stayAct(a,k){
   const [ki]=k.split('|'),s=stayState(),i=HOTELS.findIndex((h,j)=>(h.k??j)===+ki); // key index is the stable hotel id, not the position in HOTELS
@@ -519,8 +528,7 @@ function stayAct(a,k){
   else if(a==='r'||a==='u')delete s[k];
   else if(a==='d')s[k]='d';
   else if(a==='only')stayCands(+i).forEach(c=>{const kk=stayKey(i,c.name);if(s[kk]==='d')return;if(kk===k)s[kk]='b';else s[kk]='a'});
-  LS.s('jp27.stay',JSON.stringify(s));
-  if(LS.g('jp27.stay',null)==null)stayMem=s;
+  stayCommit(s);
 }
 const bl=(a,cls)=>a.length?`<ul class="pcl ${cls}">${a.map(x=>`<li>${L(x)}</li>`).join('')}</ul>`:'';
 function stayCourse(h){
@@ -594,7 +602,7 @@ function vStay(){
     ${arch.length?`<details class="archbox"><summary>${t('st_archived')} <span class="pill">${arch.length}</span></summary><div class="grid g2">${arch.map(c=>stayCard(i,c,all,s,true)).join('')}</div></details>`:''}
     ${stayEdit&&gone.length?`<details class="archbox"><summary>${t('st_deleted')} <span class="pill">${gone.length}</span></summary><ul class="clean">${gone.map(c=>`<li>${bdi(c.name)} <button type="button" class="btn" data-st="u" data-k="${encodeURIComponent(stayKey(i,c.name))}">${t('st_undel')}</button></li>`).join('')}</ul></details>`:''}</div></section>`;
   }).join('');
-  return `<div class="sec-title"><h2>${t('s_h')}</h2><button type="button" class="chip" data-stall="${col.length?'x':'c'}">${t(col.length?'st_expall':'st_colall')}</button><button type="button" class="chip" data-stedit aria-pressed="${stayEdit}">✎ ${t(stayEdit?'st_done':'st_edit')}</button>${stayEdit?`<button type="button" class="chip" data-stexp>📋 ${({he:'העתק רשימת מחוקים',ru:'Скопировать удалённые',en:'Copy erased list'})[lang]}</button>`:''}</div>${planBar()}${stayEdit?`<div class="callout">${t('st_hint')}</div>`:''}<div class="callout">${t('s_tip')}</div>${stops}`;
+  return `<div class="sec-title"><h2>${t('s_h')}</h2><button type="button" class="chip" data-stall="${col.length?'x':'c'}">${t(col.length?'st_expall':'st_colall')}</button><button type="button" class="chip" data-stedit aria-pressed="${stayEdit}">✎ ${t(stayEdit?'st_done':'st_edit')}</button></div>${planBar()}${stayEdit?`<div class="callout">${t('st_hint')}</div>`:''}<div class="callout">${t('s_tip')}</div>${stops}`;
 }
 function foodRow(f){
   return `<li><div class="nm">${bdi(f.n)}${links(f.n,f.q)}</div><div class="small muted">${L(f.x)}</div></li>`;
@@ -885,10 +893,6 @@ document.addEventListener('click',e=>{
   const dg=e.target.closest('[data-dcol]');if(dg){const i=+dg.dataset.dcol,c=dayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s(('jp27.daycol.'+plan),JSON.stringify(c));renderView('days');refocus('[data-dcol="'+i+'"]');return}
   const da=e.target.closest('[data-dall]');if(da){LS.s(('jp27.daycol.'+plan),JSON.stringify(da.dataset.dall==='c'?dayStops().map(x=>x.days[0].day):[]));renderView('days');return}
   const sl=e.target.closest('[data-stall]');if(sl){LS.s(('jp27.staycol.'+plan),JSON.stringify(sl.dataset.stall==='c'?HOTELS.map((h,i)=>i):[]));renderView('stay');return}
-  const sx=e.target.closest('[data-stexp]');if(sx){ /* erased hotels as plain text, to paste to the developer so they can be removed from the data */
-    const s=stayState(),ids=Object.keys(s).filter(k=>s[k]==='d').map(k=>{const [ki,...n]=k.split('|'),h=HOTELS.find((x,j)=>(x.k??j)===+ki);return (h?h.c:'?')+' #'+ki+' | '+n.join('|')});
-    const txt=ids.length?ids.join('\n'):'(none)';
-    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>alert(({he:'הועתק:',ru:'Скопировано:',en:'Copied:'})[lang]+'\n'+txt),()=>prompt('Copy:',txt));return}
   const se=e.target.closest('[data-stedit]');if(se){stayEdit=!stayEdit;renderView('stay');return}
  const sa=e.target.closest('[data-st]');if(sa){if(sa.dataset.st==='d'&&!confirm(t('st_delc')))return;const sk=decodeURIComponent(sa.dataset.k),sv=sa.dataset.st;stayAct(sv,sk);rerender('stay','home','days','map');refocus('[data-st="'+sv+'"][data-k="'+CSS.escape(sa.dataset.k)+'"]');return}
  const f=e.target.closest('#flt [data-f]');if(f){cityFilter=f.dataset.f;renderView('days');return}
