@@ -10,7 +10,7 @@ const WL=(()=>{
     sub:{he:'30 בספטמבר – 22 באוקטובר',ru:'30 сентября – 22 октября',en:'30 Sep – 22 Oct'}
   };
   const rnd=(a,b)=>a+Math.random()*(b-a);
-  let timers=[],raf=0,running=false;
+  let timers=[],raf=0,running=false,leaveT=0;
 
   /* stars */
   $('#stars').innerHTML=Array.from({length:70},()=>`<i style="left:${rnd(0,100)}%;top:${rnd(0,100)}%;animation-delay:${rnd(0,2.4).toFixed(2)}s;opacity:${rnd(.3,1).toFixed(2)}"></i>`).join('');
@@ -97,7 +97,7 @@ const WL=(()=>{
 
   function start(){
     clear();
-    el.hidden=true;el.className='welcome';void el.offsetWidth;el.hidden=false;
+    clearTimeout(leaveT);el.hidden=true;el.className='welcome';void el.offsetWidth;el.hidden=false;
     size();leaves=Array.from({length:26},()=>mk(true));
     running=true;cancelAnimationFrame(raf);loop(performance.now());
     text();
@@ -141,8 +141,9 @@ const WL=(()=>{
     if(!el.classList.contains('ready'))skip();
     el.classList.add('leave');
     LS.s('jp27.seen','1');
-    setTimeout(()=>{el.hidden=true;running=false;cancelAnimationFrame(raf)},750);
+    clearTimeout(leaveT);leaveT=setTimeout(()=>{el.hidden=true;running=false;cancelAnimationFrame(raf)},750);
   }
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!el.hidden&&!el.classList.contains('leave'))leave()});
 
   $('#skip').addEventListener('click',leave);
   $('#enter').addEventListener('click',leave);
