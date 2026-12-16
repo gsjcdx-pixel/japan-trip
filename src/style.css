@@ -547,4 +547,3 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 
 
 .pin:focus-visible,.mp:focus-visible{outline:none}.pin:focus-visible .pc,.mp:focus-visible circle{stroke:var(--ink,#1b2236);stroke-width:3}.plist li:focus-visible{outline:2px solid var(--ink,#1b2236);outline-offset:2px}
-.iconbtn[hidden]{display:none}

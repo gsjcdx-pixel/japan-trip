@@ -556,7 +556,6 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 
 
 .pin:focus-visible,.mp:focus-visible{outline:none}.pin:focus-visible .pc,.mp:focus-visible circle{stroke:var(--ink,#1b2236);stroke-width:3}.plist li:focus-visible{outline:2px solid var(--ink,#1b2236);outline-offset:2px}
-.iconbtn[hidden]{display:none}
 
 </style>
 </head>
@@ -625,7 +624,6 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
     <nav class="desk-nav" id="desk-nav"></nav>
     <span class="spacer"></span>
     <div class="seg" id="lang" role="group"></div>
-    <button class="iconbtn" id="inst" type="button" hidden>⤓</button>
     <button class="iconbtn" id="theme" type="button" aria-label="Theme">◐</button>
   </div>
 </header>
@@ -2214,21 +2212,7 @@ function renderNav(){
   $('#lang').innerHTML=['he','ru','en'].map(l=>`<button type="button" data-l="${l}" lang="${l}" aria-label="${{he:'עברית',ru:'Русский',en:'English'}[l]}" aria-pressed="${l===lang}">${{he:'עב',ru:'RU',en:'EN'}[l]}</button>`).join('');
   $('#foot').textContent=t('foot');
   $('#theme').setAttribute('aria-label',t('theme'));
-  const ib=$('#inst');ib.setAttribute('aria-label',INST.l[lang]);ib.title=INST.l[lang];
 }
-/* install-to-home-screen: Android/Chrome fires beforeinstallprompt; iOS Safari has no prompt, so show a how-to */
-const INST={l:{he:'התקנה כאפליקציה',ru:'Установить приложение',en:'Install app'},
-  ios:{he:'להתקנה: לחצו על כפתור השיתוף ואז "הוסף למסך הבית".',ru:'Чтобы установить: нажмите «Поделиться», затем «На экран „Домой“».',en:'To install: tap Share, then "Add to Home Screen".'},
-  man:{he:'להתקנה: תפריט הדפדפן ⋮ ← "התקן אפליקציה" / "הוסף למסך הבית".',ru:'Чтобы установить: меню браузера ⋮ → «Установить приложение» / «Добавить на главный экран».',en:'To install: browser menu ⋮ → "Install app" / "Add to Home screen".'}};
-let instEv=null;
-const isStandalone=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(!isStandalone())$('#inst').hidden=false});
-addEventListener('appinstalled',()=>{instEv=null;$('#inst').hidden=true});
-if(!isStandalone()&&/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))$('#inst').hidden=false;
-$('#inst').addEventListener('click',()=>{
-  if(instEv){instEv.prompt();instEv.userChoice.finally(()=>{instEv=null;$('#inst').hidden=true});return}
-  alert(/iPhone|iPad|iPod/i.test(navigator.userAgent)?INST.ios[lang]:INST.man[lang]);
-});
 function renderView(k){$('#v-'+k).innerHTML=VIEWS[k]();if(k==='days'||k==='stay')mmScan($('#v-'+k))}
 function refocus(sel){const n=sel&&document.querySelector(sel);if(n)n.focus({preventScroll:true})}
 /* re-render views whose content depends on stay/checklist state; the map view must be re-initialised when it is on screen */
