@@ -836,7 +836,7 @@ function vPlan(){
   const chart=`<div class="key"><span><i></i>${t('p_lo')}</span><span><i class="w"></i>${t('p_hi')}</span></div><div class="chart" id="chart">${grid}${rows}</div>`;
   const tbl=`<div class="tscroll"><table class="table budt"><thead><tr><th>${t('p_item')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${CURS[c].s}</th>`).join('')}</tr></thead><tbody>${BUDGET.map(b=>`<tr><td>${L(b.k)}</td>${Object.keys(CURS).map(c=>`<td${c===cur$?' class="sel"':''}>${mrange(b.lo,b.hi,c)}</td>`).join('')}</tr>`).join('')}<tr><th>${t('p_tot')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${mrange(sumLo,sumHi,c)}</th>`).join('')}</tr></tbody></table></div>`;
   const ck=checks(),done=CHECKS.filter(c=>ck[c.id]).length,today=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
-  const CG={c1:1,c2:1,c3:1,c11:1,c13:1,c4:2,c7:2,c12:3,c5:3,c6:3,c8:4,c14:4,c15:4,c18:4,c9:5,c16:5,c17:5,c10:5},card=c=>{
+  const CG={c1:1,c2:1,c3:1,c11:1,c13:1,c4:2,c7:2,c19:2,c12:3,c5:3,c6:3,c8:4,c14:4,c15:4,c18:4,c9:5,c16:5,c17:5,c10:5},card=c=>{
     const on=!!ck[c.id],over=!on&&c.due<today;
     return `<div class="todo${on?' done':''}"><input type="checkbox" id="${c.id}" ${on?'checked':''}><div><label for="${c.id}">${L(c.x)}</label><div class="meta"><span class="pill">${L(c.w)}</span>${c.add?`<span class="pill">${t('c_add')}</span>`:''}${over?`<span class="pill bad">${t('c_over')}</span>`:''}</div></div></div>`;
   },todo=[1,2,3,4,5].map(g=>{const l=CHECKS.filter(c=>(CG[c.id]||5)===g).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0);return l.length?`<h3 class="cgh" style="margin:14px 0 4px">${t('cg'+g)}</h3>`+l.map(card).join(''):''}).join('');
