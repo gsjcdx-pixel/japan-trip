@@ -1889,7 +1889,12 @@ function stayCommit(s){ // s = desired merged state
     fetch('/api/stay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(s)}).then(r=>{if(!r.ok)throw 0}).catch(()=>console.warn('stay-state.json was not saved: run "python serve.py" instead of a plain file server'));return}
   const l={};for(const k of new Set([...Object.keys(STAY_BASE),...Object.keys(s)]))if(s[k]!==STAY_BASE[k])l[k]=(k in s)?s[k]:'';
   LS.s('jp27.stay',JSON.stringify(l));if(LS.g('jp27.stay',null)==null)stayMem=l;
+  staySync(s);
 }
+/* index.html opened straight from disk (file://): if "python serve.py" happens to be running, mirror the state into stay-state.json too (silently skipped otherwise) */
+function staySync(s){if(location.protocol!=='file:')return;
+  fetch('http://localhost:8000/api/stay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(s)}).catch(()=>{})}
+if(location.protocol==='file:'&&Object.keys(stayLocal()).length)staySync(stayState());
 const stayCands=i=>{const h=HOTELS[i];return h&&h.name?[{name:h.name,x:h.x},...(h.opts||[]).filter(o=>o[1].en.startsWith('★')).map(o=>({name:o[0],x:o[1]}))]:[]};
 function stayAct(a,k){
   const [ki]=k.split('|'),s=stayState(),i=HOTELS.findIndex((h,j)=>(h.k??j)===+ki); // key index is the stable hotel id, not the position in HOTELS
