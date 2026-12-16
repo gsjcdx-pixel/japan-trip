@@ -98,8 +98,9 @@ main{max-width:1080px;margin:auto;padding:18px 16px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .tile b{display:block;font-size:1.7rem;color:var(--indigo);line-height:1.1}
 .tile span{font-size:.82rem;color:var(--ink2)}
-.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.person{display:flex;align-items:center;gap:10px}
+.crew{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto}
+.person{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;flex:1 0 auto;min-width:0;padding:10px 8px}
+.person>div{display:flex;flex-direction:column;align-items:center}
 .person img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line)}
 .person b{display:block;line-height:1.2}
 
@@ -337,7 +338,7 @@ footer{max-width:1080px;margin:10px auto 0;padding:0 16px;color:var(--muted);fon
 @media (prefers-reduced-motion:reduce){.sched .mid .line::before{animation:none;left:40%}.fv-ring{animation:none}}
 
 /* ---- plan: currency + RTL chart ---- */
-.curbar{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.curbar{display:flex;align-items:center;gap:10px;margin:14px 0 12px}
 .rates{margin-top:14px;font-size:.88rem}.rates summary{cursor:pointer;color:var(--ink2)}
 .rrow{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}
 .rrow input{width:5.2em;padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--ink);font:inherit}
