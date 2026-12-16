@@ -553,6 +553,8 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 .cml{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 12px}
 
 
+.pin:focus-visible,.mp:focus-visible{outline:none}.pin:focus-visible .pc,.mp:focus-visible circle{stroke:var(--ink,#1b2236);stroke-width:3}.plist li:focus-visible{outline:2px solid var(--ink,#1b2236);outline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -947,7 +949,7 @@ const DLEGS={
      'kanazawastn,shirakawa,ogimachi':[['taxi',8],['car',60,'Minivan (Tokai-Hokuriku Expwy)'],['car',5,'Minivan / shuttle'],['car',60,'Minivan']]},
  13:{'maglev':[['rail',24,'Subway + Aonami Line','ngstn',null,null,5],['rail',24,'Aonami Line + Subway','ngstn',null,5,null]],
      'miyagawa,sanmachi,jinya,hida':[['walk',15],['walk',8],['walk',5],['taxi',10],['taxi',12]]},
- 14:{'matsustn,matsumoto':[['rail',130,'Limited Express Shinano','ngstn','matsustn',null,0],['car',8,'Minivan (pickup at the station)'],['car',160,'Minivan (Chuo Expwy)']],
+ 14:{'matsustn,matsumoto':[['rail',130,'Limited Express Shinano','ngstn','matsustn',null,0],['car',8,'Minivan (pickup at the station)'],['car',150,'Minivan (Chuo Expwy)']],
      'mishimastn':[['shin',60,'Tokaido Shinkansen Hikari','ngstn',null,null,0],['car',100,'Minivan (Mishima → Kawaguchiko)']],
      'matsumoto,oishi':[['car',100,'Minivan (Route 158)'],['car',150,'Minivan (Chuo Expwy)'],['car',12,'Minivan']]},
  15:[['car',6,'Minivan'],['car',25,'Minivan'],['car',20,'Minivan'],['car',8,'Minivan']],
@@ -984,8 +986,6 @@ Object.assign(FLL,{
 CTX.matsumoto=[['Matsumoto Station',36.2300,137.9640],['Matsumoto Castle',36.2386,137.9689],['Nawate-dori',36.2345,137.9675],['Nakamachi',36.2331,137.9708]];
 
 /* ----- Plan A (default): Kyoto 4n, Osaka 3n, Nagoya 3n, Kawaguchiko 3n. The base arrays above are Plan B (backup); applyPlan() patches them ----- */
-const ALTS={he:ALTL.he+' ⚠ המחירים נבדקו לתאריכים הקודמים — לבדוק מחדש ב-Booking.',ru:ALTL.ru+' ⚠ Цены проверены на прежние даты — перепроверьте в Booking.',en:ALTL.en+' ⚠ Prices were checked for the previous dates — recheck on Booking.'};
-const stale=(h,he,ru,en)=>({...h,x:{he:h.x.he+' · ⚠ '+he,ru:h.x.ru+' · ⚠ '+ru,en:h.x.en+' · ⚠ '+en}});
 /* Osaka re-priced for 3 nights, Oct 8-11 (Booking, 4 adults + 3 children): name -> [price, rating, reviews] */
 const OSAKA3={'最大15名 大阪中心部 築浅 難波 心斎橋':['2,725','9.6','71'],'桜の舞3号館 Sakura Dance 3':['3,774','9.1','44'],'ESLEAD HOTEL Namba East':['3,417','9.2','110'],'鶴Inn 鶴橋駅徒歩5分':['5,118','9.8','85'],'Apartment Hotel 11 Villa Hanazonocho':['4,242','9.1','144']};
 const osakaA=()=>{
@@ -1068,11 +1068,11 @@ const PM={
  day14:D(14,'fuji',['שינקנסן למישימה ונסיעה לאגם','בבוקר שינקנסן Tokaido (Hikari) מנגויה ל-Mishima, כ-1 שעה 15 דקות; להזמין מושבים. ב-Mishima Train Station מאספים את המיניוואן בן 8 המושבים (מחזירים אותו לאותה תחנה ב-17 באוקטובר) (עם מושב ילד ללירון וכרטיס ETC) ונוסעים כ-1.5–2 שעות אל אגם Kawaguchi דרך Gotemba. צ׳ק-אין, ואחר הצהריים חופשי: הליכה שטוחה על שפת האגם. בלי עצירה ובלי לינה במטסומוטו.'],['Синкансэн до Мисимы и дорога к озеру','Утром синкансэн Токайдо (Hikari) Нагоя → Mishima, около 1 ч 15 мин; бронируйте места. На Mishima Train Station забираем 8-местный минивэн (сдаём его на той же станции 17 октября) (с детским креслом для Лирона и картой ETC) и едем около 1,5–2 часов к озеру Kawaguchi через Gotemba. Заселение, вторая половина дня свободна: ровная прогулка у озера. Без остановки и без ночёвки в Мацумото.'],['Shinkansen to Mishima, then the drive to the lake','Morning Tokaido Shinkansen (Hikari) from Nagoya to Mishima, ~1h 15m; reserve seats. Pick up the 8-seat minivan at Mishima Train Station (you return it to the same station on Oct 17) (with a child seat for Liron and an ETC card) and drive ~1.5–2 hours to Lake Kawaguchi via Gotemba. Check in, then a free afternoon: a flat walk along the lake. No Matsumoto stop and no overnight there.']),
  transport:[
   {a:{he:'טוקיו ← קיוטו ← אוסקה ← נגויה ← מישימה',ru:'Токио → Киото → Осака → Нагоя → Мисима',en:'Tokyo → Kyoto → Osaka → Nagoya → Mishima'},n:{he:'ימים 4–14',ru:'Дни 4–14',en:'Days 4–14'},m:{he:'רכבות (שינקנסן)',ru:'Поезда (синкансэн)',en:'Trains (Shinkansen)'},x:{he:'שינקנסן Tokaido (טוקיו–קיוטו), רכבת פרברית (קיוטו–אוסקה), שינקנסן Tokaido (Shin-Osaka–נגויה, כ-50 דקות), Aonami Line ל-SCMaglev, ושינקנסן Hikari (נגויה–Mishima, כ-1 שעה 15 דקות).',ru:'Токайдо-синкансэн (Токио–Киото), пригородная электричка (Киото–Осака), Токайдо-синкансэн (Shin-Osaka–Нагоя, около 50 мин), Aonami Line до SCMaglev и синкансэн Hikari (Нагоя–Mishima, около 1 ч 15 мин).',en:'Tokaido Shinkansen (Tokyo–Kyoto), commuter rail (Kyoto–Osaka), Tokaido Shinkansen (Shin-Osaka–Nagoya, ~50 min), the Aonami Line to the SCMaglev museum, and the Hikari Shinkansen (Nagoya–Mishima, ~1h 15m).'}},
-  {a:{he:'מישימה ← הר פוג׳י',ru:'Мисима → Фудзи',en:'Mishima → Mt. Fuji'},n:{he:'ימים 14–17',ru:'Дни 14–17',en:'Days 14–17'},m:{he:'מיניוואן שכור ל-8 (14–17 באוקטובר)',ru:'Арендованный 8-местный минивэн (14–17 октября)',en:'8-seat rental minivan (Oct 14–17)'},x:{he:'איסוף והחזרה באותה נקודה: Mishima Train Station. מקבלים את הרכב ב-14 באוקטובר ומחזירים אותו שם ב-17 באוקטובר (בלי דמי one-way). נסיעה של כ-1.5–2 שעות ל-Kawaguchiko, והרכב נשאר איתכם בימי האגם: רכבל, Oshino Hakkai ו-Oishi Park. הצעה שנמצאה ב-Booking: ORIX ב-Mishima Train Station, Honda Stepwagon (8 מושבים, אוטומטי, 5 מזוודות גדולות), מחיר סופי כ-₪1,438 ל-3 ימים: ₪1,183 שכירות פחות ₪118 הנחת Genius, ₪340 ביטוח (משלמים עכשיו ₪1,404) ועוד ₪34 (¥1,650) מושב ילד בעת האיסוף, הסכומים בשקלים בקירוב והתשלום בפועל בין. ביטול חינם, 9.6 (11). ההצעה היא לאיסוף והחזרה באותה תחנה, ולכן אין דמי one-way.',ru:'Получение и возврат в одном и том же месте: Mishima Train Station. Забираем машину 14 октября и сдаём там же 17 октября (без платы one-way). Дорога около 1,5–2 часов до Kawaguchiko, машина остаётся с вами в дни у озера: канатная дорога, Oshino Hakkai и парк Oishi. Найденное предложение на Booking: ORIX у Mishima Train Station, Honda Stepwagon (8 мест, автомат, 5 больших чемоданов), итоговая цена около ₪1 438 за 3 дня: прокат ₪1 183 минус скидка Genius ₪118, страховка ₪340 (сейчас оплачивается ₪1 404) и ещё ₪34 (¥1 650) за детское кресло при получении; сумма в шекелях примерная, платить придётся в иенах. Бесплатная отмена, 9,6 (11). Предложение — получение и возврат на одной станции, поэтому платы one-way нет.',en:'Pick up and return at the same place: Mishima Train Station. Collect the car on Oct 14 and hand it back there on Oct 17 (no one-way fee). Drive ~1.5–2 hours to Kawaguchiko, and keep the car for the lake days: ropeway, Oshino Hakkai and Oishi Park. Offer found on Booking: ORIX at Mishima Train Station, Honda Stepwagon (8 seats, automatic, 5 checked bags), final price about ₪1,438 for 3 days: ₪1,183 rental minus ₪118 Genius discount, ₪340 protection (₪1,404 paid now) plus ₪34 (¥1,650) for the booster seat at pick-up; the shekel amounts are approximate and you pay in yen. Free cancellation, 9.6 (11). The quote is for pickup and return at the same station, so there is no one-way fee.'}}
+  {a:{he:'מישימה ← הר פוג׳י',ru:'Мисима → Фудзи',en:'Mishima → Mt. Fuji'},n:{he:'ימים 14–17',ru:'Дни 14–17',en:'Days 14–17'},m:{he:'מיניוואן שכור ל-8 (14–17 באוקטובר)',ru:'Арендованный 8-местный минивэн (14–17 октября)',en:'8-seat rental minivan (Oct 14–17)'},x:{he:'איסוף והחזרה באותה נקודה: Mishima Train Station. מקבלים את הרכב ב-14 באוקטובר ומחזירים אותו שם ב-17 באוקטובר (בלי דמי one-way). נסיעה של כ-1.5–2 שעות ל-Kawaguchiko, והרכב נשאר איתכם בימי האגם: רכבל, Oshino Hakkai ו-Oishi Park. הצעה שנמצאה ב-Booking: ORIX ב-Mishima Train Station, Honda Stepwagon (8 מושבים, אוטומטי, 5 מזוודות גדולות), מחיר סופי כ-₪1,438 ל-3 ימי שכירות (14–17 באוקטובר): ₪1,183 שכירות פחות ₪118 הנחת Genius, ₪340 ביטוח (משלמים עכשיו ₪1,404) ועוד ₪34 (¥1,650) מושב ילד בעת האיסוף, הסכומים בשקלים בקירוב והתשלום בפועל בין. ביטול חינם, 9.6 (11). ההצעה היא לאיסוף והחזרה באותה תחנה, ולכן אין דמי one-way.',ru:'Получение и возврат в одном и том же месте: Mishima Train Station. Забираем машину 14 октября и сдаём там же 17 октября (без платы one-way). Дорога около 1,5–2 часов до Kawaguchiko, машина остаётся с вами в дни у озера: канатная дорога, Oshino Hakkai и парк Oishi. Найденное предложение на Booking: ORIX у Mishima Train Station, Honda Stepwagon (8 мест, автомат, 5 больших чемоданов), итоговая цена около ₪1 438 за 3 суток аренды (14–17 октября): прокат ₪1 183 минус скидка Genius ₪118, страховка ₪340 (сейчас оплачивается ₪1 404) и ещё ₪34 (¥1 650) за детское кресло при получении; сумма в шекелях примерная, платить придётся в иенах. Бесплатная отмена, 9,6 (11). Предложение — получение и возврат на одной станции, поэтому платы one-way нет.',en:'Pick up and return at the same place: Mishima Train Station. Collect the car on Oct 14 and hand it back there on Oct 17 (no one-way fee). Drive ~1.5–2 hours to Kawaguchiko, and keep the car for the lake days: ropeway, Oshino Hakkai and Oishi Park. Offer found on Booking: ORIX at Mishima Train Station, Honda Stepwagon (8 seats, automatic, 5 checked bags), final price about ₪1,438 for 3 rental days (Oct 14–17): ₪1,183 rental minus ₪118 Genius discount, ₪340 protection (₪1,404 paid now) plus ₪34 (¥1,650) for the booster seat at pick-up; the shekel amounts are approximate and you pay in yen. Free cancellation, 9.6 (11). The quote is for pickup and return at the same station, so there is no one-way fee.'}}
  ],
  checks:{
   c2:{x:{he:'לבדוק מוקדם מחירי מיניוואן ל-8 באיסוף ובהחזרה באותה נקודה, Mishima Train Station (14–17 באוקטובר) באתרי השוואה.',ru:'Заранее проверить 8-местные минивэны с выдачей и сдачей в Mishima Train Station (14–17 октября) на агрегаторах.',en:'Check early 8-seater minivan aggregators for pickup and return at Mishima Train Station (14–17 Oct).'}},
-  c3:{x:{he:'להזמין ישירות ב-Toyota Rent a Car מיניוואן ל-8 (איסוף והחזרה ב-Mishima Train Station, 14–17 באוקטובר, בלי דמי one-way) + מושב ילד + כרטיס ETC. נראה ב-Booking: ORIX Honda Stepwagon ב-Mishima Train Station, כ-₪1,438 ל-3 ימים הכול כלול (ביטוח ומושב ילד, החזרה באותה תחנה), ביטול חינם — רק 5 מזוודות גדולות, ולכן ממשיכים לשלוח את המזוודות הגדולות במשלוח.',ru:'Забронировать напрямую в Toyota Rent a Car 8-местный минивэн (выдача и сдача в Mishima Train Station, 14–17 октября, без платы one-way) + детское кресло + карту ETC. На Booking: ORIX Honda Stepwagon у Mishima Train Station, около ₪1 438 за 3 дня всё включено (страховка и детское кресло, возврат на той же станции), бесплатная отмена — всего 5 больших чемоданов, поэтому крупные чемоданы лучше отправлять почтой.',en:'Book the Toyota Rent a Car 8-seater minivan directly (pickup and return at Mishima Train Station, 14–17 Oct, no one-way fee) + child seat + ETC card. Seen on Booking: ORIX Honda Stepwagon at Mishima Train Station, about ₪1,438 for 3 days all-in (protection and booster seat included, same-station return, no one-way fee), free cancellation — only 5 checked bags, so keep the big suitcases shipped.'}},
+  c3:{x:{he:'להזמין ישירות ב-Toyota Rent a Car מיניוואן ל-8 (איסוף והחזרה ב-Mishima Train Station, 14–17 באוקטובר, בלי דמי one-way) + מושב ילד + כרטיס ETC. נראה ב-Booking: ORIX Honda Stepwagon ב-Mishima Train Station, כ-₪1,438 ל-3 ימי שכירות (14–17 באוקטובר) הכול כלול (ביטוח ומושב ילד, החזרה באותה תחנה), ביטול חינם — רק 5 מזוודות גדולות, ולכן ממשיכים לשלוח את המזוודות הגדולות במשלוח.',ru:'Забронировать напрямую в Toyota Rent a Car 8-местный минивэн (выдача и сдача в Mishima Train Station, 14–17 октября, без платы one-way) + детское кресло + карту ETC. На Booking: ORIX Honda Stepwagon у Mishima Train Station, около ₪1 438 за 3 суток аренды всё включено (страховка и детское кресло, возврат на той же станции), бесплатная отмена — всего 5 больших чемоданов, поэтому крупные чемоданы лучше отправлять почтой.',en:'Book the Toyota Rent a Car 8-seater minivan directly (pickup and return at Mishima Train Station, 14–17 Oct, no one-way fee) + child seat + ETC card. Seen on Booking: ORIX Honda Stepwagon at Mishima Train Station, about ₪1,438 for 3 rental days all-in (protection and booster seat included, same-station return, no one-way fee), free cancellation — only 5 checked bags, so keep the big suitcases shipped.'}},
   c6:{x:{he:'מושבי שינקנסן Hikari נגויה ← Mishima ל-14 באוקטובר (ההזמנה נפתחת חודש לפני). מושבי שינקנסן Shin-Osaka ← נגויה ל-11 באוקטובר.',ru:'Места на синкансэн Hikari Нагоя → Mishima на 14 октября (бронирование открывается за месяц). Места на синкансэн Shin-Osaka → Нагоя на 11 октября.',en:'Hikari Shinkansen seats Nagoya → Mishima for 14 Oct (booking opens a month ahead). Shinkansen seats Shin-Osaka → Nagoya for 11 Oct.'}}
  }
 };
@@ -1511,6 +1511,7 @@ const ruP=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=
 const nw=n=>lang==='ru'?ruP(n,'ночь','ночи','ночей'):n===1?t('night1'):t('nights');
 const tlab=(k,n,r)=>lang==='ru'?ruP(n,...r):t('tl.'+k);
 const bdi=s=>`<bdi>${s}</bdi>`;
+const qa=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const nf=n=>n.toLocaleString(LOC[lang]);
 const yen=n=>'¥'+n.toLocaleString('en-US');
 const usd=n=>'$'+n.toLocaleString('en-US');
@@ -1734,7 +1735,7 @@ function mmDraw(el){
     placed.push([x,y]);
     const r=p.k==='h'?15:p.k==='f'?10:p.k==='t'?9:12,fs=p.k==='s'?12:p.k==='h'?15:11;
     const dd=m.dsel!=null&&p.ds&&!p.ds.includes(m.dsel);
-    return `<g class="mp k-${p.k}${p.apx?' apx':''}${p.k==='h'&&m.sel!=null?(i===m.sel?' sel':' dim'):''}${dd?' dim':''}" data-i="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})" style="--c:${p.dc||`var(--c-${p.c})`}"><circle r="${r}"/><text y="${fs*.36}" text-anchor="middle" style="font-size:${fs}px">${p.tx}</text></g>`;
+    return `<g tabindex="0" role="button" aria-label="${qa(p.n)}" class="mp k-${p.k}${p.apx?' apx':''}${p.k==='h'&&m.sel!=null?(i===m.sel?' sel':' dim'):''}${dd?' dim':''}" data-i="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})" style="--c:${p.dc||`var(--c-${p.c})`}"><circle r="${r}"/><text y="${fs*.36}" text-anchor="middle" style="font-size:${fs}px">${p.tx}</text></g>`;
   });
   if(m.sel!=null&&pins[m.sel])pins.push(pins.splice(m.sel,1)[0]); // selected hotel on top
   const pinSvg=pins.join('');
@@ -2002,7 +2003,7 @@ const PIN_G={air:'✈',hotel:'🏨',park:'🎢',stn:'🚉'};
 let MAP={pins:[],vb:null,sel:null,names:false};
 function vMap(){
   MAP.pins=mapPins();
-  const list=MAP.pins.map(p=>`<li data-pin="${p.id}"><span class="pg c-${p.c}">${PIN_G[p.kind]}</span><div class="nm"><b>${bdi(p.label)}</b>${p.hs?`<span class="small muted"> · ${p.hs.map(h=>dt(h.a,{day:'numeric',month:'short'})+' → '+dt(h.b,{day:'numeric',month:'short'})).join(' · ')}</span>`:''}${p.tbd?'':links(p.name,p.name+', Japan')}</div></li>`).join('');
+  const list=MAP.pins.map(p=>`<li tabindex="0" data-pin="${p.id}"><span class="pg c-${p.c}">${PIN_G[p.kind]}</span><div class="nm"><b>${bdi(p.label)}</b>${p.hs?`<span class="small muted"> · ${p.hs.map(h=>dt(h.a,{day:'numeric',month:'short'})+' → '+dt(h.b,{day:'numeric',month:'short'})).join(' · ')}</span>`:''}${p.tbd?'':links(p.name,p.name+', Japan')}</div></li>`).join('');
   return `<h2>${t('m_h')}</h2>
   ${planBar()}
   <p class="small muted" style="margin-bottom:10px">${t('m_hint')}</p>
@@ -2054,7 +2055,7 @@ function mapDraw(){
     const [x,y]=mpx(p.ll),on=MAP.sel===p.id,show=MAP.names||on||1/s>1.9;
     const lw=Math.round(p.label.length*6.8+18),ldy=LABDY[p.id]||0;
     const lab=show?`<g class="pl" transform="translate(0 ${ldy})"><rect x="22" y="-11" width="${lw}" height="22" rx="11"/><text x="31" y="4">${p.label}</text></g>`:'';
-    return `<g class="pin${on?' on':''}${p.tbd?' tbd':''}" data-pin="${p.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})" style="--c:var(--c-${p.c})"><circle r="${on?19:16}" class="pc"/><text class="pe" y="5.5" text-anchor="middle">${PIN_G[p.kind]}</text>${lab}</g>`;
+    return `<g tabindex="0" role="button" aria-label="${qa(p.label||p.name)}" class="pin${on?' on':''}${p.tbd?' tbd':''}" data-pin="${p.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})" style="--c:var(--c-${p.c})"><circle r="${on?19:16}" class="pc"/><text class="pe" y="5.5" text-anchor="middle">${PIN_G[p.kind]}</text>${lab}</g>`;
   }).join('');
   svg.innerHTML=`<rect class="m-sea" x="-5000" y="-5000" width="10000" height="10000"/><path class="m-land" d="${MAPJP.jp}" stroke-width="${(1*s).toFixed(2)}"/><path class="m-route" d="${rd}" stroke-width="${(2.5*s).toFixed(2)}" stroke-dasharray="${(7*s).toFixed(1)} ${(6*s).toFixed(1)}"/>${arrows}${pills}${pins}`;
   mapInfo();
@@ -2095,6 +2096,12 @@ function mapInit(){
     if(!drag)return;const d=drag;drag=null;
     if(d.moved){mapDraw();return}
     if(d.pin){MAP.sel=d.pin.dataset.pin;mapDraw()}
+  });
+  document.addEventListener('keydown',e=>{ // keyboard access for map pins and the pin list
+    if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target;if(!el.matches)return;
+    if(el.matches('#jmap .pin')){e.preventDefault();const id=el.dataset.pin;MAP.sel=id;mapDraw();const n=$('#jmap').querySelector('.pin[data-pin="'+id+'"]');if(n)n.focus()}
+    else if(el.matches('.plist li[data-pin]')){e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+    else if(el.matches('.mm .mp')){e.preventDefault();const mm=el.closest('.mm'),i=el.dataset.i;el.dispatchEvent(new MouseEvent('click',{bubbles:true}));const n=document.getElementById(mm.id).querySelector('.mp[data-i="'+i+'"]');if(n)n.focus()}
   });
   document.addEventListener('wheel',e=>{
     const svg=e.target.closest&&e.target.closest('#jmap');if(!svg)return;
@@ -2286,6 +2293,7 @@ const WL=(()=>{
   };
   const rnd=(a,b)=>a+Math.random()*(b-a);
   let timers=[],raf=0,running=false,leaveT=0;
+  const setInert=v=>[...document.body.children].forEach(c=>{if(c!==el&&c.tagName!=='SCRIPT')c.inert=v}); // keep Tab and screen readers inside the dialog while it is open
 
   /* stars */
   $('#stars').innerHTML=Array.from({length:70},()=>`<i style="left:${rnd(0,100)}%;top:${rnd(0,100)}%;animation-delay:${rnd(0,2.4).toFixed(2)}s;opacity:${rnd(.3,1).toFixed(2)}"></i>`).join('');
@@ -2372,7 +2380,7 @@ const WL=(()=>{
 
   function start(){
     clear();
-    clearTimeout(leaveT);el.hidden=true;el.className='welcome';void el.offsetWidth;el.hidden=false;
+    clearTimeout(leaveT);el.hidden=true;el.className='welcome';void el.offsetWidth;el.hidden=false;setInert(true);$('#skip').focus({preventScroll:true});
     size();leaves=Array.from({length:26},()=>mk(true));
     running=true;cancelAnimationFrame(raf);loop(performance.now());
     text();
@@ -2416,7 +2424,7 @@ const WL=(()=>{
     if(!el.classList.contains('ready'))skip();
     el.classList.add('leave');
     LS.s('jp27.seen','1');
-    clearTimeout(leaveT);leaveT=setTimeout(()=>{el.hidden=true;running=false;cancelAnimationFrame(raf)},750);
+    clearTimeout(leaveT);leaveT=setTimeout(()=>{el.hidden=true;running=false;cancelAnimationFrame(raf);setInert(false);const lg=$('#logo');if(lg)lg.focus({preventScroll:true})},750);
   }
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!el.hidden&&!el.classList.contains('leave'))leave()});
 

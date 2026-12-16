@@ -149,6 +149,7 @@ const ruP=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=
 const nw=n=>lang==='ru'?ruP(n,'ночь','ночи','ночей'):n===1?t('night1'):t('nights');
 const tlab=(k,n,r)=>lang==='ru'?ruP(n,...r):t('tl.'+k);
 const bdi=s=>`<bdi>${s}</bdi>`;
+const qa=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const nf=n=>n.toLocaleString(LOC[lang]);
 const yen=n=>'¥'+n.toLocaleString('en-US');
 const usd=n=>'$'+n.toLocaleString('en-US');
@@ -372,7 +373,7 @@ function mmDraw(el){
     placed.push([x,y]);
     const r=p.k==='h'?15:p.k==='f'?10:p.k==='t'?9:12,fs=p.k==='s'?12:p.k==='h'?15:11;
     const dd=m.dsel!=null&&p.ds&&!p.ds.includes(m.dsel);
-    return `<g class="mp k-${p.k}${p.apx?' apx':''}${p.k==='h'&&m.sel!=null?(i===m.sel?' sel':' dim'):''}${dd?' dim':''}" data-i="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})" style="--c:${p.dc||`var(--c-${p.c})`}"><circle r="${r}"/><text y="${fs*.36}" text-anchor="middle" style="font-size:${fs}px">${p.tx}</text></g>`;
+    return `<g tabindex="0" role="button" aria-label="${qa(p.n)}" class="mp k-${p.k}${p.apx?' apx':''}${p.k==='h'&&m.sel!=null?(i===m.sel?' sel':' dim'):''}${dd?' dim':''}" data-i="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})" style="--c:${p.dc||`var(--c-${p.c})`}"><circle r="${r}"/><text y="${fs*.36}" text-anchor="middle" style="font-size:${fs}px">${p.tx}</text></g>`;
   });
   if(m.sel!=null&&pins[m.sel])pins.push(pins.splice(m.sel,1)[0]); // selected hotel on top
   const pinSvg=pins.join('');
@@ -640,7 +641,7 @@ const PIN_G={air:'✈',hotel:'🏨',park:'🎢',stn:'🚉'};
 let MAP={pins:[],vb:null,sel:null,names:false};
 function vMap(){
   MAP.pins=mapPins();
-  const list=MAP.pins.map(p=>`<li data-pin="${p.id}"><span class="pg c-${p.c}">${PIN_G[p.kind]}</span><div class="nm"><b>${bdi(p.label)}</b>${p.hs?`<span class="small muted"> · ${p.hs.map(h=>dt(h.a,{day:'numeric',month:'short'})+' → '+dt(h.b,{day:'numeric',month:'short'})).join(' · ')}</span>`:''}${p.tbd?'':links(p.name,p.name+', Japan')}</div></li>`).join('');
+  const list=MAP.pins.map(p=>`<li tabindex="0" data-pin="${p.id}"><span class="pg c-${p.c}">${PIN_G[p.kind]}</span><div class="nm"><b>${bdi(p.label)}</b>${p.hs?`<span class="small muted"> · ${p.hs.map(h=>dt(h.a,{day:'numeric',month:'short'})+' → '+dt(h.b,{day:'numeric',month:'short'})).join(' · ')}</span>`:''}${p.tbd?'':links(p.name,p.name+', Japan')}</div></li>`).join('');
   return `<h2>${t('m_h')}</h2>
   ${planBar()}
   <p class="small muted" style="margin-bottom:10px">${t('m_hint')}</p>
@@ -692,7 +693,7 @@ function mapDraw(){
     const [x,y]=mpx(p.ll),on=MAP.sel===p.id,show=MAP.names||on||1/s>1.9;
     const lw=Math.round(p.label.length*6.8+18),ldy=LABDY[p.id]||0;
     const lab=show?`<g class="pl" transform="translate(0 ${ldy})"><rect x="22" y="-11" width="${lw}" height="22" rx="11"/><text x="31" y="4">${p.label}</text></g>`:'';
-    return `<g class="pin${on?' on':''}${p.tbd?' tbd':''}" data-pin="${p.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})" style="--c:var(--c-${p.c})"><circle r="${on?19:16}" class="pc"/><text class="pe" y="5.5" text-anchor="middle">${PIN_G[p.kind]}</text>${lab}</g>`;
+    return `<g tabindex="0" role="button" aria-label="${qa(p.label||p.name)}" class="pin${on?' on':''}${p.tbd?' tbd':''}" data-pin="${p.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})" style="--c:var(--c-${p.c})"><circle r="${on?19:16}" class="pc"/><text class="pe" y="5.5" text-anchor="middle">${PIN_G[p.kind]}</text>${lab}</g>`;
   }).join('');
   svg.innerHTML=`<rect class="m-sea" x="-5000" y="-5000" width="10000" height="10000"/><path class="m-land" d="${MAPJP.jp}" stroke-width="${(1*s).toFixed(2)}"/><path class="m-route" d="${rd}" stroke-width="${(2.5*s).toFixed(2)}" stroke-dasharray="${(7*s).toFixed(1)} ${(6*s).toFixed(1)}"/>${arrows}${pills}${pins}`;
   mapInfo();
@@ -733,6 +734,12 @@ function mapInit(){
     if(!drag)return;const d=drag;drag=null;
     if(d.moved){mapDraw();return}
     if(d.pin){MAP.sel=d.pin.dataset.pin;mapDraw()}
+  });
+  document.addEventListener('keydown',e=>{ // keyboard access for map pins and the pin list
+    if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target;if(!el.matches)return;
+    if(el.matches('#jmap .pin')){e.preventDefault();const id=el.dataset.pin;MAP.sel=id;mapDraw();const n=$('#jmap').querySelector('.pin[data-pin="'+id+'"]');if(n)n.focus()}
+    else if(el.matches('.plist li[data-pin]')){e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+    else if(el.matches('.mm .mp')){e.preventDefault();const mm=el.closest('.mm'),i=el.dataset.i;el.dispatchEvent(new MouseEvent('click',{bubbles:true}));const n=document.getElementById(mm.id).querySelector('.mp[data-i="'+i+'"]');if(n)n.focus()}
   });
   document.addEventListener('wheel',e=>{
     const svg=e.target.closest&&e.target.closest('#jmap');if(!svg)return;

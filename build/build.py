@@ -61,10 +61,17 @@ SITE = R
 for n in (192, 512):
     b = icon_png(n).split(',', 1)[1]
     (SITE / f'icon-{n}.png').write_bytes(base64.b64decode(b))
+def maskable(n):  # art shrunk into the 80% safe zone on the brand colour, so Android's circle/squircle mask does not crop it
+    base = Image.open(io.BytesIO(base64.b64decode(icon_png(n).split(',', 1)[1]))).convert('RGB')
+    m = int(n * .8); canvas = Image.new('RGB', (n, n), '#1f2a44')
+    canvas.paste(base.resize((m, m), Image.LANCZOS), ((n - m) // 2, (n - m) // 2))
+    b = io.BytesIO(); canvas.save(b, 'PNG'); return b.getvalue()
+for n in (192, 512):
+    (SITE / f'icon-maskable-{n}.png').write_bytes(maskable(n))
 (SITE / 'manifest.json').write_text(json.dumps({
     'name': 'Japan 2027 · יפן 2027', 'short_name': 'Japan 2027', 'start_url': './', 'scope': './',
-    'display': 'standalone', 'background_color': '#1f2a44', 'theme_color': '#1f2a44',
-    'icons': [{'src': f'icon-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png', 'purpose': 'any'} for n in (192, 512)]
+    'id': './', 'lang': 'he', 'dir': 'rtl', 'display': 'standalone', 'background_color': '#1f2a44', 'theme_color': '#1f2a44',
+    'icons': [{'src': f'icon-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png', 'purpose': 'any'} for n in (192, 512)] + [{'src': f'icon-maskable-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png', 'purpose': 'maskable'} for n in (192, 512)]
 }, ensure_ascii=False, indent=1), encoding='utf-8')
 ver = hashlib.sha1(html.encode('utf-8')).hexdigest()[:10]
 (SITE / 'sw.js').write_text(f"""const V='japan-{ver}';
