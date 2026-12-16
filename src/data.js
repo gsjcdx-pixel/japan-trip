@@ -393,6 +393,9 @@ const PA={
 const HOPS={
  'air>tokyo':{g:'🚆',he:'כ-60–90 דק׳ (Narita Express / אוטובוס שדה)',ru:'~60–90 мин (Narita Express / автобус)',en:'~60–90 min (Narita Express / airport bus)'},
  'tokyo>kyoto':{g:'🚄',he:'כ-2 שעות 15 דק׳ (שינקנסן Tokaido)',ru:'~2 ч 15 мин (синкансэн Токайдо)',en:'~2h 15m (Tokaido Shinkansen)'},
+ 'tokyo>osaka':{g:'🚄',he:'כ-2 שעות 30 דק׳ (שינקנסן Tokaido)',ru:'~2 ч 30 мин (синкансэн Токайдо)',en:'~2h 30m (Tokaido Shinkansen)'},
+ 'osaka>kyoto':{g:'🚆',he:'כ-30 דק׳ (רכבת פרברית)',ru:'~30 мин (электричка)',en:'~30 min (JR rapid train)'},
+ 'kyoto>nagoya':{g:'🚄',he:'כ-35 דק׳ (שינקנסן Tokaido)',ru:'~35 мин (синкансэн Токайдо)',en:'~35 min (Tokaido Shinkansen)'},
  'kyoto>osaka':{g:'🚆',he:'כ-30 דק׳ (רכבת פרברית)',ru:'~30 мин (электричка)',en:'~30 min (JR rapid train)'},
  'osaka>nagoya':{g:'🚄',he:'כ-50 דק׳ (שינקנסן Tokaido)',ru:'~50 мин (синкансэн Токайдо)',en:'~50 min (Tokaido Shinkansen)'},
  'nagoya>matsumoto':{g:'🚆',he:'כ-2 שעות 10 דק׳ (Limited Express Shinano)',ru:'~2 ч 10 мин (Limited Express Shinano)',en:'~2h 10m (Limited Express Shinano)'},
@@ -423,12 +426,31 @@ const PM={
   c6:{x:{he:'מושבי שינקנסן Hikari נגויה ← Mishima ל-14 באוקטובר (ההזמנה נפתחת חודש לפני). מושבי שינקנסן Shin-Osaka ← נגויה ל-11 באוקטובר.',ru:'Места на синкансэн Hikari Нагоя → Mishima на 14 октября (бронирование открывается за месяц). Места на синкансэн Shin-Osaka → Нагоя на 11 октября.',en:'Hikari Shinkansen seats Nagoya → Mishima for 14 Oct (booking opens a month ahead). Shinkansen seats Shin-Osaka → Nagoya for 11 Oct.'}}
  }
 };
+/* ----- Plan A with Osaka first, then Kyoto (Osaka Oct 4-7, Kyoto Oct 7-11). Built from the Plan A arrays by applyPlan(); only the new texts are written here ----- */
+const PS={
+ d4:D(4,'osaka',['שינקנסן לאוסקה','שינקנסן Tokaido מטוקיו ל-Shin-Osaka (כ-2 שעות ו-30 דקות; כדאי להזמין מושבים D ו-E בצד ימין לנוף להר פוג׳י, ובמזוודות גדולות מושבים עם מקום למטען). צ׳ק-אין במלון, ובערב אוכל רחוב ואורות ב-Dotonbori — הליכה שטוחה, בלי לדחוס אתרים נוספים ביום המעבר.'],['Синкансэн в Осаку','Токайдо-синкансэн Токио → Shin-Osaka (около 2 ч 30 мин; бронируйте места D и E справа — вид на Фудзи, а для больших чемоданов — места с багажным отсеком). Заселение в отель, вечером — уличная еда и огни Dotonbori: ровная прогулка, без лишних пунктов в день переезда.'],['Shinkansen to Osaka','Tokaido Shinkansen Tokyo → Shin-Osaka (~2h 30m; reserve seats D & E on the right side for Mt. Fuji views, and seats with oversized-luggage space for big suitcases). Check in at the hotel, and in the evening street food and the neon of Dotonbori — a flat walk, with no extra sights on the travel day.']),
+ d7:D(7,'kyoto',['רכבת לקיוטו','רכבת קצרה מאוסקה לקיוטו (כ-30 דקות). צ׳ק-אין ב-Kyoto Four Sisters Residence, ואז טיול בשוק Nishiki ובנהר Kamogawa. טיפ לקיוטו: 1–2 אתרים ביום לכל היותר, הפסקת מנוחה בצהריים, ובין האתרים במונית במקום ברגל.'],['Электричка в Киото','Короткая поездка Осака → Киото (около 30 мин). Заселение в Kyoto Four Sisters Residence, прогулка по рынку Nishiki и вдоль реки Камо. Совет по Киото: не больше 1–2 достопримечательностей в день, отдых в обед, а между объектами — на такси, а не пешком.'],['Train to Kyoto','Short train from Osaka to Kyoto (~30 min). Check in at Kyoto Four Sisters Residence, then stroll Nishiki Market and the Kamogawa River. Kyoto tip: no more than 1–2 sights a day, a midday rest, and taxis between sights instead of walking.']),
+ crowd:[' טיפ: 9–10 באוקטובר הוא סוף שבוע, ו-11 באוקטובר חג Sports Day — האתרים עמוסים יותר, לצאת מוקדם.',' Совет: 9–10 октября выходные, а 11 октября — праздник Sports Day, на объектах больше людей, выходите пораньше.',' Tip: Oct 9–10 is a weekend and Oct 11 is the Sports Day holiday, so the sights are busier — start early.'],
+ sports:[' ב-11 באוקטובר חג Sports Day — להזמין מושבים בשינקנסן מראש.',' 11 октября — праздник Sports Day, места в синкансэн бронируйте заранее.',' Oct 11 is the Sports Day holiday — reserve the Shinkansen seats in advance.'],
+ legs:{
+  4:[['shin',165,'Tokaido Shinkansen + Midosuji Line','tokyostn','nambastn',null,6],['walk',12]],
+  7:[['rail',50,'JR Special Rapid + Midosuji Line','nambastn','kyotostn',8,0],['taxi',12],['walk',8],['taxi',8]],
+  11:[['shin',35,'Tokaido Shinkansen','kyotostn',null,null,0],['taxi',12],['walk',8],['taxi',15]]
+ },
+ daypl:{4:['doton'],5:['usj','kaiyukan'],6:['kuromon','oscastle','umeda'],7:['kyotostn','nishiki','kamogawa'],8:['bamboo','tenryuji','togetsukyo'],9:['fushimi','kiyomizu','sannenzaka','gion'],10:['nara','todaiji']},
+ trans:[['Tokyo → Kyoto → Osaka','Tokyo → Osaka → Kyoto'],['Токио → Киото → Осака','Токио → Осака → Киото'],['טוקיו ← קיוטו ← אוסקה','טוקיו ← אוסקה ← קיוטו'],['(Tokyo–Kyoto)','(Tokyo–Osaka)'],['(Kyoto–Osaka)','(Osaka–Kyoto)'],['Shin-Osaka–Nagoya, ~50 min','Kyoto–Nagoya, ~35 min'],['(Токио–Киото)','(Токио–Осака)'],['(Киото–Осака)','(Осака–Киото)'],['Shin-Osaka–Нагоя, около 50 мин','Киото–Нагоя, около 35 мин'],['(טוקיו–קיוטו)','(טוקיו–אוסקה)'],['(קיוטו–אוסקה)','(אוסקה–קיוטו)'],['Shin-Osaka–נגויה, כ-50 דקות','קיוטו–נגויה, כ-35 דקות']],
+ checks:[['Tokyo → Kyoto for 4 Oct','Tokyo → Shin-Osaka for 4 Oct'],['Токио → Киото на 4 октября','Токио → Shin-Osaka на 4 октября'],['טוקיו ← קיוטו ל-4 באוקטובר','טוקיו ← Shin-Osaka ל-4 באוקטובר'],['Shin-Osaka → Nagoya for 11 Oct','Kyoto → Nagoya for 11 Oct'],['Shin-Osaka → Нагоя на 11 октября','Киото → Нагоя на 11 октября'],['Shin-Osaka ← נגויה ל-11 באוקטובר','קיוטו ← נגויה ל-11 באוקטובר']],
+ kyoto:[[/(day |день |יום )([4-6])/g,(m,p,n)=>p+(+n+3)],['days 4, 5, 7 and 8','days 7, 8, 10 and 11'],['дни 4, 5, 7 и 8','дни 7, 8, 10 и 11'],['ימים 4, 5, 7 ו-8','ימים 7, 8, 10 ו-11']]
+};
+const swapTxt=(o,pairs)=>{const r={};for(const l in o){let s=o[l];if(typeof s==='string')for(const[a,b]of pairs)s=s.split(a).join(b);r[l]=s}return r};
+const swapKyoto=s=>{let r=s;for(const[a,b]of [PS.kyoto[1],PS.kyoto[2],PS.kyoto[3]])r=r.split(a).join(b);return r.replace(PS.kyoto[0][0],PS.kyoto[0][1])};
 const BASE={DAYS,HOTELS,ROUTE,DAYPL,TRANSPORT,CHECKS,FOOD,LAUNDRY,BUDGET};
 /* 'a' = new primary plan (patched over the base), 'b' = backup plan (the base itself: Kanazawa + Takayama) */
 let MSM=false; // Mishima Station pin on the map: Plan A without the Matsumoto stop (minivan picked up and returned there)
 let MTM=true; // Plan A with the Matsumoto stop on Oct 14 (default); false = Shinkansen to Mishima instead
-function applyPlan(p,m){
- const a=p!=='b';MTM=a&&m!==false;MSM=a&&!MTM;
+let SWL=null; // per-day legs of the Osaka-first overlay (null = off)
+function applyPlan(p,m,s){
+ const a=p!=='b';MTM=a&&m!==false;MSM=a&&!MTM;SWL=null;
  DAYS=a?BASE.DAYS.map((d,i)=>PA.days[i+1]||d):BASE.DAYS;
  HOTELS=a?[0,1,2,3,5,6].map(k=>({...(PA.hotels[k]||BASE.HOTELS[k]),k})):BASE.HOTELS; // k = stable index, so Stay keys and map pin ids do not shift between plans
  ROUTE=a?PA.route:BASE.ROUTE;
@@ -447,5 +469,25 @@ function applyPlan(p,m){
   DAYS=DAYS.map((x,i)=>i===16?PM.day17:x);
   TRANSPORT=TRANSPORT.map(r=>r.a.en.startsWith('Return car')?PM.retRow:r);
   BUDGET=BUDGET.map((b,i)=>i===4?{...b,k:PM.minivanK}:b);
+ }
+ if(a&&s){ // overlay: Osaka first (Oct 4-7), then Kyoto (Oct 7-11); days 1-3 and 12-21 are untouched
+  const L=['he','ru','en'],ap=(d,add)=>({...d,x:Object.fromEntries(L.map((l,i)=>[l,d.x[l]+add[i]]))}),rp=(d,pairs)=>({...d,x:swapTxt(d.x,pairs)}),old=DAYS.slice(),dn=n=>old[n-1];
+  const d6=rp(dn(10),[['אורזים לנגויה — מחר שינקנסן.','אורזים — מחר רכבת קצרה לקיוטו.'],['собираем вещи в Нагою — завтра синкансэн.','собираем вещи — завтра короткая электричка в Киото.'],['Pack in the evening for Nagoya — Shinkansen tomorrow.','Pack in the evening — tomorrow a short train to Kyoto.']]);
+  const d11=rp(dn(11),[['מ-Shin-Osaka לנגויה (כ-50 דקות)','מקיוטו לנגויה (כ-35 דקות)'],['Shin-Osaka → Нагоя (около 50 мин)','Киото → Нагоя (около 35 мин)'],['Shin-Osaka → Nagoya (~50 min)','Kyoto → Nagoya (~35 min)']]);
+  const nd={4:PS.d4,5:{...dn(9),day:5},6:{...d6,day:6},7:PS.d7,8:{...dn(5),day:8},9:ap({...dn(6),day:9},PS.crowd),10:ap({...dn(7),day:10},[PS.crowd[0]+PS.sports[0],PS.crowd[1]+PS.sports[1],PS.crowd[2]+PS.sports[2]]),11:ap(d11,PS.sports)};
+  DAYS=DAYS.map((x,i)=>nd[i+1]||x);
+  DAYPL={...DAYPL,...PS.daypl};
+  ROUTE=[['tokyo',3],['osaka',3],['kyoto',4],...ROUTE.slice(3)];
+  const ho=HOTELS.find(h=>h.c==='osaka'),hk=HOTELS.find(h=>h.c==='kyoto'),i1=HOTELS.indexOf(hk),i2=HOTELS.indexOf(ho);
+  const k2={...hk,a:[2027,9,7],b:[2027,9,11],x:swapTxt(hk.x,[]),opts:hk.opts.map(o=>[o[0],Object.fromEntries(L.map(l=>[l,swapKyoto(o[1][l])]))])};
+  k2.x=Object.fromEntries(L.map(l=>[l,swapKyoto(hk.x[l])]));
+  HOTELS=HOTELS.slice();HOTELS[i1]={...ho,a:[2027,9,4],b:[2027,9,7]};HOTELS[i2]=k2;
+  TRANSPORT=TRANSPORT.map(r=>r.a.en.startsWith('Tokyo → Kyoto → Osaka')?{...r,a:swapTxt(r.a,PS.trans),x:swapTxt(r.x,PS.trans)}:r);
+  CHECKS=CHECKS.map(c=>c.id==='c5'||c.id==='c6'?{...c,x:swapTxt(c.x,PS.checks)}:c);
+  const lk=LAUNDRY[1],lo=LAUNDRY[2];
+  LAUNDRY=LAUNDRY.slice();
+  LAUNDRY[1]={...lo,w:{he:'5 באוק׳ · אוסקה (ערב)',ru:'5 окт · Осака (вечер)',en:'5 Oct · Osaka (evening)'}};
+  LAUNDRY[2]={w:{he:'9 באוק׳ · קיוטו (ערב)',ru:'9 окт · Киото (вечер)',en:'9 Oct · Kyoto (evening)'},x:swapTxt(lk.x,[['כביסה ראשונה אחרי יום ההליכה','כביסה אחרי ימי ההליכה'],['Первая стирка после дня прогулок','Стирка после дней прогулок'],['First wash after a walking day','Wash after the walking days']])};
+  SWL={...PS.legs,5:DLEGS[9],6:DLEGS[10]['kuromon,oscastle,umeda'],8:DLEGS[5],9:DLEGS[6],10:DLEGS[7]};
  }
 }
