@@ -22,8 +22,6 @@ const T={
  due:{he:'עד',ru:'до',en:'by'},
  allDone:{he:'כל המשימות סומנו — מצוין!',ru:'Все задачи отмечены — отлично!',en:'Every task is ticked — great!'},
  open:{he:'דברים שעדיין פתוחים',ru:'Что ещё не решено',en:'Still open'},
- openOsaka:{he:'לבחור מלון באוסקה',ru:'Выбрать отель в Осаке',en:'Pick a hotel in Osaka'},
- openTokyo:{he:'לבחור את המלון האחרון בטוקיו (17–21 באוקטובר)',ru:'Выбрать последний отель в Токио (17–21 октября)',en:'Pick the final Tokyo hotel (17–21 Oct)'},
  openBookA:{he:'חוץ מהטיסות ומלון נגויה — עדיין לא הוזמן דבר',ru:'Кроме рейсов и отеля в Нагое, пока ничего не забронировано',en:'Besides the flights and the Nagoya hotel, nothing is booked yet'},
  openBook:{he:'חוץ מהטיסות — עדיין לא הוזמן דבר',ru:'Кроме рейсов, пока ничего не забронировано',en:'Besides the flights, nothing is booked yet'},
  album:{he:'אלבום משפחתי',ru:'Семейный альбом',en:'Family album'},
@@ -203,11 +201,6 @@ function vHome(){
   else if(nextTask)nextCard=`<div class="card"><h3>${t('next')}</h3><p><span class="pill">${t('due')} ${dt(nextTask.due.split('-').map((x,i)=>i==1?x-1:+x),{day:'numeric',month:'short',year:'numeric'})}</span></p><p style="margin-top:8px">${L(nextTask.x)}</p></div>`;
   else nextCard=`<div class="card"><h3>${t('next')}</h3><p>${t('allDone')}</p></div>`;
   const open=[];
-  const ss0=stayState(),isBk=i=>stayCands(i).some(x=>ss0[stayKey(i,x.name)]==='b');
-  const unbooked=c=>HOTELS.some((h,i)=>h.c===c&&!isBk(i));
-  let lastTk=-1;HOTELS.forEach((h,i)=>{if(h.c==='tokyo')lastTk=i}); // openTokyo text is about the final Tokyo stay only
-  if(unbooked('osaka'))open.push(t('openOsaka'));
-  if(lastTk>=0&&!isBk(lastTk))open.push(t('openTokyo'));
   open.push(t(plan==='b'?'openBook':'openBookA'));
   return `
   <div class="hero"><span class="jp jp-big" aria-hidden="true">日本</span><h1>${t('hero1')}</h1><p>${t('hero2').replace('{n}',nCities)}</p>${hero}${routeStrip()}</div>
