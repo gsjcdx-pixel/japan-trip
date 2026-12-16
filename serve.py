@@ -3,6 +3,7 @@
     python serve.py          ->  open http://localhost:8000
 
 While you use the app on localhost every change is written to stay-state.json.
+A page opened straight from disk (file:///.../index.html) also posts its marks here while this server is running.
 Then run  python build/build.py  - it embeds that file into index.html, commits and pushes it,
 so the published site shows the same marks.
 """
@@ -32,6 +33,17 @@ class H(http.server.SimpleHTTPRequestHandler):
             return
         super().do_GET()
 
+    def cors(self):  # lets a page opened from disk (file://) post its state here
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Access-Control-Allow-Methods', 'POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+        self.send_header('Access-Control-Allow-Private-Network', 'true')
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.cors()
+        self.end_headers()
+
     def do_POST(self):
         if self.path != '/api/stay':
             self.send_error(404)
@@ -41,6 +53,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             assert isinstance(data, dict)
             STATE.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
             self.send_response(204)
+            self.cors()
             self.end_headers()
         except Exception:
             self.send_error(400)
