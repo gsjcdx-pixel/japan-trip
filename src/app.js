@@ -182,8 +182,8 @@ function routeStrip(){
   const b=(c,n,x)=>`<button type="button" style="${x}" data-city="${c}" aria-label="${cityName(c)} ${n}">`;
   return `<div class="route">${ROUTE.map(([c,n])=>b(c,n,`flex:${n};--c:var(--c-${c})`)+`<i></i></button>`).join('')}</div><div class="rleg">${ROUTE.map(([c,n])=>b(c,n,`--c:var(--c-${c})`)+`<u></u>${cityName(c)} · ${n}</button>`).join('')}</div>`;
 }
-let plan=LS.g('jp27.plan','a');if(plan!=='b')plan='a';let mtm=LS.g('jp27.mtm','1')!=='0';applyPlan(plan,mtm);
-const planBar=()=>`<div class="curbar"><span class="small muted">${t('plan')}</span><div class="seg" role="group" aria-label="${t('plan')}">${['a','b'].map(c=>`<button type="button" data-plan="${c}" aria-pressed="${c===plan}">${t('plan_'+c)}</button>`).join('')}</div></div>${plan==='b'?'':`<div class="curbar"><span class="small muted">${t('mtm_l')}</span><div class="seg" role="group" aria-label="${t('mtm_l')}">${[['1','mtm_on'],['0','mtm_off']].map(([v,k])=>`<button type="button" data-mtm="${v}" aria-pressed="${(v==='1')===mtm}">${t(k)}</button>`).join('')}</div></div>`}`;
+const PLAN_B_UI=false;let plan=PLAN_B_UI?LS.g('jp27.plan','a'):'a';if(plan!=='b')plan='a';let mtm=LS.g('jp27.mtm','1')!=='0';applyPlan(plan,mtm);
+const planBar=()=>`${/* Plan B (Kanazawa + Takayama) is hidden; data kept, set PLAN_B_UI=true to bring the switch back */PLAN_B_UI?`<div class="curbar"><span class="small muted">${t('plan')}</span><div class="seg" role="group" aria-label="${t('plan')}">${['a','b'].map(c=>`<button type="button" data-plan="${c}" aria-pressed="${c===plan}">${t('plan_'+c)}</button>`).join('')}</div></div>`:''}${plan==='b'?'':`<div class="curbar"><span class="small muted">${t('mtm_l')}</span><div class="seg" role="group" aria-label="${t('mtm_l')}">${[['1','mtm_on'],['0','mtm_off']].map(([v,k])=>`<button type="button" data-mtm="${v}" aria-pressed="${(v==='1')===mtm}">${t(k)}</button>`).join('')}</div></div>`}`;
 function vHome(){
   const td=tripDay(),over=tripOver();
   const cd=cdParts();
