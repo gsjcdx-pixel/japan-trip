@@ -91,10 +91,8 @@ const T={
  t_tr:{he:'תחבורה',ru:'Транспорт',en:'Transport'},
  t_days:{he:'ימים',ru:'Дни',en:'Days'},
  t_how:{he:'איך',ru:'Как',en:'How'},
- t_lg:{he:'שליחת מזוודות (takkyubin)',ru:'Пересылка багажа (такюбин)',en:'Luggage shipping (takkyubin)'},
- t_ld:{he:'חלופה: כביסה במקום שליחת מזוודות',ru:'Альтернатива: стирка вместо пересылки багажа',en:'Alternative: laundry instead of shipping bags'},
- t_ldn:{he:'מי שמעדיף לא לשלוח מזוודות: אורזים קל (כ-5 ימי בגדים לאדם) ומכבסים בדרך. ביתרון — אין הוצאה על takkyubin ואין צורך לתאם משלוחים; בחסרון — סוחבים מזוודות ברכבות (קשה לוותיקים).',ru:'Если не хочется пересылать багаж: берём меньше вещей (на ~5 дней на человека) и стираем по пути. Плюс — нет расходов и согласования такюбина; минус — чемоданы приходится возить в поездах (тяжело старшим).',en:'If you would rather not ship bags: pack light (about 5 days of clothes each) and wash along the way. Upside: no takkyubin cost or scheduling; downside: you haul suitcases on trains (hard for the seniors).'},
- t_lgn:{he:'במקום לסחוב 4 מזוודות ברכבות, שולחים אותן קדימה בשירות takkyubin ונוסעים עם תיקים קלים.',ru:'Вместо того чтобы таскать 4 чемодана по поездам, отправляем их вперёд такюбином и едем с лёгкими сумками.',en:'Instead of dragging 4 suitcases onto trains, ship them ahead by takkyubin and travel light.'},
+ t_ld:{he:'כביסה בדרך',ru:'Стирка по пути',en:'Laundry along the route'},
+ t_ldn:{he:'אורזים קל (כ-5 ימי בגדים לאדם) ומכבסים בדרך. החיסרון: סוחבים מזוודות ברכבות (קשה לוותיקים).',ru:'Берём меньше вещей (на ~5 дней на человека) и стираем по пути. Минус: чемоданы приходится возить в поездах (тяжело старшим).',en:'Pack light (about 5 days of clothes each) and wash along the way. Downside: you haul suitcases on trains (hard for the seniors).'},
  t_fd:{he:'אוכל לפי עיר',ru:'Еда по городам',en:'Food by city'},
  // plan
  p_h:{he:'תקציב משוער',ru:'Примерный бюджет',en:'Estimated budget'},
@@ -614,11 +612,9 @@ function foodRow(f){
 }
 function vTips(){
   const tr=TRANSPORT.map(r=>`<tr><td><b>${L(r.a)}</b></td><td>${L(r.n)}</td><td>${L(r.m)}<div class="small muted">${L(r.x)}</div></td></tr>`).join('');
-  const lg=LUGGAGE.map(r=>`<tr><td><b>${L(r.w)}</b></td><td>${L(r.x)}</td></tr>`).join('');
   const ld=LAUNDRY.map(r=>`<tr><td><b>${L(r.w)}</b></td><td>${L(r.x)}</td></tr>`).join('');
   const fd=FOOD.map(f=>`<div class="card"><h3>${dot(f[0])} ${cityName(f[0])}</h3><ul class="clean flist">${f[1].map(foodRow).join('')}</ul></div>`).join('');
   return `<h2>${t('t_tr')}</h2>${planBar()}<div class="card tscroll"><table class="table"><thead><tr><th></th><th>${t('t_days')}</th><th>${t('t_how')}</th></tr></thead><tbody>${tr}</tbody></table></div>
-  <div class="sec-title"><h2>${t('t_lg')}</h2></div><div class="callout">${t('t_lgn')}</div><div class="card tscroll"><table class="table"><tbody>${lg}</tbody></table></div>
   <div class="sec-title"><h2>${t('t_ld')}</h2></div><div class="callout">${t('t_ldn')}</div><div class="card tscroll"><table class="table"><tbody>${ld}</tbody></table></div>
   <div class="sec-title"><h2>${t('t_fd')}</h2></div><div class="callout">${t('t_fdn')}</div><div class="grid g2">${fd}</div>
   <div class="card" style="margin-top:14px"><h3>${t('t_chain')}</h3><ul class="clean flist cols">${CHAINS.map(foodRow).join('')}</ul></div>`;
