@@ -1370,7 +1370,7 @@ const T={
  brand:{he:'יפן 2027',ru:'Япония 2027',en:'Japan 2027'},
  tabs:{home:{he:'בית',ru:'Главная',en:'Home'},flights:{he:'טיסות',ru:'Рейсы',en:'Flights'},days:{he:'מסלול',ru:'Маршрут',en:'Itinerary'},stay:{he:'לינה',ru:'Отели',en:'Stay'},map:{he:'מפה',ru:'Карта',en:'Map'},tips:{he:'לוגיסטיקה',ru:'Логистика',en:'Logistics'},plan:{he:'תכנון',ru:'План',en:'Plan'}},
  hero1:{he:'המשפחה יוצאת ליפן',ru:'Семья едет в Японию',en:'The family heads to Japan'},
- hero2:{he:'30 בספטמבר – 22 באוקטובר 2027 · 7 מטיילים · 6 ערים',ru:'30 сентября – 22 октября 2027 · 7 путешественников · 6 городов',en:'30 Sep – 22 Oct 2027 · 7 travelers · 6 cities'},
+ hero2:{he:'30 בספטמבר – 22 באוקטובר 2027 · 7 מטיילים · {n} ערים',ru:'30 сентября – 22 октября 2027 · 7 путешественников · {n} городов',en:'30 Sep – 22 Oct 2027 · 7 travelers · {n} cities'},
  cdl:{he:'עד ההמראה מתל אביב',ru:'До вылета из Тель-Авива',en:'Until take-off from Tel Aviv'},
  u:{d:{he:'ימים',ru:'дней',en:'days'},h:{he:'שעות',ru:'часов',en:'hours'},m:{he:'דקות',ru:'минут',en:'min'},s:{he:'שניות',ru:'секунд',en:'sec'}},
  inTrip:{he:'הטיול בעיצומו! היום ביפן הוא יום',ru:'Поездка идёт! Сегодня в Японии день',en:'The trip is on! Today in Japan is day'},
@@ -1550,7 +1550,7 @@ function vHome(){
   if(td)hero=`<p>${t('inTrip')} <b>${nf(td)}</b></p>`;
   else if(over)hero=`<p>${t('afterTrip')}</p>`;
   else hero=`<p>${t('cdl')}</p><div class="cd" id="cd">${['d','h','m','s'].map(k=>`<div><b data-u="${k}">${String(cd[k]).padStart(2,'0')}</b><span>${t('u.'+k)}</span></div>`).join('')}</div>`;
-  const ck=checks();
+  const nCities=new Set(ROUTE.map(r=>r[0])).size,ck=checks();
   const nextTask=CHECKS.filter(c=>!ck[c.id]).sort((a,b)=>a.due<b.due?-1:1)[0];
   let nextCard;
   if(td){const d=DAYS[td-1];nextCard=`<div class="card"><h3>${t('todayT')}</h3><div class="day c-${d.city}" style="margin-top:6px"><div class="dnum"><b>${td}</b><span>${t('d_day')}</span></div><div><h3>${dot(d.city)}${L(d.t)}</h3><p>${L(d.x)}</p></div></div></div>`}
@@ -1561,11 +1561,11 @@ function vHome(){
   if(HOTELS.some(h=>h.c==='tokyo'&&!h.name))open.push(t('openTokyo'));
   open.push(t(plan==='b'?'openBook':'openBookA'));
   return `
-  <div class="hero"><span class="jp jp-big" aria-hidden="true">日本</span><h1>${t('hero1')}</h1><p>${t('hero2')}</p>${hero}${routeStrip()}</div>
+  <div class="hero"><span class="jp jp-big" aria-hidden="true">日本</span><h1>${t('hero1')}</h1><p>${t('hero2').replace('{n}',nCities)}</p>${hero}${routeStrip()}</div>
   ${planBar()}
   <div class="tiles">
     <div class="tile"><b>21</b><span>${t('tl.days')}</span></div>
-    <div class="tile"><b>6</b><span>${t('tl.cities')}</span></div>
+    <div class="tile"><b>${nCities}</b><span>${t('tl.cities')}</span></div>
     <div class="tile"><b>7</b><span>${t('tl.ppl')}</span></div>
     <div class="tile"><b>6</b><span>${t('tl.fl')}</span></div>
   </div>
