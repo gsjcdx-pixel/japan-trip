@@ -497,6 +497,7 @@ details[open]>summary::after{content:" ▴"}
 @media (max-width:460px){.rintro svg{max-height:calc(100dvh - 230px)}}
 html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidden}
 .stay-h{cursor:pointer;user-select:none}
+.stay-h .stbk{margin-inline-start:auto}
 .stay-h .chev{display:inline-block;transition:transform .2s;font-size:1.1rem;color:var(--indigo)}
 .stay-h[aria-expanded="false"] .chev{transform:rotate(-90deg)}
 [dir=rtl] .stay-h[aria-expanded="false"] .chev{transform:rotate(90deg)}
