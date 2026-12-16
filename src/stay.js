@@ -98,7 +98,7 @@ const PC={
  '4|Wat Hotel & Spa Hida Takayama':{
   rp:[B('0.5 ק״מ מהמרכז','0,5 км от центра','0.5 km from downtown')],
   gp:[B('ספא','Спа','Spa')],
-  gc:[B('אין ערך מוסף ברור ללילה ב-2 לילות בעיר','Нет явной пользы за две ночи в городе','No clear added value for two nights in town')]},
+  gc:[B('אין ערך מוסף ברור לשני לילות בעיר','Нет явной пользы за две ночи в городе','No clear added value for two nights in town')]},
 
  /* ----- Fuji / Kawaguchiko, days 14–16 (rental minivan) ----- */
  '5|Habitacion Cottage Suzu':{

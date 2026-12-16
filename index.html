@@ -404,7 +404,7 @@ footer{max-width:1080px;margin:10px auto 0;padding:0 16px;color:var(--muted);fon
 /* family album */
 .album{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 14px;padding:6px 0 4px}
 .polaroid{margin:0;width:min(46%,210px);background:#fffdf8;padding:9px 9px 12px;border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.12),0 10px 22px rgba(27,34,54,.16);transform:rotate(var(--r,0deg));transition:transform .25s,box-shadow .25s;cursor:zoom-in;color:#1f2a44}
-.polaroid:hover,.polaroid:focus-visible{transform:rotate(0) scale(1.05);box-shadow:0 14px 30px rgba(27,34,54,.28);outline:none;z-index:1;position:relative}
+.polaroid:hover,.polaroid:focus-visible{transform:rotate(0) scale(1.05);box-shadow:0 14px 30px rgba(27,34,54,.28);z-index:1;position:relative}
 .polaroid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;background:#ddd}
 .polaroid figcaption{margin-top:9px;text-align:center;font-weight:700;font-size:.82rem;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",system-ui,sans-serif}
 .lightbox{position:fixed;inset:0;z-index:300;background:rgba(10,14,24,.88);display:grid;place-items:center;padding:16px;cursor:zoom-out;animation:lbin .2s ease-out}
@@ -753,7 +753,7 @@ let HOTELS=[
   ox:ALTL,opts:[
    W('FAV LUX Hida Takayama','3,720','8.8 (1,951)','הזול ביותר, 200 מ׳ מהמרכז, עיצוב מודרני. ביטול חינם. לבדוק חניה למיניוואן ושיש מקום ל-7','Самый дешёвый, 200 м от центра, современный дизайн. Бесплатная отмена. Проверьте парковку для минивэна и что вмещает 7','Cheapest, 200 m from downtown, modern design. Free cancellation. Check parking for the minivan and that it sleeps 7'),
    W('Chisun Grand Takayama','3,750','8.7 (4,318)','100 מ׳ מהמרכז, מחיר דומה ל-FAV LUX והכי הרבה ביקורות, אבל הדירוג הנמוך ברשימה. יש אפשרות לביטול חינם. לבדוק חניה למיניוואן','100 м от центра, цена как у FAV LUX и больше всего отзывов, но самый низкий рейтинг в списке. Есть вариант с бесплатной отменой. Проверьте парковку для минивэна','100 m from downtown, about the same price as FAV LUX and the most reviews, but the lowest rating on the list. A free-cancellation option is available. Check parking for the minivan'),
-   W('Wat Hotel & Spa Hida Takayama','5,745','8.8 (3,575)','0.5 ק״מ מהמרכז, עם ספא. היקר ביותר ללא ערך מוסף ברור למסלול של לילה אחד בעיר. יש אפשרות לביטול חינם','0,5 км от центра, со спа. Самый дорогой, без явной выгоды для двух ночей в городе. Есть вариант с бесплатной отменой','0.5 km from downtown, with a spa. The priciest, with no clear added value for two nights in town. A free-cancellation option is available')
+   W('Wat Hotel & Spa Hida Takayama','5,745','8.8 (3,575)','0.5 ק״מ מהמרכז, עם ספא. היקר ביותר ללא ערך מוסף ברור לשהות של שני לילות בעיר. יש אפשרות לביטול חינם','0,5 км от центра, со спа. Самый дорогой, без явной выгоды для двух ночей в городе. Есть вариант с бесплатной отменой','0.5 km from downtown, with a spa. The priciest, with no clear added value for two nights in town. A free-cancellation option is available')
   ]},
  {c:'fuji',a:[2027,9,14],b:[2027,9,17],n:3,name:'Habitacion Cottage Suzu',ll:[35.499,138.764],x:{he:'₪3,107 · 9.4 (155) · הזול ביותר ודירוג גבוה, 400 מ׳ מהמרכז. ביטול חינם. קוטג׳ — לבדוק שיש מקום ל-7, חניה למיניוואן ואיסוף מזוודות ב-takkyubin ביום 16',ru:'₪3,107 · 9.4 (155) · Самый дешёвый и с высоким рейтингом, 400 м от центра. Бесплатная отмена. Коттедж — проверьте, что вмещает 7, парковку для минивэна и отправку багажа такюбин в день 16',en:'₪3,107 · 9.4 (155) · Cheapest with a high rating, 400 m from downtown. Free cancellation. A cottage — check it sleeps 7, parking for the minivan and takkyubin luggage pickup on day 16'},
   ox:ALTL,opts:[
@@ -971,7 +971,7 @@ Object.assign(FLL,{
 });
 CTX.nagoya=[['Nagoya Station',35.1709,136.8815],['Sakae',35.1681,136.9066],['Oasis 21',35.1713,136.9087],['Osu',35.1595,136.9013],['Nagoya Castle',35.1856,136.8992],['Kinjo Pier (Legoland)',35.0508,136.8497]];
 
-/* ----- Plan A places: Osaka 3n, Nagoya 3n, Matsumoto 1n, Kawaguchiko 2n ----- */
+/* ----- Plan A places: Osaka 3n, Nagoya 3n, Kawaguchiko 3n ----- */
 Object.assign(PL,{
  umeda:['Umeda Sky Building',34.7053,135.4904],
  kinshachi:['Kinshachi Yokocho (Seimon)',35.1876,136.8970],
@@ -983,7 +983,7 @@ Object.assign(FLL,{
 });
 CTX.matsumoto=[['Matsumoto Station',36.2300,137.9640],['Matsumoto Castle',36.2386,137.9689],['Nawate-dori',36.2345,137.9675],['Nakamachi',36.2331,137.9708]];
 
-/* ----- Plan A (default): Kyoto 4n, Osaka 3n, Nagoya 3n, Matsumoto 1n, Kawaguchiko 2n. The base arrays above are Plan B (backup); applyPlan() patches them ----- */
+/* ----- Plan A (default): Kyoto 4n, Osaka 3n, Nagoya 3n, Kawaguchiko 3n. The base arrays above are Plan B (backup); applyPlan() patches them ----- */
 const ALTS={he:ALTL.he+' ⚠ המחירים נבדקו לתאריכים הקודמים — לבדוק מחדש ב-Booking.',ru:ALTL.ru+' ⚠ Цены проверены на прежние даты — перепроверьте в Booking.',en:ALTL.en+' ⚠ Prices were checked for the previous dates — recheck on Booking.'};
 const stale=(h,he,ru,en)=>({...h,x:{he:h.x.he+' · ⚠ '+he,ru:h.x.ru+' · ⚠ '+ru,en:h.x.en+' · ⚠ '+en}});
 /* Osaka re-priced for 3 nights, Oct 8-11 (Booking, 4 adults + 3 children): name -> [price, rating, reviews] */
@@ -992,18 +992,20 @@ const osakaA=()=>{
  const h=HOTELS[2],fix=(x,star,n)=>{const v=OSAKA3[n],re=star?/^★ ₪[\d,]+ · [\d.]+ \([\d,]+\)/:/^₪[\d,]+ · [\d.]+ \([\d,]+\)/,pre=(star?'★ ':'')+'₪'+v[0]+' · '+v[1]+' ('+v[2]+')';return{he:x.he.replace(re,pre),ru:x.ru.replace(re,pre),en:x.en.replace(re,pre)}};
  return {...h,a:[2027,9,8],b:[2027,9,11],n:3,x:fix(h.x,0,h.name),opts:h.opts.map(o=>[o[0],fix(o[1],1,o[0])])};
 };
+const shipFix=(d,he,ru,en)=>{const f=(x,[a,b])=>x.replace(a,b);return {...d,x:{he:f(d.x.he,he),ru:f(d.x.ru,ru),en:f(d.x.en,en)}}};
 const PA={
  days:{
+ 7:shipFix(DAYS[6],['לקאנאזאווה (אספקה ב-10 באוקטובר)','לנגויה (אספקה ב-11 באוקטובר)'],['в Каназаву (доставка 10 октября)','в Нагою (доставка 11 октября)'],['to Kanazawa (delivery Oct 10)','to Nagoya (delivery Oct 11)']),
   8:D(8,'osaka',['אוסקה ודוטונבורי','רכבת קצרה מקיוטו לאוסקה (כ-30 דקות), משאירים את התיקים במלון ונחים קצת. בערב אוכל רחוב ואורות ב-Dotonbori — הליכה שטוחה, בלי לדחוס אתרים נוספים ביום המעבר.'],['Осака и Дотонбори','Короткая поездка Киото → Осака (около 30 мин), оставляем сумки в отеле и немного отдыхаем. Вечером — уличная еда и огни Dotonbori: ровная прогулка, без лишних пунктов в день переезда.'],['Osaka & Dotonbori','Short train from Kyoto to Osaka (~30 min), drop the bags at the hotel and rest a little. In the evening, street food and the neon of Dotonbori — a flat walk, with no extra sights on the travel day.']),
   9:D(9,'osaka',['יום מלא ב-Universal Studios Japan','יום שלם בפארק, מגיעים לפתיחה. לקנות מראש כניסה מתוזמנת ל-Super Nintendo World (או Express Pass) ולבדוק מגבלות גובה בכל מתקן (כ-100–122 ס״מ; לירון בן 5). קצב: הפסקת מנוחה באמצע היום (CityWalk או בית קפה ממוזג), והוותיקים בוחרים מתקנים רגועים או חוזרים מוקדם למלון. אירועי ליל כל הקדושים בערבי הסתיו מפחידים — לא לילדים קטנים. חלופה רגועה לוותיקים וללירון: אקווריום Kaiyukan.'],['Целый день в Universal Studios Japan','Целый день в парке, приходим к открытию. Заранее купить вход по времени в Super Nintendo World (или Express Pass) и проверить ограничения по росту на каждом аттракционе (около 100–122 см; Лирону 5 лет). Темп: перерыв в середине дня (CityWalk или кафе с кондиционером), старшие выбирают спокойные аттракционы или раньше возвращаются в отель. Хэллоуинские шоу осенними вечерами страшные — не для малышей. Спокойная альтернатива для старших и Лирона: аквариум Kaiyukan.'],['A full day at Universal Studios Japan','A full day in the park, arriving at opening. Buy timed entry to Super Nintendo World (or an Express Pass) in advance and check each ride’s height limit (about 100–122 cm; Liron is 5). Pacing: a midday rest break (CityWalk or an air-conditioned café), and the seniors pick gentle rides or head back to the hotel early. The autumn Halloween events in the evenings are scary — not for little kids. A calm alternative for the seniors and Liron: Kaiyukan Aquarium.']),
   10:D(10,'osaka',['קורומון, טירת אוסקה ו-Umeda Sky','בבוקר שוק Kuromon Ichiba (אוכל רחוב). אחרי ארוחת צהריים פארק טירת אוסקה: הגנים והחפיר שטוחים; במגדל יש מעליות אבל קטע אחרון במדרגות — אפשר להסתפק בצפייה מבחוץ. לקראת שקיעה Umeda Sky Building ותצפית Floating Garden (מעלית ומדרגות נעות). בערב אורזים לנגויה — מחר שינקנסן.'],['Куромон, замок Осаки и Umeda Sky','Утром — рынок Kuromon Ichiba (уличная еда). После обеда — парк замка Осаки: сады и ров ровные; в башне есть лифты, но последний отрезок по лестнице — можно ограничиться видом снаружи. К закату — Umeda Sky Building и смотровая Floating Garden (лифт и эскалаторы). Вечером собираем вещи в Нагою — завтра синкансэн.'],['Kuromon, Osaka Castle & Umeda Sky','Morning at Kuromon Ichiba Market (street food). After lunch, Osaka Castle Park: the gardens and moat are flat; the keep has lifts but the last stretch is stairs — viewing it from outside is enough. Towards sunset, Umeda Sky Building and its Floating Garden observatory (lift and escalators). Pack in the evening for Nagoya — Shinkansen tomorrow.']),
   11:D(11,'nagoya',['שינקנסן לנגויה וטירת נגויה','בבוקר שינקנסן מ-Shin-Osaka לנגויה (כ-50 דקות). צ׳ק-אין ב-Oyadoya Kurokawa — המזוודות ששלחתם מקיוטו מחכות שם. אחר הצהריים טירת Nagoya: המגדל הראשי סגור לשחזור, אבל ארמון Honmaru והגנים פתוחים — שטוח וקל. ארוחת ערב ב-Kinshachi Yokocho, מתחם האוכל ליד הטירה עם מאכלי נגויה (miso katsu, hitsumabushi).'],['Синкансэн в Нагою и замок Нагои','Утром синкансэн Shin-Osaka → Нагоя (около 50 мин). Заселение в Oyadoya Kurokawa — чемоданы, отправленные из Киото, уже ждут. После обеда — замок Nagoya: главная башня закрыта на реконструкцию, но дворец Honmaru и сады открыты — всё ровно и легко. Ужин в Kinshachi Yokocho — фуд-квартал у замка с местной кухней (miso katsu, hitsumabushi).'],['Shinkansen to Nagoya & Nagoya Castle','Morning Shinkansen Shin-Osaka → Nagoya (~50 min). Check in at Oyadoya Kurokawa — the suitcases you shipped from Kyoto are waiting. In the afternoon, Nagoya Castle: the main keep is closed for reconstruction, but the Honmaru Palace and the grounds are open — flat and easy. Dinner at Kinshachi Yokocho, the food court by the castle serving Nagoya specialties (miso katsu, hitsumabushi).']),
-  12:{...D(12,'nagoya',['מוזיאון טויוטה ו-Sakae','בבוקר מוזיאון Toyota Commemorative Museum of Industry and Technology (סגור בימי שני — היום יום שלישי, פתוח): מכונות אריגה ומכוניות, מתאים לכל הגילאים, כ-2–3 שעות. אחר הצהריים מנוחה, ואז Sakae: Oasis 21 עם גג הזכוכית ו-Mirai Tower בערב. סדר הימים הוחלף: SCMaglev סגור בימי שלישי ולכן הוא מחר. בבוקר מוסרים בדלפק המלון 4 מזוודות לשילוח ל-Kawaguchiko (אספקה ב-14 באוקטובר).'],['Музей Toyota и Sakae','Утром — Toyota Commemorative Museum of Industry and Technology (по понедельникам закрыт — сегодня вторник, открыт): ткацкие станки и автомобили, интересно всем возрастам, около 2–3 часов. После обеда отдых, затем Sakae: Oasis 21 со стеклянной крышей и вечером Mirai Tower. Порядок дней изменён: SCMaglev по вторникам закрыт, поэтому он завтра.'],['Toyota Museum & Sakae','Morning at the Toyota Commemorative Museum of Industry and Technology (closed Mondays — today is Tuesday, so it is open): looms and cars for every age, about 2–3 hours. Rest in the afternoon, then Sakae: Oasis 21 with its glass roof and Mirai Tower in the evening. The day order is swapped: SCMaglev is closed on Tuesdays, so it is tomorrow.']),
+  12:{...D(12,'nagoya',['מוזיאון טויוטה ו-Sakae','בבוקר מוזיאון Toyota Commemorative Museum of Industry and Technology (סגור בימי שני — היום יום שלישי, פתוח): מכונות אריגה ומכוניות, מתאים לכל הגילאים, כ-2–3 שעות. אחר הצהריים מנוחה, ואז Sakae: Oasis 21 עם גג הזכוכית ו-Mirai Tower בערב. סדר הימים הוחלף: SCMaglev סגור בימי שלישי ולכן הוא מחר. בבוקר מוסרים בדלפק המלון 4 מזוודות לשילוח ל-Kawaguchiko (אספקה ב-14 באוקטובר).'],['Музей Toyota и Sakae','Утром — Toyota Commemorative Museum of Industry and Technology (по понедельникам закрыт — сегодня вторник, открыт): ткацкие станки и автомобили, интересно всем возрастам, около 2–3 часов. После обеда отдых, затем Sakae: Oasis 21 со стеклянной крышей и вечером Mirai Tower. Порядок дней изменён: SCMaglev по вторникам закрыт, поэтому он завтра. Утром сдать на стойке отеля 4 чемодана для отправки в Kawaguchiko (доставка 14 октября).'],['Toyota Museum & Sakae','Morning at the Toyota Commemorative Museum of Industry and Technology (closed Mondays — today is Tuesday, so it is open): looms and cars for every age, about 2–3 hours. Rest in the afternoon, then Sakae: Oasis 21 with its glass roof and Mirai Tower in the evening. The day order is swapped: SCMaglev is closed on Tuesdays, so it is tomorrow. In the morning hand 4 suitcases to the hotel desk to ship to Kawaguchiko (delivery Oct 14).']),
    opt:{t:{he:'אופציה (יום ארוך): טקאיאמה',ru:'Вариант (длинный день): Такаяма',en:'Option (long day): Takayama'},x:{he:'במקום המוזיאון: טיול יום ל-Takayama ברכבת Limited Express Hida (כ-2 שעות 20 דקות לכל כיוון, כ-5 שעות בדרכים) — Sanmachi Suji, שוק Miyagawa ו-Takayama Jinya. יום ארוך מאוד לוותיקים ולילד בן 5: רק אם כולם במצב טוב, ולהזמין מושבים מראש. בלי רכב.',ru:'Вместо музея: поездка на день в Takayama на экспрессе Limited Express Hida (около 2 ч 20 мин в одну сторону, около 5 часов в пути) — Sanmachi Suji, рынок Miyagawa и Takayama Jinya. Очень длинный день для старших и пятилетнего: только если все в форме, места бронировать заранее. Без машины.',en:'Instead of the museum: a day trip to Takayama on the Limited Express Hida (~2h20 each way, ~5 hours on the train) — Sanmachi Suji, Miyagawa Market and Takayama Jinya. A very long day for the seniors and the 5-year-old: only if everyone is in good shape, and reserve seats in advance. No car needed.'}}},
-  13:D(13,'nagoya',['SCMaglev and Railway Park','ב-Aonami Line מתחנת Nagoya (כ-24 דקות) ל-Kinjofuto ול-SCMaglev and Railway Park (פתוח ביום רביעי): קרונות שינקנסן ורכבת המגלב — מקורה, שטוח ומתאים לכל הגילאים. חוזרים לנוח אחר הצהריים. המזוודות כבר נשלחו אתמול ל-Kawaguchiko; היום חיים משני התיקים הרכים.'],['SCMaglev and Railway Park','На Aonami Line от станции Nagoya (около 24 мин) до Kinjofuto и SCMaglev and Railway Park (в среду открыт): вагоны синкансэн и поезд-маглев — в помещении, ровно, интересно всем возрастам. Во второй половине дня возвращаемся отдыхать. Утром сдать на стойке отеля 4 чемодана для отправки в Kawaguchiko (доставка 15 октября); завтра живём на двух мягких сумках.'],['SCMaglev and Railway Park','Aonami Line from Nagoya Station (~24 min) to Kinjofuto and the SCMaglev and Railway Park (open on Wednesdays): Shinkansen cars and the maglev train — indoors, flat and fun for every age. Back to rest in the afternoon. In the morning hand 4 suitcases to the hotel desk to ship to Kawaguchiko (delivery Oct 15); tomorrow you live out of the 2 duffels.']),
+  13:D(13,'nagoya',['SCMaglev and Railway Park','ב-Aonami Line מתחנת Nagoya (כ-24 דקות) ל-Kinjofuto ול-SCMaglev and Railway Park (פתוח ביום רביעי): קרונות שינקנסן ורכבת המגלב — מקורה, שטוח ומתאים לכל הגילאים. חוזרים לנוח אחר הצהריים. המזוודות כבר נשלחו אתמול ל-Kawaguchiko; היום חיים משני התיקים הרכים.'],['SCMaglev and Railway Park','На Aonami Line от станции Nagoya (около 24 мин) до Kinjofuto и SCMaglev and Railway Park (в среду открыт): вагоны синкансэн и поезд-маглев — в помещении, ровно, интересно всем возрастам. Во второй половине дня возвращаемся отдыхать. Чемоданы уже отправлены вчера в Kawaguchiko; сегодня живём на двух мягких сумках.'],['SCMaglev and Railway Park','Aonami Line from Nagoya Station (~24 min) to Kinjofuto and the SCMaglev and Railway Park (open on Wednesdays): Shinkansen cars and the maglev train — indoors, flat and fun for every age. Back to rest in the afternoon. The suitcases were already shipped yesterday to Kawaguchiko; today you live out of the 2 duffels.']),
   14:D(14,'fuji',['Matsumoto בדרך ונסיעה לאגם','בבוקר רכבת Limited Express Shinano מנגויה ל-Matsumoto (כ-2 שעות 10 דקות, לאורך עמק נהר Kiso; להזמין מושבים). מפקידים את התיקים בלוקרים בתחנה או מאספים מיד את המיניוואן בן 8 המושבים (עם מושב ילד ללירון וכרטיס ETC) ומעמיסים. טירת Matsumoto: מסתפקים בחצר, בחפיר ובגשר האדום — בתוך המגדל מדרגות תלולות מאוד ללא מעלית, קשה לוותיקים וללירון. ארוחת צהריים ברחוב Nawate או Nakamachi. אחר הצהריים נוסעים כ-2 שעות דרומה אל אגם Kawaguchi ועושים צ׳ק-אין. אין לינה במטסומוטו.'],['Мацумото по пути и дорога к озеру','Утром экспресс Limited Express Shinano Нагоя → Matsumoto (около 2 ч 10 мин, вдоль долины реки Kiso; бронируйте места). Сумки — в камеру хранения на станции или сразу забираем 8-местный минивэн (с детским креслом для Лирона и картой ETC) и грузим вещи. Замок Matsumoto: достаточно двора, рва и красного моста — внутри башни очень крутые лестницы без лифта, тяжело старшим и Лирону. Обед на улице Nawate или Nakamachi. Во второй половине дня около 2 часов на юг к озеру Kawaguchi и заселение. Ночёвки в Мацумото нет.'],['Matsumoto on the way, then the drive to the lake','Morning Limited Express Shinano from Nagoya to Matsumoto (~2h 10m, along the Kiso valley; reserve seats). Store the bags in station lockers or pick up the 8-seat minivan right away (with a child seat for Liron and an ETC card) and load up. Matsumoto Castle: stay with the grounds, moat and red bridge — the keep has very steep stairs and no lift, hard for the grandparents and Liron. Lunch on Nawate or Nakamachi street. In the afternoon drive ~2 hours south to Lake Kawaguchi and check in. No overnight in Matsumoto.']),
   15:D(15,'fuji',['רכבל, שייט ופארק Oishi','יום מקומי רגוע על האגם בלי נסיעות ארוכות: בבוקר רכבל Mt. Fuji Panoramic ושייט באגם, אחר הצהריים Iyashi no Sato Nenba או הליכה שטוחה בפארק Oishi לצפייה בהר. המזוודות הגיעו אתמול במשלוח.'],['Канатная дорога, круиз и парк Oishi','Спокойный местный день у озера без дальних поездок: утром канатная дорога Mt. Fuji Panoramic и круиз по озеру, после обеда Iyashi no Sato Nenba или ровная прогулка в парке Oishi с видом на гору. Чемоданы доставлены вчера.'],['Ropeway, cruise & Oishi Park','A calm local day on the lake with no long drives: Mt. Fuji Panoramic Ropeway and a lake cruise in the morning, then Iyashi no Sato Nenba or a flat walk in Oishi Park with the mountain view. The suitcases arrived yesterday.']),
-  16:D(16,'fuji',['Oshino Hakkai ושקט על האגם','יום מקומי נוסף במקום קרויזאווה: Oshino Hakkai בבוקר (הליכה שטוחה, בריכות צלולות), אחר הצהריים מנוחה או אגם Saiko. אופציונלי: Chureito — כ-400 מדרגות, רק לבני נוער ולמבוגרים צעירים. עד כ-16:00 שולחים 3–4 מזוודות גדולות למלון האחרון בטוקיו.'],['Oshino Hakkai и тишина у озера','Ещё один местный день вместо Каруидзавы: утром Oshino Hakkai (ровная прогулка, прозрачные пруды), после обеда отдых или озеро Saiko. По желанию Chureito — около 400 ступенек, только для подростков и молодых взрослых. Около 16:00 отправить 3–4 основных чемодана в последний отель в Токио.'],['Oshino Hakkai and a quiet lake day','Another local day instead of Karuizawa: Oshino Hakkai in the morning (flat walk, clear ponds), then rest or Lake Saiko in the afternoon. Optional: Chureito — about 400 steps, teens and young adults only. By ~16:00 ship 3–4 big suitcases to the final Tokyo hotel.']),
+  16:D(16,'fuji',['Oshino Hakkai ושקט על האגם','יום מקומי נוסף: Oshino Hakkai בבוקר (הליכה שטוחה, בריכות צלולות), אחר הצהריים מנוחה או אגם Saiko. אופציונלי: Chureito — כ-400 מדרגות, רק לבני נוער ולמבוגרים צעירים. עד כ-16:00 שולחים 3–4 מזוודות גדולות למלון האחרון בטוקיו.'],['Oshino Hakkai и тишина у озера','Ещё один местный день: утром Oshino Hakkai (ровная прогулка, прозрачные пруды), после обеда отдых или озеро Saiko. По желанию Chureito — около 400 ступенек, только для подростков и молодых взрослых. Около 16:00 отправить 3–4 основных чемодана в последний отель в Токио.'],['Oshino Hakkai and a quiet lake day','Another local day: Oshino Hakkai in the morning (flat walk, clear ponds), then rest or Lake Saiko in the afternoon. Optional: Chureito — about 400 steps, teens and young adults only. By ~16:00 ship 3–4 big suitcases to the final Tokyo hotel.']),
   17:D(17,'tokyo',['החזרת המיניוואן וחזרה לטוקיו','מחזירים את המיניוואן ליד Kawaguchiko, Mishima או Odawara (או בנקודה בטוקיו; החזרה בעיר שונה מנקודת האיסוף ב-Matsumoto — לבדוק דמי one-way), עוברים לטוקיו, ואז Shibuya Crossing, Shibuya Sky בשקיעה או Meiji Jingu.'],['Сдаём минивэн и возвращаемся в Токио','Сдаём минивэн рядом с Kawaguchiko, Mishima или Odawara (или в Токио; сдача в другом городе, чем выдача в Matsumoto — уточните плату one-way), добираемся до Токио, затем Shibuya Crossing, Shibuya Sky на закате или Meiji Jingu.'],['Return the minivan & back to Tokyo','Return the minivan near Kawaguchiko, Mishima or Odawara (or at a Tokyo hub; it is dropped in a different city from the Matsumoto pickup — check the one-way fee), transfer to Tokyo, then Shibuya Crossing, Shibuya Sky at sunset, or Meiji Jingu.'])
  },
  hotels:{
@@ -1014,13 +1016,13 @@ const PA={
  daypl:{8:['doton'],9:['usj','kaiyukan'],10:['kuromon','oscastle','umeda'],11:['nagoyastn','ngcastle','kinshachi'],12:['toyotamus','sakae','oasis21'],13:['maglev'],14:['matsustn','matsumoto'],15:['ropeway','iyashi','oishi'],16:['oshino']},
  luggage:[null,{w:{he:'7 באוק׳ · ~16:00',ru:'7 окт · ~16:00',en:'7 Oct · ~16:00'},x:{he:'קיוטו ← נגויה לאספקה ב-11 באוקטובר (באוסקה חיים מ-2 התיקים הרכים).',ru:'Киото → Нагоя с доставкой 11 октября (в Осаке живём на 2 сумках).',en:'Kyoto → Nagoya for Oct 11 delivery (live out of the 2 duffels in Osaka).'}},{w:{he:'12 באוק׳ · בבוקר',ru:'12 окт · утро',en:'12 Oct · AM'},x:{he:'נגויה ← Kawaguchiko לאספקה ב-14 באוקטובר: מוסרים בדלפק המלון בבוקר, והמזוודות מחכות לכם במלון כשמגיעים (בליל 12 ובליל 13 חיים מ-2 התיקים הרכים).',ru:'Нагоя → Kawaguchiko с доставкой 14 октября: сдать на стойке отеля утром, чемоданы будут ждать вас в отеле по приезде (в ночи 12 и 13 октября живём на 2 сумках).',en:'Nagoya → Kawaguchiko for Oct 14 delivery: hand to the hotel desk in the morning, and the suitcases wait at the hotel when you arrive (live out of the 2 duffels on the nights of Oct 12 and 13).'}}],
  transport:[
-  {a:{he:'טוקיו ← קיוטו ← אוסקה ← נגויה ← מטסומוטו',ru:'Токио → Киото → Осака → Нагоя → Мацумото',en:'Tokyo → Kyoto → Osaka → Nagoya → Matsumoto'},n:{he:'ימים 4–14',ru:'Дни 4–14',en:'Days 4–14'},m:{he:'רכבות (שינקנסן + אקספרס)',ru:'Поезда (синкансэн + экспресс)',en:'Trains (Shinkansen + express)'},x:{he:'שינקנסן Tokaido (טוקיו–קיוטו), רכבת פרברית (קיוטו–אוסקה), שינקנסן Tokaido (Shin-Osaka–נגויה, כ-50 דקות), Aonami Line ל-SCMaglev, ו-Limited Express Shinano (נגויה–Matsumoto, כ-2 שעות 10 דקות).',ru:'Токайдо-синкансэн (Токио–Киото), пригородная электричка (Киото–Осака), Токайдо-синкансэн (Shin-Osaka–Нагоя, около 50 мин), Aonami Line до SCMaglev и Limited Express Shinano (Нагоя–Matsumoto, около 2 ч 30 мин).',en:'Tokaido Shinkansen (Tokyo–Kyoto), commuter rail (Kyoto–Osaka), Tokaido Shinkansen (Shin-Osaka–Nagoya, ~50 min), the Aonami Line to the SCMaglev museum, and the Limited Express Shinano (Nagoya–Matsumoto, ~2h10).'}},
+  {a:{he:'טוקיו ← קיוטו ← אוסקה ← נגויה ← מטסומוטו',ru:'Токио → Киото → Осака → Нагоя → Мацумото',en:'Tokyo → Kyoto → Osaka → Nagoya → Matsumoto'},n:{he:'ימים 4–14',ru:'Дни 4–14',en:'Days 4–14'},m:{he:'רכבות (שינקנסן + אקספרס)',ru:'Поезда (синкансэн + экспресс)',en:'Trains (Shinkansen + express)'},x:{he:'שינקנסן Tokaido (טוקיו–קיוטו), רכבת פרברית (קיוטו–אוסקה), שינקנסן Tokaido (Shin-Osaka–נגויה, כ-50 דקות), Aonami Line ל-SCMaglev, ו-Limited Express Shinano (נגויה–Matsumoto, כ-2 שעות 10 דקות).',ru:'Токайдо-синкансэн (Токио–Киото), пригородная электричка (Киото–Осака), Токайдо-синкансэн (Shin-Osaka–Нагоя, около 50 мин), Aonami Line до SCMaglev и Limited Express Shinano (Нагоя–Matsumoto, около 2 ч 10 мин).',en:'Tokaido Shinkansen (Tokyo–Kyoto), commuter rail (Kyoto–Osaka), Tokaido Shinkansen (Shin-Osaka–Nagoya, ~50 min), the Aonami Line to the SCMaglev museum, and the Limited Express Shinano (Nagoya–Matsumoto, ~2h10).'}},
   {a:{he:'מטסומוטו ← הר פוג׳י',ru:'Мацумото → Фудзи',en:'Matsumoto → Mt. Fuji'},n:{he:'ימים 14–17',ru:'Дни 14–17',en:'Days 14–17'},m:{he:'מיניוואן שכור ל-8 (14–17 באוקטובר)',ru:'Арендованный 8-местный минивэн (14–17 октября)',en:'8-seat rental minivan (Oct 14–17)'},x:{he:'איסוף ליד תחנת Matsumoto ב-14 באוקטובר אחרי הטירה, נסיעה של כ-2 שעות דרומה ל-Kawaguchiko (בלי לינה במטסומוטו), והרכב נשאר איתכם בימי האגם: רכבל, Oshino Hakkai ו-Oishi Park.',ru:'Получение у станции Matsumoto 14 октября после замка, дорога около 2 часов на юг до Kawaguchiko (без ночёвки в Мацумото), машина остаётся с вами в дни у озера: канатная дорога, Oshino Hakkai и парк Oishi.',en:'Pick up near Matsumoto Station on Oct 14 after the castle, drive ~2 hours south to Kawaguchiko (no overnight in Matsumoto), and keep the car for the lake days: ropeway, Oshino Hakkai and Oishi Park.'}},
  ],
  checks:{
   c2:{x:{he:'לבדוק מוקדם מחירי מיניוואן ל-8 באיסוף ב-Matsumoto (14 באוקטובר) ובהחזרה ב-Kawaguchiko או בטוקיו (one-way) באתרי השוואה.',ru:'Заранее проверить 8-местные минивэны с выдачей в Matsumoto (14 октября) и сдачей в Kawaguchiko или Токио (one-way) на агрегаторах.',en:'Check early 8-seater minivan aggregators for a Matsumoto pickup (14 Oct) and a Kawaguchiko or Tokyo drop-off (one-way).'}},
   c3:{x:{he:'להזמין ישירות ב-Toyota Rent a Car מיניוואן ל-8 (איסוף Matsumoto ב-14 באוקטובר, החזרה ב-17 באוקטובר בעיר אחרת — one-way, 4 ימים) + מושב ילד + כרטיס ETC.',ru:'Забронировать напрямую в Toyota Rent a Car 8-местный минивэн (выдача в Matsumoto 14 октября, сдача 17 октября в другом городе — one-way, 4 дня) + детское кресло + карту ETC.',en:'Book the Toyota Rent a Car 8-seater minivan directly (pickup Matsumoto 14 Oct, one-way drop-off in another city 17 Oct, 4 days) + child seat + ETC card.'}},
-  c6:{due:'2027-09-14',w:{he:'14 בספטמבר · 10:00 ביפן',ru:'14 сентября · 10:00 по Японии',en:'14 Sep · 10:00 JST'},x:{he:'מושבי Limited Express Shinano נגויה ← Matsumoto ל-14 באוקטובר (ההזמנה נפתחת חודש לפני). מושבי שינקנסן Shin-Osaka ← נגויה ל-11 באוקטובר.',ru:'Места на Limited Express Shinano Нагоя → Matsumoto на 14 октября (бронирование открывается за месяц). Места на синкансэн Shin-Osaka → Нагоя на 11 октября.',en:'Limited Express Shinano seats Nagoya → Matsumoto for 14 Oct (booking opens a month ahead). Shinkansen seats Shin-Osaka → Nagoya for 11 Oct.'}},
+  c6:{due:'2027-09-11',w:{he:'11 ו-14 בספטמבר · 10:00 ביפן',ru:'11 и 14 сентября · 10:00 по Японии',en:'11 & 14 Sep · 10:00 JST'},x:{he:'מושבי Limited Express Shinano נגויה ← Matsumoto ל-14 באוקטובר (ההזמנה נפתחת חודש לפני). מושבי שינקנסן Shin-Osaka ← נגויה ל-11 באוקטובר.',ru:'Места на Limited Express Shinano Нагоя → Matsumoto на 14 октября (бронирование открывается за месяц). Места на синкансэн Shin-Osaka → Нагоя на 11 октября.',en:'Limited Express Shinano seats Nagoya → Matsumoto for 14 Oct (booking opens a month ahead). Shinkansen seats Shin-Osaka → Nagoya for 11 Oct.'}},
   c11:null
  },
  food:[
@@ -1271,7 +1273,7 @@ const PC={
  '4|Wat Hotel & Spa Hida Takayama':{
   rp:[B('0.5 ק״מ מהמרכז','0,5 км от центра','0.5 km from downtown')],
   gp:[B('ספא','Спа','Spa')],
-  gc:[B('אין ערך מוסף ברור ללילה ב-2 לילות בעיר','Нет явной пользы за две ночи в городе','No clear added value for two nights in town')]},
+  gc:[B('אין ערך מוסף ברור לשני לילות בעיר','Нет явной пользы за две ночи в городе','No clear added value for two nights in town')]},
 
  /* ----- Fuji / Kawaguchiko, days 14–16 (rental minivan) ----- */
  '5|Habitacion Cottage Suzu':{
@@ -1373,6 +1375,7 @@ const T={
  hero2:{he:'30 בספטמבר – 22 באוקטובר 2027 · 7 מטיילים · {n} ערים',ru:'30 сентября – 22 октября 2027 · 7 путешественников · {n} городов',en:'30 Sep – 22 Oct 2027 · 7 travelers · {n} cities'},
  cdl:{he:'עד ההמראה מתל אביב',ru:'До вылета из Тель-Авива',en:'Until take-off from Tel Aviv'},
  u:{d:{he:'ימים',ru:'дней',en:'days'},h:{he:'שעות',ru:'часов',en:'hours'},m:{he:'דקות',ru:'минут',en:'min'},s:{he:'שניות',ru:'секунд',en:'sec'}},
+ travelling:{he:'הטיול בעיצומו — היום יום טיסה!',ru:'Поездка идёт — сегодня день перелёта!',en:'The trip is on — today is a flight day!'},
  inTrip:{he:'הטיול בעיצומו! היום ביפן הוא יום',ru:'Поездка идёт! Сегодня в Японии день',en:'The trip is on! Today in Japan is day'},
  afterTrip:{he:'הטיול הסתיים — מקווים שהיה מדהים!',ru:'Поездка завершена — надеемся, было потрясающе!',en:'The trip is over — hope it was amazing!'},
  tl:{days:{he:'ימים',ru:'дня',en:'days'},cities:{he:'ערים',ru:'городов',en:'cities'},ppl:{he:'מטיילים',ru:'путешественников',en:'travelers'},fl:{he:'קטעי טיסה',ru:'перелётов',en:'flight legs'}},
@@ -1504,6 +1507,9 @@ const T={
 };
 const t=k=>{const o=k.split('.').reduce((a,p)=>a&&a[p],T);return o?(o[lang]??o.en):k};
 const L=o=>o[lang]??o.en;
+const ruP=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c;
+const nw=n=>lang==='ru'?ruP(n,'ночь','ночи','ночей'):n===1?t('night1'):t('nights');
+const tlab=(k,n,r)=>lang==='ru'?ruP(n,...r):t('tl.'+k);
 const bdi=s=>`<bdi>${s}</bdi>`;
 const nf=n=>n.toLocaleString(LOC[lang]);
 const yen=n=>'¥'+n.toLocaleString('en-US');
@@ -1549,6 +1555,7 @@ function vHome(){
   let hero;
   if(td)hero=`<p>${t('inTrip')} <b>${nf(td)}</b></p>`;
   else if(over)hero=`<p>${t('afterTrip')}</p>`;
+  else if(Date.now()>=TRIP_START_UTC)hero=`<p>${t('travelling')}</p>`;
   else hero=`<p>${t('cdl')}</p><div class="cd" id="cd">${['d','h','m','s'].map(k=>`<div><b data-u="${k}">${String(cd[k]).padStart(2,'0')}</b><span>${t('u.'+k)}</span></div>`).join('')}</div>`;
   const nCities=new Set(ROUTE.map(r=>r[0])).size,ck=checks();
   const nextTask=CHECKS.filter(c=>!ck[c.id]).sort((a,b)=>a.due<b.due?-1:1)[0];
@@ -1557,17 +1564,18 @@ function vHome(){
   else if(nextTask)nextCard=`<div class="card"><h3>${t('next')}</h3><p><span class="pill">${t('due')} ${dt(nextTask.due.split('-').map((x,i)=>i==1?x-1:+x),{day:'numeric',month:'short',year:'numeric'})}</span></p><p style="margin-top:8px">${L(nextTask.x)}</p></div>`;
   else nextCard=`<div class="card"><h3>${t('next')}</h3><p>${t('allDone')}</p></div>`;
   const open=[];
-  if(HOTELS.some(h=>h.c==='osaka'&&!h.name))open.push(t('openOsaka'));
-  if(HOTELS.some(h=>h.c==='tokyo'&&!h.name))open.push(t('openTokyo'));
+  const ss0=stayState(),unbooked=c=>HOTELS.some((h,i)=>h.c===c&&!h.name&&!stayCands(i).some(x=>ss0[stayKey(i,x.name)]==='b'));
+  if(unbooked('osaka'))open.push(t('openOsaka'));
+  if(unbooked('tokyo'))open.push(t('openTokyo'));
   open.push(t(plan==='b'?'openBook':'openBookA'));
   return `
   <div class="hero"><span class="jp jp-big" aria-hidden="true">日本</span><h1>${t('hero1')}</h1><p>${t('hero2').replace('{n}',nCities)}</p>${hero}${routeStrip()}</div>
   ${planBar()}
   <div class="tiles">
-    <div class="tile"><b>21</b><span>${t('tl.days')}</span></div>
-    <div class="tile"><b>${nCities}</b><span>${t('tl.cities')}</span></div>
-    <div class="tile"><b>7</b><span>${t('tl.ppl')}</span></div>
-    <div class="tile"><b>6</b><span>${t('tl.fl')}</span></div>
+    <div class="tile"><b>${DAYS.length}</b><span>${tlab('days',DAYS.length,['день','дня','дней'])}</span></div>
+    <div class="tile"><b>${nCities}</b><span>${tlab('cities',nCities,['город','города','городов'])}</span></div>
+    <div class="tile"><b>${ORDER.length}</b><span>${t('tl.ppl')}</span></div>
+    <div class="tile"><b>${LEGS.length}</b><span>${t('tl.fl')}</span></div>
   </div>
   <div class="grid g2">${nextCard}<div class="card"><h3>${t('open')}</h3><ul class="clean">${open.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
   <div class="sec-title"><h2>${t('crew')}</h2></div>
@@ -1770,7 +1778,7 @@ function mmZoom(b){
   mmDraw(el);
 }
 document.addEventListener('wheel',e=>{ // stay/day maps: mouse-wheel zoom around the cursor, like the Map page
-  const el=e.target.closest&&e.target.closest('.mm'),m=el&&MM[el.id];if(!m||!m.s)return;
+  const el=e.target.closest&&e.target.closest('.mm'),m=el&&MM[el.id];if(!m||!m.s||!(e.ctrlKey||e.metaKey))return; // plain wheel scrolls the page; Ctrl/Cmd+wheel zooms
   e.preventDefault();
   const r=el.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,zc=m.c||m.fc;
   const P=[zc[0]-el.clientWidth*m.s/2+px*m.s,zc[1]-el.clientHeight*m.s/2+py*m.s];
@@ -1822,7 +1830,7 @@ function dayCard(d,td){
   <div class="dstrip" style="--dc:${col}">${strip}</div>
   <details class="dmap"${td===d.day?' open':''}><summary>🗺 ${t('d_map')}</summary>${pins.length?mapBox(pins,foodPins(d.city),false,260,d.city,true,{days:[d.day],h:()=>hotelRef(h)}):''}<div class="dmap-r">${rt}</div></details></div></article>`;
 }
-const dayCol=()=>{try{const a=JSON.parse(LS.g('jp27.daycol','[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
+const dayCol=()=>{try{const a=JSON.parse(LS.g(('jp27.daycol.'+plan),'[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
 function stopHtml(s,td){
   const f=s.days[0].day,l=s.days[s.days.length-1].day;
   const hs=HOTELS.filter(h=>h.c===s.city&&h.a[2]>=f&&h.a[2]<=l);
@@ -1840,14 +1848,15 @@ function stopHtml(s,td){
   sts.forEach(x=>pins.push(x));
   const food=h0?foodPins(s.city).filter(p=>kmBetween(h0,p.ll)<=20):[];
   const col=dayCol().includes(f);
-  return `<section class="stop c-${s.city}"><div class="stop-h stay-h" data-dcol="${f}" role="button" tabindex="0" aria-expanded="${!col}"><span class="chev" aria-hidden="true">▾</span><h3>${dot(s.city)}${cityName(s.city)}</h3><span class="pill">${dt(dayDate(f),{day:'numeric',month:'short'})}${f===l?'':' – '+dt(dayDate(l),{day:'numeric',month:'short'})}${nights?` · ${nights} ${nights===1?t('night1'):t('nights')}`:''}</span></div>
+  return `<section class="stop c-${s.city}"><div class="stop-h stay-h" data-dcol="${f}" role="button" tabindex="0" aria-expanded="${!col}"><span class="chev" aria-hidden="true">▾</span><h3>${dot(s.city)}${cityName(s.city)}</h3><span class="pill">${dt(dayDate(f),{day:'numeric',month:'short'})}${f===l?'':' – '+dt(dayDate(l),{day:'numeric',month:'short'})}${nights?` · ${nights} ${nw(nights)}`:''}</span></div>
   <div class="stay-body"${col?' hidden':''}>
   ${hs.length?`<div class="small muted stop-hotels">🏨 ${hs.map(h=>bdi(h.name||(h.c==='tokyo'?t('m_fin'):cityName(h.c)))).join(' · ')}</div>`:''}
   <details class="smap" open><summary>🗺 ${t('d_cmap')}</summary>${pins.length?mapBox(pins,food,true,320,s.city,true,{days,h:d=>hotelRef(hotelFor(d))}):''}</details>
   <div class="days">${s.days.map(d=>dayCard(d,td)).join('')}</div></div></section>`;
 }
+const mmPurge=sel=>{for(const k in MM){const el=document.getElementById(k);if(!el||el.closest(sel)){delete MM[k];if(el&&mmIO)mmIO.unobserve(el)}}};
 function vDays(){
-  for(const k in MM)delete MM[k];
+  mmPurge('#v-days');
   const td=tripDay();
   const chips=['all',...Object.keys(CITY).filter(c=>ROUTE.some(r=>r[0]===c))].map(c=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${cityFilter===c}">${c==='all'?t('d_all'):dot(c)+cityName(c)}</button>`).join('');
   const dc=dayCol();
@@ -1855,7 +1864,7 @@ function vDays(){
 }
 /* Stay: Booking.com candidates per city, with pros/cons and a local booked/archived state */
 let stayEdit=false;
-const stayCol=()=>{try{const a=JSON.parse(LS.g('jp27.staycol','[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
+const stayCol=()=>{try{const a=JSON.parse(LS.g(('jp27.staycol.'+plan),'[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
 const stayState=()=>{try{const s=JSON.parse(LS.g('jp27.stay','{}'))||{};if(!LS.g('jp27.stay.seed','')){if(!s['3|Oyadoya Kurokawa'])s['3|Oyadoya Kurokawa']='b';LS.s('jp27.stay',JSON.stringify(s));LS.s('jp27.stay.seed','1')} /* Nagoya hotel is already booked (Plan A): seed once, the user can still unmark it */for(const k in s)if(k.endsWith('|ZAITO Tokyo (Shin-okachimachi)')){s[k.replace('ZAITO Tokyo (Shin-okachimachi)','新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel')]=s[k];delete s[k]} /* renamed hotel: keep its booked/archived mark */return s}catch(e){return{}}};
 const stayCands=i=>{const h=HOTELS[i];return h&&h.name?[{name:h.name,x:h.x},...(h.opts||[]).filter(o=>o[1].en.startsWith('★')).map(o=>({name:o[0],x:o[1]}))]:[]};
 function stayAct(a,k){
@@ -1923,13 +1932,14 @@ function stayCard(i,c,all,s,edit,letter){
     ${acts}</article>`;
 }
 function vStay(){
+  mmPurge('#v-stay');
   const s=stayState(),col=stayCol();
   const stops=HOTELS.map((h,i)=>{
     const every=stayCands(i),state=c=>s[stayKey(i,c.name)]||'';
     const all=every.filter(c=>state(c)!=='d'),gone=every.filter(c=>state(c)==='d');
     const active=all.filter(c=>state(c)!=='a').sort((a,b)=>(state(b)==='b')-(state(a)==='b')),arch=all.filter(c=>state(c)==='a');
     const nb=active.filter(c=>state(c)==='b').length;
-    return `<section class="stop stay-stop c-${h.c}"><div class="stop-h stay-h" data-stcol="${i}" role="button" tabindex="0" aria-expanded="${!col.includes(i)}"><span class="chev" aria-hidden="true">▾</span><h3>${dot(h.c)}${cityName(h.c)}</h3><span class="pill">${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${h.n===1?t('night1'):t('nights')}</span></div>
+    return `<section class="stop stay-stop c-${h.c}"><div class="stop-h stay-h" data-stcol="${i}" role="button" tabindex="0" aria-expanded="${!col.includes(i)}"><span class="chev" aria-hidden="true">▾</span><h3>${dot(h.c)}${cityName(h.c)}</h3><span class="pill">${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${nw(h.n)}</span></div>
     <div class="stay-body"${col.includes(i)?' hidden':''}>
     ${stayCourse(h)}
     ${stayMap(i,h,active)}
@@ -2054,7 +2064,7 @@ function mapInfo(){
   const p=MAP.pins.find(q=>q.id===MAP.sel);
   if(!p){box.innerHTML=`<p class="small muted">${t('m_hint')}</p>`;return}
   let sub='';
-  if(p.hs)sub=p.hs.map(h=>`<p class="small muted">${dot(h.c)} ${cityName(h.c)} · ${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${t('nights')}</p>`).join('');
+  if(p.hs)sub=p.hs.map(h=>`<p class="small muted">${dot(h.c)} ${cityName(h.c)} · ${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${nw(h.n)}</p>`).join('');
   box.innerHTML=`<h3>${PIN_G[p.kind]} ${bdi(p.label)}</h3>${sub}${p.tbd?'':links(p.name,p.name+', Japan')}<p class="small muted" style="margin-top:6px">${t('m_rec')}</p>`;
 }
 function mapZoom(f,cx,cy){
@@ -2104,7 +2114,7 @@ function mapInit(){
 const CURS={JPY:{s:'¥',n:'JPY'},USD:{s:'$',n:'USD'},ILS:{s:'₪',n:'ILS'}};
 let cur$=LS.g('jp27.cur','JPY');if(!CURS[cur$])cur$='JPY';
 let RATES={ypd:150,ils:3.3};
-try{const r=JSON.parse(LS.g('jp27.rates','null'));if(r&&r.ypd>0&&r.ils>0)RATES=r}catch(e){}
+try{const r=JSON.parse(LS.g('jp27.rates','null'));if(r&&+r.ypd>0&&+r.ils>0)RATES={ypd:+r.ypd,ils:+r.ils}}catch(e){}
 // yen -> currency
 const conv=(y,c=cur$)=>c==='JPY'?y:c==='USD'?y/RATES.ypd:y/RATES.ypd*RATES.ils;
 function money(y,c=cur$){
@@ -2126,7 +2136,7 @@ function vPlan(){
   const grid=ticks.map(x=>`<div class="gridl" style="inset-inline-start:${x/top*100}%"><span>${x?cs+compact(x):'0'}</span></div>`).join('');
   const chart=`<div class="key"><span><i></i>${t('p_lo')}</span><span><i class="w"></i>${t('p_hi')}</span></div><div class="chart" id="chart">${grid}${rows}</div>`;
   const tbl=`<div class="tscroll"><table class="table budt"><thead><tr><th>${t('p_item')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${CURS[c].s}</th>`).join('')}</tr></thead><tbody>${BUDGET.map(b=>`<tr><td>${L(b.k)}</td>${Object.keys(CURS).map(c=>`<td${c===cur$?' class="sel"':''}>${mrange(b.lo,b.hi,c)}</td>`).join('')}</tr>`).join('')}<tr><th>${t('p_tot')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${mrange(sumLo,sumHi,c)}</th>`).join('')}</tr></tbody></table></div>`;
-  const ck=checks(),done=CHECKS.filter(c=>ck[c.id]).length,today=new Date().toISOString().slice(0,10);
+  const ck=checks(),done=CHECKS.filter(c=>ck[c.id]).length,today=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
   const todo=CHECKS.map(c=>{
     const on=!!ck[c.id],over=!on&&c.due<today;
     return `<div class="todo${on?' done':''}"><input type="checkbox" id="${c.id}" ${on?'checked':''}><div><label for="${c.id}">${L(c.x)}</label><div class="meta"><span class="pill">${L(c.w)}</span>${c.add?`<span class="pill">${t('c_add')}</span>`:''}${over?`<span class="pill bad">${t('c_over')}</span>`:''}</div></div></div>`;
@@ -2150,14 +2160,14 @@ function renderNav(){
   $('#brand').textContent=t('brand');
   $('#desk-nav').innerHTML=TABS.map(k=>`<button type="button" data-go="${k}" ${k===cur?'aria-current="page"':''}>${t('tabs.'+k)}</button>`).join('');
   $('#bnav').innerHTML=TABS.map(k=>`<button type="button" data-go="${k}" ${k===cur?'aria-current="page"':''}>${ico(k)}<span>${t('tabs.'+k)}</span></button>`).join('');
-  $('#lang').innerHTML=['he','ru','en'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${l===lang}">${{he:'עב',ru:'RU',en:'EN'}[l]}</button>`).join('');
+  $('#lang').innerHTML=['he','ru','en'].map(l=>`<button type="button" data-l="${l}" lang="${l}" aria-label="${{he:'עברית',ru:'Русский',en:'English'}[l]}" aria-pressed="${l===lang}">${{he:'עב',ru:'RU',en:'EN'}[l]}</button>`).join('');
   $('#foot').textContent=t('foot');
   $('#theme').setAttribute('aria-label',t('theme'));
 }
 function renderView(k){$('#v-'+k).innerHTML=VIEWS[k]();if(k==='days'||k==='stay')mmScan($('#v-'+k))}
 function renderAll(){renderNav();TABS.forEach(renderView)}
 function go(k,scroll=true){
-  if(!VIEWS[k])k='home';cur=k;
+  if(!TABS.includes(k))k='home';cur=k;
   TABS.forEach(v=>$('#v-'+v).classList.toggle('on',v===k));
   renderNav();
   if(k==='map')mapInit();
@@ -2191,13 +2201,13 @@ document.addEventListener('click',e=>{
   const dl=e.target.closest('[data-dl]');if(dl){const w=dl.closest('.mmw'),el=w.querySelector('.mm'),m=MM[el.id],d=+dl.dataset.dl;m.dsel=m.dsel===d?null:d;m.f=1;m.c=null;w.querySelectorAll('[data-dl]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.dl===m.dsel)));mmDraw(el);return}
   const mp=e.target.closest('.mp');if(mp){mmPick(mp);return}
   const mb=e.target.closest('.mm');if(mb&&MM[mb.id]&&MM[mb.id].route==='seq'&&MM[mb.id].sel!=null){mmSel(mb.closest('.mmw'),null);return}
-  const hc=e.target.closest('.sc[data-hi]');if(hc&&!e.target.closest('a,button')){const w=hc.closest('.stay-body').querySelector('.mmw');if(w){const m=MM[w.querySelector('.mm').id],j=m.pins.findIndex(p=>p.k==='h'&&String(p.tx)===hc.dataset.hi);if(j>=0){mmSel(w,hc.classList.contains('sel')?null:j);return}}}
+  const hc=e.target.closest('.sc[data-hi]');if(hc&&!e.target.closest('a,button')){const w=hc.closest('.stay-body').querySelector('.mmw');if(w){const m=MM[w.querySelector('.mm').id],j=m?m.pins.findIndex(p=>p.k==='h'&&String(p.tx)===hc.dataset.hi):-1;if(j>=0){mmSel(w,hc.classList.contains('sel')?null:j);return}}}
   const mt=e.target.closest('[data-mtm]');if(mt){mtm=mt.dataset.mtm==='1';LS.s('jp27.mtm',mtm?'1':'0');applyPlan(plan,mtm);renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();if(typeof WL!=='undefined')WL.text();return}
   const pl=e.target.closest('[data-plan]');if(pl){plan=pl.dataset.plan;LS.s('jp27.plan',plan);applyPlan(plan,mtm);cityFilter='all';renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();if(typeof WL!=='undefined')WL.text();return}
-  const sc=e.target.closest('[data-stcol]');if(sc){const i=+sc.dataset.stcol,c=stayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s('jp27.staycol',JSON.stringify(c));renderView('stay');return}
-  const dg=e.target.closest('[data-dcol]');if(dg){const i=+dg.dataset.dcol,c=dayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s('jp27.daycol',JSON.stringify(c));renderView('days');return}
-  const da=e.target.closest('[data-dall]');if(da){LS.s('jp27.daycol',JSON.stringify(da.dataset.dall==='c'?dayStops().map(x=>x.days[0].day):[]));renderView('days');return}
-  const sl=e.target.closest('[data-stall]');if(sl){LS.s('jp27.staycol',JSON.stringify(sl.dataset.stall==='c'?HOTELS.map((h,i)=>i):[]));renderView('stay');return}
+  const sc=e.target.closest('[data-stcol]');if(sc){const i=+sc.dataset.stcol,c=stayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s(('jp27.staycol.'+plan),JSON.stringify(c));renderView('stay');return}
+  const dg=e.target.closest('[data-dcol]');if(dg){const i=+dg.dataset.dcol,c=dayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s(('jp27.daycol.'+plan),JSON.stringify(c));renderView('days');return}
+  const da=e.target.closest('[data-dall]');if(da){LS.s(('jp27.daycol.'+plan),JSON.stringify(da.dataset.dall==='c'?dayStops().map(x=>x.days[0].day):[]));renderView('days');return}
+  const sl=e.target.closest('[data-stall]');if(sl){LS.s(('jp27.staycol.'+plan),JSON.stringify(sl.dataset.stall==='c'?HOTELS.map((h,i)=>i):[]));renderView('stay');return}
   const se=e.target.closest('[data-stedit]');if(se){stayEdit=!stayEdit;renderView('stay');return}
  const sa=e.target.closest('[data-st]');if(sa){if(sa.dataset.st==='d'&&!confirm(t('st_delc')))return;stayAct(sa.dataset.st,decodeURIComponent(sa.dataset.k));renderView('stay');return}
  const f=e.target.closest('#flt [data-f]');if(f){cityFilter=f.dataset.f;renderView('days');return}
@@ -2231,7 +2241,9 @@ document.addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true}
 addEventListener('hashchange',()=>go(location.hash.slice(1),true));
 
 /* countdown tick */
+let lastTd=tripDay();
 setInterval(()=>{
+  const nt=tripDay();if(nt!==lastTd){lastTd=nt;renderView('home');renderView('days')}
   const el=$('#cd');if(!el)return;
   const p=cdParts();
   for(const k of 'dhms')el.querySelector(`[data-u=${k}]`).textContent=String(p[k]).padStart(2,'0');
@@ -2273,7 +2285,7 @@ const WL=(()=>{
     sub:{he:'30 בספטמבר – 22 באוקטובר',ru:'30 сентября – 22 октября',en:'30 Sep – 22 Oct'}
   };
   const rnd=(a,b)=>a+Math.random()*(b-a);
-  let timers=[],raf=0,running=false;
+  let timers=[],raf=0,running=false,leaveT=0;
 
   /* stars */
   $('#stars').innerHTML=Array.from({length:70},()=>`<i style="left:${rnd(0,100)}%;top:${rnd(0,100)}%;animation-delay:${rnd(0,2.4).toFixed(2)}s;opacity:${rnd(.3,1).toFixed(2)}"></i>`).join('');
@@ -2360,7 +2372,7 @@ const WL=(()=>{
 
   function start(){
     clear();
-    el.hidden=true;el.className='welcome';void el.offsetWidth;el.hidden=false;
+    clearTimeout(leaveT);el.hidden=true;el.className='welcome';void el.offsetWidth;el.hidden=false;
     size();leaves=Array.from({length:26},()=>mk(true));
     running=true;cancelAnimationFrame(raf);loop(performance.now());
     text();
@@ -2404,8 +2416,9 @@ const WL=(()=>{
     if(!el.classList.contains('ready'))skip();
     el.classList.add('leave');
     LS.s('jp27.seen','1');
-    setTimeout(()=>{el.hidden=true;running=false;cancelAnimationFrame(raf)},750);
+    clearTimeout(leaveT);leaveT=setTimeout(()=>{el.hidden=true;running=false;cancelAnimationFrame(raf)},750);
   }
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!el.hidden&&!el.classList.contains('leave'))leave()});
 
   $('#skip').addEventListener('click',leave);
   $('#enter').addEventListener('click',leave);
