@@ -502,7 +502,7 @@ const mmPurge=sel=>{for(const k in MM){const el=document.getElementById(k);if(!e
 function vDays(){
   mmPurge('#v-days');
   const td=tripDay();
-  const chips=['all',...Object.keys(CITY).filter(c=>ROUTE.some(r=>r[0]===c))].map(c=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${cityFilter===c}">${c==='all'?t('d_all'):dot(c)+cityName(c)}</button>`).join('');
+  const chips=['all',...new Set(ROUTE.map(r=>r[0]).filter(c=>CITY[c]))].map(c=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${cityFilter===c}">${c==='all'?t('d_all'):dot(c)+cityName(c)}</button>`).join('');
   const dc=dayCol();
   return `<div class="sec-title"><h2>${t('d_h')}</h2><button type="button" class="chip" data-dall="${dc.length?'x':'c'}">${t(dc.length?'st_expall':'st_colall')}</button></div>${planBar()}<details class="card soc-note"><summary><b>${L(SOC.h)}</b></summary><p class="small">${L(SOC.note)}</p></details><div class="filters" id="flt">${chips}</div>${dayStops().filter(s=>cityFilter==='all'||s.city===cityFilter).map(s=>stopHtml(s,td)).join('')}`;
 }
