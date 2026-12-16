@@ -1,6 +1,6 @@
 :root{
   color-scheme:light;
-  --bg:#f4efe5; --surface:#fcfcfb; --surface2:#f7f3ea; --ink:#1b2236; --ink2:#4d5160; --muted:#85878f;
+  --bg:#f4efe5; --surface:#fcfcfb; --surface2:#f7f3ea; --ink:#1b2236; --ink2:#4d5160; --muted:#686a72;
   --line:#e4ddcf; --accent:#c8372d; --accent-ink:#fff; --indigo:#1f2a44; --gold:#b8913a;
   --ok:#2d7a45; --warn:#a86a00; --bad:#b3261e;
   --c-tokyo:#2a78d6; --c-kyoto:#eb6834; --c-nagoya:#8a5cd6; --c-osaka:#1baf7a; --c-kanazawa:#eda100; --c-takayama:#e87ba4; --c-matsumoto:#6e8b3d; --c-fuji:#008300;
@@ -301,7 +301,7 @@ footer{max-width:1080px;margin:10px auto 0;padding:0 16px;color:var(--muted);fon
 :root[data-theme="dark"]{--sea:#0b1730;--land:#1e3d45;--coast:#4c7a86;--lbl:#14161d;--lbl-ink:#f0efec}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sea:#0b1730;--land:#1e3d45;--coast:#4c7a86;--lbl:#14161d;--lbl-ink:#f0efec}}
 .mapwrap{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--sea)}
-#jmap{display:block;width:100%;height:min(72vh,560px);direction:ltr;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#jmap{display:block;width:100%;height:min(72vh,560px);direction:ltr;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #jmap:active{cursor:grabbing}
 .m-sea{fill:var(--sea)}.m-land{fill:var(--land);stroke:var(--coast);stroke-linejoin:round}
 .m-route{fill:none;stroke:var(--accent);stroke-linecap:round;opacity:.85}
@@ -446,6 +446,8 @@ details[open]>summary::after{content:" ▴"}
 .mm .mp circle{fill:var(--c,var(--c-tokyo));stroke:#fff;stroke-width:2}
 .mm .mp text{fill:#fff;font-weight:700;font-family:system-ui,sans-serif;pointer-events:none}
 .mm .mp.k-h circle{fill:#1f2a44}
+:root[data-theme="dark"] .mm .mp.k-h:not(.sel):not(.apx) circle{fill:#4a5c8a;stroke:#e8ecf8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mm .mp.k-h:not(.sel):not(.apx) circle{fill:#4a5c8a;stroke:#e8ecf8}}
 .mm .mp.k-f circle{fill:#fff;stroke:var(--c);stroke-width:2.5}
 .mm-sb path{fill:none;stroke:var(--ink2);stroke-width:2}
 .mm-sb text{fill:var(--ink2);font:600 11px system-ui,sans-serif}

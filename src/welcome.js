@@ -9,6 +9,7 @@ const WL=(()=>{
     title:{he:'יפן 2027',ru:'Япония 2027',en:'Japan 2027'},
     sub:{he:'30 בספטמבר – 22 באוקטובר',ru:'30 сентября – 22 октября',en:'30 Sep – 22 Oct'}
   };
+  const cdLine=()=>tripOver()?'':tripDay()?`${t('inTrip')} ${tripDay()}`:Date.now()>=TRIP_START_UTC?t('travelling'):cdText();
   const rnd=(a,b)=>a+Math.random()*(b-a);
   let timers=[],raf=0,running=false,leaveT=0;
   const setInert=v=>[...document.body.children].forEach(c=>{if(c!==el&&c.tagName!=='SCRIPT')c.inert=v}); // keep Tab and screen readers inside the dialog while it is open
@@ -92,15 +93,18 @@ const WL=(()=>{
     $('#enter').textContent=S.enter[lang];
     $('#wl-title').textContent=S.title[lang];
     $('#wl-sub').textContent=S.sub[lang];
-    $('#wl-cd').textContent=tripOver()?'':(tripDay()?`${t('inTrip')} ${tripDay()}`:cdText());
-    $('.wl-lang').innerHTML=['he','ru','en'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${l===lang}">${{he:'עב',ru:'RU',en:'EN'}[l]}</button>`).join('');
+    $('#wl-cd').textContent=cdLine();
+    el.setAttribute('aria-label',S.title[lang]);
+    const lb=$('.wl-lang'),fl=lb.contains(document.activeElement)&&document.activeElement.dataset?document.activeElement.dataset.l:null;
+    lb.innerHTML=['he','ru','en'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${l===lang}">${{he:'עב',ru:'RU',en:'EN'}[l]}</button>`).join('');
+    if(fl){const nb=lb.querySelector('[data-l="'+lang+'"]');if(nb)nb.focus({preventScroll:true})}
   }
 
   function start(){
     clear();
     clearTimeout(leaveT);el.hidden=true;el.className='welcome';void el.offsetWidth;el.hidden=false;setInert(true);$('#skip').focus({preventScroll:true});
     size();leaves=Array.from({length:26},()=>mk(true));
-    running=true;cancelAnimationFrame(raf);loop(performance.now());
+    running=true;cancelAnimationFrame(raf);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)loop(performance.now());else cx.clearRect(0,0,cv.width,cv.height);
     text();
     routeIntro();
     if(matchMedia('(prefers-reduced-motion:reduce)').matches){skip();return}
@@ -115,7 +119,8 @@ const WL=(()=>{
     $$('.film',el).forEach(v=>v.remove());
     if(!window.INTRO_VIDEO)return false;
     const v=document.createElement('video');
-    v.src=window.INTRO_VIDEO;v.muted=true;v.playsInline=true;v.preload='auto';v.className='film';
+    v.muted=true;v.playsInline=true;v.preload='auto';v.src=window.INTRO_VIDEO; /* a URL (intro.mp4), fetched lazily; any load failure falls back to the no-video path */
+    v.className='film';
     el.appendChild(v);
     let done=false;
     const fin=()=>{
@@ -128,7 +133,7 @@ const WL=(()=>{
     v._fin=fin;el.classList.add('withfilm');
     v.addEventListener('ended',fin);
     v.addEventListener('error',()=>{v.remove();if(!done){done=true;at(0,()=>el.classList.add('go'));at(6800,()=>el.classList.add('flash-on'));at(6900,()=>el.classList.add('snap'));at(8200,()=>el.classList.add('ready'))}});
-    at(T_GO-200,()=>{el.classList.add('go');v.classList.add('on');v.play().catch(()=>v.dispatchEvent(new Event('error')))});
+    at(T_GO-200,()=>{if(v.readyState<2&&(v.error||navigator.onLine===false)){v.dispatchEvent(new Event('error'));return}el.classList.add('go');v.classList.add('on');v.play().catch(()=>v.dispatchEvent(new Event('error')))});
     at(T_GO+14000,fin);
     return true;
   }
@@ -151,7 +156,7 @@ const WL=(()=>{
   $('.wl-lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l)});
   $('#logo').addEventListener('click',()=>{window.scrollTo({top:0});start()});
   addEventListener('resize',()=>{if(running)size()});
-  setInterval(()=>{if(running&&!el.hidden)$('#wl-cd').textContent=tripOver()?'':(tripDay()?`${t('inTrip')} ${tripDay()}`:cdText())},30000);
+  setInterval(()=>{if(running&&!el.hidden)$('#wl-cd').textContent=cdLine()},30000);
 
   $('#img-couple').src=IMG.couple||'';
   $('#img-family').src=IMG.family||'';
