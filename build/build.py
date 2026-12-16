@@ -18,7 +18,7 @@ FAV_SVG="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width
 FAV='<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,'+urllib.parse.quote(FAV_SVG)+'"><link rel="apple-touch-icon" href="'+icon_png()+'"><meta name="theme-color" content="#1f2a44"><link rel="manifest" href="manifest.json">'
 img = {f.stem: uri(f) for f in sorted(A.iterdir()) if f.suffix in ('.webp', '.jpg')}
 v=A/'intro.mp4'
-vid=uri_v=('data:video/mp4;base64,'+base64.b64encode(v.read_bytes()).decode()) if v.exists() else ''
+vid='intro.mp4' if v.exists() else ''  # served as a separate file (copied to the site root below), not embedded
 html = f'''<!doctype html>
 <html lang="he" dir="rtl">
 <head>
@@ -47,7 +47,7 @@ window.INTRO_VIDEO={json.dumps(vid)};
 {rd('src/geo-world.js')}
 {rd('src/app.js')}
 {rd('src/welcome.js')}
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>{{r.addEventListener('updatefound',()=>{{const w=r.installing;w&&w.addEventListener('statechange',()=>{{if(w.state==='activated'&&navigator.serviceWorker.controller&&document.getElementById('welcome').hidden)location.reload()}})}})}}).catch(()=>{{}});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))(()=>{{const hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(r=>{{r.addEventListener('updatefound',()=>{{const w=r.installing;w&&w.addEventListener('statechange',()=>{{if(w.state==='activated'&&hadCtl&&document.getElementById('welcome').hidden)location.reload()}})}})}}).catch(()=>{{}})}})();
 </script>
 </body>
 </html>
@@ -74,15 +74,55 @@ for n in (192, 512):
     'icons': [{'src': f'icon-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png', 'purpose': 'any'} for n in (192, 512)] + [{'src': f'icon-maskable-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png', 'purpose': 'maskable'} for n in (192, 512)]
 }, ensure_ascii=False, indent=1), encoding='utf-8')
 ver = hashlib.sha1(html.encode('utf-8')).hexdigest()[:10]
-(SITE / 'sw.js').write_text(f"""const V='japan-{ver}';
-const FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)));self.skipWaiting()}});
-self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))}});
-self.addEventListener('fetch',e=>{{
-  if(e.request.method!=='GET')return;
-  e.respondWith(fetch(e.request).then(r=>{{if(r.ok&&r.type==='basic'){{const c=r.clone();e.waitUntil(caches.open(V).then(x=>x.put(e.request,c)))}}return r}}).catch(()=>caches.match(e.request).then(r=>r||(e.request.mode==='navigate'?caches.match('index.html'):Response.error()))));
-}});
-""", encoding='utf-8')
+SW_JS = r"""const V='japan-__VER__';
+const FILES=['index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+const ok=r=>r&&r.status===200&&r.type==='basic';
+const put=(k,r)=>caches.open(V).then(c=>c.put(k,r)).catch(()=>{});
+self.addEventListener('fetch',e=>{
+  const q=e.request;
+  if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;
+  if(q.mode==='navigate'){
+    /* network first, but give up after 3.5s and serve the cached shell */
+    e.respondWith((async()=>{
+      const ac=new AbortController(),t=setTimeout(()=>ac.abort(),3500);
+      try{
+        const r=await fetch(q,{signal:ac.signal});clearTimeout(t);
+        if(ok(r))e.waitUntil(put('index.html',r.clone()));
+        return r;
+      }catch(_){
+        clearTimeout(t);
+        const c=await caches.open(V);
+        return (await c.match(q,{ignoreSearch:true}))||(await c.match('index.html'))||Response.error();
+      }
+    })());
+    return;
+  }
+  if(q.headers.has('range')){
+    /* media range request: answer from a cached full copy if we have one, else let the network handle it and cache the whole file for next time */
+    e.respondWith((async()=>{
+      const c=await caches.open(V),hit=await c.match(q.url);
+      if(hit){
+        const b=await hit.arrayBuffer(),m=/bytes=(\d*)-(\d*)/.exec(q.headers.get('range'))||[],s=+m[1]||0,en=m[2]?Math.min(+m[2],b.byteLength-1):b.byteLength-1;
+        return new Response(b.slice(s,en+1),{status:206,headers:{'Content-Type':hit.headers.get('Content-Type')||'video/mp4','Content-Range':'bytes '+s+'-'+en+'/'+b.byteLength,'Content-Length':String(en-s+1)}});
+      }
+      e.waitUntil(fetch(q.url).then(r=>{if(ok(r))return put(q.url,r)}).catch(()=>{}));
+      return fetch(q);
+    })());
+    return;
+  }
+  /* other GETs: serve cache immediately, refresh it in the background */
+  e.respondWith(caches.open(V).then(async c=>{
+    const hit=await c.match(q);
+    const net=fetch(q).then(r=>{if(ok(r))e.waitUntil(c.put(q,r.clone()));return r});
+    if(hit){e.waitUntil(net.catch(()=>{}));return hit}
+    return net.catch(()=>Response.error());
+  }));
+});
+"""
+(SITE / 'sw.js').write_text(SW_JS.replace('__VER__', ver), encoding='utf-8')
+if v.exists(): shutil.copyfile(v, SITE / 'intro.mp4')
 print('site ->', SITE, 'version', ver)
 
 # ---- auto commit + push (only once a git remote exists) ----
