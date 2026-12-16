@@ -11,6 +11,7 @@ const WL=(()=>{
   };
   const rnd=(a,b)=>a+Math.random()*(b-a);
   let timers=[],raf=0,running=false,leaveT=0;
+  const setInert=v=>[...document.body.children].forEach(c=>{if(c!==el&&c.tagName!=='SCRIPT')c.inert=v}); // keep Tab and screen readers inside the dialog while it is open
 
   /* stars */
   $('#stars').innerHTML=Array.from({length:70},()=>`<i style="left:${rnd(0,100)}%;top:${rnd(0,100)}%;animation-delay:${rnd(0,2.4).toFixed(2)}s;opacity:${rnd(.3,1).toFixed(2)}"></i>`).join('');
@@ -97,7 +98,7 @@ const WL=(()=>{
 
   function start(){
     clear();
-    clearTimeout(leaveT);el.hidden=true;el.className='welcome';void el.offsetWidth;el.hidden=false;
+    clearTimeout(leaveT);el.hidden=true;el.className='welcome';void el.offsetWidth;el.hidden=false;setInert(true);$('#skip').focus({preventScroll:true});
     size();leaves=Array.from({length:26},()=>mk(true));
     running=true;cancelAnimationFrame(raf);loop(performance.now());
     text();
@@ -141,7 +142,7 @@ const WL=(()=>{
     if(!el.classList.contains('ready'))skip();
     el.classList.add('leave');
     LS.s('jp27.seen','1');
-    clearTimeout(leaveT);leaveT=setTimeout(()=>{el.hidden=true;running=false;cancelAnimationFrame(raf)},750);
+    clearTimeout(leaveT);leaveT=setTimeout(()=>{el.hidden=true;running=false;cancelAnimationFrame(raf);setInert(false);const lg=$('#logo');if(lg)lg.focus({preventScroll:true})},750);
   }
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!el.hidden&&!el.classList.contains('leave'))leave()});
 
