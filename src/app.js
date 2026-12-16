@@ -105,6 +105,11 @@ const T={
  p_chart:{he:'הצג כגרף',ru:'Показать графиком',en:'Show as chart'},
  p_item:{he:'סעיף',ru:'Статья',en:'Item'},
  c_h:{he:'רשימת משימות',ru:'Чек-лист',en:'Checklist'},
+ cg1:{he:'הזמנות מוקדמות (6–11 חודשים לפני)',ru:'Ранние бронирования (за 6–11 месяцев)',en:'Early bookings (6–11 months out)'},
+ cg2:{he:'כרטיסים לאטרקציות (קיץ 2027)',ru:'Билеты на аттракционы (лето 2027)',en:'Attraction tickets (summer 2027)'},
+ cg3:{he:'מושבים בשינקנסן (ספטמבר 2027)',ru:'Места в синкансэн (сентябрь 2027)',en:'Shinkansen seat reservations (Sep 2027)'},
+ cg4:{he:'מסמכי נסיעה ורישיונות נהיגה',ru:'Документы и водительские права',en:'Travel documents and driving permits'},
+ cg5:{he:'קישוריות, כסף והכנות אחרונות',ru:'Связь, деньги и последние приготовления',en:'Connectivity, money and pre-departure'},
  c_add:{he:'הצעה שלי',ru:'моя идея',en:'added suggestion'},
  c_of:{he:'מתוך',ru:'из',en:'of'},
  c_done:{he:'הושלמו',ru:'выполнено',en:'done'},
@@ -831,10 +836,10 @@ function vPlan(){
   const chart=`<div class="key"><span><i></i>${t('p_lo')}</span><span><i class="w"></i>${t('p_hi')}</span></div><div class="chart" id="chart">${grid}${rows}</div>`;
   const tbl=`<div class="tscroll"><table class="table budt"><thead><tr><th>${t('p_item')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${CURS[c].s}</th>`).join('')}</tr></thead><tbody>${BUDGET.map(b=>`<tr><td>${L(b.k)}</td>${Object.keys(CURS).map(c=>`<td${c===cur$?' class="sel"':''}>${mrange(b.lo,b.hi,c)}</td>`).join('')}</tr>`).join('')}<tr><th>${t('p_tot')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${mrange(sumLo,sumHi,c)}</th>`).join('')}</tr></tbody></table></div>`;
   const ck=checks(),done=CHECKS.filter(c=>ck[c.id]).length,today=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
-  const todo=CHECKS.slice().sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0).map(c=>{
+  const CG={c1:1,c2:1,c3:1,c11:1,c13:1,c4:2,c7:2,c12:3,c5:3,c6:3,c8:4,c14:4,c15:4,c18:4,c9:5,c16:5,c17:5,c10:5},card=c=>{
     const on=!!ck[c.id],over=!on&&c.due<today;
     return `<div class="todo${on?' done':''}"><input type="checkbox" id="${c.id}" ${on?'checked':''}><div><label for="${c.id}">${L(c.x)}</label><div class="meta"><span class="pill">${L(c.w)}</span>${c.add?`<span class="pill">${t('c_add')}</span>`:''}${over?`<span class="pill bad">${t('c_over')}</span>`:''}</div></div></div>`;
-  }).join('');
+  },todo=[1,2,3,4,5].map(g=>{const l=CHECKS.filter(c=>(CG[c.id]||5)===g).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0);return l.length?`<h3 class="cgh" style="margin:14px 0 4px">${t('cg'+g)}</h3>`+l.map(card).join(''):''}).join('');
   const seg=`<div class="seg curseg" role="group" aria-label="${t('cur')}">${Object.keys(CURS).map(c=>`<button type="button" data-cur="${c}" aria-pressed="${c===cur$}">${CURS[c].s} ${c}</button>`).join('')}</div>`;
   const rates=`<details class="rates"><summary>${t('rate')}</summary><div class="rrow"><label>1 $ = <input type="number" id="r-ypd" min="1" step="1" value="${RATES.ypd}" inputmode="decimal"> ¥</label><label>1 $ = <input type="number" id="r-ils" min="0.1" step="0.01" value="${RATES.ils}" inputmode="decimal"> ₪</label></div><p class="small muted">${t('p_rate2')}</p></details>`;
   const mid=(sumLo+sumHi)/2/ORDER.length;
