@@ -36,6 +36,7 @@ html = f'''<!doctype html>
 <script>
 window.IMG={json.dumps(img)};
 window.INTRO_VIDEO={json.dumps(vid)};
+window.STAY_BASE={json.dumps(json.loads(rd('stay-state.json')) if (R / 'stay-state.json').exists() else {}, ensure_ascii=False)};
 </script>
 <script>
 {rd('src/data.js')}
