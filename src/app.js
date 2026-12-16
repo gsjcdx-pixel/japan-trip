@@ -812,7 +812,15 @@ const mrange=(a,b,c=cur$)=>`<bdi>${money(a,c)}–${money(b,c).slice(CURS[c].s.le
 const compact=v=>v>=1e6?+(v/1e6).toFixed(2)+'M':v>=1000?+(v/1000).toFixed(v>=1e5?0:1)+'k':String(Math.round(v));
 function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x))),m=x/p;return(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
 let budTable=false;
+/* BUDGET with the accommodation row recomputed: booked hotels with a known price count at that price, the remaining nights stay at the estimate */
+function budget(){
+  const tot=HOTELS.reduce((a,h)=>a+h.n,0),ss=stayState();let nP=0,pY=0;
+  HOTELS.forEach((h,i)=>{const c=stayCands(i).find(x=>ss[stayKey(i,x.name)]==='b'),p=c&&PAID[stayKey(i,c.name)];if(p){nP+=h.n;pY+=p/RATES.ils*RATES.ypd}});
+  if(!nP)return BUDGET;
+  const b=BUDGET[0],f=v=>Math.round(pY+(tot-nP)*v/20),sfx={he:` · ${nP}/${tot} הוזמנו`,ru:` · забронировано ${nP}/${tot}`,en:` · ${nP}/${tot} booked`};
+  return BUDGET.map((x,i)=>i?x:{...b,k:{he:b.k.he+sfx.he,ru:b.k.ru+sfx.ru,en:b.k.en+sfx.en},lo:f(b.lo),hi:f(b.hi)})}
 function vPlan(){
+  const BUDGET=budget();
   const sumLo=BUDGET.reduce((a,b)=>a+b.lo,0),sumHi=BUDGET.reduce((a,b)=>a+b.hi,0);
   const cs=CURS[cur$].s;
   // chart scale in the chosen currency
@@ -899,7 +907,7 @@ document.addEventListener('click',e=>{
   const da=e.target.closest('[data-dall]');if(da){LS.s(('jp27.daycol.'+plan),JSON.stringify(da.dataset.dall==='c'?dayStops().map(x=>x.days[0].day):[]));renderView('days');return}
   const sl=e.target.closest('[data-stall]');if(sl){LS.s(('jp27.staycol.'+plan),JSON.stringify(sl.dataset.stall==='c'?HOTELS.map((h,i)=>i):[]));renderView('stay');return}
   const se=e.target.closest('[data-stedit]');if(se){stayEdit=!stayEdit;renderView('stay');return}
- const sa=e.target.closest('[data-st]');if(sa){if(sa.dataset.st==='d'&&!confirm(t('st_delc')))return;const sk=decodeURIComponent(sa.dataset.k),sv=sa.dataset.st;stayAct(sv,sk);rerender('stay','home','days','map');refocus('[data-st="'+sv+'"][data-k="'+CSS.escape(sa.dataset.k)+'"]');return}
+ const sa=e.target.closest('[data-st]');if(sa){if(sa.dataset.st==='d'&&!confirm(t('st_delc')))return;const sk=decodeURIComponent(sa.dataset.k),sv=sa.dataset.st;stayAct(sv,sk);rerender('stay','home','days','map','plan');refocus('[data-st="'+sv+'"][data-k="'+CSS.escape(sa.dataset.k)+'"]');return}
  const f=e.target.closest('#flt [data-f]');if(f){cityFilter=f.dataset.f;renderView('days');return}
   if(e.target.closest('#budtog')){budTable=!budTable;renderView('plan');return}
   const cu=e.target.closest('[data-cur]');if(cu){cur$=cu.dataset.cur;LS.s('jp27.cur',cur$);renderView('plan');return}
@@ -919,7 +927,7 @@ $('#theme').addEventListener('click',cycleTheme);
 /* budget tooltip */
 const tip=$('#tip');
 function showTip(row,x,y){
-  const b=BUDGET[row.dataset.i];
+  const b=budget()[row.dataset.i];
   tip.innerHTML=`<b>${L(b.k)}</b>${Object.keys(CURS).map(c=>`<div>${mrange(b.lo,b.hi,c)}</div>`).join('')}`;
   tip.classList.add('on');
   const w=tip.offsetWidth,h=tip.offsetHeight;
