@@ -1963,7 +1963,7 @@ function vStay(){
     ${arch.length?`<details class="archbox"><summary>${t('st_archived')} <span class="pill">${arch.length}</span></summary><div class="grid g2">${arch.map(c=>stayCard(i,c,all,s,true)).join('')}</div></details>`:''}
     ${stayEdit&&gone.length?`<details class="archbox"><summary>${t('st_deleted')} <span class="pill">${gone.length}</span></summary><ul class="clean">${gone.map(c=>`<li>${bdi(c.name)} <button type="button" class="btn" data-st="u" data-k="${encodeURIComponent(stayKey(i,c.name))}">${t('st_undel')}</button></li>`).join('')}</ul></details>`:''}</div></section>`;
   }).join('');
-  return `<div class="sec-title"><h2>${t('s_h')}</h2><button type="button" class="chip" data-stall="${col.length?'x':'c'}">${t(col.length?'st_expall':'st_colall')}</button><button type="button" class="chip" data-stedit aria-pressed="${stayEdit}">✎ ${t(stayEdit?'st_done':'st_edit')}</button></div>${planBar()}${stayEdit?`<div class="callout">${t('st_hint')}</div>`:''}<div class="callout">${t('s_tip')}</div>${stops}`;
+  return `<div class="sec-title"><h2>${t('s_h')}</h2><button type="button" class="chip" data-stall="${col.length?'x':'c'}">${t(col.length?'st_expall':'st_colall')}</button><button type="button" class="chip" data-stedit aria-pressed="${stayEdit}">✎ ${t(stayEdit?'st_done':'st_edit')}</button>${stayEdit?`<button type="button" class="chip" data-stexp>📋 ${({he:'העתק רשימת מחוקים',ru:'Скопировать удалённые',en:'Copy erased list'})[lang]}</button>`:''}</div>${planBar()}${stayEdit?`<div class="callout">${t('st_hint')}</div>`:''}<div class="callout">${t('s_tip')}</div>${stops}`;
 }
 function foodRow(f){
   return `<li><div class="nm">${bdi(f.n)}${links(f.n,f.q)}</div><div class="small muted">${L(f.x)}</div></li>`;
@@ -2254,6 +2254,10 @@ document.addEventListener('click',e=>{
   const dg=e.target.closest('[data-dcol]');if(dg){const i=+dg.dataset.dcol,c=dayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s(('jp27.daycol.'+plan),JSON.stringify(c));renderView('days');refocus('[data-dcol="'+i+'"]');return}
   const da=e.target.closest('[data-dall]');if(da){LS.s(('jp27.daycol.'+plan),JSON.stringify(da.dataset.dall==='c'?dayStops().map(x=>x.days[0].day):[]));renderView('days');return}
   const sl=e.target.closest('[data-stall]');if(sl){LS.s(('jp27.staycol.'+plan),JSON.stringify(sl.dataset.stall==='c'?HOTELS.map((h,i)=>i):[]));renderView('stay');return}
+  const sx=e.target.closest('[data-stexp]');if(sx){ /* erased hotels as plain text, to paste to the developer so they can be removed from the data */
+    const s=stayState(),ids=Object.keys(s).filter(k=>s[k]==='d').map(k=>{const [ki,...n]=k.split('|'),h=HOTELS.find((x,j)=>(x.k??j)===+ki);return (h?h.c:'?')+' #'+ki+' | '+n.join('|')});
+    const txt=ids.length?ids.join('\n'):'(none)';
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>alert(({he:'הועתק:',ru:'Скопировано:',en:'Copied:'})[lang]+'\n'+txt),()=>prompt('Copy:',txt));return}
   const se=e.target.closest('[data-stedit]');if(se){stayEdit=!stayEdit;renderView('stay');return}
  const sa=e.target.closest('[data-st]');if(sa){if(sa.dataset.st==='d'&&!confirm(t('st_delc')))return;const sk=decodeURIComponent(sa.dataset.k),sv=sa.dataset.st;stayAct(sv,sk);rerender('stay','home','days','map');refocus('[data-st="'+sv+'"][data-k="'+CSS.escape(sa.dataset.k)+'"]');return}
  const f=e.target.closest('#flt [data-f]');if(f){cityFilter=f.dataset.f;renderView('days');return}
