@@ -71,6 +71,7 @@ const T={
  st_book:{he:'סמן כמוזמן',ru:'Забронирован',en:'Mark booked'},
  st_unbook:{he:'בטל "הוזמן"',ru:'Снять отметку',en:'Unmark booked'},
  st_only:{he:'זה הנבחר — השאר לארכיון',ru:'Оставить этот — остальные в архив',en:'Keep this one — archive the rest'},
+ st_notbk:{he:'טרם הוזמן',ru:'Не забронировано',en:'Not booked yet'},
  st_arch:{he:'לארכיון',ru:'В архив',en:'Archive'},
  st_restore:{he:'שחזור מהארכיון',ru:'Вернуть из архива',en:'Restore'},
  st_del:{he:'מחיקה',ru:'Удалить',en:'Delete'},
@@ -576,11 +577,11 @@ function stayMap(i,h,cands){
   if(!pins.some(p=>p.k==='h'))return miss.length?`<div class="small muted">${t('st_nomap')} ${miss.map(bdi).join(' · ')}</div>`:'';
   return `<div class="stay-map"><div class="pch">🗺 ${t('st_map')}</div>${mapBox(pins,[],false,340,h.c,'seq',{days,sel:true})}<div class="small muted mapkey">${t('st_mapk')}</div>${miss.length?`<div class="small muted">${t('st_nomap')} ${miss.map(bdi).join(' · ')}</div>`:''}</div>`;
 }
-function stayCard(i,c,all,s,edit,letter){
+function stayCard(i,c,all,s,edit,letter,nAct){
   const b=stayBullets(i,c,all.map(o=>({f:stayFacts(o.x)}))),k=stayKey(i,c.name),st=s[k]||'',f=b.f,ek=encodeURIComponent(k);
   const act=(a,lbl,cls)=>`<button type="button" class="${cls||'btn'}" data-st="${a}" data-k="${ek}">${t(lbl)}</button>`;
   const chips=`${f.price!=null?`<span class="pill">₪${f.price.toLocaleString('en')}</span>`:''}${f.rating!=null?`<span class="pill">★ ${f.rating}${f.reviews!=null?` (${f.reviews.toLocaleString('en')})`:''}</span>`:''}`;
-  const acts=!edit?'':st==='a'?`<div class="stacts">${act('r','st_restore')}${act('d','st_del','btn del')}</div>`:`<div class="stacts">${act('b',st==='b'?'st_unbook':'st_book',st==='b'?'btn':'btn on')}${act('only','st_only')}${act('a','st_arch')}${act('d','st_del','btn del')}</div>`;
+  const acts=!edit?'':st==='a'?`<div class="stacts">${act('r','st_restore')}${act('d','st_del','btn del')}</div>`:`<div class="stacts">${act('b',st==='b'?'st_unbook':'st_book',st==='b'?'btn':'btn on')}${st==='b'?'':`${nAct>1?act('only','st_only'):''}${act('a','st_arch')}${act('d','st_del','btn del')}`}</div>`; // a booked hotel can't be archived/deleted until unmarked; "archive the rest" only makes sense with 2+ cards
   return `<article class="card hotel sc${st==='b'?' booked':''}${st==='a'?' arch':''}"${letter?` data-hi="${letter}"`:''}><div class="sc-h"><h3>${letter?`<span class="hlt">${letter}</span>`:''}${bdi(c.name)}</h3>${st==='b'?`<span class="pill ok">✔ ${t('st_booked')}</span>`:''}</div>
     <div class="sc-chips">${chips}</div>${links(c.name,null,`<a class="lk lk-bk" href="${bookUrl(c.name,HOTELS[i])}" target="_blank" rel="noopener">${ICO_WEB}${t('st_bk')}</a>`)}
     ${stayCommute(c,HOTELS[i])}
@@ -596,12 +597,12 @@ function vStay(){
     const all=every.filter(c=>state(c)!=='d'),gone=every.filter(c=>state(c)==='d');
     const active=all.filter(c=>state(c)!=='a').sort((a,b)=>(state(b)==='b')-(state(a)==='b')),arch=all.filter(c=>state(c)==='a');
     const nb=active.filter(c=>state(c)==='b').length;
-    return `<section class="stop stay-stop c-${h.c}"><div class="stop-h stay-h" data-stcol="${i}" role="button" tabindex="0" aria-controls="stb-${i}" aria-expanded="${!col.includes(i)}"><span class="chev" aria-hidden="true">▾</span><h3>${dot(h.c)}${cityName(h.c)}</h3><span class="pill">${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${nw(h.n)}</span></div>
+    return `<section class="stop stay-stop c-${h.c}"><div class="stop-h stay-h" data-stcol="${i}" role="button" tabindex="0" aria-controls="stb-${i}" aria-expanded="${!col.includes(i)}"><span class="chev" aria-hidden="true">▾</span><h3>${dot(h.c)}${cityName(h.c)}</h3><span class="pill">${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${nw(h.n)}</span>${active.length||nb?(nb?`<span class="pill ok">✔ ${t('st_booked')}</span>`:`<span class="pill">${t('st_notbk')}</span>`):''}</div>
     <div class="stay-body" id="stb-${i}"${col.includes(i)?' hidden':''}>
     ${stayCourse(h)}
     ${stayMap(i,h,active)}
     ${nb>1?`<div class="callout">${t('st_multi')}</div>`:''}
-    ${active.length?`<div class="grid g2">${active.map((c,j)=>stayCard(i,c,all,s,stayEdit,String.fromCharCode(65+j))).join('')}</div>`:`<div class="small muted">${t(every.length?'st_none':'st_nocand')}</div>`}
+    ${active.length?`<div class="grid g2">${active.map((c,j)=>stayCard(i,c,all,s,stayEdit,String.fromCharCode(65+j),active.length)).join('')}</div>`:`<div class="small muted">${t(every.length?'st_none':'st_nocand')}</div>`}
     ${arch.length?`<details class="archbox"><summary>${t('st_archived')} <span class="pill">${arch.length}</span></summary><div class="grid g2">${arch.map(c=>stayCard(i,c,all,s,true)).join('')}</div></details>`:''}
     ${stayEdit&&gone.length?`<details class="archbox"><summary>${t('st_deleted')} <span class="pill">${gone.length}</span></summary><ul class="clean">${gone.map(c=>`<li>${bdi(c.name)} <button type="button" class="btn" data-st="u" data-k="${encodeURIComponent(stayKey(i,c.name))}">${t('st_undel')}</button></li>`).join('')}</ul></details>`:''}</div></section>`;
   }).join('');
