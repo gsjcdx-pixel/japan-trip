@@ -1967,7 +1967,7 @@ function vStay(){
     ${arch.length?`<details class="archbox"><summary>${t('st_archived')} <span class="pill">${arch.length}</span></summary><div class="grid g2">${arch.map(c=>stayCard(i,c,all,s,true)).join('')}</div></details>`:''}
     ${stayEdit&&gone.length?`<details class="archbox"><summary>${t('st_deleted')} <span class="pill">${gone.length}</span></summary><ul class="clean">${gone.map(c=>`<li>${bdi(c.name)} <button type="button" class="btn" data-st="u" data-k="${encodeURIComponent(stayKey(i,c.name))}">${t('st_undel')}</button></li>`).join('')}</ul></details>`:''}</div></section>`;
   }).join('');
-  return `<div class="sec-title"><h2>${t('s_h')}</h2><button type="button" class="chip" data-stall="${col.length?'x':'c'}">${t(col.length?'st_expall':'st_colall')}</button><button type="button" class="chip" data-stedit aria-pressed="${stayEdit}">✎ ${t(stayEdit?'st_done':'st_edit')}</button></div>${planBar()}${stayEdit?`<div class="callout">${t('st_hint')}</div>`:''}<div class="callout">${t('s_tip')}</div>${stops}`;
+  return `<div class="sec-title"><h2>${t('s_h')}</h2><button type="button" class="chip" data-stall="${col.length?'x':'c'}">${t(col.length?'st_expall':'st_colall')}</button><button type="button" class="chip" data-stedit aria-pressed="${stayEdit}">✎ ${t(stayEdit?'st_done':'st_edit')}</button></div>${planBar()}${stayEdit?`<div class="callout">${t('st_hint')}</div>`:''}${stops}`;/* booking tip hidden: t('s_tip') string kept */
 }
 function foodRow(f){
   return `<li><div class="nm">${bdi(f.n)}${links(f.n,f.q)}</div><div class="small muted">${L(f.x)}</div></li>`;
