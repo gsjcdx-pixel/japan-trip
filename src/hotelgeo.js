@@ -19,6 +19,7 @@ const HGEO={
  'RESI STAY Hotel SUN CHLORELLA':{ll:[34.9887,135.7494],q:'exact'},
  'Kyoto Sanjo Ohashi':{ll:[35.0095,135.7715],q:'area'},
  'HIZ HOTEL Kyoto-Nijo Castle':{ll:[35.0137,135.7571],q:'exact'},
+ 'RESI STAY Kuon':{ll:[35.0092,135.7621],q:'area'},
  'EnSe Kiyomizu Villa':{ll:[34.9950,135.7810],q:'area'},
  '最大15名 大阪中心部 築浅 難波 心斎橋':{ll:[34.6670,135.5000],q:'area'},
  '桜の舞3号館 Sakura Dance 3':{ll:[34.6560,135.5000],q:'area'},

@@ -741,6 +741,7 @@ let HOTELS=[
    W('RESI STAY Hotel SUN CHLORELLA','4,802','9.0 (663)','Shimogyo, 1.3 ק״מ מהמרכז, כנראה הקרוב ביותר לתחנת Kyoto — נוח בימים 4, 5, 7 ו-8. ביטול חינם','Shimogyo, 1,3 км от центра, вероятно ближе всего к станции Kyoto — удобно в дни 4, 5, 7 и 8. Бесплатная отмена','Shimogyo, 1.3 km from downtown, probably the closest to Kyoto Station — handy on days 4, 5, 7 and 8. Free cancellation'),
    W('Kyoto Sanjo Ohashi','5,865','9.3 (1,731)','Sakyo, ליד Gion ו-Kiyomizu-dera, כנראה קרוב ל-Sanjo Keihan עם קו Keihan ישיר ל-Fushimi Inari ביום 6; בימי השינקנסן, Nara ו-Osaka יש יותר החלפות','Sakyo, рядом с Гионом и Kiyomizu-dera, вероятно близко к Sanjo Keihan с прямой линией Keihan до Fushimi Inari в день 6; в дни синкансэн, Нары и Осаки больше пересадок','Sakyo, near Gion and Kiyomizu-dera, probably close to Sanjo Keihan with a direct Keihan line to Fushimi Inari on day 6; more transfers on the Shinkansen, Nara and Osaka days'),
    W('HIZ HOTEL Kyoto-Nijo Castle','3,130','8.5 (1,147)','הזול ביותר; ליד טירת Nijo, קרוב לקו JR ל-Arashiyama ביום 5. ביטול חינם. הדירוג הנמוך ברשימה, ויש החלפות לתחנת Kyoto','Самый дешёвый; рядом с замком Нидзё, близко к линии JR до Arashiyama в день 5. Бесплатная отмена. Самый низкий рейтинг в списке, до станции Kyoto нужны пересадки','Cheapest; by Nijo Castle, close to the JR line to Arashiyama on day 5. Free cancellation. Lowest rating on the list, and transfers to Kyoto Station'),
+   W('RESI STAY Kuon','5,891','9.0 (172)','Nakagyo, 1.4 ק״מ מהמרכז, בין Karasuma ל-Kawaramachi — קרוב לשוק Nishiki ול-Kamogawa. מלון 4 כוכבים, אבל רק 172 ביקורות; לבדוק שהמחיר כולל חדרים ל-7','Nakagyo, 1,4 км от центра, между Karasuma и Kawaramachi — рядом с рынком Nishiki и Kamogawa. 4-звёздочный отель, но всего 172 отзыва; проверьте, что цена включает номера на 7','Nakagyo, 1.4 km from downtown, between Karasuma and Kawaramachi — close to Nishiki Market and the Kamogawa. A 4-star hotel, but only 172 reviews; check the price covers rooms for 7'),
    W('EnSe Kiyomizu Villa','4,577','9.2 (205)','Higashiyama, ליד Kiyomizu-dera (יום 6), אבל אזור גבעתי ורחוק מהתחנה — קשה לוותיקים ולילד בן 5 ביום ההגעה ועם מזוודות','Higashiyama, рядом с Kiyomizu-dera (день 6), но район холмистый и далеко от станции — тяжело старшим и пятилетнему в день приезда и с багажом','Higashiyama, right by Kiyomizu-dera (day 6), but hilly and far from the station — hard on the seniors and the 5-year-old on arrival day and with luggage'),
   ]},
  {c:'osaka',a:[2027,9,8],b:[2027,9,10],n:2,name:'最大15名 大阪中心部 築浅 難波 心斎橋',ll:[34.667,135.5],x:{he:'₪1,889 · 9.6 (71) · מקום עד 15 אורחים (מספיק ל-7 בקלות) במרכז Namba/Shinsaibashi — הכי קרוב ל-Dotonbori ול-Kuromon. הזול ביותר, אבל 71 ביקורות חיצוניות בלבד',ru:'₪1,889 · 9.6 (71) · Размещает до 15 гостей (7 — с запасом) в центре Namba/Shinsaibashi — ближе всего к Dotonbori и Kuromon. Самый дешёвый, но всего 71 внешний отзыв',en:'₪1,889 · 9.6 (71) · Sleeps up to 15 guests (7 fits easily) in central Namba/Shinsaibashi — closest to Dotonbori and Kuromon. Cheapest, but only 71 external reviews'},
@@ -1176,6 +1177,7 @@ const HGEO={
  'RESI STAY Hotel SUN CHLORELLA':{ll:[34.9887,135.7494],q:'exact'},
  'Kyoto Sanjo Ohashi':{ll:[35.0095,135.7715],q:'area'},
  'HIZ HOTEL Kyoto-Nijo Castle':{ll:[35.0137,135.7571],q:'exact'},
+ 'RESI STAY Kuon':{ll:[35.0092,135.7621],q:'area'},
  'EnSe Kiyomizu Villa':{ll:[34.9950,135.7810],q:'area'},
  '最大15名 大阪中心部 築浅 難波 心斎橋':{ll:[34.6670,135.5000],q:'area'},
  '桜の舞3号館 Sakura Dance 3':{ll:[34.6560,135.5000],q:'area'},
@@ -1275,6 +1277,9 @@ const PC={
  '1|Kyoto Sanjo Ohashi':{
   rp:[B('ליד Gion ו-Kiyomizu-dera; קו Keihan ישיר ל-Fushimi Inari (יום 6)','Рядом с Гионом и Киёмидзу-дэра; прямая линия Keihan до Фусими Инари (день 6)','Near Gion and Kiyomizu-dera; direct Keihan line to Fushimi Inari (day 6)')],
   rc:[B('יותר החלפות בימי השינקנסן, נארה ואוסקה','Больше пересадок в дни синкансэн, Нары и Осаки','More transfers on the Shinkansen, Nara and Osaka days')]},
+ '1|RESI STAY Kuon':{
+  rp:[B('Nakagyo, בין Karasuma ל-Kawaramachi — קרוב לשוק Nishiki (יום 4) ול-Kamogawa','Nakagyo, между Karasuma и Kawaramachi — рядом с рынком Nishiki (день 4) и Kamogawa','Nakagyo, between Karasuma and Kawaramachi — close to Nishiki Market (day 4) and the Kamogawa')],
+  rc:[B('רק 172 ביקורות; לוודא שהמחיר כולל חדרים ל-7','Всего 172 отзыва; проверить, что цена включает номера на 7','Only 172 reviews; check the price covers rooms for 7')]},
  '1|HIZ HOTEL Kyoto-Nijo Castle':{
   rp:[B('ליד קו JR ל-Arashiyama (יום 5)','Рядом с линией JR до Арасиямы (день 5)','Close to the JR line to Arashiyama (day 5)')],
   rc:[B('צריך החלפות כדי להגיע לתחנת Kyoto','Нужны пересадки до станции Kyoto','Transfers needed to reach Kyoto Station')]},

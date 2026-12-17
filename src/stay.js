@@ -44,6 +44,9 @@ const PC={
  '1|Kyoto Sanjo Ohashi':{
   rp:[B('ליד Gion ו-Kiyomizu-dera; קו Keihan ישיר ל-Fushimi Inari (יום 6)','Рядом с Гионом и Киёмидзу-дэра; прямая линия Keihan до Фусими Инари (день 6)','Near Gion and Kiyomizu-dera; direct Keihan line to Fushimi Inari (day 6)')],
   rc:[B('יותר החלפות בימי השינקנסן, נארה ואוסקה','Больше пересадок в дни синкансэн, Нары и Осаки','More transfers on the Shinkansen, Nara and Osaka days')]},
+ '1|RESI STAY Kuon':{
+  rp:[B('Nakagyo, בין Karasuma ל-Kawaramachi — קרוב לשוק Nishiki (יום 4) ול-Kamogawa','Nakagyo, между Karasuma и Kawaramachi — рядом с рынком Nishiki (день 4) и Kamogawa','Nakagyo, between Karasuma and Kawaramachi — close to Nishiki Market (day 4) and the Kamogawa')],
+  rc:[B('רק 172 ביקורות; לוודא שהמחיר כולל חדרים ל-7','Всего 172 отзыва; проверить, что цена включает номера на 7','Only 172 reviews; check the price covers rooms for 7')]},
  '1|HIZ HOTEL Kyoto-Nijo Castle':{
   rp:[B('ליד קו JR ל-Arashiyama (יום 5)','Рядом с линией JR до Арасиямы (день 5)','Close to the JR line to Arashiyama (day 5)')],
   rc:[B('צריך החלפות כדי להגיע לתחנת Kyoto','Нужны пересадки до станции Kyoto','Transfers needed to reach Kyoto Station')]},
