@@ -23,6 +23,8 @@ const HGEO={
  '最大15名 大阪中心部 築浅 難波 心斎橋':{ll:[34.6670,135.5000],q:'area'},
  '桜の舞3号館 Sakura Dance 3':{ll:[34.6560,135.5000],q:'area'},
  'ESLEAD HOTEL Namba East':{ll:[34.6650,135.5075],q:'area'},
+ 'Bijou Suites Serenity':{ll:[34.6674,135.5044],q:'area'},
+ 'Fraser Residence Nankai Osaka':{ll:[34.6667,135.4995],q:'area'},
  '鶴Inn 鶴橋駅徒歩5分':{ll:[34.6650,135.5330],q:'area'},
  'Apartment Hotel 11 Villa Hanazonocho':{ll:[34.6443,135.4965],q:'area'},
  'INOVA Kanazawa':{ll:[36.5731,136.6441],q:'area'},
