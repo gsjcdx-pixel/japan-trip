@@ -192,7 +192,7 @@ const CHAINS=[
 ];
 
 /* Booked totals for the whole stay in ₪, keyed like the stay marks (hotel id|name). The Plan budget swaps these in for the accommodation estimate. */
-const PAID={'0|Hotel Resol Stay Akihabara':7490.31,'3|Oyadoya Kurokawa':3821.59,'6|Hotel Resol Stay Akihabara':9093.55};
+const PAID={'0|Hotel Resol Stay Akihabara':7490.31,'1|Kyoto Four Sisters Residence':6777.52,'3|Oyadoya Kurokawa':3821.59,'6|Hotel Resol Stay Akihabara':9093.55};
 
 let BUDGET=[
  {k:{he:'לינה (20 לילות)',ru:'Проживание (20 ночей)',en:'Accommodation (20 nights)'},lo:1100000,hi:1550000},
