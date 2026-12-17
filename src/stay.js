@@ -60,15 +60,14 @@ const PC={
   gp:[B('עד 15 אורחים — ל-7 יש מקום בקלות','Вмещает до 15 гостей — 7 помещаются легко','Sleeps up to 15 — 7 fit easily')]},
  '2|桜の舞3号館 Sakura Dance 3':{
   rp:[B('ליד Namba, 3.8 ק״מ מהמרכז','Рядом с Намба, 3,8 км от центра','Near Namba, 3.8 km from downtown')],
-  gp:[B('בסגנון דירה לפי התמונות','Судя по фото — апартаменты','Apartment-style from the photos')],
-  gc:[B('לוודא שיש מקום ל-7','Проверить, что вмещает 7','Check it sleeps 7')]},
+  gp:[B('וילה, מתאימה ל-7','Вилла, вмещает 7','A villa, sleeps 7')]},
  '2|ESLEAD HOTEL Namba East':{
   rp:[B('באזור Shinsaibashi/Namba/Yotsubashi — קרוב לאזורי הביקור','Район Синсайбаси/Намба/Ёцубаси — рядом с местами плана','In the Shinsaibashi/Namba/Yotsubashi area, close to the sights')],
   gc:[B('מלון רגיל — צריך כמה חדרים; לבדוק שהמחיר כולל חדרים ל-7','Обычный отель — нужно несколько номеров; проверить, что цена включает номера на 7','A regular hotel, so several rooms — check the price covers rooms for 7')]},
  '2|Bijou Suites Serenity':{
   rp:[B('באזור Namba/Sennichimae, קרוב ל-Dotonbori','Район Намба/Сэнничимаэ, рядом с Дотонбори','In the Namba/Sennichimae area, close to Dotonbori')],
   gp:[B('סוויטה בסגנון דירה לפי התמונות','Судя по фото — апарт-сьют','Apartment-style suite from the photos')],
-  gc:[B('לוודא שיש מקום ל-7','Проверить, что вмещает 7','Check it sleeps 7')]},
+  gc:[B('מתאימה ל-7 רק בהזמנת 3 דירות','Вмещает 7 только при бронировании 3 апартаментов','Sleeps 7 only when booking 3 apartments')]},
  '2|Fraser Residence Nankai Osaka':{
   rp:[B('ליד תחנת Namba (Midosuji) — קרוב ל-Dotonbori ול-Kuromon','У станции Намба (Midosuji) — рядом с Дотонбори и Куромон','By Namba Station (Midosuji) — close to Dotonbori and Kuromon')],
   gp:[B('דירות שירות 4 כוכבים, ביטול חינם, 2,514 ביקורות','4-звёздочные сервисные апартаменты, бесплатная отмена, 2 514 отзывов','4-star serviced apartments, free cancellation, 2,514 reviews')],
