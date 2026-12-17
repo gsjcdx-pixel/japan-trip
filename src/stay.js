@@ -114,7 +114,7 @@ const PC={
  /* ----- Fuji / Kawaguchiko, days 14–16 (rental minivan) [day numbers = Plan B / base arrays; Plan A numbering differs] ----- */
  '5|Habitacion Cottage Suzu':{
   rp:[B('400 מ׳ מהמרכז','400 м от центра','400 m from downtown')],
-  gc:[B('קוטג׳ — לבדוק שיש מקום ל-7, וחניה למיניוואן','Коттедж — проверить, что вмещает 7, и парковку для минивэна','A cottage — check it sleeps 7 and has parking for the minivan')]},
+  gp:[B('חניה למיניוואן, ואפשר לשכן 7 (דירה ווילה)','Парковка для минивэна, можно разместить 7 (квартира и вилла)','Parking for the minivan, and it can sleep 7 (an apartment and a villa)')]},
  '5|宝栄villas house A棟B棟':{
   rp:[B('1.2 ק״מ מהמרכז','1,2 км от центра','1.2 km from downtown')],
   gp:[B('שני בניינים (A ו-B) — מתאים לקבוצה של 7 שמתחלקת לשני בתים','Два здания (A и B) — подходит группе из 7, разделившейся на два дома','Two buildings (A and B) — suits 7 splitting across two houses')]},
