@@ -65,11 +65,11 @@ const PC={
  '2|Bijou Suites Serenity':{
   rp:[B('באזור Namba/Sennichimae, קרוב ל-Dotonbori','Район Намба/Сэнничимаэ, рядом с Дотонбори','In the Namba/Sennichimae area, close to Dotonbori')],
   gp:[B('סוויטה בסגנון דירה לפי התמונות','Судя по фото — апарт-сьют','Apartment-style suite from the photos')],
-  gc:[B('המחיר ל-4–7 באוקטובר; לוודא שיש מקום ל-7','Цена за 4–7 октября; проверить, что вмещает 7','Price is for 4–7 Oct; check it sleeps 7')]},
+  gc:[B('לוודא שיש מקום ל-7','Проверить, что вмещает 7','Check it sleeps 7')]},
  '2|Fraser Residence Nankai Osaka':{
   rp:[B('ליד תחנת Namba (Midosuji) — קרוב ל-Dotonbori ול-Kuromon','У станции Намба (Midosuji) — рядом с Дотонбори и Куромон','By Namba Station (Midosuji) — close to Dotonbori and Kuromon')],
   gp:[B('דירות שירות 4 כוכבים, ביטול חינם, 2,514 ביקורות','4-звёздочные сервисные апартаменты, бесплатная отмена, 2 514 отзывов','4-star serviced apartments, free cancellation, 2,514 reviews')],
-  gc:[B('יקר יותר; המחיר ל-4–7 באוקטובר','Дороже; цена за 4–7 октября','Pricier; price is for 4–7 Oct')]},
+  gc:[B('יקר יותר','Дороже','Pricier')]},
  '2|鶴Inn 鶴橋駅徒歩5分':{
   rp:[B('5 דקות ל-Tsuruhashi (JR Loop ו-Kintetsu), Namba ו-Umeda בנסיעה קצרה; אזור אוכל קוריאני','5 минут до Цурухаси (JR Loop и Kintetsu), Намба и Умеда — недалеко; корейский квартал с едой','5 min to Tsuruhashi (JR Loop and Kintetsu), Namba and Umeda a short ride; Korean-food district')],
   rc:[B('5.7 ק״מ מהמרכז — רחוק מ-Dotonbori','5,7 км от центра — далеко от Дотонбори','5.7 km from downtown — farther from Dotonbori')]},
