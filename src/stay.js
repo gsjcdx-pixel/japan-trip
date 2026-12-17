@@ -63,7 +63,10 @@ const PC={
   gp:[B('וילה, מתאימה ל-7','Вилла, вмещает 7','A villa, sleeps 7')]},
  '2|ESLEAD HOTEL Namba East':{
   rp:[B('באזור Shinsaibashi/Namba/Yotsubashi — קרוב לאזורי הביקור','Район Синсайбаси/Намба/Ёцубаси — рядом с местами плана','In the Shinsaibashi/Namba/Yotsubashi area, close to the sights')],
-  gc:[B('מלון רגיל — מתאים ל-7 בהזמנת 3 חדרים','Обычный отель — вмещает 7 при бронировании 3 номеров','A regular hotel — sleeps 7 when booking 3 rooms')]},
+  gc:[B('מלון רגיל — מתאים ל-7 בהזמנת 3 חדרים','Обычный отель — вмещает 7 при бронировании 3 номеров','A regular hotel — sleeps 7 when booking 3 rooms'),
+   B('מ-Shin-Osaka: 2 מוניות (~15 דק׳, ~¥8,800–11,000 לכיוון, ~¥17,600–22,000 הלוך-חזור) — הכי קל לוותיקים ולילד בן 5, בלי מזוודות במדרגות','От Shin-Osaka: 2 такси (~15 мин, ~¥8 800–11 000 в одну сторону, ~¥17 600–22 000 туда-обратно) — проще всего для старших и 5-летнего, без чемоданов по лестницам','From Shin-Osaka: 2 taxis (~15 min, ~¥8,800–11,000 one way, ~¥17,600–22,000 round trip) — easiest for the seniors and the 5-year-old, no luggage on stairs'),
+   B('או metro: Midosuji ל-Namba + העברה/הליכה 10–12 דק׳ (~20–27 דק׳, ~¥1,960 ל-7 לכיוון) — זול, אבל מייגע עם מזוודות ל-7 אנשים; כדאי לשלוח מזוודות מראש (Takkyubin)','Или метро: Midosuji до Namba + пересадка/10–12 мин пешком (~20–27 мин, ~¥1 960 на 7 в одну сторону) — дёшево, но тяжело с багажом на 7 человек; можно отправить чемоданы заранее (Takkyubin)','Or metro: Midosuji to Namba + transfer/10–12 min walk (~20–27 min, ~¥1,960 for 7 one way) — cheap, but tiring with luggage for 7; consider forwarding bags ahead (Takkyubin)'),
+   B('עם מוניות הלוך-חזור (4 ו-7 באוק׳) החיסכון מול Fraser (ליד Namba) קטן משנראה — כדאי להכליל בהשוואה','С такси туда-обратно (4 и 7 окт.) экономия по сравнению с Fraser (у Namba) меньше, чем кажется — учитывайте при сравнении','With round-trip taxis (Oct 4 and 7) the saving versus Fraser (by Namba Station) is smaller than it looks — factor it into the comparison')]},
  '2|Bijou Suites Serenity':{
   rp:[B('באזור Namba/Sennichimae, קרוב ל-Dotonbori','Район Намба/Сэнничимаэ, рядом с Дотонбори','In the Namba/Sennichimae area, close to Dotonbori')],
   gp:[B('סוויטה בסגנון דירה לפי התמונות','Судя по фото — апарт-сьют','Apartment-style suite from the photos')],
