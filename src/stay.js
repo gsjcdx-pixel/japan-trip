@@ -74,7 +74,7 @@ const PC={
  '2|Fraser Residence Nankai Osaka':{
   rp:[B('ליד תחנת Namba (Midosuji) — קרוב ל-Dotonbori ול-Kuromon','У станции Намба (Midosuji) — рядом с Дотонбори и Куромон','By Namba Station (Midosuji) — close to Dotonbori and Kuromon')],
   gp:[B('דירות שירות 4 כוכבים, ביטול חינם, 2,514 ביקורות','4-звёздочные сервисные апартаменты, бесплатная отмена, 2 514 отзывов','4-star serviced apartments, free cancellation, 2,514 reviews')],
-  gc:[B('באחד החדרים צריך מיטה נוספת: ¥9,000 (~₪185)','В одном из номеров нужна дополнительная кровать: ¥9 000 (~₪185)','One room needs an extra bed: ¥9,000 (~₪185)')]},
+  gc:[B('באחד החדרים צריך מיטה נוספת: ¥9,000 ללילה, ¥27,000 ל-3 לילות (~₪555)','В одном из номеров нужна дополнительная кровать: ¥9 000 за ночь, ¥27 000 за 3 ночи (~₪555)','One room needs an extra bed: ¥9,000 per night, ¥27,000 for 3 nights (~₪555)')]},
  '2|鶴Inn 鶴橋駅徒歩5分':{
   rp:[B('5 דקות ל-Tsuruhashi (JR Loop ו-Kintetsu), Namba ו-Umeda בנסיעה קצרה; אזור אוכל קוריאני','5 минут до Цурухаси (JR Loop и Kintetsu), Намба и Умеда — недалеко; корейский квартал с едой','5 min to Tsuruhashi (JR Loop and Kintetsu), Namba and Umeda a short ride; Korean-food district')],
   rc:[B('5.7 ק״מ מהמרכז — רחוק מ-Dotonbori','5,7 км от центра — далеко от Дотонбори','5.7 km from downtown — farther from Dotonbori')]},
