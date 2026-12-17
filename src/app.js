@@ -183,8 +183,12 @@ function tripDay(){const d=jpNow();return d.getUTCFullYear()===2027&&d.getUTCMon
 const tripOver=()=>jpNow()>new Date(Date.UTC(2027,9,22,12));
 function cdParts(){const ms=Math.max(0,TRIP_START_UTC-Date.now());const s=Math.floor(ms/1000);return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
 const cdText=()=>{const p=cdParts();return `${p.d} ${t('u.d')} · ${p.h} ${t('u.h')} · ${p.m} ${t('u.m')}`};
-const checks=()=>{try{return JSON.parse(LS.g('jp27.checks','{}'))}catch(e){return {}}};
-function saveCheck(id,v){const c=checks();if(v)c[id]=1;else delete c[id];LS.s('jp27.checks',JSON.stringify(c))}
+/* Checklist: checks-state.json (committed, embedded as CHECKS_BASE; 1 = done) is the baseline, each browser's own ticks override it (1/0 in localStorage 'jp27.checks').
+   Items in CHECKS_AUTO follow the project data instead: c1 is done when every stay has a booked hotel, and un-ticks itself if one is unmarked. */
+const CHECKS_AUTO={c1:()=>HOTELS.every(h=>hotelBooked(h))};
+const checksLocal=()=>{try{return JSON.parse(LS.g('jp27.checks','{}'))||{}}catch(e){return {}}};
+const checks=()=>{const l=checksLocal(),c=Object.assign({},window.CHECKS_BASE||{});for(const k in l){if(l[k])c[k]=1;else delete c[k]}for(const k in CHECKS_AUTO){if(CHECKS_AUTO[k]())c[k]=1;else delete c[k]}return c};
+function saveCheck(id,v){const l=checksLocal();l[id]=v?1:0;LS.s('jp27.checks',JSON.stringify(l))}
 
 /* ----- views ----- */
 function routeStrip(){
@@ -838,7 +842,7 @@ function vPlan(){
   const ck=checks(),done=CHECKS.filter(c=>ck[c.id]).length,today=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
   const CG={c1:1,c2:1,c3:1,c11:1,c13:1,c4:2,c7:2,c19:2,c12:3,c5:3,c6:3,c8:4,c14:4,c15:4,c18:4,c9:5,c16:5,c17:5,c10:5},card=c=>{
     const on=!!ck[c.id],over=!on&&c.due<today;
-    return `<div class="todo${on?' done':''}"><input type="checkbox" id="${c.id}" ${on?'checked':''}><div><label for="${c.id}">${L(c.x)}</label><div class="meta"><span class="pill">${L(c.w)}</span>${c.add?`<span class="pill">${t('c_add')}</span>`:''}${over?`<span class="pill bad">${t('c_over')}</span>`:''}</div></div></div>`;
+    return `<div class="todo${on?' done':''}"><input type="checkbox" id="${c.id}" ${on?'checked':''}${CHECKS_AUTO[c.id]?' disabled':''}><div><label for="${c.id}">${L(c.x)}</label><div class="meta"><span class="pill">${L(c.w)}</span>${c.add?`<span class="pill">${t('c_add')}</span>`:''}${over?`<span class="pill bad">${t('c_over')}</span>`:''}</div></div></div>`;
   },todo=[1,2,3,4,5].map(g=>{const l=CHECKS.filter(c=>(CG[c.id]||5)===g).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0);return l.length?`<h3 class="cgh" style="margin:14px 0 4px">${t('cg'+g)}</h3>`+l.map(card).join(''):''}).join('');
   const seg=`<div class="seg curseg" role="group" aria-label="${t('cur')}">${Object.keys(CURS).map(c=>`<button type="button" data-cur="${c}" aria-pressed="${c===cur$}">${CURS[c].s} ${c}</button>`).join('')}</div>`;
   const rates=`<details class="rates"><summary>${t('rate')}</summary><div class="rrow"><label>1 $ = <input type="number" id="r-ypd" min="1" step="1" value="${RATES.ypd}" inputmode="decimal"> ¥</label><label>1 $ = <input type="number" id="r-ils" min="0.1" step="0.01" value="${RATES.ils}" inputmode="decimal"> ₪</label></div><p class="small muted">${t('p_rate2')}</p></details>`;
