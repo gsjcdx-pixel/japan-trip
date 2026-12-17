@@ -24,7 +24,7 @@ Kanazawa and Takayama data that is not shown in Plan A and needs no switch:
 - `PAID` in `src/data.js`: total price paid per booked hotel (₪). The Plan tab budget uses it.
 - `RATES` (¥/day and ₪ rate): editable in the Plan tab.
 - Matsumoto stop (Plan A): the on/off switch on the Plan tab. The overlay is `PM` in `src/data.js`.
-- Kyoto/Osaka order (Plan A): the "Kyoto and Osaka order" switch on the Plan tab (localStorage `jp27.swp`, default off). On = Osaka Oct 4-7, Kyoto Oct 7-11, Nagoya unchanged; days 1-3 and 12-21 (flight times) are untouched. The overlay is `PS` plus the `if(a&&s)` block in `applyPlan()` in `src/data.js`. Hotel keys `k` stay the same, so Stay marks follow the hotels. Osaka prices were quoted for Oct 8-11, and the Kyoto/Osaka notes in `src/stay.js` still use the default day numbers.
+- Kyoto/Osaka order (Plan A): Osaka Oct 4-7, then Kyoto Oct 7-11 is now the default and the only order shown. The old order (Kyoto Oct 4-8, Osaka Oct 8-11) is the hidden backup: the switch on the Plan tab is behind `SWP_UI` in `src/app.js` (near `let swp=`). Set `SWP_UI=true` to bring the switch back (localStorage `jp27.swp`, default on). The overlay is `PS` plus the `if(a&&s)` block in `applyPlan()` in `src/data.js`. Hotel keys `k` stay the same, so Stay marks follow the hotels. Osaka prices (`OSAKA3`) were quoted for Oct 8-11 and Kyoto prices for Oct 4-8, so they need re-quoting for the new dates; the Kyoto/Osaka notes in `src/stay.js` still use the default day numbers.
 
 ## Removed, not hidden
 
