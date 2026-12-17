@@ -63,7 +63,7 @@ const PC={
   gp:[B('וילה, מתאימה ל-7','Вилла, вмещает 7','A villa, sleeps 7')]},
  '2|ESLEAD HOTEL Namba East':{
   rp:[B('באזור Shinsaibashi/Namba/Yotsubashi — קרוב לאזורי הביקור','Район Синсайбаси/Намба/Ёцубаси — рядом с местами плана','In the Shinsaibashi/Namba/Yotsubashi area, close to the sights')],
-  gc:[B('מלון רגיל — צריך כמה חדרים; לבדוק שהמחיר כולל חדרים ל-7','Обычный отель — нужно несколько номеров; проверить, что цена включает номера на 7','A regular hotel, so several rooms — check the price covers rooms for 7')]},
+  gc:[B('מלון רגיל — מתאים ל-7 בהזמנת 3 חדרים','Обычный отель — вмещает 7 при бронировании 3 номеров','A regular hotel — sleeps 7 when booking 3 rooms')]},
  '2|Bijou Suites Serenity':{
   rp:[B('באזור Namba/Sennichimae, קרוב ל-Dotonbori','Район Намба/Сэнничимаэ, рядом с Дотонбори','In the Namba/Sennichimae area, close to Dotonbori')],
   gp:[B('סוויטה בסגנון דירה לפי התמונות','Судя по фото — апарт-сьют','Apartment-style suite from the photos')],
