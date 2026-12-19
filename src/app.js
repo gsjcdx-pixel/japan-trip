@@ -53,6 +53,7 @@ const T={
  d_food:{he:'אוכל בסביבה',ru:'Еда рядом',en:'Food nearby'},
  d_route:{he:'מסלול ב-Google Maps',ru:'Маршрут в Google Maps',en:'Route in Google Maps'},
  d_today:{he:'היום',ru:'сегодня',en:'today'},
+ d_ics:{he:'📅 ייצוא לוח הנסיעה ליומן',ru:'📅 Маршрут в календарь',en:'📅 Export itinerary to calendar'},d_ics1:{he:'📅 ליומן',ru:'📅 В календарь',en:'📅 Add to calendar'},
  d_tight:{he:'יום עמוס',ru:'насыщенный день',en:'packed day'},d_print:{he:'🖨 הדפסה / PDF',ru:'🖨 Печать / PDF',en:'🖨 Print / PDF'},d_jump:{he:'קפיצה ליום',ru:'Перейти к дню',en:'Jump to day'},
  // stay
  s_h:{he:'איפה ישנים',ru:'Где спим',en:'Where we sleep'},
@@ -215,6 +216,12 @@ function icsDl(){const now=new Date().toISOString().replace(/[-:]/g,'').slice(0,
   const ev=CHECKS.filter(c=>!ck[c.id]).map(c=>{const d=c.due.replace(/-/g,''),e=isoAdd(c.due,1).replace(/-/g,''),tx=esc(L(c.x)),sm=esc(('🔔 '+L(c.x)).slice(0,70)),al=n=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+sm,'TRIGGER:-P'+n+'D','END:VALARM'];
     return ['BEGIN:VEVENT','UID:'+c.id+'@japan-trip-2027','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+sm,'DESCRIPTION:'+tx,...al(Math.max(0,isoDiff(c.due,c.from||isoAdd(c.due,-14)))),...al(1),'END:VEVENT'].join(R)});
   const b=new Blob(['BEGIN:VCALENDAR'+R+'VERSION:2.0'+R+'PRODID:-//japan-trip//EN'+R+ev.join(R)+R+'END:VCALENDAR'+R],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='japan-trip-reminders.ics';document.body.appendChild(a);a.click();a.remove()}
+function icsTrip(only){const now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',R=String.fromCharCode(13,10),BS=String.fromCharCode(92),NL=String.fromCharCode(10);
+  const esc=x=>x.split(BS).join(BS+BS).split(';').join(BS+';').split(',').join(BS+',').split(NL).join(BS+'n'),strip=x=>String(x).replace(/<[^>]*>/g,'').split('&nbsp;').join(' ');
+  const ev=DAYS.filter(d=>!only||d.day===only).map(d=>{const iso=calIso(9,d.day),h=hotelFor(d.day),pl=(DAYPL[d.day]||[]).map(id=>PL[id]).filter(Boolean).map(x=>x[0]),
+    ds=[strip(dayTx(d)),pl.length?'• '+pl.join(NL+'• '):'',h?'🏨 '+nightName(h):''].filter(Boolean).join(NL+NL);
+    return ['BEGIN:VEVENT','UID:day'+d.day+'@japan-trip-2027','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+iso.replace(/-/g,''),'DTEND;VALUE=DATE:'+isoAdd(iso,1).replace(/-/g,''),'SUMMARY:'+esc(t('d_day')+' '+d.day+' · '+L(d.t)),'DESCRIPTION:'+esc(ds),'END:VEVENT'].join(R)});
+  const b=new Blob(['BEGIN:VCALENDAR'+R+'VERSION:2.0'+R+'PRODID:-//japan-trip//EN'+R+ev.join(R)+R+'END:VCALENDAR'+R],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=only?'japan-day-'+only+'.ics':'japan-trip-itinerary.ics';document.body.appendChild(a);a.click();a.remove()}
 const bkOf=(i,n)=>{const h=HOTELS[i],bk=h&&hotelBooked(h);return bk&&BOOKINFO[stayKey(i,bk.name)]||null};
 const bkBox=(info,ciOnly)=>!info?'':`<div class="callout bkinfo"><b>${t('bk_ref')}: <bdi>${info.ref}</bdi></b>${info.u?` · <a href="${info.u}" target="_blank" rel="noopener">link</a>`:''}<ul class="clean">${info.n.filter(x=>!ciOnly||x.ci).map(x=>`<li>${L(x)}</li>`).join('')}</ul></div>`;
 /* Calendar: Jul-Oct 2027 grid; trip days are coloured by city, other dates show what is due. Tap a day for its panel. */
@@ -238,7 +245,7 @@ function calPanel(iso){
   const dl=du.map(({c,done,open})=>`<li class="${done?'dn':''}"><span class="pill ${open?'':done?'ok':'warn'}">${open?t('cal_open'):t('cal_due')}</span> ${L(c.x)}</li>`).join('');
   if(d){
     const bk=h&&hotelBooked(h),info=bk?bkOf(HOTELS.indexOf(h)):null,ci=h&&h.a[2]===n,co=HOTELS.some(x=>x.b[2]===n&&n>1&&x!==h);
-    o+=`<div class="cal-p c-${d.city}"><h4>${dot(d.city)}${t('d_day')} ${n} · ${dt(dayDate(n),{weekday:'long',day:'numeric',month:'long'})}</h4><p><b>${L(d.t)}</b></p><p>${dayTx(d)}</p>${h?`<p class="small">🏨 ${t('cal_sleep')}: ${bdi(nightName(h))}${bk?' ✓':' ≈'}${ci?` · <b>${t('cal_ci')}</b>`:''}${co?` · ${t('cal_co')}`:''}</p>`:''}${ci&&info?bkBox(info,true):''}<button type="button" class="chip" data-calfull="${n}">${t('cal_full')}</button></div>`;
+    o+=`<div class="cal-p c-${d.city}"><h4>${dot(d.city)}${t('d_day')} ${n} · ${dt(dayDate(n),{weekday:'long',day:'numeric',month:'long'})}</h4><p><b>${L(d.t)}</b></p><p>${dayTx(d)}</p>${h?`<p class="small">🏨 ${t('cal_sleep')}: ${bdi(nightName(h))}${bk?' ✓':' ≈'}${ci?` · <b>${t('cal_ci')}</b>`:''}${co?` · ${t('cal_co')}`:''}</p>`:''}${ci&&info?bkBox(info,true):''}<button type="button" class="chip" data-calfull="${n}">${t('cal_full')}</button> <button type="button" class="chip" data-icsday="${n}">${t('d_ics1')}</button></div>`;
   }
   if(dl)o+=`<ul class="clean cal-due">${dl}</ul>`;
   return `<div class="cal-panel" id="calpanel">${o||`<p class="small muted">${t('cal_none')}</p>`}</div>`;
@@ -575,7 +582,7 @@ function vDays(){
   const td=tripDay();
   const chips=['all',...new Set(ROUTE.map(r=>r[0]).filter(c=>CITY[c]))].map(c=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${cityFilter===c}">${c==='all'?t('d_all'):dot(c)+cityName(c)}</button>`).join('');
   const dc=dayCol();
-  return `<div class="sec-title"><h2>${t('d_h')}</h2><button type="button" class="chip" data-dall="${dc.length?'x':'c'}">${t(dc.length?'st_expall':'st_colall')}</button></div><div id="calbox">${calHtml()}</div><nav class="jump" aria-label="${t('d_jump')}">${DAYS.map(d=>`<button type="button" class="jd c-${d.city}" data-calfull="${d.day}" aria-label="${t('d_day')} ${d.day}">${d.day}</button>`).join('')}</nav><p class="noprint"><button type="button" class="chip" id="prbtn">${t('d_print')}</button></p>${planBar()}<details class="card soc-note"><summary><b>${L(SOC.h)}</b></summary><p class="small">${L(SOC.note)}</p></details><div class="filters" id="flt">${chips}</div>${dayStops().filter(s=>cityFilter==='all'||s.city===cityFilter).map(s=>stopHtml(s,td)).join('')}`;
+  return `<div class="sec-title"><h2>${t('d_h')}</h2><button type="button" class="chip" data-dall="${dc.length?'x':'c'}">${t(dc.length?'st_expall':'st_colall')}</button></div><div id="calbox">${calHtml()}</div><nav class="jump" aria-label="${t('d_jump')}">${DAYS.map(d=>`<button type="button" class="jd c-${d.city}" data-calfull="${d.day}" aria-label="${t('d_day')} ${d.day}">${d.day}</button>`).join('')}</nav><p class="noprint"><button type="button" class="chip" id="prbtn">${t('d_print')}</button> <button type="button" class="chip" id="icstrip">${t('d_ics')}</button></p>${planBar()}<details class="card soc-note"><summary><b>${L(SOC.h)}</b></summary><p class="small">${L(SOC.note)}</p></details><div class="filters" id="flt">${chips}</div>${dayStops().filter(s=>cityFilter==='all'||s.city===cityFilter).map(s=>stopHtml(s,td)).join('')}`;
 }
 /* Stay: Booking.com candidates per city, with pros/cons and a local booked/archived state */
 let stayEdit=false;
@@ -985,6 +992,8 @@ document.addEventListener('click',e=>{
   const tg=e.target.closest('[data-tlgo]');if(tg){calSel=calIso(9,+tg.dataset.tlgo);calM=9;go('days');const b=$('#calbox');if(b)b.innerHTML=calHtml();return}
   const cd=e.target.closest('[data-cal]');if(cd){calSel=cd.dataset.cal;const b=$('#calbox');if(b)b.innerHTML=calHtml();refocus('[data-cal="'+calSel+'"]');return}
   const cm=e.target.closest('[data-calm]');if(cm){const i=CAL_M.indexOf(calM)+ +cm.dataset.calm;if(i>=0&&i<CAL_M.length){calM=CAL_M[i];const b=$('#calbox');if(b)b.innerHTML=calHtml()}return}
+  if(e.target.closest('#icstrip')){icsTrip();return}
+  const id1=e.target.closest('[data-icsday]');if(id1){icsTrip(+id1.dataset.icsday);return}
   if(e.target.closest('#prbtn')){const c=dayCol();if(c.length){LS.s(('jp27.daycol.'+plan),'[]');renderView('days');setTimeout(()=>{print();LS.s(('jp27.daycol.'+plan),JSON.stringify(c))},250)}else print();return}
   const cf=e.target.closest('[data-calfull]');if(cf){const n=+cf.dataset.calfull;cityFilter='all';const st=dayStops().find(x=>x.days.some(y=>y.day===n)),c=dayCol(),j=st?c.indexOf(st.days[0].day):-1;if(j>=0)c.splice(j,1);LS.s(('jp27.daycol.'+plan),JSON.stringify(c));renderView('days');const el=document.getElementById('day-'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(e.target.closest('#offref')){const b=e.target.closest('#offref');if(navigator.onLine===false)return;b.disabled=true;(async()=>{try{for(const k of await caches.keys())if(k.startsWith('japan-'))await caches.delete(k);const r=await navigator.serviceWorker.getRegistration();if(r)await r.update();location.reload()}catch(_){b.disabled=false}})();return}
