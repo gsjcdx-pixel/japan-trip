@@ -549,3 +549,6 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 
 
 .pin:focus-visible,.mp:focus-visible{outline:none}.pin:focus-visible .pc,.mp:focus-visible circle{stroke:var(--ink,#1b2236);stroke-width:3}.plist li:focus-visible{outline:2px solid var(--ink,#1b2236);outline-offset:2px}
+.alerts{border-inline-start:4px solid var(--bad);margin:14px 0}.alerts li{padding:5px 0;border-bottom:1px solid var(--line)}.alerts li:last-child{border:0}.alerts li.od,.alerts li.soon{font-weight:600}
+.nbadge{display:inline-block;min-width:18px;height:18px;line-height:18px;padding:0 5px;margin-inline-start:5px;border-radius:9px;background:var(--bad);color:#fff;font:700 .72rem/18px system-ui;text-align:center;font-style:normal;vertical-align:middle}
+.bkinfo{border-inline-start-color:var(--ok)}.bkinfo ul{margin:6px 0 0}.bkinfo li{padding:2px 0}
