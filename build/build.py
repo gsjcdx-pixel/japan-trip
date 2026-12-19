@@ -78,7 +78,8 @@ for n in (192, 512):
 ver = hashlib.sha1(html.encode('utf-8')).hexdigest()[:10]
 SW_JS = r"""const V='japan-__VER__';
 const FILES=['index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)));self.skipWaiting()});
+const OPT=['intro.mp4']; /* big, best-effort: a failure here must not break the install */
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(async c=>{await c.addAll(FILES);await Promise.all(OPT.map(u=>c.add(u).catch(()=>{})))}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const ok=r=>r&&r.status===200&&r.type==='basic';
 const put=(k,r)=>caches.open(V).then(c=>c.put(k,r)).catch(()=>{});
