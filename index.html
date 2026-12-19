@@ -575,6 +575,9 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 .today-card{border-inline-start:4px solid var(--ok)}
 @media(max-width:480px){.cal-d{min-height:40px}.cal-d b{font-size:.85rem}}
 
+.offbar{position:sticky;top:0;z-index:60;background:var(--bad);color:#fff;text-align:center;padding:6px 12px;font-size:.88rem}.offbar[hidden]{display:none}
+.offst{text-align:center;margin:4px 0 16px}
+
 </style>
 </head>
 <body>
@@ -1604,6 +1607,7 @@ const T={
  cg6:{he:'הזמנות שאושרו — לפני ההגעה',ru:'Подтверждённые брони — перед приездом',en:'Confirmed bookings — before arrival'},
  al_h:{he:'דורש תשומת לב',ru:'Требует внимания',en:'Needs attention'},al_od:{he:'באיחור {n} ימים',ru:'просрочено на {n} дн.',en:'{n} days overdue'},al_td:{he:'היום!',ru:'сегодня!',en:'due today'},al_in:{he:'בעוד {n} ימים',ru:'через {n} дн.',en:'in {n} days'},al_ics:{he:'ייצוא תזכורות ליומן (.ics)',ru:'Экспорт напоминаний в календарь (.ics)',en:'Export reminders to calendar (.ics)'},al_note:{he:'ההתראות מופיעות רק באתר. ה-.ics מוסיף תזכורות אמיתיות ליומן בטלפון.',ru:'Оповещения видны только на сайте. Файл .ics добавит настоящие напоминания в календарь телефона.',en:'Alerts show only inside the site. The .ics file adds real reminders to your phone calendar.'},bk_ref:{he:'מספר הזמנה',ru:'Номер брони',en:'Booking no.'},bk_ci:{he:'ביום הצ׳ק-אין',ru:'В день заезда',en:'Check-in day'},
  cal_h:{he:'לוח שנה',ru:'Календарь',en:'Calendar'}, cal_hint:{he:'לחצו על יום כדי לראות את התוכנית שלו. 🏨 = צ׳ק-אין, 🔔 = משימות לתאריך.',ru:'Нажмите на день, чтобы увидеть план. 🏨 = заезд, 🔔 = дела на эту дату.',en:'Tap a day to see its plan. 🏨 = check-in, 🔔 = items due that date.'}, cal_sleep:{he:'לינה הלילה',ru:'Ночёвка',en:'Sleeping at'}, cal_ci:{he:'צ׳ק-אין היום',ru:'Сегодня заезд',en:'Check-in today'}, cal_co:{he:'צ׳ק-אאוט היום',ru:'Сегодня выезд',en:'Check-out today'}, cal_due:{he:'לתאריך הזה',ru:'На эту дату',en:'Due this date'}, cal_open:{he:'נפתח היום',ru:'Открывается сегодня',en:'Opens today'}, cal_none:{he:'אין משימות או תוכנית ליום הזה.',ru:'На этот день ничего нет.',en:'Nothing planned or due on this day.'}, cal_full:{he:'לכל פרטי היום ↓',ru:'Весь день ↓',en:'Full day details ↓'}, td_tom:{he:'מחר',ru:'Завтра',en:'Tomorrow'}, td_maps:{he:'פתח במפות',ru:'Открыть в картах',en:'Open in Maps'}, td_copy:{he:'העתק שם המלון',ru:'Скопировать название',en:'Copy hotel name'}, td_copied:{he:'הועתק ✓',ru:'Скопировано ✓',en:'Copied ✓'}, td_hotel:{he:'לינה הלילה',ru:'Ночуем сегодня',en:'Tonight'},
+ off_bar:{he:'אין חיבור לאינטרנט — מוצגת הגרסה השמורה במכשיר. הכול עובד חוץ מקישורים חיצוניים.',ru:'Нет интернета — показана сохранённая копия. Всё работает, кроме внешних ссылок.',en:'No connection — showing the copy saved on this device. Everything works except external links.'}, off_ok:{he:'✓ שמור לשימוש ללא חיבור',ru:'✓ Доступно без интернета',en:'✓ Saved for offline use'}, off_no:{he:'לא שמור עדיין לשימוש ללא חיבור — פתחו פעם אחת עם אינטרנט',ru:'Пока не сохранено для офлайна — откройте один раз с интернетом',en:'Not saved for offline yet — open it once with internet'}, off_ref:{he:'רענון הגרסה השמורה',ru:'Обновить сохранённую копию',en:'Refresh saved copy'},
  c_over:{he:'באיחור',ru:'просрочено',en:'overdue'},
  foot:{he:'מבוסס על התוכנית המקורית ועל אישורי ההזמנה של Ethiopian Airlines. קודי ההזמנה והמושבים כלולים; מספרי הכרטיס ופרטי חבר מועדון הושמטו בכוונה. כל הנתונים נשמרים בקובץ בלבד. לחיצה על הלוגו מפעילה שוב את מסך הפתיחה.',ru:'Основано на исходном плане и подтверждениях Ethiopian Airlines. Коды бронирования и места включены; номера билетов и данные программы лояльности намеренно опущены. Все данные хранятся только в файле. Нажатие на логотип снова запускает приветствие.',en:'Based on the original plan and the Ethiopian Airlines confirmations. Booking codes and seats are included; e-ticket numbers and frequent-flyer details are deliberately left out. Everything stays inside this file. Tap the logo to replay the welcome.'},
  theme:{he:'ערכת נושא',ru:'Тема',en:'Theme'},
@@ -2404,6 +2408,17 @@ function vPlan(){
 /* ----- shell ----- */
 const VIEWS={home:vHome,flights:vFlights,days:vDays,stay:vStay,map:vMap,tips:vTips,plan:vPlan};
 let cur='home';
+/* offline: the service worker (sw.js) keeps the whole site in the cache; this only reports its state and asks the browser not to evict it */
+let offReady=false;
+const offUpdate=()=>{let b=document.getElementById('offbar'),f=document.getElementById('offst');
+  if(!b){b=document.createElement('div');b.id='offbar';b.className='offbar';b.setAttribute('role','status');document.body.prepend(b)}
+  if(!f){f=document.createElement('p');f.id='offst';f.className='small muted offst';$('#foot').after(f)}
+  b.textContent=t('off_bar');b.hidden=navigator.onLine!==false;
+  f.innerHTML=`${t(offReady?'off_ok':'off_no')} ${offReady?`<button type="button" class="chip" id="offref">${t('off_ref')}</button>`:''}`};
+const offCheck=()=>{if(!('caches'in window)){offUpdate();return}caches.keys().then(k=>{offReady=k.some(x=>x.startsWith('japan-'));offUpdate()}).catch(offUpdate)};
+addEventListener('online',offUpdate);addEventListener('offline',offUpdate);
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.ready.then(offCheck).catch(()=>{});
 function renderNav(){
   const na=alertsNow().length,nb=k=>k==='plan'&&na?`<i class="nbadge">${na}</i>`:'';
   $('#brand').textContent=t('brand');
@@ -2412,6 +2427,7 @@ function renderNav(){
   $('#lang').innerHTML=['he','ru','en'].map(l=>`<button type="button" data-l="${l}" lang="${l}" aria-label="${{he:'עברית',ru:'Русский',en:'English'}[l]}" aria-pressed="${l===lang}">${{he:'עב',ru:'RU',en:'EN'}[l]}</button>`).join('');
   $('#foot').textContent=t('foot');
   $('#theme').setAttribute('aria-label',t('theme'));
+  offUpdate();
 }
 function renderView(k){$('#v-'+k).innerHTML=VIEWS[k]();if(k==='days'||k==='stay')mmScan($('#v-'+k))}
 function refocus(sel){const n=sel&&document.querySelector(sel);if(n)n.focus({preventScroll:true})}
@@ -2449,6 +2465,7 @@ document.addEventListener('click',e=>{
   const cd=e.target.closest('[data-cal]');if(cd){calSel=cd.dataset.cal;const b=$('#calbox');if(b)b.innerHTML=calHtml();refocus('[data-cal="'+calSel+'"]');return}
   const cm=e.target.closest('[data-calm]');if(cm){const i=CAL_M.indexOf(calM)+ +cm.dataset.calm;if(i>=0&&i<CAL_M.length){calM=CAL_M[i];const b=$('#calbox');if(b)b.innerHTML=calHtml()}return}
   const cf=e.target.closest('[data-calfull]');if(cf){const n=+cf.dataset.calfull;cityFilter='all';const st=dayStops().find(x=>x.days.some(y=>y.day===n)),c=dayCol(),j=st?c.indexOf(st.days[0].day):-1;if(j>=0)c.splice(j,1);LS.s(('jp27.daycol.'+plan),JSON.stringify(c));renderView('days');const el=document.getElementById('day-'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('#offref')){const b=e.target.closest('#offref');if(navigator.onLine===false)return;b.disabled=true;(async()=>{try{for(const k of await caches.keys())if(k.startsWith('japan-'))await caches.delete(k);const r=await navigator.serviceWorker.getRegistration();if(r)await r.update();location.reload()}catch(_){b.disabled=false}})();return}
   const cp=e.target.closest('[data-copy]');if(cp){const v=cp.dataset.copy,ok=()=>{const o=cp.textContent;cp.textContent=t('td_copied');setTimeout(()=>{cp.textContent=o},1500)};if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,()=>{});return}
   const l=e.target.closest('#lang [data-l]');if(l){setLang(l.dataset.l);return}
   const c=e.target.closest('[data-city]');if(c){cityFilter=c.dataset.city;renderView('days');go('days');return}

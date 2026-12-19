@@ -565,3 +565,6 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 .cal-due li{padding:4px 0}.cal-due li.dn{text-decoration:line-through;color:var(--muted)}
 .today-card{border-inline-start:4px solid var(--ok)}
 @media(max-width:480px){.cal-d{min-height:40px}.cal-d b{font-size:.85rem}}
+
+.offbar{position:sticky;top:0;z-index:60;background:var(--bad);color:#fff;text-align:center;padding:6px 12px;font-size:.88rem}.offbar[hidden]{display:none}
+.offst{text-align:center;margin:4px 0 16px}
