@@ -578,6 +578,12 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 .offbar{position:sticky;top:0;z-index:60;background:var(--bad);color:#fff;text-align:center;padding:6px 12px;font-size:.88rem}.offbar[hidden]{display:none}
 .offst{text-align:center;margin:4px 0 16px}
 
+.tl-bar{display:flex;gap:3px;direction:ltr;margin-bottom:10px}
+.tl-s{border:0;border-radius:8px;background:color-mix(in srgb,var(--c) 45%,var(--surface));color:inherit;padding:6px 4px;min-width:0;cursor:pointer;text-align:center;border-bottom:4px solid var(--c)}
+.tl-s.bk{background:var(--c);color:#fff}.tl-s b{display:block;font-size:1rem}.tl-s em{display:block;font-style:normal;font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-r{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;padding:8px 2px;cursor:pointer}
+.tl-d{font-size:.82rem;color:var(--muted);white-space:nowrap}@media(max-width:560px){.tl-r{grid-template-columns:1fr auto}.tl-d{grid-column:1/-1}}
+
 </style>
 </head>
 <body>
@@ -1608,6 +1614,7 @@ const T={
  al_h:{he:'דורש תשומת לב',ru:'Требует внимания',en:'Needs attention'},al_od:{he:'באיחור {n} ימים',ru:'просрочено на {n} дн.',en:'{n} days overdue'},al_td:{he:'היום!',ru:'сегодня!',en:'due today'},al_in:{he:'בעוד {n} ימים',ru:'через {n} дн.',en:'in {n} days'},al_ics:{he:'ייצוא תזכורות ליומן (.ics)',ru:'Экспорт напоминаний в календарь (.ics)',en:'Export reminders to calendar (.ics)'},al_note:{he:'ההתראות מופיעות רק באתר. ה-.ics מוסיף תזכורות אמיתיות ליומן בטלפון.',ru:'Оповещения видны только на сайте. Файл .ics добавит настоящие напоминания в календарь телефона.',en:'Alerts show only inside the site. The .ics file adds real reminders to your phone calendar.'},bk_ref:{he:'מספר הזמנה',ru:'Номер брони',en:'Booking no.'},bk_ci:{he:'ביום הצ׳ק-אין',ru:'В день заезда',en:'Check-in day'},
  cal_h:{he:'לוח שנה',ru:'Календарь',en:'Calendar'}, cal_hint:{he:'לחצו על יום כדי לראות את התוכנית שלו. 🏨 = צ׳ק-אין, 🔔 = משימות לתאריך.',ru:'Нажмите на день, чтобы увидеть план. 🏨 = заезд, 🔔 = дела на эту дату.',en:'Tap a day to see its plan. 🏨 = check-in, 🔔 = items due that date.'}, cal_sleep:{he:'לינה הלילה',ru:'Ночёвка',en:'Sleeping at'}, cal_ci:{he:'צ׳ק-אין היום',ru:'Сегодня заезд',en:'Check-in today'}, cal_co:{he:'צ׳ק-אאוט היום',ru:'Сегодня выезд',en:'Check-out today'}, cal_due:{he:'לתאריך הזה',ru:'На эту дату',en:'Due this date'}, cal_open:{he:'נפתח היום',ru:'Открывается сегодня',en:'Opens today'}, cal_none:{he:'אין משימות או תוכנית ליום הזה.',ru:'На этот день ничего нет.',en:'Nothing planned or due on this day.'}, cal_full:{he:'לכל פרטי היום ↓',ru:'Весь день ↓',en:'Full day details ↓'}, td_tom:{he:'מחר',ru:'Завтра',en:'Tomorrow'}, td_maps:{he:'פתח במפות',ru:'Открыть в картах',en:'Open in Maps'}, td_copy:{he:'העתק שם המלון',ru:'Скопировать название',en:'Copy hotel name'}, td_copied:{he:'הועתק ✓',ru:'Скопировано ✓',en:'Copied ✓'}, td_hotel:{he:'לינה הלילה',ru:'Ночуем сегодня',en:'Tonight'},
  off_bar:{he:'אין חיבור לאינטרנט — מוצגת הגרסה השמורה במכשיר. הכול עובד חוץ מקישורים חיצוניים.',ru:'Нет интернета — показана сохранённая копия. Всё работает, кроме внешних ссылок.',en:'No connection — showing the copy saved on this device. Everything works except external links.'}, off_ok:{he:'✓ שמור לשימוש ללא חיבור',ru:'✓ Доступно без интернета',en:'✓ Saved for offline use'}, off_no:{he:'לא שמור עדיין לשימוש ללא חיבור — פתחו פעם אחת עם אינטרנט',ru:'Пока не сохранено для офлайна — откройте один раз с интернетом',en:'Not saved for offline yet — open it once with internet'}, off_ref:{he:'רענון הגרסה השמורה',ru:'Обновить сохранённую копию',en:'Refresh saved copy'},
+ tl_h:{he:'איפה ישנים — {n} לילות',ru:'Где ночуем — {n} ноч.',en:'Where we sleep — {n} nights'}, tl_hint:{he:'לחצו על לינה כדי לראות את יום ההגעה בלוח השנה. 🚄 = יום מעבר בין ערים.',ru:'Нажмите на ночлег, чтобы открыть день заезда в календаре. 🚄 = переезд между городами.',en:'Tap a stay to open its check-in day in the calendar. 🚄 = travel day between cities.'}, tl_paid:{he:'שולם/הוזמן',ru:'Оплачено/забронировано',en:'Paid/booked'},
  c_over:{he:'באיחור',ru:'просрочено',en:'overdue'},
  foot:{he:'מבוסס על התוכנית המקורית ועל אישורי ההזמנה של Ethiopian Airlines. קודי ההזמנה והמושבים כלולים; מספרי הכרטיס ופרטי חבר מועדון הושמטו בכוונה. כל הנתונים נשמרים בקובץ בלבד. לחיצה על הלוגו מפעילה שוב את מסך הפתיחה.',ru:'Основано на исходном плане и подтверждениях Ethiopian Airlines. Коды бронирования и места включены; номера билетов и данные программы лояльности намеренно опущены. Все данные хранятся только в файле. Нажатие на логотип снова запускает приветствие.',en:'Based on the original plan and the Ethiopian Airlines confirmations. Booking codes and seats are included; e-ticket numbers and frequent-flyer details are deliberately left out. Everything stays inside this file. Tap the logo to replay the welcome.'},
  theme:{he:'ערכת נושא',ru:'Тема',en:'Theme'},
@@ -1741,6 +1748,14 @@ function todayCard(td){
   ${du.length?`<ul class="clean cal-due">${du.map(({c})=>`<li><span class="pill warn">${t('cal_due')}</span> ${L(c.x)}</li>`).join('')}</ul>`:''}
   ${nx?`<p class="small muted" style="margin-top:10px">${t('td_tom')}: <b>${L(nx.t)}</b></p>`:''}</div>`;
 }
+/* Where we sleep: one bar for the whole trip, a segment per stay (width = nights), plus a row per stay */
+function stayTimeline(){
+  const tot=HOTELS.reduce((a,h)=>a+h.n,0),ss=stayState();
+  const seg=HOTELS.map((h,i)=>{const bk=hotelBooked(h);return `<button type="button" class="tl-s c-${h.c}${bk?' bk':''}" style="flex:${h.n}" data-tlgo="${h.a[2]}" title="${qa(nightName(h))}"><b>${h.n}</b><em>${cityName(h.c)}</em></button>`}).join('');
+  const rows=HOTELS.map((h,i)=>{const bk=hotelBooked(h),p=bk&&PAID[stayKey(i,bk.name)],trv=i>0&&HOTELS[i-1].c!==h.c;
+    return `<button type="button" class="tl-r c-${h.c}" data-tlgo="${h.a[2]}"><span class="tl-d">${trv?'🚄 ':''}${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})}</span><span class="tl-n">${dot(h.c)}${bdi(nightName(h))}${bk?' ✓':' ≈'}</span><span class="tl-p small muted">${h.n} ${nw(h.n)}${p?` · ₪${Math.round(p).toLocaleString('en')}`:''}</span></button>`}).join('');
+  return `<div class="sec-title"><h2>${t('tl_h').replace('{n}',tot)}</h2></div><div class="card tl"><div class="tl-bar">${seg}</div><div class="tl-rows">${rows}</div><p class="small muted">${t('tl_hint')}</p></div>`;
+}
 function vHome(){
   const td=tripDay(),over=tripOver();
   const cd=cdParts();
@@ -1767,6 +1782,7 @@ function vHome(){
     <div class="tile"><b>${LEGS.length}</b><span>${t('tl.fl')}</span></div>
   </div>
   ${alertsCard()}
+  ${stayTimeline()}
   <div class="grid g2">${nextCard}<div class="card"><h3>${t('open')}</h3><ul class="clean">${open.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
   <div class="sec-title"><h2>${t('crew')}</h2></div>
   <div class="crew">${ORDER.map(k=>`<div class="card person"><img src="${IMG[k]||''}" alt=""><div><b>${bdi(L(PEOPLE[k].s))}</b><span class="small muted">${t('age')} ${PEOPLE[k].age}</span></div></div>`).join('')}</div>
@@ -2462,6 +2478,7 @@ function cycleTheme(){
 document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.stay-h,[data-dcol]');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();h.click()}});
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  const tg=e.target.closest('[data-tlgo]');if(tg){calSel=calIso(9,+tg.dataset.tlgo);calM=9;go('days');const b=$('#calbox');if(b)b.innerHTML=calHtml();return}
   const cd=e.target.closest('[data-cal]');if(cd){calSel=cd.dataset.cal;const b=$('#calbox');if(b)b.innerHTML=calHtml();refocus('[data-cal="'+calSel+'"]');return}
   const cm=e.target.closest('[data-calm]');if(cm){const i=CAL_M.indexOf(calM)+ +cm.dataset.calm;if(i>=0&&i<CAL_M.length){calM=CAL_M[i];const b=$('#calbox');if(b)b.innerHTML=calHtml()}return}
   const cf=e.target.closest('[data-calfull]');if(cf){const n=+cf.dataset.calfull;cityFilter='all';const st=dayStops().find(x=>x.days.some(y=>y.day===n)),c=dayCol(),j=st?c.indexOf(st.days[0].day):-1;if(j>=0)c.splice(j,1);LS.s(('jp27.daycol.'+plan),JSON.stringify(c));renderView('days');const el=document.getElementById('day-'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
