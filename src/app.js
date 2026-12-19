@@ -115,6 +115,7 @@ const T={
  c_done:{he:'הושלמו',ru:'выполнено',en:'done'},
  cg6:{he:'הזמנות שאושרו — לפני ההגעה',ru:'Подтверждённые брони — перед приездом',en:'Confirmed bookings — before arrival'},
  al_h:{he:'דורש תשומת לב',ru:'Требует внимания',en:'Needs attention'},al_od:{he:'באיחור {n} ימים',ru:'просрочено на {n} дн.',en:'{n} days overdue'},al_td:{he:'היום!',ru:'сегодня!',en:'due today'},al_in:{he:'בעוד {n} ימים',ru:'через {n} дн.',en:'in {n} days'},al_ics:{he:'ייצוא תזכורות ליומן (.ics)',ru:'Экспорт напоминаний в календарь (.ics)',en:'Export reminders to calendar (.ics)'},al_note:{he:'ההתראות מופיעות רק באתר. ה-.ics מוסיף תזכורות אמיתיות ליומן בטלפון.',ru:'Оповещения видны только на сайте. Файл .ics добавит настоящие напоминания в календарь телефона.',en:'Alerts show only inside the site. The .ics file adds real reminders to your phone calendar.'},bk_ref:{he:'מספר הזמנה',ru:'Номер брони',en:'Booking no.'},bk_ci:{he:'ביום הצ׳ק-אין',ru:'В день заезда',en:'Check-in day'},
+ cal_h:{he:'לוח שנה',ru:'Календарь',en:'Calendar'}, cal_hint:{he:'לחצו על יום כדי לראות את התוכנית שלו. 🏨 = צ׳ק-אין, 🔔 = משימות לתאריך.',ru:'Нажмите на день, чтобы увидеть план. 🏨 = заезд, 🔔 = дела на эту дату.',en:'Tap a day to see its plan. 🏨 = check-in, 🔔 = items due that date.'}, cal_sleep:{he:'לינה הלילה',ru:'Ночёвка',en:'Sleeping at'}, cal_ci:{he:'צ׳ק-אין היום',ru:'Сегодня заезд',en:'Check-in today'}, cal_co:{he:'צ׳ק-אאוט היום',ru:'Сегодня выезд',en:'Check-out today'}, cal_due:{he:'לתאריך הזה',ru:'На эту дату',en:'Due this date'}, cal_open:{he:'נפתח היום',ru:'Открывается сегодня',en:'Opens today'}, cal_none:{he:'אין משימות או תוכנית ליום הזה.',ru:'На этот день ничего нет.',en:'Nothing planned or due on this day.'}, cal_full:{he:'לכל פרטי היום ↓',ru:'Весь день ↓',en:'Full day details ↓'}, td_tom:{he:'מחר',ru:'Завтра',en:'Tomorrow'}, td_maps:{he:'פתח במפות',ru:'Открыть в картах',en:'Open in Maps'}, td_copy:{he:'העתק שם המלון',ru:'Скопировать название',en:'Copy hotel name'}, td_copied:{he:'הועתק ✓',ru:'Скопировано ✓',en:'Copied ✓'}, td_hotel:{he:'לינה הלילה',ru:'Ночуем сегодня',en:'Tonight'},
  c_over:{he:'באיחור',ru:'просрочено',en:'overdue'},
  foot:{he:'מבוסס על התוכנית המקורית ועל אישורי ההזמנה של Ethiopian Airlines. קודי ההזמנה והמושבים כלולים; מספרי הכרטיס ופרטי חבר מועדון הושמטו בכוונה. כל הנתונים נשמרים בקובץ בלבד. לחיצה על הלוגו מפעילה שוב את מסך הפתיחה.',ru:'Основано на исходном плане и подтверждениях Ethiopian Airlines. Коды бронирования и места включены; номера билетов и данные программы лояльности намеренно опущены. Все данные хранятся только в файле. Нажатие на логотип снова запускает приветствие.',en:'Based on the original plan and the Ethiopian Airlines confirmations. Booking codes and seats are included; e-ticket numbers and frequent-flyer details are deliberately left out. Everything stays inside this file. Tap the logo to replay the welcome.'},
  theme:{he:'ערכת נושא',ru:'Тема',en:'Theme'},
@@ -213,6 +214,41 @@ function icsDl(){const now=new Date().toISOString().replace(/[-:]/g,'').slice(0,
   const b=new Blob(['BEGIN:VCALENDAR'+R+'VERSION:2.0'+R+'PRODID:-//japan-trip//EN'+R+ev.join(R)+R+'END:VCALENDAR'+R],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='japan-trip-reminders.ics';document.body.appendChild(a);a.click();a.remove()}
 const bkOf=(i,n)=>{const h=HOTELS[i],bk=h&&hotelBooked(h);return bk&&BOOKINFO[stayKey(i,bk.name)]||null};
 const bkBox=(info,ciOnly)=>!info?'':`<div class="callout bkinfo"><b>${t('bk_ref')}: <bdi>${info.ref}</bdi></b>${info.u?` · <a href="${info.u}" target="_blank" rel="noopener">link</a>`:''}<ul class="clean">${info.n.filter(x=>!ciOnly||x.ci).map(x=>`<li>${L(x)}</li>`).join('')}</ul></div>`;
+/* Calendar: Jul-Oct 2027 grid; trip days are coloured by city, other dates show what is due. Tap a day for its panel. */
+const CAL_M=[6,7,8,9];let calM=9,calSel=null;
+const calIso=(m,d)=>`2027-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const tripN=iso=>iso>='2027-10-01'&&iso<=calIso(9,DAYS.length)?+iso.slice(8):0;
+const nightName=h=>{if(!h)return'';const bk=hotelBooked(h);return(bk&&bk.name)||h.name||(h.c==='tokyo'?t('m_fin'):cityName(h.c))};
+const dueOn=iso=>{const ck=checks();return CHECKS.filter(c=>c.due===iso||(c.from&&c.from===iso)).map(c=>({c,done:!!ck[c.id],open:c.due!==iso}))};
+function calHtml(){
+  if(calSel==null){const td=tripDay();calSel=calIso(9,td||1)}
+  const m=calM,first=new Date(Date.UTC(2027,m,1)).getUTCDay(),nd=new Date(Date.UTC(2027,m+1,0)).getUTCDate(),td=tripDay(),today=lIso(new Date());
+  let cells='';for(let i=0;i<first;i++)cells+='<i class="cal-e"></i>';
+  for(let d=1;d<=nd;d++){const iso=calIso(m,d),n=tripN(iso),dy=n&&DAYS[n-1],h=n&&hotelFor(n),du=dueOn(iso),pend=du.filter(x=>!x.done&&!x.open).length;
+    cells+=`<button type="button" class="cal-d${n?' trip c-'+dy.city:''}${iso===calSel?' sel':''}${iso===today?' now':''}${n&&n===td?' tday':''}" data-cal="${iso}" aria-pressed="${iso===calSel}" aria-label="${d}"><b>${d}</b>${n&&h&&h.a[2]===n?'<span>🏨</span>':''}${du.length?`<span class="${pend?'al':'ok'}">🔔${du.length>1?du.length:''}</span>`:''}</button>`}
+  const wk=Array.from({length:7},(_,i)=>`<span>${dt([2027,9,3+i],{weekday:'narrow'})}</span>`).join('');
+  const i=CAL_M.indexOf(m);
+  return `<div class="card cal"><div class="cal-nav"><button type="button" class="chip" data-calm="-1"${i<=0?' disabled':''} aria-label="‹">‹</button><h3>${dt([2027,m,1],{month:'long',year:'numeric'})}</h3><button type="button" class="chip" data-calm="1"${i>=CAL_M.length-1?' disabled':''} aria-label="›">›</button></div><div class="cal-w">${wk}</div><div class="cal-g">${cells}</div><p class="small muted">${t('cal_hint')}</p>${calPanel(calSel)}</div>`;
+}
+function calPanel(iso){
+  const n=tripN(iso),du=dueOn(iso),d=n&&DAYS[n-1],h=n&&hotelFor(n);let o='';
+  const dl=du.map(({c,done,open})=>`<li class="${done?'dn':''}"><span class="pill ${open?'':done?'ok':'warn'}">${open?t('cal_open'):t('cal_due')}</span> ${L(c.x)}</li>`).join('');
+  if(d){
+    const bk=h&&hotelBooked(h),info=bk?bkOf(HOTELS.indexOf(h)):null,ci=h&&h.a[2]===n,co=HOTELS.some(x=>x.b[2]===n&&n>1&&x!==h);
+    o+=`<div class="cal-p c-${d.city}"><h4>${dot(d.city)}${t('d_day')} ${n} · ${dt(dayDate(n),{weekday:'long',day:'numeric',month:'long'})}</h4><p><b>${L(d.t)}</b></p><p>${dayTx(d)}</p>${h?`<p class="small">🏨 ${t('cal_sleep')}: ${bdi(nightName(h))}${bk?' ✓':' ≈'}${ci?` · <b>${t('cal_ci')}</b>`:''}${co?` · ${t('cal_co')}`:''}</p>`:''}${ci&&info?bkBox(info,true):''}<button type="button" class="chip" data-calfull="${n}">${t('cal_full')}</button></div>`;
+  }
+  if(dl)o+=`<ul class="clean cal-due">${dl}</ul>`;
+  return `<div class="cal-panel" id="calpanel">${o||`<p class="small muted">${t('cal_none')}</p>`}</div>`;
+}
+function todayCard(td){
+  const d=DAYS[td-1],h=hotelFor(td),nx=DAYS[td],bk=h&&hotelBooked(h),info=bk?bkOf(HOTELS.indexOf(h)):null,ci=h&&h.a[2]===td,co=h&&h.b[2]===td;
+  const nm=nightName(h),du=dueOn(lIso(new Date())).filter(x=>!x.done&&!x.open);
+  return `<div class="card today-card"><h3>${t('todayT')} · ${t('d_day')} ${td}</h3><div class="day c-${d.city}" style="margin-top:6px"><div class="dnum"><b>${td}</b><span>${t('d_day')}</span></div><div><h3>${dot(d.city)}${L(d.t)}</h3><p>${dayTx(d)}</p></div></div>
+  ${h?`<p style="margin-top:10px"><b>🏨 ${t('td_hotel')}:</b> ${bdi(nm)}${bk?' ✓':' ≈'}${ci?` · <b>${t('cal_ci')}</b>`:''}</p><p class="small"><a class="lk" href="${mapsUrl(nm+', Japan')}" target="_blank" rel="noopener">${ICO_PIN}${t('td_maps')}</a> <button type="button" class="chip" data-copy="${qa(nm)}">${t('td_copy')}</button></p>`:''}
+  ${co?`<div class="callout">${t('cal_co')}</div>`:''}${ci&&info?bkBox(info,true):''}
+  ${du.length?`<ul class="clean cal-due">${du.map(({c})=>`<li><span class="pill warn">${t('cal_due')}</span> ${L(c.x)}</li>`).join('')}</ul>`:''}
+  ${nx?`<p class="small muted" style="margin-top:10px">${t('td_tom')}: <b>${L(nx.t)}</b></p>`:''}</div>`;
+}
 function vHome(){
   const td=tripDay(),over=tripOver();
   const cd=cdParts();
@@ -224,7 +260,7 @@ function vHome(){
   const nCities=new Set(ROUTE.map(r=>r[0])).size,ck=checks();
   const nextTask=CHECKS.filter(c=>!ck[c.id]).sort((a,b)=>a.due<b.due?-1:1)[0];
   let nextCard;
-  if(td){const d=DAYS[td-1];nextCard=`<div class="card"><h3>${t('todayT')}</h3><div class="day c-${d.city}" style="margin-top:6px"><div class="dnum"><b>${td}</b><span>${t('d_day')}</span></div><div><h3>${dot(d.city)}${L(d.t)}</h3><p>${dayTx(d)}</p></div></div></div>`}
+  if(td)nextCard=todayCard(td);
   else if(nextTask)nextCard=`<div class="card"><h3>${t('next')}</h3><p><span class="pill">${t('due')} ${dt(nextTask.due.split('-').map((x,i)=>i==1?x-1:+x),{day:'numeric',month:'short',year:'numeric'})}</span></p><p style="margin-top:8px">${L(nextTask.x)}</p></div>`;
   else nextCard=`<div class="card"><h3>${t('next')}</h3><p>${t('allDone')}</p></div>`;
   const open=[];
@@ -527,7 +563,7 @@ function vDays(){
   const td=tripDay();
   const chips=['all',...new Set(ROUTE.map(r=>r[0]).filter(c=>CITY[c]))].map(c=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${cityFilter===c}">${c==='all'?t('d_all'):dot(c)+cityName(c)}</button>`).join('');
   const dc=dayCol();
-  return `<div class="sec-title"><h2>${t('d_h')}</h2><button type="button" class="chip" data-dall="${dc.length?'x':'c'}">${t(dc.length?'st_expall':'st_colall')}</button></div>${planBar()}<details class="card soc-note"><summary><b>${L(SOC.h)}</b></summary><p class="small">${L(SOC.note)}</p></details><div class="filters" id="flt">${chips}</div>${dayStops().filter(s=>cityFilter==='all'||s.city===cityFilter).map(s=>stopHtml(s,td)).join('')}`;
+  return `<div class="sec-title"><h2>${t('d_h')}</h2><button type="button" class="chip" data-dall="${dc.length?'x':'c'}">${t(dc.length?'st_expall':'st_colall')}</button></div><div id="calbox">${calHtml()}</div>${planBar()}<details class="card soc-note"><summary><b>${L(SOC.h)}</b></summary><p class="small">${L(SOC.note)}</p></details><div class="filters" id="flt">${chips}</div>${dayStops().filter(s=>cityFilter==='all'||s.city===cityFilter).map(s=>stopHtml(s,td)).join('')}`;
 }
 /* Stay: Booking.com candidates per city, with pros/cons and a local booked/archived state */
 let stayEdit=false;
@@ -922,6 +958,10 @@ function cycleTheme(){
 document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.stay-h,[data-dcol]');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();h.click()}});
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  const cd=e.target.closest('[data-cal]');if(cd){calSel=cd.dataset.cal;const b=$('#calbox');if(b)b.innerHTML=calHtml();refocus('[data-cal="'+calSel+'"]');return}
+  const cm=e.target.closest('[data-calm]');if(cm){const i=CAL_M.indexOf(calM)+ +cm.dataset.calm;if(i>=0&&i<CAL_M.length){calM=CAL_M[i];const b=$('#calbox');if(b)b.innerHTML=calHtml()}return}
+  const cf=e.target.closest('[data-calfull]');if(cf){const n=+cf.dataset.calfull;cityFilter='all';const st=dayStops().find(x=>x.days.some(y=>y.day===n)),c=dayCol(),j=st?c.indexOf(st.days[0].day):-1;if(j>=0)c.splice(j,1);LS.s(('jp27.daycol.'+plan),JSON.stringify(c));renderView('days');const el=document.getElementById('day-'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+  const cp=e.target.closest('[data-copy]');if(cp){const v=cp.dataset.copy,ok=()=>{const o=cp.textContent;cp.textContent=t('td_copied');setTimeout(()=>{cp.textContent=o},1500)};if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,()=>{});return}
   const l=e.target.closest('#lang [data-l]');if(l){setLang(l.dataset.l);return}
   const c=e.target.closest('[data-city]');if(c){cityFilter=c.dataset.city;renderView('days');go('days');return}
   if(mmDrag.moved){mmDrag.moved=false;return}
