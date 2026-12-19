@@ -22,7 +22,7 @@ const T={
  due:{he:'עד',ru:'до',en:'by'},
  allDone:{he:'כל המשימות סומנו — מצוין!',ru:'Все задачи отмечены — отлично!',en:'Every task is ticked — great!'},
  open:{he:'דברים שעדיין פתוחים',ru:'Что ещё не решено',en:'Still open'},
- openBookA:{he:'חוץ מהטיסות ומלון נגויה — עדיין לא הוזמן דבר',ru:'Кроме рейсов и отеля в Нагое, пока ничего не забронировано',en:'Besides the flights and the Nagoya hotel, nothing is booked yet'},
+ openBookA:{he:'הוזמנו הטיסות וכל הלינות — עדיין פתוחים: רכב, כרטיסים, רכבות וביטוח',ru:'Рейсы и все ночлеги забронированы — осталось: машина, билеты, поезда и страховка',en:'Flights and all stays are booked — still open: car, tickets, trains and insurance'},
  openBook:{he:'חוץ מהטיסות — עדיין לא הוזמן דבר',ru:'Кроме рейсов, пока ничего не забронировано',en:'Besides the flights, nothing is booked yet'},
  album:{he:'אלבום משפחתי',ru:'Семейный альбом',en:'Family album'},
  crew:{he:'המשפחה',ru:'Семья',en:'The family'},
@@ -113,6 +113,8 @@ const T={
  c_add:{he:'הצעה שלי',ru:'моя идея',en:'added suggestion'},
  c_of:{he:'מתוך',ru:'из',en:'of'},
  c_done:{he:'הושלמו',ru:'выполнено',en:'done'},
+ cg6:{he:'הזמנות שאושרו — לפני ההגעה',ru:'Подтверждённые брони — перед приездом',en:'Confirmed bookings — before arrival'},
+ al_h:{he:'דורש תשומת לב',ru:'Требует внимания',en:'Needs attention'},al_od:{he:'באיחור {n} ימים',ru:'просрочено на {n} дн.',en:'{n} days overdue'},al_td:{he:'היום!',ru:'сегодня!',en:'due today'},al_in:{he:'בעוד {n} ימים',ru:'через {n} дн.',en:'in {n} days'},al_ics:{he:'ייצוא תזכורות ליומן (.ics)',ru:'Экспорт напоминаний в календарь (.ics)',en:'Export reminders to calendar (.ics)'},al_note:{he:'ההתראות מופיעות רק באתר. ה-.ics מוסיף תזכורות אמיתיות ליומן בטלפון.',ru:'Оповещения видны только на сайте. Файл .ics добавит настоящие напоминания в календарь телефона.',en:'Alerts show only inside the site. The .ics file adds real reminders to your phone calendar.'},bk_ref:{he:'מספר הזמנה',ru:'Номер брони',en:'Booking no.'},bk_ci:{he:'ביום הצ׳ק-אין',ru:'В день заезда',en:'Check-in day'},
  c_over:{he:'באיחור',ru:'просрочено',en:'overdue'},
  foot:{he:'מבוסס על התוכנית המקורית ועל אישורי ההזמנה של Ethiopian Airlines. קודי ההזמנה והמושבים כלולים; מספרי הכרטיס ופרטי חבר מועדון הושמטו בכוונה. כל הנתונים נשמרים בקובץ בלבד. לחיצה על הלוגו מפעילה שוב את מסך הפתיחה.',ru:'Основано на исходном плане и подтверждениях Ethiopian Airlines. Коды бронирования и места включены; номера билетов и данные программы лояльности намеренно опущены. Все данные хранятся только в файле. Нажатие на логотип снова запускает приветствие.',en:'Based on the original plan and the Ethiopian Airlines confirmations. Booking codes and seats are included; e-ticket numbers and frequent-flyer details are deliberately left out. Everything stays inside this file. Tap the logo to replay the welcome.'},
  theme:{he:'ערכת נושא',ru:'Тема',en:'Theme'},
@@ -197,6 +199,20 @@ function routeStrip(){
 }
 const PLAN_B_UI=false;let plan=PLAN_B_UI?LS.g('jp27.plan','a'):'a';if(plan!=='b')plan='a';let mtm=LS.g('jp27.mtm','1')!=='0';const SWP_UI=false;/* Osaka-then-Kyoto is the default; Kyoto-then-Osaka is the hidden backup (set SWP_UI=true to bring the switch back) */let swp=SWP_UI?LS.g('jp27.swp','1')==='1':true;applyPlan(plan,mtm,swp);
 const planBar=()=>`${/* Plan B (Kanazawa + Takayama) is hidden; data kept, set PLAN_B_UI=true to bring the switch back */PLAN_B_UI?`<div class="curbar"><span class="small muted">${t('plan')}</span><div class="seg" role="group" aria-label="${t('plan')}">${['a','b'].map(c=>`<button type="button" data-plan="${c}" aria-pressed="${c===plan}">${t('plan_'+c)}</button>`).join('')}</div></div>`:''}${plan==='b'?'':`<div class="curbar"><span class="small muted">${t('mtm_l')}</span><div class="seg" role="group" aria-label="${t('mtm_l')}">${[['1','mtm_on'],['0','mtm_off']].map(([v,k])=>`<button type="button" data-mtm="${v}" aria-pressed="${(v==='1')===mtm}">${t(k)}</button>`).join('')}</div></div>${SWP_UI?`<div class="curbar"><span class="small muted">${t('swp_l')}</span><div class="seg" role="group" aria-label="${t('swp_l')}">${[['0','swp_off'],['1','swp_on']].map(([v,k])=>`<button type="button" data-swp="${v}" aria-pressed="${(v==='1')===swp}">${t(k)}</button>`).join('')}</div></div>`:''}`}`;
+const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const isoAdd=(iso,n)=>{const [y,m,d]=iso.split('-').map(Number);return isoD(new Date(y,m-1,d+n))};
+const isoDiff=(a,b)=>{const f=x=>{const [y,m,d]=x.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((f(a)-f(b))/864e5)};
+/* an unticked check alerts from c.from (default: 14 days before due) until it is done */
+const alertsNow=()=>{const ck=checks(),td=isoD(new Date());return CHECKS.filter(c=>!ck[c.id]&&(c.from||isoAdd(c.due,-14))<=td).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0).map(c=>({c,d:isoDiff(c.due,td)}))};
+const alStat=d=>d<0?t('al_od').replace('{n}',-d):d===0?t('al_td'):t('al_in').replace('{n}',d);
+function alertsCard(){const a=alertsNow();if(!a.length)return'';return `<div class="card alerts"><h3>🔔 ${t('al_h')} <span class="pill bad">${a.length}</span></h3><ul class="clean">${a.map(({c,d})=>`<li class="${d<0?'od':d<=3?'soon':''}"><span class="pill ${d<=0?'bad':'warn'}">${alStat(d)}</span> ${L(c.x)}</li>`).join('')}</ul><p class="small muted"><button type="button" class="chip" data-go="plan">${t('tabs.plan')} →</button></p></div>`}
+function icsDl(){const now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',ck=checks(),R='\r\n';
+  const esc=x=>x.replace(/\/g,'\\').replace(/;/g,'\;').replace(/,/g,'\,').replace(/\n/g,'\n');
+  const ev=CHECKS.filter(c=>!ck[c.id]).map(c=>{const d=c.due.replace(/-/g,''),e=isoAdd(c.due,1).replace(/-/g,''),tx=esc(L(c.x)),sm=esc(('🔔 '+L(c.x)).slice(0,70)),al=n=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+sm,'TRIGGER:-P'+n+'D','END:VALARM'];
+    return ['BEGIN:VEVENT','UID:'+c.id+'@japan-trip-2027','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+sm,'DESCRIPTION:'+tx,...al(Math.max(0,isoDiff(c.due,c.from||isoAdd(c.due,-14)))),...al(1),'END:VEVENT'].join(R)});
+  const b=new Blob(['BEGIN:VCALENDAR'+R+'VERSION:2.0'+R+'PRODID:-//japan-trip//EN'+R+ev.join(R)+R+'END:VCALENDAR'+R],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='japan-trip-reminders.ics';document.body.appendChild(a);a.click();a.remove()}
+const bkOf=(i,n)=>{const h=HOTELS[i],bk=h&&hotelBooked(h);return bk&&BOOKINFO[stayKey(i,bk.name)]||null};
+const bkBox=(info,ciOnly)=>!info?'':`<div class="callout bkinfo"><b>${t('bk_ref')}: <bdi>${info.ref}</bdi></b>${info.u?` · <a href="${info.u}" target="_blank" rel="noopener">link</a>`:''}<ul class="clean">${info.n.filter(x=>!ciOnly||x.ci).map(x=>`<li>${L(x)}</li>`).join('')}</ul></div>`;
 function vHome(){
   const td=tripDay(),over=tripOver();
   const cd=cdParts();
@@ -222,6 +238,7 @@ function vHome(){
     <div class="tile"><b>${ORDER.length}</b><span>${t('tl.ppl')}</span></div>
     <div class="tile"><b>${LEGS.length}</b><span>${t('tl.fl')}</span></div>
   </div>
+  ${alertsCard()}
   <div class="grid g2">${nextCard}<div class="card"><h3>${t('open')}</h3><ul class="clean">${open.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
   <div class="sec-title"><h2>${t('crew')}</h2></div>
   <div class="crew">${ORDER.map(k=>`<div class="card person"><img src="${IMG[k]||''}" alt=""><div><b>${bdi(L(PEOPLE[k].s))}</b><span class="small muted">${t('age')} ${PEOPLE[k].age}</span></div></div>`).join('')}</div>
@@ -476,7 +493,7 @@ function dayCard(d,td){
   LP.sts.forEach(x=>pins.push({k:'t',n:x.n,ll:x.ll,tx:'🚉',c:d.city,dc:col}));
   const pl=(DAYPL[d.day]||[]).map(id=>PL[id]).filter(Boolean),o0=n0.pv||h;
   const rt=pl.length&&h?`<a class="lk" href="https://www.google.com/maps/dir/?api=1&origin=${hotelLL(o0).join(',')}&destination=${hotelLL(h).join(',')}&waypoints=${pl.slice(0,9).map(p=>p[1]+','+p[2]).join('|')}&travelmode=transit" target="_blank" rel="noopener">${ICO_PIN}${t('d_route')}</a>`:'';
-  return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum" style="--dc:${col}"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${socLv(d)?`<span class="pill ${{hi:'ok',mid:'warn',low:''}[socLv(d)]}">⚽ ${L(SOC.lbl[socLv(d)])}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3><p>${dayTx(d)}</p>${d.opt?`<div class="callout"><b>${L(d.opt.t)}</b><br>${L(d.opt.x)}</div>`:''}${socLv(d)?`<div class="callout soc"><b>${L(SOC.h)} · ${L(SOC.lbl[socLv(d)])}</b><br>${L(SOC.x[socLv(d)])}</div>`:''}
+  return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum" style="--dc:${col}"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${socLv(d)?`<span class="pill ${{hi:'ok',mid:'warn',low:''}[socLv(d)]}">⚽ ${L(SOC.lbl[socLv(d)])}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3><p>${dayTx(d)}</p>${h&&h.a[2]===d.day&&hotelBooked(h)?bkBox(bkOf(HOTELS.indexOf(h)),true):''}${d.opt?`<div class="callout"><b>${L(d.opt.t)}</b><br>${L(d.opt.x)}</div>`:''}${socLv(d)?`<div class="callout soc"><b>${L(SOC.h)} · ${L(SOC.lbl[socLv(d)])}</b><br>${L(SOC.x[socLv(d)])}</div>`:''}
   <div class="dstrip" style="--dc:${col}">${strip}</div>
   <details class="dmap"${td===d.day?' open':''}><summary>🗺 ${t('d_map')}</summary>${pins.length?mapBox(pins,foodPins(d.city),false,260,d.city,true,{days:[d.day],h:()=>hotelRef(h)}):''}<div class="dmap-r">${rt}</div></details></div></article>`;
 }
@@ -601,6 +618,7 @@ function stayCard(i,c,all,s,edit,letter,nAct){
     ${stayCommute(c,HOTELS[i])}
     ${b.rp.length||b.rc.length?`<div class="pcsec rt"><div class="pch">🗺 ${t('st_fit')}</div><div class="pcg">${bl(b.rp,'pro')}${bl(b.rc,'con')}</div></div>`:''}
     ${b.gp.length||b.gc.length?`<div class="pcsec"><div class="pcg">${bl(b.gp,'pro')}${bl(b.gc,'con')}</div></div>`:''}
+    ${st==='b'?bkBox(bkOf(i,c.name)):''}
     ${acts}</article>`;
 }
 function vStay(){
@@ -842,10 +860,10 @@ function vPlan(){
   const chart=`<div class="key"><span><i></i>${t('p_lo')}</span><span><i class="w"></i>${t('p_hi')}</span></div><div class="chart" id="chart">${grid}${rows}</div>`;
   const tbl=`<div class="tscroll"><table class="table budt"><thead><tr><th>${t('p_item')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${CURS[c].s}</th>`).join('')}</tr></thead><tbody>${BUDGET.map(b=>`<tr><td>${L(b.k)}</td>${Object.keys(CURS).map(c=>`<td${c===cur$?' class="sel"':''}>${mrange(b.lo,b.hi,c)}</td>`).join('')}</tr>`).join('')}<tr><th>${t('p_tot')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${mrange(sumLo,sumHi,c)}</th>`).join('')}</tr></tbody></table></div>`;
   const ck=checks(),done=CHECKS.filter(c=>ck[c.id]).length,today=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
-  const CG={c1:1,c2:1,c3:1,c11:1,c13:1,c4:2,c7:2,c19:2,c12:3,c5:3,c6:3,c8:4,c14:4,c15:4,c18:4,c9:5,c16:5,c17:5,c10:5},card=c=>{
-    const on=!!ck[c.id],over=!on&&c.due<today;
-    return `<div class="todo${on?' done':''}"><input type="checkbox" id="${c.id}" ${on?'checked':''}${CHECKS_AUTO[c.id]?' disabled':''}><div><label for="${c.id}">${L(c.x)}</label><div class="meta"><span class="pill">${L(c.w)}</span>${c.add?`<span class="pill">${t('c_add')}</span>`:''}${over?`<span class="pill bad">${t('c_over')}</span>`:''}</div></div></div>`;
-  },todo=[1,2,3,4,5].map(g=>{const l=CHECKS.filter(c=>(CG[c.id]||5)===g).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0);return l.length?`<h3 class="cgh" style="margin:14px 0 4px">${t('cg'+g)}</h3>`+l.map(card).join(''):''}).join('');
+  const CG={c1:1,c2:1,c3:1,c11:1,c13:1,c4:2,c7:2,c19:2,c12:3,c5:3,c6:3,c8:4,c14:4,c15:4,c18:4,c9:5,c16:5,c17:5,c10:5,c20:2,c21:6,c22:6,c23:6,c24:6,c25:6,c26:6},card=c=>{
+    const on=!!ck[c.id],over=!on&&c.due<today,al=!on&&!over&&(c.from||isoAdd(c.due,-14))<=today;
+    return `<div class="todo${on?' done':''}"><input type="checkbox" id="${c.id}" ${on?'checked':''}${CHECKS_AUTO[c.id]?' disabled':''}><div><label for="${c.id}">${L(c.x)}</label><div class="meta"><span class="pill">${L(c.w)}</span>${c.add?`<span class="pill">${t('c_add')}</span>`:''}${over?`<span class="pill bad">${t('c_over')}</span>`:al?`<span class="pill warn">🔔 ${alStat(isoDiff(c.due,today))}</span>`:''}</div></div></div>`;
+  },todo=[1,2,3,4,5,6].map(g=>{const l=CHECKS.filter(c=>(CG[c.id]||5)===g).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0);return l.length?`<h3 class="cgh" style="margin:14px 0 4px">${t('cg'+g)}</h3>`+l.map(card).join(''):''}).join('');
   const seg=`<div class="seg curseg" role="group" aria-label="${t('cur')}">${Object.keys(CURS).map(c=>`<button type="button" data-cur="${c}" aria-pressed="${c===cur$}">${CURS[c].s} ${c}</button>`).join('')}</div>`;
   const rates=`<details class="rates"><summary>${t('rate')}</summary><div class="rrow"><label>1 $ = <input type="number" id="r-ypd" min="1" step="1" value="${RATES.ypd}" inputmode="decimal"> ¥</label><label>1 $ = <input type="number" id="r-ils" min="0.1" step="0.01" value="${RATES.ils}" inputmode="decimal"> ₪</label></div><p class="small muted">${t('p_rate2')}</p></details>`;
   const mid=(sumLo+sumHi)/2/ORDER.length;
@@ -855,6 +873,7 @@ function vPlan(){
   <div class="card"><p class="small muted" style="margin-bottom:10px">${t('p_sub')} ${mrange(sumLo,sumHi)}</p><div id="budview">${budTable?tbl:chart}</div><p style="margin-top:12px"><button class="chip" type="button" id="budtog">${budTable?t('p_chart'):t('p_tbl')}</button></p>${rates}</div>
   <div class="sec-title"><h2>${t('c_h')}</h2><span class="pill ok" id="cprog">${done} ${t('c_of')} ${CHECKS.length} ${t('c_done')}</span></div>
   <div class="prog" style="margin-bottom:6px"><i id="cbar" style="width:${done/CHECKS.length*100}%"></i></div>
+  <p class="small muted" style="margin:6px 0">${t('al_note')} <button type="button" class="chip" id="icsbtn">${t('al_ics')}</button></p>
   <div class="card" id="todos">${todo}</div>`;
 }
 
@@ -862,9 +881,10 @@ function vPlan(){
 const VIEWS={home:vHome,flights:vFlights,days:vDays,stay:vStay,map:vMap,tips:vTips,plan:vPlan};
 let cur='home';
 function renderNav(){
+  const na=alertsNow().length,nb=k=>k==='plan'&&na?`<i class="nbadge">${na}</i>`:'';
   $('#brand').textContent=t('brand');
-  $('#desk-nav').innerHTML=TABS.map(k=>`<button type="button" data-go="${k}" aria-controls="v-${k}" ${k===cur?'aria-current="page"':''}>${t('tabs.'+k)}</button>`).join('');
-  $('#bnav').innerHTML=TABS.map(k=>`<button type="button" data-go="${k}" aria-controls="v-${k}" ${k===cur?'aria-current="page"':''}>${ico(k)}<span>${t('tabs.'+k)}</span></button>`).join('');
+  $('#desk-nav').innerHTML=TABS.map(k=>`<button type="button" data-go="${k}" aria-controls="v-${k}" ${k===cur?'aria-current="page"':''}>${t('tabs.'+k)}${nb(k)}</button>`).join('');
+  $('#bnav').innerHTML=TABS.map(k=>`<button type="button" data-go="${k}" aria-controls="v-${k}" ${k===cur?'aria-current="page"':''}>${ico(k)}<span>${t('tabs.'+k)}</span>${nb(k)}</button>`).join('');
   $('#lang').innerHTML=['he','ru','en'].map(l=>`<button type="button" data-l="${l}" lang="${l}" aria-label="${{he:'עברית',ru:'Русский',en:'English'}[l]}" aria-pressed="${l===lang}">${{he:'עב',ru:'RU',en:'EN'}[l]}</button>`).join('');
   $('#foot').textContent=t('foot');
   $('#theme').setAttribute('aria-label',t('theme'));
@@ -921,6 +941,7 @@ document.addEventListener('click',e=>{
   const se=e.target.closest('[data-stedit]');if(se){stayEdit=!stayEdit;renderView('stay');return}
  const sa=e.target.closest('[data-st]');if(sa){if(sa.dataset.st==='d'&&!confirm(t('st_delc')))return;const sk=decodeURIComponent(sa.dataset.k),sv=sa.dataset.st;stayAct(sv,sk);rerender('stay','home','days','map','plan');refocus('[data-st="'+sv+'"][data-k="'+CSS.escape(sa.dataset.k)+'"]');return}
  const f=e.target.closest('#flt [data-f]');if(f){cityFilter=f.dataset.f;renderView('days');return}
+  if(e.target.closest('#icsbtn')){icsDl();return}
   if(e.target.closest('#budtog')){budTable=!budTable;renderView('plan');return}
   const cu=e.target.closest('[data-cur]');if(cu){cur$=cu.dataset.cur;LS.s('jp27.cur',cur$);renderView('plan');return}
 });
@@ -934,6 +955,7 @@ document.addEventListener('change',e=>{
   $('#cbar').style.width=done/CHECKS.length*100+'%';
   const bad=i.closest('.todo').querySelector('.pill.bad');if(bad&&i.checked)bad.remove(); // no longer overdue once done
   renderView('home'); // next-task card
+  renderNav();
 });
 $('#theme').addEventListener('click',cycleTheme);
 /* budget tooltip */
