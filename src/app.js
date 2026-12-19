@@ -302,7 +302,7 @@ function vFlights(){
 /* ----- itinerary: stops, per-day maps (OSM tiles, Web Mercator; bare pins when offline) ----- */
 let cityFilter='all';
 const hotelFor=n=>HOTELS.find(h=>n>=h.a[2]&&n<h.b[2])||HOTELS.find(h=>h.b[2]===n);
-const hotelLL=h=>(h.name&&LK[h.name]&&LK[h.name].ll)||h.ll;
+const hotelLL=h=>{const bk=hotelBooked(h),l=bk&&stayLL(bk.name);return l||(h.name&&LK[h.name]&&LK[h.name].ll)||h.ll};
 const hotelBooked=h=>{const i=HOTELS.indexOf(h);if(i<0)return null;const ss=stayState();return stayCands(i).find(x=>ss[stayKey(i,x.name)]==='b')||null};
 const hotelPin=h=>{const bk=hotelBooked(h);return {k:'h',n:bk?bk.name:(h.c==='tokyo'?t('m_fin'):cityName(h.c)),ll:bk&&stayLL(bk.name)||hotelLL(h),tx:'🏨',c:h.c,apx:!bk}};
 const foodPins=c=>{const f=FOOD.find(x=>x[0]===c);return f?f[1].filter(i=>FLL[i.n]).map(i=>({k:'f',n:i.n,q:i.q,ll:FLL[i.n],tx:'🍜',c})):[]};
@@ -498,7 +498,7 @@ function stopHtml(s,td){
   const col=dayCol().includes(f);
   return `<section class="stop c-${s.city}"><div class="stop-h stay-h" data-dcol="${f}" role="button" tabindex="0" aria-controls="dyb-${f}" aria-expanded="${!col}"><span class="chev" aria-hidden="true">▾</span><h3>${dot(s.city)}${cityName(s.city)}</h3><span class="pill">${dt(dayDate(f),{day:'numeric',month:'short'})}${f===l?'':' – '+dt(dayDate(l),{day:'numeric',month:'short'})}${nights?` · ${nights} ${nw(nights)}`:''}</span></div>
   <div class="stay-body" id="dyb-${f}"${col?' hidden':''}>
-  ${hs.length?`<div class="small muted stop-hotels">🏨 ${hs.map(h=>bdi(h.name||(h.c==='tokyo'?t('m_fin'):cityName(h.c)))).join(' · ')}</div>`:''}
+  ${hs.length?`<div class="small muted stop-hotels">🏨 ${hs.map(h=>{const bk=hotelBooked(h);return bdi((bk&&bk.name)||h.name||(h.c==='tokyo'?t('m_fin'):cityName(h.c)))+(bk?' ✓':'')}).join(' · ')}</div>`:''}
   <details class="smap" open><summary>🗺 ${t('d_cmap')}</summary>${pins.length?mapBox(pins,food,true,320,s.city,true,{days,h:d=>hotelRef(hotelFor(d))}):''}</details>
   <div class="days">${s.days.map(d=>dayCard(d,td)).join('')}</div></div></section>`;
 }
@@ -817,7 +817,7 @@ function money(y,c=cur$){
   v=c==='JPY'?Math.round(v/1000)*1000:Math.round(v/10)*10;
   return CURS[c].s+v.toLocaleString('en-US');
 }
-const mrange=(a,b,c=cur$)=>`<bdi>${money(a,c)}–${money(b,c).slice(CURS[c].s.length)}</bdi>`;
+const mrange=(a,b,c=cur$)=>{const x=money(a,c),y=money(b,c);return x===y?`<bdi>${x}</bdi>`:`<bdi>${x}–${y.slice(CURS[c].s.length)}</bdi>`};
 const compact=v=>v>=1e6?+(v/1e6).toFixed(2)+'M':v>=1000?+(v/1000).toFixed(v>=1e5?0:1)+'k':String(Math.round(v));
 function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x))),m=x/p;return(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
 let budTable=false;

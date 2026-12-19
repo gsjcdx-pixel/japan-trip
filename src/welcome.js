@@ -57,7 +57,7 @@ const WL=(()=>{
   }
 
   /* route intro: the flight path draws itself TLV -> ADD -> ICN -> NRT, then we zoom into Japan */
-  const T_GO=3500;
+  const T_GO=5000; /* the flight finishes drawing at ~3.3s; the extra time holds the full route before the zoom into Japan */
   const KANA={evgeny:'エフゲニー',inessa:'イネッサ',alon:'アロン',shahar:'シャハル',alina:'アリーナ',liam:'リアム',liron:'リロン'};
   function routeIntro(){
     const P=(lo,la)=>[(lo-MAPWD.lo0)*MAPWD.k,(MAPWD.la0-la)*MAPWD.k];
