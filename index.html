@@ -1467,7 +1467,7 @@ function stayBullets(i,h,all){
   if(f.free==='full')gp.push(a('fc'));else if(f.free==='opt')gp.push(a('fco'));
   if(f.rating!=null&&f.rating<=8.8)gc.push(mk('low',' ('+f.rating+')'));
   if(f.reviews!=null&&f.reviews<100)gc.push(mk('few',' ('+f.reviews+')'));
-  if(prices.length>1&&f.price===max&&!pc.nodear)gc.push(a('dear'));
+  if(prices.length>1&&f.price===max&&!pc.nodear&&stayState()[key]!=='b')gc.push(a('dear'));
   return{rp:pc.rp||[],rc:pc.rc||[],gp:[...(pc.gp||[]),...gp],gc:[...(pc.gc||[]),...gc],f};
 }
 
