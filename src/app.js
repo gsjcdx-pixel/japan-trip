@@ -56,6 +56,7 @@ const T={
  d_ics:{he:'📅 ייצוא לוח הנסיעה ליומן',ru:'📅 Маршрут в календарь',en:'📅 Export itinerary to calendar'},d_ics1:{he:'📅 ליומן',ru:'📅 В календарь',en:'📅 Add to calendar'},
  pk_h:{he:'רשימת אריזה',ru:'Список вещей',en:'Packing list'},
  ph_h:{he:'משפטים ביפנית',ru:'Фразы на японском',en:'Japanese phrases'},
+ sp_h:{he:'מעקב הוצאות בטיול',ru:'Учёт расходов в поездке',en:'Trip spending'},sp_n:{he:'הסכומים ביין (¥) ונשמרים רק בדפדפן הזה.',ru:'Суммы в иенах (¥), хранятся только в этом браузере.',en:'Amounts in yen (¥), saved only in this browser.'},sp_tot:{he:'סה״כ הוצאות',ru:'Всего потрачено',en:'Total spent'},sp_note:{he:'הערה (אופציונלי)',ru:'Заметка (необязательно)',en:'Note (optional)'},
  d_tight:{he:'יום עמוס',ru:'насыщенный день',en:'packed day'},d_print:{he:'🖨 הדפסה / PDF',ru:'🖨 Печать / PDF',en:'🖨 Print / PDF'},d_jump:{he:'קפיצה ליום',ru:'Перейти к дню',en:'Jump to day'},
  // stay
  s_h:{he:'איפה ישנים',ru:'Где спим',en:'Where we sleep'},
@@ -914,7 +915,8 @@ function mapInit(){
     const li=e.target.closest('.plist [data-pin]');
     if(li&&!e.target.closest('a')){MAP.sel=li.dataset.pin;const p=MAP.pins.find(q=>q.id===MAP.sel);const c=mpx(p.ll);mapZoom(1,c[0],c[1]);MAP.vb.x=c[0]-MAP.vb.w/2;MAP.vb.y=c[1]-MAP.vb.h/2;mapDraw();$('#jmap').scrollIntoView({block:'center',behavior:'smooth'})}
   });
-  document.addEventListener('change',e=>{if(e.target.id==='mnames'){MAP.names=e.target.checked;mapDraw()}});
+  document.addEventListener('submit',e=>{if(e.target.id!=='spform')return;e.preventDefault();const y=Math.round(+$('#spy').value);if(!(y>0))return;const l=spendL(),dd=lIso(new Date());l.push({i:Date.now(),y,c:$('#spc').value,n:$('#spn').value.trim(),d:dd.slice(5)});LS.s('jp27.spend',JSON.stringify(l));renderView('plan');const b=$('#spendbox');if(b)b.open=true});
+document.addEventListener('change',e=>{if(e.target.id==='mnames'){MAP.names=e.target.checked;mapDraw()}});
   addEventListener('resize',()=>{if(cur!=='map')return;const svg=$('#jmap');if(!svg||svg.clientWidth===MAP.cw)return;mapFit();mapDraw()}); // width change only: mobile address-bar show/hide must not reset zoom/pan
 })();
 /* ----- currency ----- */
@@ -973,6 +975,16 @@ const PACK=[
 const packSt=()=>{try{return JSON.parse(LS.g('jp27.pack','{}'))||{}}catch(e){return {}}};
 const packCard=()=>{const st=packSt(),all=PACK.reduce((a,g)=>a+g.i.length,0),n=PACK.reduce((a,g)=>a+g.i.filter(x=>st[x[0]]).length,0);
   return `<details class="card pack"><summary><b>🧳 ${t('pk_h')}</b> <span class="pill ok" id="pkprog">${n} ${t('c_of')} ${all}</span></summary>${PACK.map(g=>`<h3 class="cgh" style="margin:12px 0 4px">${L(g.g)}</h3>`+g.i.map(x=>`<div class="todo pk${st[x[0]]?' done':''}"><input type="checkbox" data-pk="${x[0]}" id="pk-${x[0]}" ${st[x[0]]?'checked':''}><div><label for="pk-${x[0]}">${L(x[1])}</label></div></div>`).join('')).join('')}</details>`};
+/* Spending tracker: entries in yen, kept in localStorage 'jp27.spend' (per browser) */
+const SPC=[['food','🍜',{he:'אוכל',ru:'Еда',en:'Food'}],['trn','🚄',{he:'תחבורה',ru:'Транспорт',en:'Transport'}],['tix','🎟',{he:'כרטיסים',ru:'Билеты',en:'Tickets'}],['shop','🛍',{he:'קניות',ru:'Покупки',en:'Shopping'}],['oth','•',{he:'אחר',ru:'Другое',en:'Other'}]];
+const spendL=()=>{try{const a=JSON.parse(LS.g('jp27.spend','[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
+const spendCard=open=>{const l=spendL(),tot=l.reduce((a,x)=>a+x.y,0),by=SPC.map(c=>[c,l.filter(x=>x.c===c[0]).reduce((a,x)=>a+x.y,0)]).filter(x=>x[1]);
+  return `<details class="card spend" id="spendbox"${open?' open':''}><summary><b>💴 ${t('sp_h')}</b> <span class="pill ok">${money(tot/1)}</span></summary>
+  <p class="small muted">${t('sp_n')}</p>
+  <div class="tiles"><div class="tile"><b>${bdi(money(tot))}</b><span>${t('sp_tot')}</span></div><div class="tile"><b>${bdi(money(tot/ORDER.length))}</b><span>${t('pp')}</span></div></div>
+  ${by.length?`<p class="small">${by.map(x=>`${x[0][1]} ${L(x[0][2])}: <bdi>${money(x[1])}</bdi>`).join(' · ')}</p>`:''}
+  <form id="spform" class="sprow"><input type="number" id="spy" min="1" step="1" inputmode="numeric" placeholder="¥" required><select id="spc">${SPC.map(c=>`<option value="${c[0]}">${c[1]} ${L(c[2])}</option>`).join('')}</select><input type="text" id="spn" placeholder="${t('sp_note')}" maxlength="60"><button class="chip" type="submit">＋</button></form>
+  <ul class="clean splist">${l.slice().reverse().map(x=>{const c=SPC.find(k=>k[0]===x.c)||SPC[4];return `<li><span>${c[1]} ${bdi(x.n||L(c[2]))}<em class="small muted"> ${x.d||''}</em></span><b><bdi>${money(x.y)}</bdi></b><button type="button" class="chip" data-spdel="${x.i}" aria-label="×">×</button></li>`}).join('')}</ul></details>`};
 function vPlan(){
   const BUDGET=budget();
   const sumLo=BUDGET.reduce((a,b)=>a+b.lo,0),sumHi=BUDGET.reduce((a,b)=>a+b.hi,0);
@@ -1000,7 +1012,8 @@ function vPlan(){
   <div class="prog" style="margin-bottom:6px"><i id="cbar" style="width:${done/CHECKS.length*100}%"></i></div>
   <p class="small muted" style="margin:6px 0">${t('al_note')} <button type="button" class="chip" id="icsbtn">${t('al_ics')}</button></p>
   <div class="card" id="todos">${todo}</div>
-  ${packCard()}`;
+  ${packCard()}
+  ${spendCard()}`;
 }
 
 /* ----- shell ----- */
@@ -1090,10 +1103,12 @@ document.addEventListener('click',e=>{
  const f=e.target.closest('#flt [data-f]');if(f){cityFilter=f.dataset.f;renderView('days');return}
   if(e.target.closest('#icsbtn')){icsDl();return}
   if(e.target.closest('#budtog')){budTable=!budTable;renderView('plan');return}
+  const sd=e.target.closest('[data-spdel]');if(sd){LS.s('jp27.spend',JSON.stringify(spendL().filter(x=>x.i!==+sd.dataset.spdel)));renderView('plan');const b=$('#spendbox');if(b)b.open=true;return}
   const cu=e.target.closest('[data-cur]');if(cu){cur$=cu.dataset.cur;LS.s('jp27.cur',cur$);renderView('plan');return}
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='r-ypd'||e.target.id==='r-ils'){const a=+$('#r-ypd').value,b=+$('#r-ils').value;if(a>0&&b>0){RATES={ypd:a,ils:b};LS.s('jp27.rates',JSON.stringify(RATES));const o=$('.rates').open;renderView('plan');$('.rates').open=o}return}
+  if(e.target.id==='spy'||e.target.id==='spc'||e.target.id==='spn')return;
   const pk=e.target.closest('input[data-pk]');if(pk){const st=packSt();if(pk.checked)st[pk.dataset.pk]=1;else delete st[pk.dataset.pk];LS.s('jp27.pack',JSON.stringify(st));pk.closest('.todo').classList.toggle('done',pk.checked);const all=PACK.reduce((a,g)=>a+g.i.length,0);$('#pkprog').textContent=`${Object.keys(st).length} ${t('c_of')} ${all}`;return}
   const i=e.target.closest('.todo input');if(!i)return;
   saveCheck(i.id,i.checked);
