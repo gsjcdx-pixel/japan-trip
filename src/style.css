@@ -584,3 +584,9 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 
 .sprow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.sprow input,.sprow select{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;min-width:0}.sprow #spy{width:96px}.sprow #spn{flex:1 1 120px}
 .splist li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px dashed var(--line)}.splist li>span{flex:1}
+.subseg{margin:8px 0 12px;display:flex;flex-wrap:wrap}.subseg button{flex:1 1 auto}
+.hl{margin-top:8px}
+.tl-s.sel{outline:3px solid var(--ink);outline-offset:1px}
+.tl-detail{margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--surface2);border-inline-start:5px solid var(--c,var(--indigo))}.tl-detail h4{margin:0 0 4px}
+.tl-all{margin-top:8px}.tl-all summary{cursor:pointer}
+.fold>summary{cursor:pointer;padding:2px 0}.fold[open]>summary{margin-bottom:10px}
