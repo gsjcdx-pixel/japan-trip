@@ -578,3 +578,6 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 .jump{display:flex;gap:4px;overflow-x:auto;padding:4px 0 8px;margin:6px 0;position:sticky;top:0;z-index:5;background:var(--bg,#fff)}
 .jd{flex:0 0 auto;min-width:32px;height:32px;border-radius:16px;border:1px solid var(--line);background:var(--surface);font-weight:700;cursor:pointer;border-bottom:3px solid var(--c,var(--indigo))}
 @media print{.jump,.noprint,.filters,#calbox,.dmap,.smap,.offbar,.offst,header,nav,footer,.sec-title .chip{display:none!important}.stay-body[hidden]{display:block!important}.day{break-inside:avoid}body{background:#fff}}
+
+.phr details{border-bottom:1px solid var(--line);padding:6px 0}.phr summary{cursor:pointer;padding:6px 0}
+.phr li{padding:6px 0;border-top:1px dashed var(--line)}.phr .ja{font-size:1.25rem;font-weight:700}

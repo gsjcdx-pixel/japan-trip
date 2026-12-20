@@ -588,6 +588,9 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 .jd{flex:0 0 auto;min-width:32px;height:32px;border-radius:16px;border:1px solid var(--line);background:var(--surface);font-weight:700;cursor:pointer;border-bottom:3px solid var(--c,var(--indigo))}
 @media print{.jump,.noprint,.filters,#calbox,.dmap,.smap,.offbar,.offst,header,nav,footer,.sec-title .chip{display:none!important}.stay-body[hidden]{display:block!important}.day{break-inside:avoid}body{background:#fff}}
 
+.phr details{border-bottom:1px solid var(--line);padding:6px 0}.phr summary{cursor:pointer;padding:6px 0}
+.phr li{padding:6px 0;border-top:1px dashed var(--line)}.phr .ja{font-size:1.25rem;font-weight:700}
+
 </style>
 </head>
 <body>
@@ -1556,6 +1559,7 @@ const T={
  d_today:{he:'היום',ru:'сегодня',en:'today'},
  d_ics:{he:'📅 ייצוא לוח הנסיעה ליומן',ru:'📅 Маршрут в календарь',en:'📅 Export itinerary to calendar'},d_ics1:{he:'📅 ליומן',ru:'📅 В календарь',en:'📅 Add to calendar'},
  pk_h:{he:'רשימת אריזה',ru:'Список вещей',en:'Packing list'},
+ ph_h:{he:'משפטים ביפנית',ru:'Фразы на японском',en:'Japanese phrases'},
  d_tight:{he:'יום עמוס',ru:'насыщенный день',en:'packed day'},d_print:{he:'🖨 הדפסה / PDF',ru:'🖨 Печать / PDF',en:'🖨 Print / PDF'},d_jump:{he:'קפיצה ליום',ru:'Перейти к дню',en:'Jump to day'},
  // stay
  s_h:{he:'איפה ישנים',ru:'Где спим',en:'Where we sleep'},
@@ -2200,6 +2204,40 @@ function vStay(){
 function foodRow(f){
   return `<li><div class="nm">${bdi(f.n)}${links(f.n,f.q)}</div><div class="small muted">${L(f.x)}</div></li>`;
 }
+/* Phrases: [japanese, romaji, meaning] */
+const PHR=[
+ {g:{he:'בסיסי',ru:'Основное',en:'Basics'},i:[
+  ['ありがとうございます','arigatō gozaimasu',{he:'תודה',ru:'Спасибо',en:'Thank you'}],
+  ['すみません','sumimasen',{he:'סליחה / תשומת לב בבקשה',ru:'Извините / позовите официанта',en:'Excuse me / sorry'}],
+  ['はい / いいえ','hai / iie',{he:'כן / לא',ru:'Да / нет',en:'Yes / no'}],
+  ['英語を話せますか？','eigo o hanasemasu ka?',{he:'אתם מדברים אנגלית?',ru:'Вы говорите по-английски?',en:'Do you speak English?'}],
+  ['わかりません','wakarimasen',{he:'אני לא מבין',ru:'Я не понимаю',en:"I don't understand"}]]},
+ {g:{he:'מסעדה',ru:'Ресторан',en:'Restaurant'},i:[
+  ['7人です','nana-nin desu',{he:'אנחנו 7',ru:'Нас семеро',en:'Table for seven'}],
+  ['これをください','kore o kudasai',{he:'את זה בבקשה (מצביעים)',ru:'Вот это, пожалуйста (показать)',en:'This one, please (pointing)'}],
+  ['お会計をお願いします','okaikei o onegaishimasu',{he:'החשבון בבקשה',ru:'Счёт, пожалуйста',en:'The bill, please'}],
+  ['おいしい！','oishii!',{he:'טעים!',ru:'Вкусно!',en:'Delicious!'}],
+  ['いただきます / ごちそうさまでした','itadakimasu / gochisōsama deshita',{he:'בתיאבון / תודה על הארוחה',ru:'Приятного аппетита / спасибо за еду',en:'Before / after the meal'}],
+  ['水をください','mizu o kudasai',{he:'מים בבקשה',ru:'Воды, пожалуйста',en:'Water, please'}]]},
+ {g:{he:'אלרגיות',ru:'Аллергии',en:'Allergies'},i:[
+  ['アレルギーがあります','arerugī ga arimasu',{he:'יש לי אלרגיה',ru:'У меня аллергия',en:'I have an allergy'}],
+  ['ナッツ / 卵 / 乳製品 / 小麦 / 甲殻類','nattsu / tamago / nyūseihin / komugi / kōkakurui',{he:'אגוזים / ביצים / חלב / חיטה / סרטנים',ru:'Орехи / яйца / молочное / пшеница / ракообразные',en:'Nuts / egg / dairy / wheat / shellfish'}],
+  ['入っていますか？','haitte imasu ka?',{he:'זה מכיל…?',ru:'Это содержит…?',en:'Does it contain…?'}]]},
+ {g:{he:'תחבורה',ru:'Транспорт',en:'Transport'},i:[
+  ['〜駅はどこですか？','… eki wa doko desu ka?',{he:'איפה תחנת …?',ru:'Где станция …?',en:'Where is … station?'}],
+  ['このバスは〜に行きますか？','kono basu wa … ni ikimasu ka?',{he:'האוטובוס הזה נוסע ל…?',ru:'Этот автобус идёт до …?',en:'Does this bus go to …?'}],
+  ['何番線ですか？','nan-ban-sen desu ka?',{he:'איזה רציף?',ru:'Какая платформа?',en:'Which platform?'}],
+  ['〜までお願いします','… made onegaishimasu',{he:'ל… בבקשה (מונית)',ru:'До … пожалуйста (такси)',en:'To …, please (taxi)'}]]},
+ {g:{he:'מלון וקניות',ru:'Отель и покупки',en:'Hotel & shopping'},i:[
+  ['荷物を預かってもらえますか？','nimotsu o azukatte moraemasu ka?',{he:'אפשר להשאיר מזוודות?',ru:'Можно оставить багаж?',en:'Can you hold our luggage?'}],
+  ['免税できますか？','menzei dekimasu ka?',{he:'אפשר החזר מס (פטור ממס)?',ru:'Можно tax-free?',en:'Can I get tax-free?'}],
+  ['いくらですか？','ikura desu ka?',{he:'כמה זה עולה?',ru:'Сколько стоит?',en:'How much is it?'}],
+  ['トイレはどこですか？','toire wa doko desu ka?',{he:'איפה השירותים?',ru:'Где туалет?',en:'Where is the toilet?'}]]},
+ {g:{he:'חירום',ru:'Экстренное',en:'Emergency'},i:[
+  ['助けてください','tasukete kudasai',{he:'עזרו לי',ru:'Помогите',en:'Please help'}],
+  ['救急車を呼んでください','kyūkyūsha o yonde kudasai',{he:'קראו אמבולנס (119)',ru:'Вызовите скорую (119)',en:'Call an ambulance (119)'}],
+  ['警察 110 / 救急・消防 119','keisatsu 110 / kyūkyū-shōbō 119',{he:'משטרה 110 / אמבולנס וכיבוי 119',ru:'Полиция 110 / скорая и пожарные 119',en:'Police 110 / ambulance & fire 119'}]]}];
+const phrCard=()=>`<div class="sec-title"><h2>${t('ph_h')}</h2></div><div class="card phr">${PHR.map((g,gi)=>`<details${gi?'':' open'}><summary><b>${L(g.g)}</b></summary><ul class="clean">${g.i.map(x=>`<li><div class="ja" lang="ja">${x[0]}</div><div class="small muted" dir="ltr">${x[1]}</div><div>${L(x[2])}</div></li>`).join('')}</ul></details>`).join('')}</div>`;
 function vTips(){
   const tr=TRANSPORT.map(r=>`<tr><td><b>${L(r.a)}</b></td><td>${L(r.n)}</td><td>${L(r.m)}<div class="small muted">${L(r.x)}</div></td></tr>`).join('');
   const ld=LAUNDRY.map(r=>`<tr><td><b>${L(r.w)}</b></td><td>${L(r.x)}</td></tr>`).join('');
@@ -2207,7 +2245,8 @@ function vTips(){
   return `<h2>${t('t_tr')}</h2>${planBar()}<div class="card tscroll"><table class="table"><thead><tr><th></th><th>${t('t_days')}</th><th>${t('t_how')}</th></tr></thead><tbody>${tr}</tbody></table></div>
   <div class="sec-title"><h2>${t('t_ld')}</h2></div><div class="callout">${t('t_ldn')}</div><div class="card tscroll"><table class="table"><tbody>${ld}</tbody></table></div>
   <div class="sec-title"><h2>${t('t_fd')}</h2></div><div class="callout">${t('t_fdn')}</div><div class="grid g2">${fd}</div>
-  <div class="card" style="margin-top:14px"><h3>${t('t_chain')}</h3><ul class="clean flist cols">${CHAINS.map(foodRow).join('')}</ul></div>`;
+  <div class="card" style="margin-top:14px"><h3>${t('t_chain')}</h3><ul class="clean flist cols">${CHAINS.map(foodRow).join('')}</ul></div>
+  ${phrCard()}`;
 }
 
 /* ----- map ----- */
