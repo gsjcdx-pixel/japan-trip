@@ -2114,7 +2114,7 @@ function vDays(){
   const dc=dayCol();
   const cal=SUB.days==='cal';
   const jump=`<nav class="jump" aria-label="${t('d_jump')}">${DAYS.map(d=>`<button type="button" class="jd c-${d.city}" data-calfull="${d.day}" aria-label="${t('d_day')} ${d.day}">${d.day}</button>`).join('')}</nav>`;
-  const pane=cal?`<div id="calbox">${calHtml()}</div><p class="noprint"><button type="button" class="chip" id="icstrip">${t('d_ics')}</button></p>`
+  const pane=cal?`<p class="noprint" style="margin-bottom:12px"><button type="button" class="chip" id="icstrip">${t('d_ics')}</button></p><div id="calbox">${calHtml()}</div>`
    :`${jump}<p class="noprint"><button type="button" class="chip" id="prbtn">${t('d_print')}</button></p>${planBar()}<details class="card soc-note"><summary><b>${L(SOC.h)}</b></summary><p class="small">${L(SOC.note)}</p></details><div class="filters" id="flt">${chips}</div>${dayStops().filter(s=>cityFilter==='all'||s.city===cityFilter).map(s=>stopHtml(s,td)).join('')}`;
   return `<div class="sec-title"><h2>${t('d_h')}</h2>${cal?'':`<button type="button" class="chip" data-dall="${dc.length?'x':'c'}">${t(dc.length?'st_expall':'st_colall')}</button>`}</div>${subTabs('days',[['cal','sb_cal'],['days','sb_days']])}${pane}`;
 }
