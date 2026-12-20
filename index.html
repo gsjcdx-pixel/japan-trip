@@ -1555,6 +1555,7 @@ const T={
  d_route:{he:'מסלול ב-Google Maps',ru:'Маршрут в Google Maps',en:'Route in Google Maps'},
  d_today:{he:'היום',ru:'сегодня',en:'today'},
  d_ics:{he:'📅 ייצוא לוח הנסיעה ליומן',ru:'📅 Маршрут в календарь',en:'📅 Export itinerary to calendar'},d_ics1:{he:'📅 ליומן',ru:'📅 В календарь',en:'📅 Add to calendar'},
+ pk_h:{he:'רשימת אריזה',ru:'Список вещей',en:'Packing list'},
  d_tight:{he:'יום עמוס',ru:'насыщенный день',en:'packed day'},d_print:{he:'🖨 הדפסה / PDF',ru:'🖨 Печать / PDF',en:'🖨 Print / PDF'},d_jump:{he:'קפיצה ליום',ru:'Перейти к дню',en:'Jump to day'},
  // stay
  s_h:{he:'איפה ישנים',ru:'Где спим',en:'Where we sleep'},
@@ -2404,6 +2405,39 @@ function budget(){
   if(!nP)return BUDGET;
   const b=BUDGET[0],f=v=>Math.round(pY+(tot-nP)*v/20),sfx={he:` · ${nP}/${tot} הוזמנו`,ru:` · забронировано ${nP}/${tot}`,en:` · ${nP}/${tot} booked`};
   return BUDGET.map((x,i)=>i?x:{...b,k:{he:b.k.he+sfx.he,ru:b.k.ru+sfx.ru,en:b.k.en+sfx.en},lo:f(b.lo),hi:f(b.hi)})}
+/* Packing list: own ticks in localStorage 'jp27.pack' (per browser) */
+const PACK=[
+ {g:{he:'מסמכים וכסף',ru:'Документы и деньги',en:'Documents & money'},i:[
+  ['pp',{he:'דרכונים (תוקף 6+ חודשים) לכל 7 הנוסעים',ru:'Паспорта (действ. 6+ мес.) на всех 7',en:'Passports (6+ months valid) for all 7'}],
+  ['idp',{he:'רישיון נהיגה בינלאומי + רישיון ישראלי (לרכב בפוג׳י)',ru:'Международные права + израильские (машина у Фудзи)',en:'International driving permit + Israeli licence (Fuji car)'}],
+  ['ins',{he:'ביטוח נסיעות – פוליסה ומספר חירום',ru:'Страховка – полис и номер экстренной связи',en:'Travel insurance policy + emergency number'}],
+  ['cash',{he:'מזומן ין (רבים מקומות לא מקבלים כרטיס) וארנק מטבעות',ru:'Наличные иены (часто не берут карты) и кошелёк для монет',en:'Yen cash (many places are cash-only) and a coin purse'}],
+  ['cc',{he:'כרטיס אשראי ללא עמלת חו״ל + כרטיס גיבוי',ru:'Карта без комиссии за границей + запасная',en:'No-foreign-fee credit card + a backup card'}],
+  ['pr',{he:'הדפסת אישורי הזמנות (טיסות, מלונות) גם אופליין',ru:'Брони (рейсы, отели) – распечатки/офлайн',en:'Booking confirmations (flights, hotels), also offline'}]]},
+ {g:{he:'אלקטרוניקה',ru:'Электроника',en:'Electronics'},i:[
+  ['esim',{he:'eSIM / ראוטר כיס',ru:'eSIM / карманный роутер',en:'eSIM / pocket Wi-Fi'}],
+  ['plug',{he:'מתאם שקע (יפן: 2 פינים שטוחים, 100V) ומפצל',ru:'Переходник (Япония: 2 плоских, 100V) и тройник',en:'Plug adapter (Japan: 2 flat pins, 100V) and a power strip'}],
+  ['pb',{he:'סוללה ניידת וכבלים',ru:'Powerbank и кабели',en:'Power bank and cables'}],
+  ['cam',{he:'מצלמה/כרטיסי זיכרון',ru:'Камера/карты памяти',en:'Camera / memory cards'}]]},
+ {g:{he:'בגדים (אוקטובר: 12–24°)',ru:'Одежда (октябрь: 12–24°)',en:'Clothes (October: 12–24°C)'},i:[
+  ['lay',{he:'שכבות: חולצות ארוכות, סוודר/פליז, ג׳קט קל',ru:'Слои: лонгсливы, кофта/флис, лёгкая куртка',en:'Layers: long sleeves, fleece, light jacket'}],
+  ['rain',{he:'מעיל גשם/מטרייה מתקפלת',ru:'Дождевик/складной зонт',en:'Rain jacket / compact umbrella'}],
+  ['shoe',{he:'נעלי הליכה נוחות שקל להסיר (מקדשים, מסעדות)',ru:'Удобная обувь, которую легко снять (храмы, рестораны)',en:'Comfortable slip-off walking shoes (temples, restaurants)'}],
+  ['sock',{he:'גרביים ללא חורים (מוריד נעליים הרבה)',ru:'Целые носки (часто снимать обувь)',en:'Hole-free socks (shoes come off a lot)'}],
+  ['onsen',{he:'בגד ים קל/מגבת קטנה לאונסן',ru:'Маленькое полотенце для онсэна',en:'Small towel for the onsen'}]]},
+ {g:{he:'בריאות וילדים',ru:'Здоровье и дети',en:'Health & kids'},i:[
+  ['med',{he:'תרופות אישיות + מרשם באנגלית (בדקו חוקיות ביפן)',ru:'Личные лекарства + рецепт на англ. (проверьте легальность)',en:'Personal medication + prescription in English (check it is legal in Japan)'}],
+  ['kit',{he:'ערכת עזרה ראשונה, פלסטרים, כדורי נסיעה',ru:'Аптечка, пластыри, таблетки от укачивания',en:'First-aid kit, plasters, motion-sickness tablets'}],
+  ['kid',{he:'צעצועים/משחקים לטיסה ולרכבות',ru:'Игры/занятия для перелёта и поездов',en:'Games/activities for flights and trains'}]]},
+ {g:{he:'שונות',ru:'Разное',en:'Odds & ends'},i:[
+  ['bag',{he:'תיק קטן לשקיות אשפה – אין פחים ברחוב',ru:'Пакет для мусора – урн на улицах нет',en:'Small bag for your rubbish – there are no street bins'}],
+  ['tot',{he:'תיק גב יומי ושקית רב־פעמית',ru:'Дневной рюкзак и многоразовая сумка',en:'Day backpack and a reusable bag'}],
+  ['gift',{he:'מתנות קטנות למארחים (אוקונומיאגה)',ru:'Небольшие подарки хозяевам',en:'Small gifts for hosts'}],
+  ['lau',{he:'שקית כביסה/אבקה לכביסה במלון',ru:'Мешок для белья/порошок для стирки',en:'Laundry bag / detergent'}],
+  ['sp',{he:'מקום פנוי במזוודה לקניות',ru:'Место в чемодане под покупки',en:'Spare space in the suitcase for shopping'}]]}];
+const packSt=()=>{try{return JSON.parse(LS.g('jp27.pack','{}'))||{}}catch(e){return {}}};
+const packCard=()=>{const st=packSt(),all=PACK.reduce((a,g)=>a+g.i.length,0),n=PACK.reduce((a,g)=>a+g.i.filter(x=>st[x[0]]).length,0);
+  return `<details class="card pack"><summary><b>🧳 ${t('pk_h')}</b> <span class="pill ok" id="pkprog">${n} ${t('c_of')} ${all}</span></summary>${PACK.map(g=>`<h3 class="cgh" style="margin:12px 0 4px">${L(g.g)}</h3>`+g.i.map(x=>`<div class="todo pk${st[x[0]]?' done':''}"><input type="checkbox" data-pk="${x[0]}" id="pk-${x[0]}" ${st[x[0]]?'checked':''}><div><label for="pk-${x[0]}">${L(x[1])}</label></div></div>`).join('')).join('')}</details>`};
 function vPlan(){
   const BUDGET=budget();
   const sumLo=BUDGET.reduce((a,b)=>a+b.lo,0),sumHi=BUDGET.reduce((a,b)=>a+b.hi,0);
@@ -2430,7 +2464,8 @@ function vPlan(){
   <div class="sec-title"><h2>${t('c_h')}</h2><span class="pill ok" id="cprog">${done} ${t('c_of')} ${CHECKS.length} ${t('c_done')}</span></div>
   <div class="prog" style="margin-bottom:6px"><i id="cbar" style="width:${done/CHECKS.length*100}%"></i></div>
   <p class="small muted" style="margin:6px 0">${t('al_note')} <button type="button" class="chip" id="icsbtn">${t('al_ics')}</button></p>
-  <div class="card" id="todos">${todo}</div>`;
+  <div class="card" id="todos">${todo}</div>
+  ${packCard()}`;
 }
 
 /* ----- shell ----- */
@@ -2524,6 +2559,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='r-ypd'||e.target.id==='r-ils'){const a=+$('#r-ypd').value,b=+$('#r-ils').value;if(a>0&&b>0){RATES={ypd:a,ils:b};LS.s('jp27.rates',JSON.stringify(RATES));const o=$('.rates').open;renderView('plan');$('.rates').open=o}return}
+  const pk=e.target.closest('input[data-pk]');if(pk){const st=packSt();if(pk.checked)st[pk.dataset.pk]=1;else delete st[pk.dataset.pk];LS.s('jp27.pack',JSON.stringify(st));pk.closest('.todo').classList.toggle('done',pk.checked);const all=PACK.reduce((a,g)=>a+g.i.length,0);$('#pkprog').textContent=`${Object.keys(st).length} ${t('c_of')} ${all}`;return}
   const i=e.target.closest('.todo input');if(!i)return;
   saveCheck(i.id,i.checked);
   const done=CHECKS.filter(c=>checks()[c.id]).length;
