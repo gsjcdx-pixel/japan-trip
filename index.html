@@ -2265,7 +2265,7 @@ const PHR=[
   ['助けてください','tasukete kudasai',{he:'עזרו לי',ru:'Помогите',en:'Please help'}],
   ['救急車を呼んでください','kyūkyūsha o yonde kudasai',{he:'קראו אמבולנס (119)',ru:'Вызовите скорую (119)',en:'Call an ambulance (119)'}],
   ['警察 110 / 救急・消防 119','keisatsu 110 / kyūkyū-shōbō 119',{he:'משטרה 110 / אמבולנס וכיבוי 119',ru:'Полиция 110 / скорая и пожарные 119',en:'Police 110 / ambulance & fire 119'}]]}];
-const phrCard=()=>`<div class="sec-title"><h2>${t('ph_h')}</h2></div><div class="card phr">${PHR.map((g,gi)=>`<details${gi?'':' open'}><summary><b>${L(g.g)}</b></summary><ul class="clean">${g.i.map(x=>`<li><div class="ja" lang="ja">${x[0]}</div><div class="small muted" dir="ltr">${x[1]}</div><div>${L(x[2])}</div></li>`).join('')}</ul></details>`).join('')}</div>`;
+const phrCard=()=>`<div class="sec-title"><h2>${t('ph_h')}</h2></div><div class="card phr">${PHR.map((g,gi)=>`<details><summary><b>${L(g.g)}</b></summary><ul class="clean">${g.i.map(x=>`<li><div class="ja" lang="ja">${x[0]}</div><div class="small muted" dir="ltr">${x[1]}</div><div>${L(x[2])}</div></li>`).join('')}</ul></details>`).join('')}</div>`;
 function vTips(){
   const tr=TRANSPORT.map(r=>`<tr><td><b>${L(r.a)}</b></td><td>${L(r.n)}</td><td>${L(r.m)}<div class="small muted">${L(r.x)}</div></td></tr>`).join('');
   const ld=LAUNDRY.map(r=>`<tr><td><b>${L(r.w)}</b></td><td>${L(r.x)}</td></tr>`).join('');
