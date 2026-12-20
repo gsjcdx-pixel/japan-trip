@@ -757,7 +757,7 @@ function vTips(){
   const fd=FOOD.map(f=>`<div class="card"><h3>${dot(f[0])} ${cityName(f[0])}</h3><ul class="clean flist">${f[1].map(foodRow).join('')}</ul></div>`).join('');
   const P={tr:`<h2>${t('t_tr')}</h2>${planBar()}<div class="card tscroll"><table class="table"><thead><tr><th></th><th>${t('t_days')}</th><th>${t('t_how')}</th></tr></thead><tbody>${tr}</tbody></table></div>`,
    food:`<div class="sec-title"><h2>${t('t_fd')}</h2></div><div class="callout">${t('t_fdn')}</div><div class="card" style="margin-bottom:14px"><h3>${t('t_chain')}</h3><ul class="clean flist cols">${CHAINS.map(foodRow).join('')}</ul></div><div class="grid g2">${fd}</div>`,
-   prac:`<div class="sec-title"><h2>${t('t_ld')}</h2></div><div class="callout">${t('t_ldn')}</div><div class="card tscroll"><table class="table"><tbody>${ld}</tbody></table></div>${phrCard()}`};
+   prac:`<div class="sec-title"><h2>${t('t_ld')}</h2></div><div class="callout">${t('t_ldn')}</div><div class="card tscroll"><table class="table"><tbody>${ld}</tbody></table></div>${PX.prac.length?`<div class="card" style="margin-top:14px"><ul class="clean">${PX.prac.map(p=>`<li><b>${L(p.t)}</b><div class="small muted">${L(p.x)}</div></li>`).join('')}</ul></div>`:''}${phrCard()}`};
   return subTabs('tips',[['tr','sb_tr'],['food','sb_food'],['prac','sb_prac']])+P[P[SUB.tips]?SUB.tips:'tr'];
 }
 
@@ -1012,7 +1012,7 @@ function vPlan(){
   const chart=`<div class="key"><span><i></i>${t('p_lo')}</span><span><i class="w"></i>${t('p_hi')}</span></div><div class="chart" id="chart">${grid}${rows}</div>`;
   const tbl=`<div class="tscroll"><table class="table budt"><thead><tr><th>${t('p_item')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${CURS[c].s}</th>`).join('')}</tr></thead><tbody>${BUDGET.map(b=>`<tr><td>${L(b.k)}</td>${Object.keys(CURS).map(c=>`<td${c===cur$?' class="sel"':''}>${mrange(b.lo,b.hi,c)}</td>`).join('')}</tr>`).join('')}<tr><th>${t('p_tot')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${mrange(sumLo,sumHi,c)}</th>`).join('')}</tr></tbody></table></div>`;
   const ck=checks(),done=CHECKS.filter(c=>ck[c.id]).length,today=lIso(new Date());
-  const CG={c1:1,c2:1,c3:1,c11:1,c13:1,c4:2,c7:2,c19:2,c12:3,c5:3,c6:3,c8:4,c14:4,c15:4,c18:4,c9:5,c16:5,c17:5,c10:5,c20:2,c21:6,c22:6,c23:6,c24:6,c25:6,c26:6},card=c=>{
+  const CG={c1:1,c2:1,c3:1,c11:1,c13:1,c4:2,c7:2,c19:2,c12:3,c5:3,c6:3,c8:4,c14:4,c15:4,c18:4,c9:5,c16:5,c17:5,c10:5,c20:2,c21:6,c22:6,c23:6,c24:6,c25:6,c26:6,c28:2,c29:2,c30:5,c31:5,c32:6},card=c=>{
     const on=!!ck[c.id],over=!on&&c.due<today,al=!on&&!over&&(c.from||isoAdd(c.due,-14))<=today;
     return `<div class="todo${on?' done':''}"><input type="checkbox" id="${c.id}" ${on?'checked':''}${CHECKS_AUTO[c.id]?' disabled':''}><div><label for="${c.id}">${L(c.x)}</label><div class="meta"><span class="pill">${L(c.w)}</span>${c.add?`<span class="pill">${t('c_add')}</span>`:''}${over?`<span class="pill bad">${t('c_over')}</span>`:al?`<span class="pill warn">🔔 ${alStat(isoDiff(c.due,today))}</span>`:''}</div></div></div>`;
   },todo=[1,2,3,4,5,6].map(g=>{const l=CHECKS.filter(c=>(CG[c.id]||5)===g).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0);return l.length?`<h3 class="cgh" style="margin:14px 0 4px">${t('cg'+g)}</h3>`+l.map(card).join(''):''}).join('');
