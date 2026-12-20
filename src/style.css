@@ -581,3 +581,6 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 
 .phr details{border-bottom:1px solid var(--line);padding:6px 0}.phr summary{cursor:pointer;padding:6px 0}
 .phr li{padding:6px 0;border-top:1px dashed var(--line)}.phr .ja{font-size:1.25rem;font-weight:700}
+
+.sprow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.sprow input,.sprow select{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;min-width:0}.sprow #spy{width:96px}.sprow #spn{flex:1 1 120px}
+.splist li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px dashed var(--line)}.splist li>span{flex:1}
