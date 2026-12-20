@@ -1564,6 +1564,7 @@ const T={
  pk_h:{he:'רשימת אריזה',ru:'Список вещей',en:'Packing list'},
  ph_h:{he:'משפטים ביפנית',ru:'Фразы на японском',en:'Japanese phrases'},
  sp_h:{he:'מעקב הוצאות בטיול',ru:'Учёт расходов в поездке',en:'Trip spending'},sp_n:{he:'הסכומים ביין (¥) ונשמרים רק בדפדפן הזה.',ru:'Суммы в иенах (¥), хранятся только в этом браузере.',en:'Amounts in yen (¥), saved only in this browser.'},sp_tot:{he:'סה״כ הוצאות',ru:'Всего потрачено',en:'Total spent'},sp_note:{he:'הערה (אופציונלי)',ru:'Заметка (необязательно)',en:'Note (optional)'},
+ wx_typ:{he:'(ממוצע אוקטובר)',ru:'(обычно в октябре)',en:'(October typical)'},
  d_tight:{he:'יום עמוס',ru:'насыщенный день',en:'packed day'},d_print:{he:'🖨 הדפסה / PDF',ru:'🖨 Печать / PDF',en:'🖨 Print / PDF'},d_jump:{he:'קפיצה ליום',ru:'Перейти к дню',en:'Jump to day'},
  // stay
  s_h:{he:'איפה ישנים',ru:'Где спим',en:'Where we sleep'},
@@ -1755,15 +1756,24 @@ function calPanel(iso){
   const dl=du.map(({c,done,open})=>`<li class="${done?'dn':''}"><span class="pill ${open?'':done?'ok':'warn'}">${open?t('cal_open'):t('cal_due')}</span> ${L(c.x)}</li>`).join('');
   if(d){
     const bk=h&&hotelBooked(h),info=bk?bkOf(HOTELS.indexOf(h)):null,ci=h&&h.a[2]===n,co=HOTELS.some(x=>x.b[2]===n&&n>1&&x!==h);
-    o+=`<div class="cal-p c-${d.city}"><h4>${dot(d.city)}${t('d_day')} ${n} · ${dt(dayDate(n),{weekday:'long',day:'numeric',month:'long'})}</h4><p><b>${L(d.t)}</b></p><p>${dayTx(d)}</p>${h?`<p class="small">🏨 ${t('cal_sleep')}: ${bdi(nightName(h))}${bk?' ✓':' ≈'}${ci?` · <b>${t('cal_ci')}</b>`:''}${co?` · ${t('cal_co')}`:''}</p>`:''}${ci&&info?bkBox(info,true):''}<button type="button" class="chip" data-calfull="${n}">${t('cal_full')}</button> <button type="button" class="chip" data-icsday="${n}">${t('d_ics1')}</button></div>`;
+    o+=`<div class="cal-p c-${d.city}"><h4>${dot(d.city)}${t('d_day')} ${n} · ${dt(dayDate(n),{weekday:'long',day:'numeric',month:'long'})}</h4><p><b>${L(d.t)}</b></p><p>${dayTx(d)}</p>${wxLine(d)}${h?`<p class="small">🏨 ${t('cal_sleep')}: ${bdi(nightName(h))}${bk?' ✓':' ≈'}${ci?` · <b>${t('cal_ci')}</b>`:''}${co?` · ${t('cal_co')}`:''}</p>`:''}${ci&&info?bkBox(info,true):''}<button type="button" class="chip" data-calfull="${n}">${t('cal_full')}</button> <button type="button" class="chip" data-icsday="${n}">${t('d_ics1')}</button></div>`;
   }
   if(dl)o+=`<ul class="clean cal-due">${dl}</ul>`;
   return `<div class="cal-panel" id="calpanel">${o||`<p class="small muted">${t('cal_none')}</p>`}</div>`;
 }
+/* Sun times (NOAA approximation, JST) and typical October climate per city; works offline */
+const WX={tokyo:[35.68,139.76,25,16],kyoto:[35.01,135.77,23,13],osaka:[34.69,135.5,24,16],nagoya:[35.18,136.91,24,15],kanazawa:[36.56,136.65,21,14],takayama:[36.14,137.25,19,8],matsumoto:[36.24,137.97,19,7],fuji:[35.5,138.77,18,8]};
+function sunT(iso,lat,lon){const dt0=new Date(iso+'T00:00:00Z'),N=Math.round((dt0-Date.UTC(2027,0,0))/864e5),g=2*Math.PI/365*(N-1),r=Math.PI/180,
+  eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g)),
+  dc=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g),
+  ha=Math.acos(Math.cos(90.833*r)/(Math.cos(lat*r)*Math.cos(dc))-Math.tan(lat*r)*Math.tan(dc))/r,
+  f=m=>{m=Math.round(m+540);const x=((m%1440)+1440)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+  return [f(720-4*(lon+ha)-eq),f(720-4*(lon-ha)-eq)]}
+const wxLine=d=>{const w=WX[d.city];if(!w)return'';const s=sunT(calIso(9,d.day),w[0],w[1]);return `<p class="small muted wx">🌅 ${s[0]} · 🌇 ${s[1]} · 🌡 ${w[3]}–${w[2]}°C ${t('wx_typ')}</p>`};
 function todayCard(td){
   const d=DAYS[td-1],h=hotelFor(td),nx=DAYS[td],bk=h&&hotelBooked(h),info=bk?bkOf(HOTELS.indexOf(h)):null,ci=h&&h.a[2]===td,co=h&&h.b[2]===td;
   const nm=nightName(h),du=dueOn(lIso(new Date())).filter(x=>!x.done&&!x.open);
-  return `<div class="card today-card"><h3>${t('todayT')} · ${t('d_day')} ${td}</h3><div class="day c-${d.city}" style="margin-top:6px"><div class="dnum"><b>${td}</b><span>${t('d_day')}</span></div><div><h3>${dot(d.city)}${L(d.t)}</h3><p>${dayTx(d)}</p></div></div>
+  return `<div class="card today-card"><h3>${t('todayT')} · ${t('d_day')} ${td}</h3><div class="day c-${d.city}" style="margin-top:6px"><div class="dnum"><b>${td}</b><span>${t('d_day')}</span></div><div><h3>${dot(d.city)}${L(d.t)}</h3><p>${dayTx(d)}</p>${wxLine(d)}</div></div>
   ${h?`<p style="margin-top:10px"><b>🏨 ${t('td_hotel')}:</b> ${bdi(nm)}${bk?' ✓':' ≈'}${ci?` · <b>${t('cal_ci')}</b>`:''}</p><p class="small"><a class="lk" href="${mapsUrl(nm+', Japan')}" target="_blank" rel="noopener">${ICO_PIN}${t('td_maps')}</a> <button type="button" class="chip" data-copy="${qa(nm)}">${t('td_copy')}</button></p>`:''}
   ${co?`<div class="callout">${t('cal_co')}</div>`:''}${ci&&info?bkBox(info,true):''}
   ${du.length?`<ul class="clean cal-due">${du.map(({c})=>`<li><span class="pill warn">${t('cal_due')}</span> ${L(c.x)}</li>`).join('')}</ul>`:''}
@@ -2058,7 +2068,7 @@ function dayCard(d,td){
   LP.sts.forEach(x=>pins.push({k:'t',n:x.n,ll:x.ll,tx:'🚉',c:d.city,dc:col}));
   const pl=(DAYPL[d.day]||[]).map(id=>PL[id]).filter(Boolean),o0=n0.pv||h;
   const rt=pl.length&&h?`<a class="lk" href="https://www.google.com/maps/dir/?api=1&origin=${hotelLL(o0).join(',')}&destination=${hotelLL(h).join(',')}&waypoints=${pl.slice(0,9).map(p=>p[1]+','+p[2]).join('|')}&travelmode=transit" target="_blank" rel="noopener">${ICO_PIN}${t('d_route')}</a>`:'';
-  return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum" style="--dc:${col}"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${socLv(d)?`<span class="pill ${{hi:'ok',mid:'warn',low:''}[socLv(d)]}">⚽ ${L(SOC.lbl[socLv(d)])}</span>`:''}${(DAYPL[d.day]||[]).length>=5?`<span class="pill warn">⏱ ${t('d_tight')}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3><p>${dayTx(d)}</p>${h&&h.a[2]===d.day&&hotelBooked(h)?bkBox(bkOf(HOTELS.indexOf(h)),true):''}${d.opt?`<div class="callout"><b>${L(d.opt.t)}</b><br>${L(d.opt.x)}</div>`:''}${socLv(d)?`<div class="callout soc"><b>${L(SOC.h)} · ${L(SOC.lbl[socLv(d)])}</b><br>${L(SOC.x[socLv(d)])}</div>`:''}
+  return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum" style="--dc:${col}"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${socLv(d)?`<span class="pill ${{hi:'ok',mid:'warn',low:''}[socLv(d)]}">⚽ ${L(SOC.lbl[socLv(d)])}</span>`:''}${(DAYPL[d.day]||[]).length>=5?`<span class="pill warn">⏱ ${t('d_tight')}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3><p>${dayTx(d)}</p>${wxLine(d)}${h&&h.a[2]===d.day&&hotelBooked(h)?bkBox(bkOf(HOTELS.indexOf(h)),true):''}${d.opt?`<div class="callout"><b>${L(d.opt.t)}</b><br>${L(d.opt.x)}</div>`:''}${socLv(d)?`<div class="callout soc"><b>${L(SOC.h)} · ${L(SOC.lbl[socLv(d)])}</b><br>${L(SOC.x[socLv(d)])}</div>`:''}
   <div class="dstrip" style="--dc:${col}">${strip}</div>
   <details class="dmap"${td===d.day?' open':''}><summary>🗺 ${t('d_map')}</summary>${pins.length?mapBox(pins,foodPins(d.city),false,260,d.city,true,{days:[d.day],h:()=>hotelRef(h)}):''}<div class="dmap-r">${rt}</div></details></div></article>`;
 }
