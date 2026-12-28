@@ -139,9 +139,6 @@ const T={
  m_mtm:{he:'מטסומוטו (עצירה בדרך, 14 באוק׳)',ru:'Мацумото (остановка по пути, 14 окт)',en:'Matsumoto (stop on the way, Oct 14)'},
  mtm_l:{he:'עצירה במטסומוטו ב-14 באוק׳',ru:'Остановка в Мацумото 14 окт',en:'Matsumoto stop on Oct 14'},
  mtm_on:{he:'עם מטסומוטו',ru:'С Мацумото',en:'With Matsumoto'},
- swp_l:{he:'סדר ערים: קיוטו ואוסקה',ru:'Порядок: Киото и Осака',en:'Kyoto and Osaka order'},
- swp_off:{he:'קיוטו ואז אוסקה',ru:'Сначала Киото',en:'Kyoto, then Osaka'},
- swp_on:{he:'אוסקה ואז קיוטו',ru:'Сначала Осака',en:'Osaka, then Kyoto'},
  mtm_off:{he:'בלי (שינקנסן למישימה)',ru:'Без (синкансэн до Мисимы)',en:'Without (Shinkansen to Mishima)'},
  m_msm:{he:'תחנת מישימה (איסוף והחזרת המיניוואן)',ru:'Станция Мисима (получение и сдача минивэна)',en:'Mishima Station (minivan pickup & return)'},
  m_fin:{he:'המלון האחרון בטוקיו (טרם נבחר)',ru:'Последний отель в Токио (не выбран)',en:'Final Tokyo hotel (TBD)'},
@@ -204,8 +201,8 @@ function routeStrip(){
   const b=(c,n,x)=>`<button type="button" style="${x}" data-city="${c}" aria-label="${cityName(c)} ${n}">`;
   return `<div class="route">${ROUTE.map(([c,n])=>b(c,n,`flex:${n};--c:var(--c-${c})`)+`<i></i></button>`).join('')}</div><div class="rleg">${ROUTE.map(([c,n])=>b(c,n,`--c:var(--c-${c})`)+`<u></u>${cityName(c)} · ${n}</button>`).join('')}</div>`;
 }
-const MTM_UI=false;/* Matsumoto variant is hidden; data kept, set MTM_UI=true to bring the switch back */let mtm=MTM_UI?LS.g('jp27.mtm','1')!=='0':false;const SWP_UI=false;/* Osaka-then-Kyoto is the default; Kyoto-then-Osaka is the hidden backup (set SWP_UI=true to bring the switch back) */let swp=SWP_UI?LS.g('jp27.swp','1')==='1':true;applyPlan(mtm,swp);
-const planBar=()=>`${MTM_UI?`<div class="curbar"><span class="small muted">${t('mtm_l')}</span><div class="seg" role="group" aria-label="${t('mtm_l')}">${[['1','mtm_on'],['0','mtm_off']].map(([v,k])=>`<button type="button" data-mtm="${v}" aria-pressed="${(v==='1')===mtm}">${t(k)}</button>`).join('')}</div></div>`:''}${SWP_UI?`<div class="curbar"><span class="small muted">${t('swp_l')}</span><div class="seg" role="group" aria-label="${t('swp_l')}">${[['0','swp_off'],['1','swp_on']].map(([v,k])=>`<button type="button" data-swp="${v}" aria-pressed="${(v==='1')===swp}">${t(k)}</button>`).join('')}</div></div>`:''}`;
+const MTM_UI=false;/* Matsumoto variant is hidden; data kept, set MTM_UI=true to bring the switch back */let mtm=MTM_UI?LS.g('jp27.mtm','1')!=='0':false;applyPlan(mtm);
+const planBar=()=>`${MTM_UI?`<div class="curbar"><span class="small muted">${t('mtm_l')}</span><div class="seg" role="group" aria-label="${t('mtm_l')}">${[['1','mtm_on'],['0','mtm_off']].map(([v,k])=>`<button type="button" data-mtm="${v}" aria-pressed="${(v==='1')===mtm}">${t(k)}</button>`).join('')}</div></div>`:''}`;
 const lIso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const isoAdd=(iso,n)=>{const [y,m,d]=iso.split('-').map(Number);return lIso(new Date(y,m-1,d+n))};
 const isoDiff=(a,b)=>{const f=x=>{const [y,m,d]=x.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((f(a)-f(b))/864e5)};
@@ -403,7 +400,7 @@ function dayLoop(d,h,o){
   /* transfer day: the day starts at the previous night's hotel in the other city */
   const hn=hotelFor(d),hp=o.legs!==false&&d>1?hotelFor(d-1):null,tr=H&&hn&&hp&&hp.c!==hn.c,F=tr?{h:1,ll:hotelLL(hp),apx:!hotelBooked(hp),pv:hp}:H;
   const nodes=(F&&d!==1?[F]:[]).concat(st,H?[H]:[]);
-  const dc=(SWL&&SWL[d])||DLEGS[d],key=(DAYPL[d]||[]).join(','),dl=!dc||o.legs===false?null:Array.isArray(dc)?dc:dc[key];
+  const dc=DLEGS[d],key=(DAYPL[d]||[]).join(','),dl=!dc||o.legs===false?null:Array.isArray(dc)?dc:dc[key];
   const LG=dl&&dl.length===nodes.length-1?dl:null,skip=o.cm&&tr;
   const segs=[],sts=[],items=[];
   nodes.forEach((n,i)=>{
@@ -1106,8 +1103,7 @@ document.addEventListener('click',e=>{
   const mp=e.target.closest('.mp');if(mp){mmPick(mp);return}
   const mb=e.target.closest('.mm');if(mb&&MM[mb.id]&&MM[mb.id].route==='seq'&&MM[mb.id].sel!=null){mmSel(mb.closest('.mmw'),null);return}
   const hc=e.target.closest('.sc[data-hi]');if(hc&&!e.target.closest('a,button')){const w=hc.closest('.stay-body').querySelector('.mmw');if(w){const m=MM[w.querySelector('.mm').id],j=m?m.pins.findIndex(p=>p.k==='h'&&String(p.tx)===hc.dataset.hi):-1;if(j>=0){mmSel(w,hc.classList.contains('sel')?null:j);return}}}
-  const mt=e.target.closest('[data-mtm]');if(mt){mtm=mt.dataset.mtm==='1';LS.s('jp27.mtm',mtm?'1':'0');applyPlan(mtm,swp);renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();if(typeof WL!=='undefined')WL.text();return}
-  const sw=e.target.closest('[data-swp]');if(sw){swp=sw.dataset.swp==='1';LS.s('jp27.swp',swp?'1':'0');applyPlan(mtm,swp);renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();if(typeof WL!=='undefined')WL.text();return}
+  const mt=e.target.closest('[data-mtm]');if(mt){mtm=mt.dataset.mtm==='1';LS.s('jp27.mtm',mtm?'1':'0');applyPlan(mtm);renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();if(typeof WL!=='undefined')WL.text();return}
   const sc=e.target.closest('[data-stcol]');if(sc){const i=+sc.dataset.stcol,c=stayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s(('jp27.staycol.a'),JSON.stringify(c));renderView('stay');refocus('[data-stcol="'+i+'"]');return}
   const dg=e.target.closest('[data-dcol]');if(dg){const i=+dg.dataset.dcol,c=dayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s(('jp27.daycol.a'),JSON.stringify(c));renderView('days');refocus('[data-dcol="'+i+'"]');return}
   const da=e.target.closest('[data-dall]');if(da){LS.s(('jp27.daycol.a'),JSON.stringify(da.dataset.dall==='c'?dayStops().map(x=>x.days[0].day):[]));renderView('days');return}
