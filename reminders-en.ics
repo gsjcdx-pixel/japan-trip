@@ -806,6 +806,46 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:c42-soon@japan-trip-2027
+DTSTAMP:20261228T163944Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:⏳ Coming up 15/09/2027: Re-check rain-plan venues: teamLab Border
+ less dates\; Kaiyukan hours a…
+DESCRIPTION:Re-check rain-plan venues: teamLab Borderless dates\; Kaiyukan 
+ hours and prices\; Kawaguchiko Music Forest and Kubota museum calendars an
+ d prices\; Nagoya Oasis 21 status.\n\nDue: 15/09/2027\nhttps://gsjcdx-pixe
+ l.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Coming up 15/09/2027: Re-check rain-plan venues: teamLab Bo
+ rderless dates\; Kaiyukan hours a…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c42-due@japan-trip-2027
+DTSTAMP:20261228T163944Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:🔔 Due 15/09/2027: Re-check rain-plan venues: teamLab Borderless 
+ dates\; Kaiyukan hours a…
+DESCRIPTION:Re-check rain-plan venues: teamLab Borderless dates\; Kaiyukan 
+ hours and prices\; Kawaguchiko Music Forest and Kubota museum calendars an
+ d prices\; Nagoya Oasis 21 status.\n\nDue: 15/09/2027\nhttps://gsjcdx-pixe
+ l.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Due 15/09/2027: Re-check rain-plan venues: teamLab Borderl
+ ess dates\; Kaiyukan hours a…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c41-soon@japan-trip-2027
 DTSTAMP:20261228T163217Z
 DTSTART;VALUE=DATE:20270910

@@ -939,6 +939,50 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:c42-soon@japan-trip-2027
+DTSTAMP:20261228T163944Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:⏳ Скоро 15/09/2027: Перепроверить места и
+ з плана на дождь: даты teamLab Borderless\; часы…
+DESCRIPTION:Перепроверить места из плана на до
+ ждь: даты teamLab Borderless\; часы и цены Kaiyukan\; ка
+ лендари и цены Kawaguchiko Music Forest и музея Kubota\;
+  статус Oasis 21 в Нагое.\n\nСрок: 15/09/2027\nhttps://gsj
+ cdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 15/09/2027: Перепроверить мест
+ а из плана на дождь: даты teamLab Borderless\; часы
+ …
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c42-due@japan-trip-2027
+DTSTAMP:20261228T163944Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:🔔 Срок 15/09/2027: Перепроверить места и
+ з плана на дождь: даты teamLab Borderless\; часы…
+DESCRIPTION:Перепроверить места из плана на до
+ ждь: даты teamLab Borderless\; часы и цены Kaiyukan\; ка
+ лендари и цены Kawaguchiko Music Forest и музея Kubota\;
+  статус Oasis 21 в Нагое.\n\nСрок: 15/09/2027\nhttps://gsj
+ cdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 15/09/2027: Перепроверить места
+  из плана на дождь: даты teamLab Borderless\; часы
+ …
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c41-soon@japan-trip-2027
 DTSTAMP:20261228T163217Z
 DTSTART;VALUE=DATE:20270910
