@@ -539,6 +539,8 @@ function dayStops(){
 }
 const socLv=d=>d.city==='tokyo'&&SOC.days[d.day]||'';
 const hotelRef=h=>h?{ll:hotelLL(h),apx:!hotelBooked(h)}:null;
+const tri3=a=>L({he:a[0],ru:a[1],en:a[2]});
+const dplanHtml=(p,cls,l)=>`<dl class="${cls}">${l.map(r=>`<div class="${r[0]}"><dt>${tri3(DPL[r[0]])}</dt><dd>${L({he:r[1],ru:r[2],en:r[3]})}</dd></div>`).join('')}</dl>`;
 function dayCard(d,td){
   const h=hotelFor(d.day),LP=dayLoop(d.day,hotelRef(h)),col=LP.col;
   const pins=[];let n=0;
@@ -552,9 +554,10 @@ function dayCard(d,td){
   if(n0.pv)pins.push(hotelPin(n0.pv));
   LP.sts.forEach(x=>pins.push({k:'t',n:x.n,ll:x.ll,tx:'🚉',c:d.city,dc:col}));
   const pl=(DAYPL[d.day]||[]).map(id=>PL[id]).filter(Boolean),o0=n0.pv||h;
+  const P=DPLAN[d.day],stripHtml=`<div class="dstrip" style="--dc:${col}">${strip}</div>`;
   const rt=pl.length&&h?`<a class="lk" href="https://www.google.com/maps/dir/?api=1&origin=${hotelLL(o0).join(',')}&destination=${hotelLL(h).join(',')}&waypoints=${pl.slice(0,9).map(p=>p[1]+','+p[2]).join('|')}&travelmode=transit" target="_blank" rel="noopener">${ICO_PIN}${t('d_route')}</a>`:'';
-  return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum" style="--dc:${col}"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${socLv(d)?`<span class="pill ${{hi:'ok',mid:'warn',low:''}[socLv(d)]}">⚽ ${L(SOC.lbl[socLv(d)])}</span>`:''}${(DAYPL[d.day]||[]).length>=5?`<span class="pill warn">⏱ ${t('d_tight')}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3><p>${dayTx(d)}</p>${wxLine(d)}${h&&h.a[2]===d.day&&hotelBooked(h)?bkBox(bkOf(HOTELS.indexOf(h)),true):''}${d.opt?`<div class="callout"><b>${L(d.opt.t)}</b><br>${L(d.opt.x)}</div>`:''}${socLv(d)?`<div class="callout soc"><b>${L(SOC.h)} · ${L(SOC.lbl[socLv(d)])}</b><br>${L(SOC.x[socLv(d)])}</div>`:''}
-  <div class="dstrip" style="--dc:${col}">${strip}</div>
+  return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum" style="--dc:${col}"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${socLv(d)?`<span class="pill ${{hi:'ok',mid:'warn',low:''}[socLv(d)]}">⚽ ${L(SOC.lbl[socLv(d)])}</span>`:''}${(DAYPL[d.day]||[]).length>=5?`<span class="pill warn">⏱ ${t('d_tight')}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3>${P?stripHtml+dplanHtml(P,'dtl',P.rows)+dplanHtml(P,'dnotes',P.notes):`<p>${dayTx(d)}</p>`}${wxLine(d)}${h&&h.a[2]===d.day&&hotelBooked(h)?bkBox(bkOf(HOTELS.indexOf(h)),true):''}${d.opt?`<div class="callout"><b>${L(d.opt.t)}</b><br>${L(d.opt.x)}</div>`:''}${socLv(d)?`<div class="callout soc"><b>${L(SOC.h)} · ${L(SOC.lbl[socLv(d)])}</b><br>${L(SOC.x[socLv(d)])}</div>`:''}
+  ${P?`<details class="dmore"><summary>${tri3(DPL.more)}</summary><p>${dayTx(d)}</p></details>`:stripHtml}
   <details class="dmap"${td===d.day?' open':''}><summary>🗺 ${t('d_map')}</summary>${pins.length?mapBox(pins,foodPins(d.city),false,260,d.city,true,{days:[d.day],h:()=>hotelRef(h)}):''}<div class="dmap-r">${rt}</div></details></div></article>`;
 }
 const dayCol=()=>{try{const a=JSON.parse(LS.g(('jp27.daycol.a'),'[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};

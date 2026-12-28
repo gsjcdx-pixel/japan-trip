@@ -138,6 +138,16 @@ main{max-width:1080px;margin:auto;padding:18px 16px}
 .dnum span{font-size:.72rem;color:var(--muted);text-transform:uppercase}
 .day h3{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 .day p{margin-top:4px;color:var(--ink2)}
+.dtl,.dnotes{margin:10px 0 0}
+.dtl div,.dnotes div{display:grid;grid-template-columns:6.5em 1fr;gap:8px;padding:5px 0}
+.dtl div{border-top:1px solid var(--line)}
+.dtl dt{font-weight:700;color:var(--indigo)}
+.dnotes{background:var(--surface2);border-radius:10px;padding:4px 10px;font-size:.92rem}
+.dnotes dt{color:var(--muted)}
+.dnotes .warn dt{color:var(--accent);font-weight:700}
+.dtl dd,.dnotes dd{margin:0}
+.dmore{margin-top:8px}
+.dmore summary{cursor:pointer;color:var(--muted);font-size:.9rem}
 
 /* stay */
 .bgts{display:grid;gap:8px}

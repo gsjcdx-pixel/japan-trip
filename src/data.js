@@ -711,3 +711,37 @@ function applyPlan(m){
  }
  pxApply();
 }
+
+/* ----- Timeline mockup: days listed here show rows and tagged notes, the full day text moves under "more". rows/notes: [label, he, ru, en] ----- */
+const DPLAN={
+ 2:{rows:[
+   ['early','Senso-ji ו-Nakamise-dori — הליכה שטוחה (עומס נמוך 06:00–08:00)','Senso-ji и Nakamise-dori — ровная прогулка (свободно 06:00–08:00)','Senso-ji and Nakamise-dori — flat walk (quiet 06:00–08:00)'],
+   ['later','Tokyo Solamachi ו-Tokyo Skytree — להגיע לפתיחה','Tokyo Solamachi и Tokyo Skytree — прийти к открытию','Tokyo Solamachi and Tokyo Skytree — be there at opening'],
+   ['noon','ארוחת צהריים מקורה','Обед в помещении','Indoor lunch']],
+  notes:[
+   ['food','בוחרים 2–3 ב-Asakusa: Age.3, Asakusa Soratsuki, Imo Pippi, Chacha Kobo; גיבוי ICHIRAN','2–3 на выбор в Asakusa: Age.3, Asakusa Soratsuki, Imo Pippi, Chacha Kobo; запас — ICHIRAN','Pick 2–3 in Asakusa: Age.3, Asakusa Soratsuki, Imo Pippi, Chacha Kobo; fallback ICHIRAN'],
+   ['opt','רחוב Kappabashi לכלי מטבח','Улица Kappabashi (кухонная утварь)','Kappabashi Street for kitchenware']]},
+ 3:{rows:[
+   ['am','ארוחת בוקר רגועה ליד המלון, ואז ל-Toyosu','Спокойный завтрак у отеля, затем в Toyosu','Slow breakfast near the hotel, then to Toyosu'],
+   ['later','teamLab Planets TOKYO DMM','teamLab Planets TOKYO DMM','teamLab Planets TOKYO DMM'],
+   ['noon','צהריים ב-Toyosu Senkyaku Banrai','Обед в Toyosu Senkyaku Banrai','Lunch at Toyosu Senkyaku Banrai'],
+   ['pm','מונורייל Yurikamome לאודאיבה: Unicorn Gundam וטיילת','Монорельс Yurikamome до Одайбы: Unicorn Gundam и набережная','Yurikamome monorail to Odaiba: Unicorn Gundam and seaside walk']],
+  notes:[
+   ['book','כרטיס לשעה קבועה ל-teamLab Planets','Билет на время в teamLab Planets','Timed entry to teamLab Planets'],
+   ['warn','יחפים במים עד הברך ורצפות מראה חלקות — קשה לוותיקים, קריר ללירון','Босиком по воде по колено, скользкие зеркальные полы — тяжело старшим, Лирону холодно','Barefoot in knee-deep water, slippery mirror floors — hard for seniors, chilly for Liron'],
+   ['alt','teamLab Borderless — יבש, עם נעליים','teamLab Borderless — сухо, в обуви','teamLab Borderless — dry, shoes on']]},
+ 5:{rows:[
+   ['t0730','מגיעים; פותחים באטרקציה ש-Express Pass לא מכסה','Приходим; первым — аттракцион вне Express Pass','Arrive; start with a ride the Express Pass does not cover'],
+   ['t1000','תור ל-Kinopio’s Café ב-LINE/מייל','Очередь в Kinopio’s Café через LINE/почту','Join the Kinopio’s Café queue by LINE/email'],
+   ['noon','צהריים בתוך הפארק ומנוחה לוותיקים ולילדים','Обед в парке и отдых для старших и детей','Lunch inside the park; rest for seniors and kids'],
+   ['eve','זומבים אחרי 18:00? עוקפים או יוצאים. CityWalk רק אחרי היציאה','Зомби после 18:00? Обойти или уйти. CityWalk — после выхода','Zombies after 18:00? Route around or leave. CityWalk only after exit']],
+  notes:[
+   ['book','Express Pass וכניסה ל-Super Nintendo World; לרשום 7 כרטיסים באפליקציה','Express Pass и вход в Super Nintendo World; все 7 билетов — в приложение','Express Pass and Super Nintendo World entry; register all 7 tickets in the app'],
+   ['book','Priority Seating (Park Side Grille / SAIDO): בערך 5 בספטמבר, 11:00 ביפן','Priority Seating (Park Side Grille / SAIDO): около 5 сентября, 11:00 по Японии','Priority Seating (Park Side Grille / SAIDO): about 5 Sep, 11:00 JST'],
+   ['warn','מגבלות גובה (לירון בן 5 — למדוד); אין כניסה חוזרת','Ограничения по росту (Лирону 5 — измерить); повторного входа нет','Height limits (Liron is 5 — measure); no re-entry']]}
+};
+const DPL={
+ early:['מוקדם','Рано','Early'],am:['בוקר','Утро','Morning'],later:['אחר כך','Затем','Then'],noon:['צהריים','Обед','Midday'],pm:['אחה״צ','День','Afternoon'],eve:['ערב','Вечер','Evening'],t0730:['07:30','07:30','07:30'],t1000:['~10:00','~10:00','~10:00'],
+ book:['🎟 להזמין','🎟 Бронь','🎟 Book'],warn:['⚠ לשים לב','⚠ Важно','⚠ Note'],alt:['↔ חלופה','↔ Замена','↔ Alternative'],food:['🍜 אוכל','🍜 Еда','🍜 Food'],opt:['➕ אופציונלי','➕ По желанию','➕ Optional'],
+ more:['פרטים מלאים','Подробнее','More details']
+};
