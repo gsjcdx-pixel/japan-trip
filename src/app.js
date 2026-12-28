@@ -50,7 +50,7 @@ const T={
  lg_walk:{he:'הליכה',ru:'пешком',en:'walk'},lg_rail:{he:'רכבת/מטרו',ru:'поезд/метро',en:'train / metro'},lg_bus:{he:'אוטובוס',ru:'автобус',en:'bus'},lg_shin:{he:'שינקנסן',ru:'синкансэн',en:'Shinkansen'},lg_taxi:{he:'מונית',ru:'такси',en:'taxi'},lg_car:{he:'מיניוואן',ru:'минивэн',en:'minivan'},lg_tbd:{he:'תלוי במלון',ru:'зависит от отеля',en:'depends on hotel'},lg_tr:{he:'תחבורה',ru:'транспорт',en:'transit'},
  d_apx:{he:'סמל מלון ריק = אזור משוער עד שמסמנים מלון כ״הוזמן״ בלשונית לינה.',ru:'Пустой значок отеля = примерный район, пока во вкладке «Отели» ничего не отмечено как забронированное.',en:'Hollow hotel pin = approximate area until you mark a hotel booked in the Stay tab.'},
  d_food:{he:'אוכל בסביבה',ru:'Еда рядом',en:'Food nearby'},
- d_route:{he:'מסלול ב-Google Maps',ru:'Маршрут в Google Maps',en:'Route in Google Maps'},
+ nav:{he:'ניווט',ru:'Навигация',en:'Navigate'},nav_day:{he:'כל היום ברגל',ru:'Весь день пешком',en:'Whole day on foot'},nav_walking:{he:'הליכה',ru:'пешком',en:'walk'},nav_transit:{he:'תחבורה ציבורית',ru:'общественный транспорт',en:'transit'},nav_driving:{he:'נסיעה ברכב',ru:'на машине',en:'drive'},
  d_today:{he:'היום',ru:'сегодня',en:'today'},
  d_ics:{he:'📅 ייצוא לוח הנסיעה ליומן',ru:'📅 Маршрут в календарь',en:'📅 Export itinerary to calendar'},d_ics1:{he:'📅 ליומן',ru:'📅 В календарь',en:'📅 Add to calendar'},
  pk_h:{he:'רשימת אריזה',ru:'Список вещей',en:'Packing list'},
@@ -244,7 +244,7 @@ function calPanel(iso){
   const dl=du.map(({c,done,open})=>`<li class="${done?'dn':''}"><span class="pill ${open?'':done?'ok':'warn'}">${open?t('cal_open'):t('cal_due')}</span> ${L(c.x)}</li>`).join('');
   if(d){
     const bk=h&&hotelBooked(h),info=bk?bkOf(HOTELS.indexOf(h)):null,ci=h&&h.a[2]===n,co=HOTELS.some(x=>x.b[2]===n&&n>1&&x!==h);
-    o+=`<div class="cal-p c-${d.city}"><h4>${dot(d.city)}${t('d_day')} ${n} · ${dt(dayDate(n),{weekday:'long',day:'numeric',month:'long'})}</h4><p><b>${L(d.t)}</b></p>${dplanOf(n)?dplanBody(dplanOf(n))+dmoreHtml(d):`<p>${dayTx(d)}</p>`}${wxLine(d)}${h?`<p class="small">🏨 ${t('cal_sleep')}: ${bdi(nightName(h))}${bk?' ✓':' ≈'}${ci?` · <b>${t('cal_ci')}</b>`:''}${co?` · ${t('cal_co')}`:''}</p>`:''}${ci&&info?bkBox(info,true):''}<button type="button" class="chip" data-calfull="${n}">${t('cal_full')}</button> <button type="button" class="chip" data-icsday="${n}">${t('d_ics1')}</button></div>`;
+    o+=`<div class="cal-p c-${d.city}"><h4>${dot(d.city)}${t('d_day')} ${n} · ${dt(dayDate(n),{weekday:'long',day:'numeric',month:'long'})}</h4><p><b>${L(d.t)}</b></p>${dplanOf(n)?dplanBody(dplanOf(n))+dmoreHtml(d):`<p>${dayTx(d)}</p>`}${wxLine(d)}${h?`<p class="small">🏨 ${t('cal_sleep')}: ${bdi(nightName(h))}${bk?' ✓':' ≈'}${ci?` · <b>${t('cal_ci')}</b>`:''}${co?` · ${t('cal_co')}`:''}</p>`:''}${ci&&info?bkBox(info,true):''}${navHtml(n,dayLoop(n,hotelRef(h)))}<button type="button" class="chip" data-calfull="${n}">${t('cal_full')}</button> <button type="button" class="chip" data-icsday="${n}">${t('d_ics1')}</button></div>`;
   }
   if(dl)o+=`<ul class="clean cal-due">${dl}</ul>`;
   return `<div class="cal-panel" id="calpanel">${o||`<p class="small muted">${t('cal_none')}</p>`}</div>`;
@@ -544,6 +544,19 @@ const dplanHtml=(p,cls,l)=>`<dl class="${cls}">${l.map(r=>`<div class="${r[0]}">
 const dplanOf=n=>(MTM&&DPLAN_M[n])||DPLAN[n];
 const dplanBody=P=>dplanHtml(P,'dtl',P.rows)+(P.notes.length?dplanHtml(P,'dnotes',P.notes):'');
 const dmoreHtml=d=>`<details class="dmore"><summary>${tri3(DPL.more)}</summary><p>${dayTx(d)}</p></details>`;
+/* Google Maps directions, one link per leg of the day. Transit does not take waypoints, so only a short walking day gets a single link. */
+const gDir=(a,b,m,via)=>`https://www.google.com/maps/dir/?api=1&origin=${a.join(',')}&destination=${b.join(',')}${via&&via.length?'&waypoints='+via.map(p=>p.join(',')).join('%7C'):''}&travelmode=${m}`;
+function navHtml(d,LP){
+  const N=LP.nodes;if(N.length<2)return '';
+  const name=x=>{if(!x.h)return bdi(x.n);const p=hotelPin(x.pv||hotelFor(d));return `🏨 ${bdi(p.n)}${p.apx?' ≈':''}`};
+  const link=(href,m,tx)=>`<a href="${href}" target="_blank" rel="noopener"><span>${tx}</span><small>${{walking:'🚶',transit:'🚆',driving:'🚐'}[m]} ${t('nav_'+m)}</small></a>`;
+  const arrow=lang==='he'?'←':'→';
+  const legs=N.slice(1).map((b,i)=>{const a=N[i],m=kmBetween(a.ll,b.ll)<1?'walking':LP.items[i].m==='car'?'driving':'transit';
+    return `<li>${link(gDir(a.ll,b.ll,m),m,`${name(a)} ${arrow} ${name(b)}`)}</li>`}).join('');
+  const via=N.slice(1,-1),near=via.length&&via.length<=3&&LP.items.every(x=>x.m!=='car')&&N.every(a=>N.every(b=>kmBetween(a.ll,b.ll)<=1.5));
+  const all=near?`<li class="all">${link(gDir(N[0].ll,N[N.length-1].ll,'walking',via.map(x=>x.ll)),'walking',t('nav_day'))}</li>`:'';
+  return `<details class="navm"><summary>${ICO_PIN}${t('nav')}</summary><ol>${all}${legs}</ol></details>`;
+}
 function dayCard(d,td){
   const h=hotelFor(d.day),LP=dayLoop(d.day,hotelRef(h)),col=LP.col;
   const pins=[];let n=0;
@@ -556,12 +569,11 @@ function dayCard(d,td){
   const n0=LP.nodes[0]||{};
   if(n0.pv)pins.push(hotelPin(n0.pv));
   LP.sts.forEach(x=>pins.push({k:'t',n:x.n,ll:x.ll,tx:'🚉',c:d.city,dc:col}));
-  const pl=(DAYPL[d.day]||[]).map(id=>PL[id]).filter(Boolean),o0=n0.pv||h;
   const P=dplanOf(d.day),stripHtml=`<div class="dstrip" style="--dc:${col}">${strip}</div>`;
-  const rt=pl.length&&h?`<a class="lk" href="https://www.google.com/maps/dir/?api=1&origin=${hotelLL(o0).join(',')}&destination=${hotelLL(h).join(',')}&waypoints=${pl.slice(0,9).map(p=>p[1]+','+p[2]).join('|')}&travelmode=transit" target="_blank" rel="noopener">${ICO_PIN}${t('d_route')}</a>`:'';
   return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum" style="--dc:${col}"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${socLv(d)?`<span class="pill ${{hi:'ok',mid:'warn',low:''}[socLv(d)]}">⚽ ${L(SOC.lbl[socLv(d)])}</span>`:''}${(DAYPL[d.day]||[]).length>=5?`<span class="pill warn">⏱ ${t('d_tight')}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3>${P?stripHtml+dplanBody(P):`<p>${dayTx(d)}</p>`}${wxLine(d)}${h&&h.a[2]===d.day&&hotelBooked(h)?bkBox(bkOf(HOTELS.indexOf(h)),true):''}${d.opt?`<div class="callout"><b>${L(d.opt.t)}</b><br>${L(d.opt.x)}</div>`:''}${socLv(d)?`<div class="callout soc"><b>${L(SOC.h)} · ${L(SOC.lbl[socLv(d)])}</b><br>${L(SOC.x[socLv(d)])}</div>`:''}
   ${P?dmoreHtml(d):stripHtml}
-  <details class="dmap"${td===d.day?' open':''}><summary>🗺 ${t('d_map')}</summary>${pins.length?mapBox(pins,foodPins(d.city),false,260,d.city,true,{days:[d.day],h:()=>hotelRef(h)}):''}<div class="dmap-r">${rt}</div></details></div></article>`;
+  ${navHtml(d.day,LP)}
+  <details class="dmap"${td===d.day?' open':''}><summary>🗺 ${t('d_map')}</summary>${pins.length?mapBox(pins,foodPins(d.city),false,260,d.city,true,{days:[d.day],h:()=>hotelRef(h)}):''}</details></div></article>`;
 }
 const dayCol=()=>{try{const a=JSON.parse(LS.g(('jp27.daycol.a'),'[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
 function stopHtml(s,td){
