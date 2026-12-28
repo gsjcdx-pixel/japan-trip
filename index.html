@@ -1445,7 +1445,178 @@ const DPLAN={
    ['book','Priority Seating (Park Side Grille / SAIDO): בערך 5 בספטמבר, 11:00 ביפן','Priority Seating (Park Side Grille / SAIDO): около 5 сентября, 11:00 по Японии','Priority Seating (Park Side Grille / SAIDO): about 5 Sep, 11:00 JST'],
    ['warn','מגבלות גובה (לירון בן 5 — למדוד); אין כניסה חוזרת','Ограничения по росту (Лирону 5 — измерить); повторного входа нет','Height limits (Liron is 5 — measure); no re-entry']]}
 };
+Object.assign(DPLAN,{
+ 1:{rows:[
+   ['t1940','נחיתה בנריטה','Посадка в Нарите','Land at Narita'],
+   ['later','Keisei Skyliner ל-Ueno (כ-45 דקות), ומשם מונית קצרה או JR ל-Hotel Resol Stay Akihabara','Keisei Skyliner до Ueno (~45 мин), затем короткое такси или поезд JR до Hotel Resol Stay Akihabara','Keisei Skyliner to Ueno (~45 min), then a short taxi or JR train to Hotel Resol Stay Akihabara'],
+   ['eve','ארוחת ערב ליד המלון ולישון מוקדם; בלי אטרקציות','Ужин у отеля и ранний сон; без достопримечательностей','Dinner near the hotel and an early night; no sightseeing']],
+  notes:[
+   ['warn','מזוודות וילד בן 5: הדרך עם הכי מעט החלפות; במונית — שתיים ל-7','С багажом и ребёнком 5 лет — минимум пересадок; такси — две на 7','Luggage and a 5-year-old: fewest changes; by taxi it takes two for 7']]},
+ 4:{rows:[
+   ['first','שינקנסן Tokaido מטוקיו ל-Shin-Osaka (כ-2:30)','Tokaido Shinkansen Токио → Shin-Osaka (~2 ч 30 мин)','Tokaido Shinkansen Tokyo → Shin-Osaka (~2h 30m)'],
+   ['later','צ׳ק-אין במלון','Заселение в отель','Hotel check-in'],
+   ['eve','Dotonbori: אוכל רחוב ואורות, הליכה שטוחה','Dotonbori: уличная еда и неон, ровная прогулка','Dotonbori: street food and neon, a flat walk']],
+  notes:[
+   ['book','מושבים: נפתח חודש מראש ב-10:00 ביפן; ל-7: A+B+C ועוד שתי שורות D+E','Места: за месяц, в 10:00 по Японии; на 7: A+B+C и два ряда D+E','Seats open one month ahead at 10:00 JST; for 7: A+B+C plus two D+E rows'],
+   ['book','מזוודות 160–250 ס״מ (סך המידות): מושב עם אזור מטען גדול — למדוד לפני','Багаж 160–250 см (сумма сторон): место с зоной для крупного багажа — измерить заранее','Bags 160–250 cm total: reserve an oversized-baggage seat — measure first'],
+   ['warn','Fuji: מושב E (ברכב Green: D). בלי אתרים נוספים ביום המעבר','Фудзи: место E (в Green — D). Без лишних достопримечательностей в день переезда','Fuji view: seat E (D in Green). No extra sights on the travel day'],
+   ['food','Hozenji Yokocho ועוגת הגבינה של Rikuro’s ב-Namba','Hozenji Yokocho и чизкейк Rikuro’s в Namba','Hozenji Yokocho and Rikuro’s cheesecake in Namba'],
+   ['alt','ארוחת ערב (במקום): Naniwa Sushi (מקבל הזמנות), Salmon Kat Namba או Unagi Izumo Namba','Ужин (вместо): Naniwa Sushi (есть бронь), Salmon Kat Namba или Unagi Izumo Namba','Dinner instead: Naniwa Sushi (takes reservations), Salmon Kat Namba or Unagi Izumo Namba'],
+   ['opt','מקדש Namba Yasaka (כ-20 דקות), אם יש כוח','Святилище Namba Yasaka (~20 мин), если есть силы','Namba Yasaka Shrine (~20 min), if energy allows']]},
+ 6:{rows:[
+   ['am','שוק Kuromon Ichiba (אוכל רחוב)','Рынок Kuromon Ichiba (уличная еда)','Kuromon Ichiba Market (street food)'],
+   ['noon','צהריים; במקום נשנושי Kuromon אפשר סוקיאקי וואגיו ב-Yoshitake','Обед; вместо перекусов на Kuromon — вагю-сукияки в Yoshitake','Lunch; wagyu sukiyaki at Yoshitake instead of a Kuromon graze'],
+   ['pm','פארק טירת אוסקה: גנים וחפיר שטוחים','Парк замка Осаки: ровные сады и ров','Osaka Castle Park: flat gardens and moat'],
+   ['eve','Shinsekai ו-Tsutenkaku; אחר כך אורזים (מחר קיוטו)','Shinsekai и Tsutenkaku; затем сборы (завтра Киото)','Shinsekai and Tsutenkaku; then pack (Kyoto tomorrow)']],
+  notes:[
+   ['warn','במגדל הטירה יש מעליות וקטע אחרון במדרגות; אפשר לצפות מבחוץ','В башне замка лифты, но последний участок — лестница; можно смотреть снаружи','The keep has lifts but the last stretch is stairs; viewing from outside is enough'],
+   ['warn','קושיקאטסו: טובלים ברוטב פעם אחת. Osaka Amazing Pass לא משתלם','Кусикацу: макать в соус один раз. Osaka Amazing Pass не окупается','Kushikatsu: dip once only. The Osaka Amazing Pass does not pay off'],
+   ['alt','בוקר: כריך סטייק וואגיו של MY NEIGHBOR (במקום Kuromon; לבדוק שעות)','Утром: сэндвич с вагю в MY NEIGHBOR (вместо Kuromon; проверить часы)','Breakfast: MY NEIGHBOR wagyu steak sandwich instead of Kuromon (check hours)'],
+   ['alt','שוק Kizu רק אם לוח אוקטובר 2027 מראה שהוא פתוח','Рынок Kizu — только если открыт по календарю на октябрь 2027','Kizu Market only if its Oct 2027 calendar shows it open'],
+   ['opt','קניות ב-Shinsaibashi-suji ו-Amerikamura; Umeda Sky בשקיעה; מגלשת Tsutenkaku','Шопинг Shinsaibashi-suji и Amerikamura; Umeda Sky на закате; горка Tsutenkaku','Shinsaibashi-suji and Amerikamura; Umeda Sky at sunset; Tsutenkaku slide'],
+   ['opt','לקבוצה נפרדת: Tenjinbashisuji או בתי הקפה ב-Nakazakicho','Отдельной группой: Tenjinbashisuji или кафе Nakazakicho','Split group: Tenjinbashisuji arcade or Nakazakicho cafés'],
+   ['food','אם עוברים: פודינג קפיברה ב-Cafe+82','Если по пути: капибара-пудинг в Cafe+82','If passing: capybara pudding at Cafe+82']]},
+ 7:{rows:[
+   ['first','רכבת קצרה מאוסקה לקיוטו (כ-30 דקות)','Короткий поезд Осака → Киото (~30 мин)','Short train from Osaka to Kyoto (~30 min)'],
+   ['later','צ׳ק-אין ב-Kyoto Four Sisters Residence; שוק Nishiki (לפני הערב) ונהר Kamogawa','Заселение в Kyoto Four Sisters Residence; рынок Nishiki (до вечера) и река Kamogawa','Check in at Kyoto Four Sisters Residence; Nishiki Market (before evening) and the Kamogawa River'],
+   ['eve','למי שיש כוח: Yasaka Pagoda ← מקדש Yasaka ← Hanamikoji ← Shirakawa ← Pontocho, ארוחה ב-GANSAN','Кто в силах: Yasaka Pagoda → святилище Yasaka → Hanamikoji → Shirakawa → Pontocho, ужин в GANSAN','Whoever has energy: Yasaka Pagoda → Yasaka Shrine → Hanamikoji → Shirakawa → Pontocho, dinner at GANSAN']],
+  notes:[
+   ['warn','Hanamikoji: לצלם רק ברחוב הראשי; בסמטאות הפרטיות קנס ¥10,000','Hanamikoji: фото только на главной улице; в частных переулках штраф ¥10,000','Hanamikoji: photos on the main street only; ¥10,000 fine in private lanes'],
+   ['warn','בקיוטו: 1–2 אתרים ביום, מנוחה בצהריים, מונית בין אתרים','В Киото: 1–2 места в день, отдых днём, такси между ними','Kyoto: 1–2 sights a day, a midday rest, taxis between sights'],
+   ['opt','לקבוצה נפרדת: Kinkaku-ji אחה״צ','Отдельной группой: Kinkaku-ji во второй половине дня','Split group: Kinkaku-ji in the afternoon']]},
+ 8:{rows:[
+   ['early','יער הבמבוק של Arashiyama, גן Tenryu-ji וגשר Togetsukyo — להגיע לפני 8:30','Бамбуковый лес Arashiyama, сад Tenryu-ji и мост Togetsukyo — быть до 8:30','Arashiyama Bamboo Forest, Tenryu-ji Garden and Togetsukyo Bridge — arrive before 8:30'],
+   ['pm','הפסקת מנוחה','Перерыв на отдых','Rest break']],
+  notes:[
+   ['warn','בין האתרים: שתי מוניות ל-7','Между местами — два такси на 7','Two taxis (7 people) between sights'],
+   ['alt','אם צפוף: Adashino Nenbutsuji (דמי כניסה קטנים) או Bamboo Forest Trail','Если толпа: Adashino Nenbutsuji (небольшая плата) или Bamboo Forest Trail','If packed: Adashino Nenbutsuji (small fee) or the Bamboo Forest Trail'],
+   ['food','Honke Daiichi Asahi (ראמן) ביום 8 רק אם רוצים שתי ארוחות גדולות, בנוסף ל-GANSAN','Honke Daiichi Asahi (рамен) в день 8 — только если хотите два больших ужина, помимо GANSAN','Honke Daiichi Asahi ramen on day 8 only if the group wants two big dinners besides GANSAN'],
+   ['opt','Otagi Nenbutsuji (פסלי אבן)','Otagi Nenbutsuji (каменные статуи)','Otagi Nenbutsuji (stone statues)']]},
+ 9:{rows:[
+   ['early','Fushimi Inari, לפני 08:00 למי שקם: רק מנהרות ה-torii התחתונות','Fushimi Inari, до 08:00 для тех, кто встал: только нижние тоннели тории','Fushimi Inari before 08:00 for whoever is up: lower torii tunnels only'],
+   ['later','מונית ל-Kiyomizu-dera (שאר הקבוצה יכולה להתחיל כאן)','Такси к Kiyomizu-dera (остальные могут начать здесь)','Taxi to Kiyomizu-dera (the rest of the group can start here)'],
+   ['later','יורדים ברגל דרך Sannenzaka/Ninenzaka ו-Gion','Спуск пешком через Sannenzaka/Ninenzaka и Gion','Walk downhill through Sannenzaka/Ninenzaka and Gion']],
+  notes:[
+   ['warn','שבת בסוף שבוע של חג: צפוף מאוד, מדרגות וגבעות; לא להתעכב בדוחק עם לירון','Суббота праздничных выходных: пик толп, ступени и холмы; не задерживаться в давке с Лироном','Holiday-weekend Saturday: peak crowds, stairs and hills; do not linger in the crush with Liron'],
+   ['warn','לא מטפסים מעבר למקדשים התחתונים כקבוצה מלאה; 2 מוניות ל-7','Всей группой выше нижних святилищ не подниматься; 2 такси на 7','No climbing beyond the lower shrines as a full group; 2 taxis for 7'],
+   ['opt','מי שפספס את טיול הלילה ב-Gion: גרסה קצרה הערב','Кто пропустил ночной Gion — короткая версия вечером','Missed the Gion night walk? A short version tonight']]},
+ 10:{rows:[
+   ['early','רכבת לנארה (כ-45 דקות); טיול חצי יום','Поезд в Нару (~45 мин); поездка на полдня','Train to Nara (~45 min); a half-day trip'],
+   ['later','15–20 דקות הליכה מעבר לפארק התחנה: Todai-ji, Yoshikien ו-Isuien','15–20 мин пешком дальше парка у станции: Todai-ji, Yoshikien и Isuien','15–20 minutes past the station park: Todai-ji, Yoshikien and Isuien gardens']],
+  notes:[
+   ['book','שינקנסן: להזמין מושבים מראש (11 באוקטובר חג)','Синкансэн: места бронировать заранее (11 октября праздник)','Shinkansen: reserve seats in advance (11 Oct is a holiday)'],
+   ['warn','איילים: להרחיק עוגיות מלירון, לא להאכיל בגובה פניו; הסבים שומרים מרחק','Олени: крекеры подальше от Лирона, не кормить на уровне его лица; дедушка и бабушка — в стороне','Deer: keep crackers away from Liron, no feeding at his face height; grandparents keep their distance'],
+   ['warn','סוף שבוע של חג: לצאת מוקדם; מונית או אוטובוס למרחקים','Праздничные выходные: выехать рано; на большие расстояния такси или автобус','Holiday weekend: go early; taxi or bus the longer stretches'],
+   ['opt','רכבת התיור Aoniyoshi: להזמין מושבים ולוודא שהיא נוסעת ביום הזה','Туристический поезд Aoniyoshi: забронировать и проверить, ходит ли в этот день','Aoniyoshi sightseeing train: reserve seats and check it runs this day']]},
+ 11:{rows:[
+   ['am','שינקנסן מקיוטו לנגויה (כ-35 דקות)','Синкансэн Киото → Нагоя (~35 мин)','Shinkansen Kyoto → Nagoya (~35 min)'],
+   ['later','משאירים מזוודות או צ׳ק-אין ב-Oyadoya Kurokawa','Оставить вещи или заселиться в Oyadoya Kurokawa','Drop the bags or check in at Oyadoya Kurokawa'],
+   ['pm','Toyota Commemorative Museum (כ-2–3 שעות); להגיע עד בערך 14:00','Toyota Commemorative Museum (~2–3 ч); прийти примерно до 14:00','Toyota Commemorative Museum (about 2–3 hours); arrive by about 14:00'],
+   ['eve','ארוחת ערב ליד המלון','Ужин у отеля','Dinner near the hotel']],
+  notes:[
+   ['book','שינקנסן: להזמין מושבים מראש (חג)','Синкансэн: бронировать места заранее (праздник)','Shinkansen: reserve seats in advance (holiday)'],
+   ['warn','בדרך כלל 17:00 סגירה, כניסה אחרונה 16:30; סגור ביום שלישי 12.10 לפי הדיווחים — לוודא בלוח 2027','Обычно до 17:00, последний вход 16:30; по сообщениям, закрыт во вт 12.10 — проверить календарь 2027','Usually closes 17:00, last entry 16:30; reported closed Tue 12 Oct — check the 2027 calendar'],
+   ['food','לטעום: miso katsu ו-hitsumabushi','Попробовать: miso katsu и hitsumabushi','Try: miso katsu and hitsumabushi']]},
+ 12:{rows:[
+   ['am','טירת Nagoya: ארמון Honmaru והגנים (המגדל הראשי סגור)','Замок Нагои: дворец Honmaru и территория (главная башня закрыта)','Nagoya Castle: Honmaru Palace and grounds (the main keep is closed)'],
+   ['noon','Kinshachi Yokocho: miso katsu, hitsumabushi','Kinshachi Yokocho: miso katsu, hitsumabushi','Kinshachi Yokocho: miso katsu, hitsumabushi'],
+   ['pm','מנוחה','Отдых','Rest'],
+   ['eve','Sakae: Oasis 21 ו-Mirai Tower','Sakae: Oasis 21 и Mirai Tower','Sakae: Oasis 21 and Mirai Tower']],
+  notes:[
+   ['warn','Oasis 21 בשיפוץ; פתיחה עד אוקטובר לא אומתה — לבדוק בספטמבר 2027','Oasis 21 на ремонте; открытие к октябрю не подтверждено — проверить в сентябре 2027','Oasis 21 is under renovation; reopening by October unverified — re-check Sep 2027'],
+   ['alt','ל-Sakae: כ-800 מ׳ לתחנת Nagoyajo ו-3 דקות ברכבת, או שתי מוניות','В Sakae: ~800 м до станции Nagoyajo и 3 мин на поезде, или два такси','To Sakae: ~800 m to Nagoyajo Station and 3 min by train, or two taxis']]},
+ 13:{rows:[
+   ['first','Aonami Line מתחנת Nagoya (כ-24 דקות) ל-SCMaglev and Railway Park','Aonami Line от станции Нагоя (~24 мин) в SCMaglev and Railway Park','Aonami Line from Nagoya Station (~24 min) to the SCMaglev and Railway Park'],
+   ['pm','חופשי','Свободное время','Free time']],
+  notes:[
+   ['opt','Osu / Osu Kannon, או Nagoya City Science Museum אם הילדים רוצים','Osu / Osu Kannon или Nagoya City Science Museum, если дети хотят','Osu / Osu Kannon, or Nagoya City Science Museum if the kids want it'],
+   ['alt','גם מנוחה היא אפשרות','Отдых — тоже вариант','Resting is a valid choice too']]},
+ 14:{rows:[
+   ['am','שינקנסן Tokaido (Hikari) מנגויה ל-Mishima (כ-1:15)','Tokaido Shinkansen (Hikari) Нагоя → Mishima (~1 ч 15 мин)','Tokaido Shinkansen (Hikari) Nagoya → Mishima (~1h 15m)'],
+   ['later','מאספים מיניוואן 8 מושבים ב-Mishima Train Station ונוסעים 1.5–2 שעות דרך Gotemba ל-Kawaguchi','Минивэн на 8 мест на Mishima Train Station, затем 1.5–2 ч через Gotemba к Kawaguchi','Pick up the 8-seat minivan at Mishima Train Station, drive 1.5–2 h via Gotemba to Lake Kawaguchi'],
+   ['pm','צ׳ק-אין, והליכה שטוחה על שפת האגם','Заселение и ровная прогулка вдоль озера','Check in, then a flat walk along the lake']],
+  notes:[
+   ['book','להזמין מושבים; ברכב: מושב ילד ללירון וכרטיס ETC','Бронь мест; в машине — детское кресло для Лирона и ETC-карта','Reserve seats; minivan with a child seat for Liron and an ETC card'],
+   ['warn','מחזירים את הרכב לאותה תחנה ב-17 באוקטובר. בלי עצירה במטסומוטו','Вернуть машину на ту же станцию 17 октября. Без остановки в Мацумото','Return the van to the same station on Oct 17. No Matsumoto stop'],
+   ['food','נשנוש לרכבת: tenmusu','Перекус в поезд: tenmusu','Train snack: tenmusu']]},
+ 15:{rows:[
+   ['am','אם הבוקר בהיר: רכבל Fuji Panoramic ושייט, ופגודת Chureito','Если утро ясное: канатная дорога Fuji Panoramic с круизом и пагода Chureito','If the morning is clear: Fuji Panoramic Ropeway with cruise, and Chureito Pagoda'],
+   ['pm','Iyashi no Sato Nenba, או הליכה שטוחה ב-Oishi Park','Iyashi no Sato Nenba или ровная прогулка в Oishi Park','Iyashi no Sato Nenba, or a flat walk in Oishi Park']],
+  notes:[
+   ['warn','בלילה הקודם: תחזית ראות; לפני היציאה: מצלמות Fuji-san Watcher','Накануне — прогноз видимости; перед выходом — камеры Fuji-san Watcher','Check the visibility forecast the night before and the Fuji-san Watcher cameras before leaving'],
+   ['alt','אם 16.10 בהיר יותר, הרכבל ו-Chureito עוברים אליו; רכבל (כ-¥1,200) רק בבוקר בהיר ורגוע','Если 16.10 яснее, канатная дорога и Chureito — на него; дорога (~¥1,200) только в ясное тихое утро','If 16 Oct is clearer, ropeway and Chureito move there; ropeway (~¥1,200) only on a clear, calm morning'],
+   ['opt','Oishi Park אחה״צ מאוחר: kochia אדום','Oishi Park ближе к вечеру: красная кохия','Oishi Park late afternoon: red kochia']]},
+ 16:{rows:[
+   ['am','Oshino Hakkai — הליכה שטוחה, בריכות צלולות','Oshino Hakkai — ровная прогулка, прозрачные пруды','Oshino Hakkai — flat walk, clear ponds'],
+   ['noon','Yoshida udon ב-Fujiyoshida (¥500–900)','Yoshida udon в Fujiyoshida (¥500–900)','Yoshida udon in Fujiyoshida (¥500–900)'],
+   ['pm','מנוחה או אגם Saiko','Отдых или озеро Saiko','Rest or Lake Saiko']],
+  notes:[
+   ['warn','בחלק מחנויות האודון בשר סוס — לבדוק לפני שמזמינים לילדים','В некоторых udon-кафе конина — уточнить перед заказом детям','Some udon shops use horse meat — check before ordering for the kids'],
+   ['alt','אם הבוקר בהיר יותר היום: רכבל ושייט מ-15.10','Если сегодня утро яснее: канатная дорога и круиз с 15.10','If today is the clearer morning: take the ropeway and cruise from 15 Oct'],
+   ['opt','בבוקר בהיר, לקבוצה נפרדת: Chureito (398 מדרגות; תצפית גם באמצע)','В ясное утро, отдельной группой: Chureito (398 ступеней; есть обзор и на полпути)','Clear morning, split group: Chureito (398 steps; a viewpoint partway too)'],
+   ['opt','Tenku no Torii ורחוב Honcho — רק אם Fuji נראה וחניה ותורים סבירים','Tenku no Torii и улица Honcho — только если видна Фудзи и с парковкой и очередями всё в порядке','Tenku no Torii and Honcho Street — only if Fuji is visible and parking and queues are sane']]},
+ 17:{rows:[
+   ['first','נסיעה של 1.5–2 שעות ל-Mishima Train Station והחזרת המיניוואן','Дорога 1.5–2 ч до Mishima Train Station и сдача минивэна','Drive 1.5–2 h to Mishima Train Station and return the minivan'],
+   ['later','שינקנסן Tokaido לטוקיו (50–60 דקות)','Tokaido Shinkansen в Токио (50–60 мин)','Tokaido Shinkansen to Tokyo (50–60 min)'],
+   ['eve','ערב רגוע ליד המלון (Akihabara או פארק Ueno)','Спокойный вечер у отеля (Akihabara или парк Ueno)','Easy evening near the hotel (Akihabara or Ueno Park)']],
+  notes:[
+   ['warn','אותה תחנה שבה אספתם ב-14.10, ולכן בלי דמי one-way','Та же станция, что и 14.10, поэтому без платы one-way','Same station as the 14 Oct pickup, so no one-way fee']]},
+ 18:{rows:[
+   ['am','Harry Potter Studio Tour ב-Toshimaen (30–40 דקות בקו Toei Oedo; הסיור 3.5–4 שעות)','Harry Potter Studio Tour в Toshimaen (30–40 мин по линии Toei Oedo; тур 3.5–4 ч)','Harry Potter Studio Tour in Toshimaen (30–40 min on the Toei Oedo Line; tour 3.5–4 h)'],
+   ['noon','צהריים במקום','Обед на месте','Lunch on site'],
+   ['pm','חוזרים למלון לנוח','Отдых в отеле','Back to the hotel to rest'],
+   ['eve','מ-18:00, מי שרוצה: Omoide Yokocho ← שלט החתול ← Kabukicho Tower ← Godzilla ← Golden Gai','С 18:00, желающие: Omoide Yokocho → 3D-кот → Kabukicho Tower → Godzilla → Golden Gai','From ~18:00, split group: Omoide Yokocho → 3D cat → Kabukicho Tower → Godzilla → Golden Gai']],
+  notes:[
+   ['book','כניסה בשעה קבועה: לבחור משבצת בוקר','Вход по времени: выбрать утренний слот','Timed entry: pick a morning slot'],
+   ['warn','לירון והסבים חוזרים אחרי Godzilla; Golden Gai למבוגרים בלבד, לרוב עם דמי כניסה','Лирон и старшие уходят после Godzilla; Golden Gai только для взрослых, часто с платой за вход','Liron and grandparents peel off after Godzilla; Golden Gai is adults only, many bars have a cover charge'],
+   ['food','אוכלים ב-Omoide Yokocho','Ужинать в Omoide Yokocho','Eat at Omoide Yokocho'],
+   ['opt','לפתוח לפני החשכה בתצפית החינמית בבניין הממשלה המטרופוליטני','Начать засветло с бесплатной площадки Metropolitan Government Building','Start before dark at the free Metropolitan Government Building deck']]},
+ 19:{rows:[
+   ['am','Meiji Jingu (להתחיל לפני 09:00)','Meiji Jingu (начать до 09:00)','Meiji Jingu (start before 09:00)'],
+   ['later','Takeshita Street ← Cat Street / Omotesando ← Miyashita Park ← Shibuya PARCO ← Shibuya Crossing','Takeshita Street → Cat Street / Omotesando → Miyashita Park → Shibuya PARCO → Shibuya Crossing','Takeshita Street → Cat Street / Omotesando → Miyashita Park → Shibuya PARCO → Shibuya Crossing'],
+   ['eve','Shibuya Sky בשקיעה (הוזמן)','Shibuya Sky на закате (забронировано)','Shibuya Sky at sunset (booked)']],
+  notes:[
+   ['warn','קצב קל: הפסקות קצרות, מונית או רכבת; חנויות הסקווישי מוקדם','Спокойный темп: короткий отдых, такси или поезд; в squishy-магазины пораньше','Easy pace: short rests, taxi or train; squishy shops early'],
+   ['food','פנקייק ב-Flipper’s או Micasadeco (אם התור קצר); ערב ב-Nabezo','Панкейки в Flipper’s или Micasadeco (если очередь короткая); ужин в Nabezo','Pancakes at Flipper’s or Micasadeco (short queue only); dinner at Nabezo'],
+   ['opt','קפה קפיברות/חתולים ב-Harajuku (לבדוק גיל); Vintage Sports Football','Капибара/кот-кафе в Harajuku (проверить возраст); Vintage Sports Football','Capybara/cat café in Harajuku (check age rules); Vintage Sports Football'],
+   ['opt','Shibuya Crossing הכי יפה אחרי 20:00','Shibuya Crossing лучше всего после 20:00','Shibuya Crossing is best after 20:00']]},
+ 20:{rows:[
+   ['am','גן החיות של Ueno','Зоопарк Ueno','Ueno Zoo'],
+   ['later','Ameyoko ו-Akihabara (ביום בלבד)','Ameyoko и Akihabara (только днём)','Ameyoko and Akihabara (daytime only)'],
+   ['eve','קניות אחרונות ואריזה ליד המלון','Последние покупки и сборы у отеля','Light final shopping and packing near the hotel']],
+  notes:[
+   ['warn','Akihabara: מתחת לגיל 16 לא נכנסים אחרי 18:00; חלק מהקומות 18+','Akihabara: детям до 16 нельзя после 18:00; часть этажей 18+','Akihabara: under-16s not allowed in after 18:00; some floors are 18+'],
+   ['warn','החזר מס (מעל ¥5,000) מוחזר רק אחרי אישור המכס בנריטה: דרכון וקניות נגישים; לבדוק כללים ב-2027','Tax refund (от ¥5,000) — только после таможни в Нарите: паспорт и покупки под рукой; перепроверить правила в 2027','Tax refund (¥5,000+) comes only after Narita customs: keep passports and goods accessible; re-check rules in 2027'],
+   ['shop','Loft, Hands, Seria, GU, Wiggle Wiggle, Don Quijote; להשאיר מקום במזוודות','Loft, Hands, Seria, GU, Wiggle Wiggle, Don Quijote; оставить место в чемоданах','Loft, Hands, Seria, GU, Wiggle Wiggle, Don Quijote; leave suitcase room'],
+   ['alt','אם התורים קשים: Yanaka Ginza ומקדש Nezu','Если очереди большие: Yanaka Ginza и святилище Nezu','If queues are bad: Yanaka Ginza and Nezu Shrine'],
+   ['opt','בגינזה: Dolce Tacubo; קופונים taxfreeshops.jp (לא מאומת)','В Ginza: Dolce Tacubo; купоны taxfreeshops.jp (не подтверждено)','In Ginza: Dolce Tacubo; taxfreeshops.jp coupons (unverified)']]},
+ 21:{rows:[
+   ['first','צ׳ק-אאוט; המזוודות נשארות במלון','Выезд из отеля; багаж оставить там','Check out and leave the bags at the hotel'],
+   ['later','יום רגוע בטוקיו','Спокойный день в Токио','A relaxed day in Tokyo'],
+   ['t1630','יוצאים לנריטה (כ-3 שעות לפני ההמראה)','Выезд в Нариту (~за 3 часа до вылета)','Head to Narita (about 3 hours before departure)'],
+   ['t2040','המראה','Вылет','Flight departs']],
+  notes:[]}
+});
+/* Variant with the Matsumoto stop (MTM): different days 14 and 17 */
+const DPLAN_M={
+ 14:{rows:[
+   ['am','Limited Express Shinano מנגויה ל-Matsumoto (כ-2:10)','Limited Express Shinano Нагоя → Matsumoto (~2 ч 10 мин)','Limited Express Shinano Nagoya → Matsumoto (~2h 10m)'],
+   ['later','תיקים בלוקרים או איסוף המיניוואן; טירת Matsumoto — חצר, חפיר וגשר אדום','Вещи в камеру хранения или сразу минивэн; замок Matsumoto — территория, ров и красный мост','Lockers or pick up the minivan; Matsumoto Castle grounds, moat and red bridge'],
+   ['noon','צהריים ברחוב Nawate או Nakamachi','Обед на улице Nawate или Nakamachi','Lunch on Nawate or Nakamachi street'],
+   ['pm','נסיעה של כ-2 שעות ל-Kawaguchi וצ׳ק-אין','~2 ч на машине к Kawaguchi и заселение','Drive ~2 hours to Lake Kawaguchi and check in']],
+  notes:[
+   ['book','להזמין מושבים; ברכב: מושב ילד ללירון וכרטיס ETC','Бронь мест; в машине — детское кресло для Лирона и ETC-карта','Reserve seats; minivan with a child seat for Liron and an ETC card'],
+   ['warn','במגדל הטירה מדרגות תלולות ללא מעלית; אין לינה במטסומוטו','В башне крутые лестницы без лифта; в Мацумото не ночуем','The keep has very steep stairs and no lift; no overnight in Matsumoto'],
+   ['food','Okinado (להזמין); Kobayashi ו-Kitamon סגורות בחמישי; tenmusu לרכבת','Okinado (бронь); Kobayashi и Kitamon закрыты по четвергам; tenmusu в поезд','Okinado (reserve); Kobayashi and Kitamon close Thursdays; tenmusu for the train']]},
+ 17:{rows:[
+   ['first','החזרת המיניוואן ליד Kawaguchiko, Mishima, Odawara או בטוקיו','Сдать минивэн у Kawaguchiko, Mishima, Odawara или в Токио','Return the minivan near Kawaguchiko, Mishima, Odawara or in Tokyo'],
+   ['later','עוברים לטוקיו','Переезд в Токио','Transfer to Tokyo'],
+   ['eve','ערב רגוע ליד המלון (Akihabara או פארק Ueno)','Спокойный вечер у отеля (Akihabara или парк Ueno)','Easy evening near the hotel (Akihabara or Ueno Park)']],
+  notes:[
+   ['warn','החזרה בעיר אחרת מנקודת האיסוף — לבדוק דמי one-way','Сдача в другом городе — проверить плату one-way','Drop-off in a different city — check the one-way fee']]}
+};
 const DPL={
+ first:['קודם','Сначала','First'],t1940:['19:40','19:40','19:40'],t1630:['16:30–17:00','16:30–17:00','16:30–17:00'],t2040:['20:40','20:40','20:40'],shop:['🛍 קניות','🛍 Покупки','🛍 Shopping'],
  early:['מוקדם','Рано','Early'],am:['בוקר','Утро','Morning'],later:['אחר כך','Затем','Then'],noon:['צהריים','Обед','Midday'],pm:['אחה״צ','День','Afternoon'],eve:['ערב','Вечер','Evening'],t0730:['07:30','07:30','07:30'],t1000:['~10:00','~10:00','~10:00'],
  book:['🎟 להזמין','🎟 Бронь','🎟 Book'],warn:['⚠ לשים לב','⚠ Важно','⚠ Note'],alt:['↔ חלופה','↔ Замена','↔ Alternative'],food:['🍜 אוכל','🍜 Еда','🍜 Food'],opt:['➕ אופציונלי','➕ По желанию','➕ Optional'],
  more:['פרטים מלאים','Подробнее','More details']
@@ -1937,7 +2108,7 @@ function calPanel(iso){
   const dl=du.map(({c,done,open})=>`<li class="${done?'dn':''}"><span class="pill ${open?'':done?'ok':'warn'}">${open?t('cal_open'):t('cal_due')}</span> ${L(c.x)}</li>`).join('');
   if(d){
     const bk=h&&hotelBooked(h),info=bk?bkOf(HOTELS.indexOf(h)):null,ci=h&&h.a[2]===n,co=HOTELS.some(x=>x.b[2]===n&&n>1&&x!==h);
-    o+=`<div class="cal-p c-${d.city}"><h4>${dot(d.city)}${t('d_day')} ${n} · ${dt(dayDate(n),{weekday:'long',day:'numeric',month:'long'})}</h4><p><b>${L(d.t)}</b></p><p>${dayTx(d)}</p>${wxLine(d)}${h?`<p class="small">🏨 ${t('cal_sleep')}: ${bdi(nightName(h))}${bk?' ✓':' ≈'}${ci?` · <b>${t('cal_ci')}</b>`:''}${co?` · ${t('cal_co')}`:''}</p>`:''}${ci&&info?bkBox(info,true):''}<button type="button" class="chip" data-calfull="${n}">${t('cal_full')}</button> <button type="button" class="chip" data-icsday="${n}">${t('d_ics1')}</button></div>`;
+    o+=`<div class="cal-p c-${d.city}"><h4>${dot(d.city)}${t('d_day')} ${n} · ${dt(dayDate(n),{weekday:'long',day:'numeric',month:'long'})}</h4><p><b>${L(d.t)}</b></p>${dplanOf(n)?dplanBody(dplanOf(n))+dmoreHtml(d):`<p>${dayTx(d)}</p>`}${wxLine(d)}${h?`<p class="small">🏨 ${t('cal_sleep')}: ${bdi(nightName(h))}${bk?' ✓':' ≈'}${ci?` · <b>${t('cal_ci')}</b>`:''}${co?` · ${t('cal_co')}`:''}</p>`:''}${ci&&info?bkBox(info,true):''}<button type="button" class="chip" data-calfull="${n}">${t('cal_full')}</button> <button type="button" class="chip" data-icsday="${n}">${t('d_ics1')}</button></div>`;
   }
   if(dl)o+=`<ul class="clean cal-due">${dl}</ul>`;
   return `<div class="cal-panel" id="calpanel">${o||`<p class="small muted">${t('cal_none')}</p>`}</div>`;
@@ -2234,6 +2405,9 @@ const socLv=d=>d.city==='tokyo'&&SOC.days[d.day]||'';
 const hotelRef=h=>h?{ll:hotelLL(h),apx:!hotelBooked(h)}:null;
 const tri3=a=>L({he:a[0],ru:a[1],en:a[2]});
 const dplanHtml=(p,cls,l)=>`<dl class="${cls}">${l.map(r=>`<div class="${r[0]}"><dt>${tri3(DPL[r[0]])}</dt><dd>${L({he:r[1],ru:r[2],en:r[3]})}</dd></div>`).join('')}</dl>`;
+const dplanOf=n=>(MTM&&DPLAN_M[n])||DPLAN[n];
+const dplanBody=P=>dplanHtml(P,'dtl',P.rows)+(P.notes.length?dplanHtml(P,'dnotes',P.notes):'');
+const dmoreHtml=d=>`<details class="dmore"><summary>${tri3(DPL.more)}</summary><p>${dayTx(d)}</p></details>`;
 function dayCard(d,td){
   const h=hotelFor(d.day),LP=dayLoop(d.day,hotelRef(h)),col=LP.col;
   const pins=[];let n=0;
@@ -2247,10 +2421,10 @@ function dayCard(d,td){
   if(n0.pv)pins.push(hotelPin(n0.pv));
   LP.sts.forEach(x=>pins.push({k:'t',n:x.n,ll:x.ll,tx:'🚉',c:d.city,dc:col}));
   const pl=(DAYPL[d.day]||[]).map(id=>PL[id]).filter(Boolean),o0=n0.pv||h;
-  const P=DPLAN[d.day],stripHtml=`<div class="dstrip" style="--dc:${col}">${strip}</div>`;
+  const P=dplanOf(d.day),stripHtml=`<div class="dstrip" style="--dc:${col}">${strip}</div>`;
   const rt=pl.length&&h?`<a class="lk" href="https://www.google.com/maps/dir/?api=1&origin=${hotelLL(o0).join(',')}&destination=${hotelLL(h).join(',')}&waypoints=${pl.slice(0,9).map(p=>p[1]+','+p[2]).join('|')}&travelmode=transit" target="_blank" rel="noopener">${ICO_PIN}${t('d_route')}</a>`:'';
-  return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum" style="--dc:${col}"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${socLv(d)?`<span class="pill ${{hi:'ok',mid:'warn',low:''}[socLv(d)]}">⚽ ${L(SOC.lbl[socLv(d)])}</span>`:''}${(DAYPL[d.day]||[]).length>=5?`<span class="pill warn">⏱ ${t('d_tight')}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3>${P?stripHtml+dplanHtml(P,'dtl',P.rows)+dplanHtml(P,'dnotes',P.notes):`<p>${dayTx(d)}</p>`}${wxLine(d)}${h&&h.a[2]===d.day&&hotelBooked(h)?bkBox(bkOf(HOTELS.indexOf(h)),true):''}${d.opt?`<div class="callout"><b>${L(d.opt.t)}</b><br>${L(d.opt.x)}</div>`:''}${socLv(d)?`<div class="callout soc"><b>${L(SOC.h)} · ${L(SOC.lbl[socLv(d)])}</b><br>${L(SOC.x[socLv(d)])}</div>`:''}
-  ${P?`<details class="dmore"><summary>${tri3(DPL.more)}</summary><p>${dayTx(d)}</p></details>`:stripHtml}
+  return `<article class="day c-${d.city}${td===d.day?' today':''}" id="day-${d.day}"><div class="dnum" style="--dc:${col}"><b>${d.day}</b><span>${dt(dayDate(d.day),{weekday:'short'})}<br>${dt(dayDate(d.day),{day:'numeric',month:'short'})}</span></div><div class="dbody"><h3><span>${L(d.t)}</span>${d.upd?`<span class="pill warn">${t('d_upd')}</span>`:''}${socLv(d)?`<span class="pill ${{hi:'ok',mid:'warn',low:''}[socLv(d)]}">⚽ ${L(SOC.lbl[socLv(d)])}</span>`:''}${(DAYPL[d.day]||[]).length>=5?`<span class="pill warn">⏱ ${t('d_tight')}</span>`:''}${td===d.day?`<span class="pill ok">${t('d_today')}</span>`:''}</h3>${P?stripHtml+dplanBody(P):`<p>${dayTx(d)}</p>`}${wxLine(d)}${h&&h.a[2]===d.day&&hotelBooked(h)?bkBox(bkOf(HOTELS.indexOf(h)),true):''}${d.opt?`<div class="callout"><b>${L(d.opt.t)}</b><br>${L(d.opt.x)}</div>`:''}${socLv(d)?`<div class="callout soc"><b>${L(SOC.h)} · ${L(SOC.lbl[socLv(d)])}</b><br>${L(SOC.x[socLv(d)])}</div>`:''}
+  ${P?dmoreHtml(d):stripHtml}
   <details class="dmap"${td===d.day?' open':''}><summary>🗺 ${t('d_map')}</summary>${pins.length?mapBox(pins,foodPins(d.city),false,260,d.city,true,{days:[d.day],h:()=>hotelRef(h)}):''}<div class="dmap-r">${rt}</div></details></div></article>`;
 }
 const dayCol=()=>{try{const a=JSON.parse(LS.g(('jp27.daycol.a'),'[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
@@ -2881,7 +3055,7 @@ go(TABS.includes(location.hash.slice(1))?location.hash.slice(1):'home',false);
 
 /* RTL text shows "16–24" as "24–16": isolate every number range as left-to-right, wherever it gets rendered */
 (()=>{
-  const N='[¥₪$€~≈−+]?\d(?:[\d.,:]*\d)?(?:°C|°|%|[kK](?![a-z]))?',RE=new RegExp(N+'(?:[–—]'+N+')+','g');
+  const N=String.raw`[¥₪$€~≈−+]?\d(?:[\d.,:]*\d)?(?:°C|°|%|[kK](?![a-z]))?`,RE=new RegExp(N+'(?:[–—]'+N+')+','g');
   const fix=n=>{const s=n.nodeValue;if(s.includes('\u2066')||n.parentNode&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName))return;const r=s.replace(RE,'\u2066$&\u2069');if(r!==s)n.nodeValue=r};
   const walk=el=>{if(el.nodeType===3)return fix(el);const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);for(let n;(n=w.nextNode());)fix(n)};
   walk(document.body);
