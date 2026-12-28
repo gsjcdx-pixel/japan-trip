@@ -147,7 +147,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c13-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221348Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
 SUMMARY:⏳ מתקרב 31/07/2027: להזמין ואן פרטי אחד (Hia
@@ -156,7 +156,7 @@ DESCRIPTION:להזמין ואן פרטי אחד (Hiace Grand Cabin\, 9 מו
  שבים\, 8+ מזוודות\; לא שני ואנים ולא Alphard) מנ
  ריטה ל-Hotel Resol Stay Akihabara ב-1 באוקטובר (נחיתה 1
  9:40)\, כ-¥28\,000–38\,000. ב-21 באוקטובר: מונית ל-Ueno
-  ו-Skyliner (¥16\,680 + כ-¥3\,000 מוניות).\n\nמועד אחרו
+  ו-Skyliner (¥18\,070 + כ-¥3\,000 מוניות).\n\nמועד אחרו
  ן: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
@@ -169,7 +169,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c13-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221348Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 SUMMARY:🔔 מועד אחרון 31/07/2027: להזמין ואן פרטי 
@@ -179,7 +179,7 @@ DESCRIPTION:להזמין ואן פרטי אחד (Hiace Grand Cabin\, 9 מו
  שבים\, 8+ מזוודות\; לא שני ואנים ולא Alphard) מנ
  ריטה ל-Hotel Resol Stay Akihabara ב-1 באוקטובר (נחיתה 1
  9:40)\, כ-¥28\,000–38\,000. ב-21 באוקטובר: מונית ל-Ueno
-  ו-Skyliner (¥16\,680 + כ-¥3\,000 מוניות).\n\nמועד אחרו
+  ו-Skyliner (¥18\,070 + כ-¥3\,000 מוניות).\n\nמועד אחרו
  ן: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT

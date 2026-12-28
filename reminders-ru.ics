@@ -153,7 +153,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c13-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221348Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
 SUMMARY:⏳ Скоро 31/07/2027: Заказать один частный
@@ -162,7 +162,7 @@ DESCRIPTION:Заказать один частный минивэн (Hiace
  Grand Cabin\, 9 мест\, 8+ чемоданов\; не два минив
  эна и не Alphard) из Нариты в Hotel Resol Stay Akihabara н
  а 1 октября (посадка 19:40)\, около ¥28 000–38 000.
-  21 октября: такси до Уэно и Skyliner (¥16 680 + ок
+  21 октября: такси до Уэно и Skyliner (¥18 070 + ок
  оло ¥3 000 на такси).\n\nСрок: 31/07/2027\nhttps://gsjcdx-p
  ixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
@@ -177,7 +177,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c13-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221348Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 SUMMARY:🔔 Срок 31/07/2027: Заказать один частный 
@@ -186,7 +186,7 @@ DESCRIPTION:Заказать один частный минивэн (Hiace
  Grand Cabin\, 9 мест\, 8+ чемоданов\; не два минив
  эна и не Alphard) из Нариты в Hotel Resol Stay Akihabara н
  а 1 октября (посадка 19:40)\, около ¥28 000–38 000.
-  21 октября: такси до Уэно и Skyliner (¥16 680 + ок
+  21 октября: такси до Уэно и Skyliner (¥18 070 + ок
  оло ¥3 000 на такси).\n\nСрок: 31/07/2027\nhttps://gsjcdx-p
  ixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/

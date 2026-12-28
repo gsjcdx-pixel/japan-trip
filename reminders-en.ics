@@ -131,7 +131,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c13-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221348Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
 SUMMARY:⏳ Coming up 31/07/2027: Book one private van (9-seat Hiace Grand 
@@ -139,7 +139,7 @@ SUMMARY:⏳ Coming up 31/07/2027: Book one private van (9-seat Hiace Grand
 DESCRIPTION:Book one private van (9-seat Hiace Grand Cabin class\, 8+ suitc
  ases\; not two vans\, not an Alphard) from Narita to Hotel Resol Stay Akih
  abara for Oct 1 (lands 19:40)\, about ¥28\,000–38\,000. Oct 21: taxi to
-  Ueno and the Skyliner (¥16\,680 + about ¥3\,000 taxis).\n\nDue: 31/07/2
+  Ueno and the Skyliner (¥18\,070 + about ¥3\,000 taxis).\n\nDue: 31/07/2
  027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
@@ -152,7 +152,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c13-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221348Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 SUMMARY:🔔 Due 31/07/2027: Book one private van (9-seat Hiace Grand Cabin
@@ -160,7 +160,7 @@ SUMMARY:🔔 Due 31/07/2027: Book one private van (9-seat Hiace Grand Cabin
 DESCRIPTION:Book one private van (9-seat Hiace Grand Cabin class\, 8+ suitc
  ases\; not two vans\, not an Alphard) from Narita to Hotel Resol Stay Akih
  abara for Oct 1 (lands 19:40)\, about ¥28\,000–38\,000. Oct 21: taxi to
-  Ueno and the Skyliner (¥16\,680 + about ¥3\,000 taxis).\n\nDue: 31/07/2
+  Ueno and the Skyliner (¥18\,070 + about ¥3\,000 taxis).\n\nDue: 31/07/2
  027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
