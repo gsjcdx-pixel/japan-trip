@@ -849,20 +849,20 @@ let FOOD=[
   FD('Hankyu Umeda','Hankyu Umeda main store food hall','מרתף האוכל (depachika)','Фуд-холл (depachika)','Food hall (depachika)'),
   FD('Kuromon Ichiba Market','Kuromon Ichiba Market','שוק האוכל של אוסקה','Продуктовый рынок Осаки','Osaka’s food market'),
   FD('Chibo Dotonbori','Chibo Okonomiyaki Dotonbori','אוקונומיאקי ב-Dotonbori','Окономияки в Dotonbori','Okonomiyaki in Dotonbori'),
-  FD('Mizuno Dotonbori','Mizuno Okonomiyaki Dotonbori','אוקונומיאקי ב-Dotonbori','Окономияки в Dotonbori','Okonomiyaki in Dotonbori'),
+  FD('Mizuno Dotonbori','Mizuno Okonomiyaki Dotonbori','אוקונומיאקי ב-Dotonbori · בלי הזמנות, תור 40–60 דקות','Окономияки в Dotonbori · без брони, очередь 40–60 мин','Okonomiyaki in Dotonbori · no reservations, 40–60 min queues'),
   FD('Dotonbori takoyaki','Takoyaki Dotonbori Osaka','טקויאקי ברחוב','Такояки на улице','Street takoyaki'),
   FD('Universal CityWalk Osaka','Universal CityWalk Osaka','מסעדות ליד USJ','Рестораны у USJ','Restaurants by USJ')]],
   ['nagoya',[
    FD('JR Nagoya Takashimaya','JR Nagoya Takashimaya food hall','מרתף האוכל בתחנת Nagoya','Фуд-холл на станции Nagoya','Food hall at Nagoya Station'),
    FD('Meieki Underground (Esca)','Esca underground mall Nagoya','מסעדות מתחת לתחנה — מאכלי נגויה','Рестораны под вокзалом — местная кухня','Restaurants under the station — local specialties'),
    FD('Kinshachi Yokocho','Kinshachi Yokocho Nagoya','מתחם אוכל ליד הטירה — מאכלי נגויה','Фуд-квартал у замка — местная кухня','Food court by the castle — Nagoya specialties'),
-   FD('Oasis 21','Oasis 21 Nagoya','אוכל וקפה סביב הגג הזכוכית','Еда и кафе вокруг стеклянной крыши','Food and cafés around the glass roof')]],
+   FD('Oasis 21','Oasis 21 Nagoya','אוכל וקפה סביב הגג הזכוכית (שיפוץ; פתיחת הגג מחדש לא אומתה)','Еда и кафе вокруг стеклянной крыши (ремонт; открытие крыши не подтверждено)','Food and cafés around the glass roof (renovation; rooftop reopening unverified)')]],
   ['matsumoto',[
    FD('Nawate-dori','Nawate Street Matsumoto','רחוב קטן עם חנויות ודוכני אוכל','Небольшая улица с лавками и закусочными','A small street of shops and snack stalls'),
    FD('Nakamachi Street','Nakamachi Street Matsumoto','רחוב מחסנים ישנים עם קפה ומסעדות','Улица старых складов с кафе и ресторанами','Old storehouse street with cafés and restaurants')]],
  ['fuji',[
-  FD('Houtou Fudou','Houtou Fudou Kawaguchiko','אולמות גדולים עם סירי נודלס מיסו-דלעת','Большие залы, лапша ходо с мисо и тыквой','Large halls serving miso-pumpkin noodle pots'),
-  FD('Ogino Supermarket','Ogino supermarket Kawaguchiko','סופרמרקט לארוחות בדירה','Супермаркет для ужинов в номере','Supermarket for in-room dinners')]]
+  FD('Houtou Fudou','Houtou Fudou Kawaguchiko','אולמות גדולים עם סירי נודלס מיסו-דלעת · אחרי 16:00 להתקשר לפני שמגיעים','Большие залы, лапша ходо с мисо и тыквой · после 16:00 сначала позвонить','Large halls serving miso-pumpkin noodle pots · after 16:00 phone first'),
+  FD('Ogino Supermarket','Ogino supermarket Kawaguchiko','סופרמרקט לארוחות בדירה (9:00–21:00)','Супермаркет для ужинов в номере (9:00–21:00)','Supermarket for in-room dinners (09:00–21:00)')]]
 ];
 const CHAINS=[
  FD('Sushiro','Sushiro Japan','סושי על סרט נע, שולחנות עם טאבלט באנגלית','Суши на ленте, планшет на английском','Conveyor-belt sushi, English tablets'),
@@ -1144,11 +1144,11 @@ const PX={
      " Список покупок: Loft, Hands, Seria (100 иен), GU, Wiggle Wiggle и Don Quijote — оставьте место в чемоданах; возврат налога при покупке от ¥5 000 до налога, в одном магазине за один день, по паспорту: в магазине платите цену с налогом, налог вернут только после подтверждения таможней при вылете (в Нарите до сдачи багажа, в течение 90 дней после покупки) — 21.10 держите паспорт и покупки под рукой и перепроверьте правила в 2027. Для последнего полного дня многовато (зоопарк Ueno + Ameyoko + Akihabara + сборы): если очереди плохие, замените на Yanaka / Yanaka Ginza + святилище Nezu, пешком от Ueno.",
      " Shopping list: Loft, Hands, Seria (100-yen), GU, Wiggle Wiggle and Don Quijote — leave suitcase room; tax refund on ¥5,000+ before tax, one store, one day, with passport: you pay the tax-inclusive price in store and get the tax back only after customs confirms at departure (at Narita before baggage check-in, within 90 days of purchase) — keep passports and goods accessible on 21 Oct, and re-check the rules in 2027. Ueno Zoo + Ameyoko + Akihabara + packing is a lot for the last full day: if queues are bad, swap in Yanaka / Yanaka Ginza + Nezu Shrine, a walk from Ueno."],
      opt:[["אופציה: ארוחת צהריים ב-Pokémon Café","Вариант: обед в Pokémon Café","Optional: Pokémon Café lunch"],
-     ["רק אם ההזמנה הצליחה בחלון של 31 יום מראש (נפתח ב-19 בספטמבר, 18:00 ביפן — ראו רשימת משימות). אחרת מוותרים על הרעיון ולא עומדים בתור.","Только если бронь удалось сделать в окне за 31 день (открывается 19 сентября в 18:00 по Японии — см. чек-лист). Иначе отказываемся от идеи и не стоим в очереди.","Only if booked in the 31-days-ahead window (opens 19 Sep, 18:00 JST — see the checklist). Otherwise drop the idea; do not queue."]]}
+     ["רק אם ההזמנה הצליחה: כל אוקטובר נפתח בערך ב-1 בספטמבר, 18:00 ביפן (ראו רשימת משימות; לאשר באתר הרשמי). אחרת מוותרים על הרעיון ולא עומדים בתור.","Только если бронь удалась: весь октябрь открывается примерно 1 сентября в 18:00 по Японии (см. чек-лист; проверьте на официальном сайте). Иначе отказываемся от идеи и не стоим в очереди.","Only if booked: all of October opens around 1 Sep, 18:00 JST (see the checklist; confirm on the official site). Otherwise drop the idea; do not queue."]]}
  },
  food:{
   tokyo:[FD('Toyosu Senkyaku Banrai','Toyosu Senkyaku Banrai','ליד שוק Toyosu — ארוחת צהריים ביום 3','Рядом с рынком Toyosu — обед в день 3','Next to Toyosu Market — lunch on day 3'),
-   FD('Tsukiji Outer Market','Tsukiji Outer Market Tokyo','חלופה לצהריים ביום 3 (בוקר או צהריים מוקדמים)','Вариант обеда в день 3 (утро или ранний день)','Day 3 lunch alternative (morning / early afternoon)'),
+   FD('Tsukiji Outer Market','Tsukiji Outer Market Tokyo','רוב הדוכנים סגורים בימי ראשון (כולל 3 באוקטובר)','Большинство лавок закрыто по воскресеньям (в том числе 3 октября)','Mostly shut on Sundays (including 3 Oct)'),
    FD('Wagyu Ramen Goku','Wagyu Ramen Goku, 1 Chome-12 Shibuya, Tokyo 150-0002','ראמן וואגיו בשיבויה (יום 19)','Рамэн с вагю в Shibuya (день 19)','Wagyu ramen in Shibuya (day 19)')],
   osaka:[FD('Hozenji Yokocho','Hozenji Yokocho Osaka','סמטה זעירה באור פנסים ליד Dotonbori (יום 4)','Крошечный переулок с фонарями у Dotonbori (день 4)','Tiny lantern-lit alley off Dotonbori (day 4)'),
    FD('Rikuro’s cheesecake','Rikuro’s Namba cheesecake','עוגת גבינה ב-Namba (יום 4)','Чизкейк в Namba (день 4)','Cheesecake in Namba (day 4)'),
@@ -1158,7 +1158,7 @@ const PX={
  },
  checks:[
   {id:'c28',due:'2027-07-31',from:'2027-06-15',w:{he:'יולי 2027 · כ-3 חודשים לפני',ru:'Июль 2027 · за ~3 месяца',en:'Jul 2027 · ~3 months out'},x:{he:'להחליט אם להירשם להגרלת הכרטיסים של מוזיאון Nintendo (קיוטו/Uji) לביקור באוקטובר; התוצאות בערך ב-1 באוגוסט. נרשמים רק אם הקבוצה מסכימה איזה זמן בקיוטו זה מחליף.',ru:'Решить, участвовать ли в лотерее билетов в музей Nintendo (Киото/Uji) на октябрь; результаты примерно 1 августа. Участвуем, только если группа согласна, какое время в Киото это заменит.',en:'Decide whether to enter the Nintendo Museum (Kyoto/Uji) ticket lottery for the October visit; results around 1 Aug. Only enter if the group agrees what Kyoto time it replaces.'}},
-  {id:'c29',due:'2027-09-19',from:'2027-09-05',w:{he:'19 בספטמבר · 12:00 בישראל (18:00 ביפן)',ru:'19 сентября · 12:00 в Израиле (18:00 по Японии)',en:'19 Sep · 12:00 Israel (18:00 JST)'},x:{he:'אופציונלי: הזמנה ל-Pokémon Café ב-20 באוקטובר (חלון של 31 יום מראש; המקומות נגמרים בפחות מדקה — כל שמות האורחים מוכנים להדבקה). לא הצלחנו — מוותרים על הרעיון.',ru:'По желанию: бронь в Pokémon Café на 20 октября (окно за 31 день; места разлетаются меньше чем за минуту — имена всех гостей заранее готовы к вставке). Не вышло — отказываемся от идеи.',en:'Optional: Pokémon Café reservation for 20 Oct (31 days ahead; slots go in under a minute — have all guest names ready to paste). If it does not work out, drop the idea.'}},
+  {id:'c29',due:'2027-09-01',from:'2027-08-20',w:{he:'1 בספטמבר · 12:00 בישראל (18:00 ביפן)',ru:'1 сентября · 12:00 в Израиле (18:00 по Японии)',en:'1 Sep · 12:00 Israel (18:00 JST)'},x:{he:'אופציונלי: הזמנה ל-Pokémon Café ב-20 באוקטובר (כל אוקטובר נפתח בבת אחת; לאשר את התאריך באתר הרשמי; המקומות נגמרים בפחות מדקה — כל שמות האורחים מוכנים להדבקה). לא הצלחנו — מוותרים על הרעיון.',ru:'По желанию: бронь в Pokémon Café на 20 октября (весь месяц открывается сразу; проверьте дату на официальном сайте; места разлетаются меньше чем за минуту — имена всех гостей заранее готовы к вставке). Не вышло — отказываемся от идеи.',en:'Optional: Pokémon Café reservation for 20 Oct (the whole month opens at once; confirm the date on the official site; slots go in under a minute — have all guest names ready to paste). If it does not work out, drop the idea.'}},
   {id:'c30',due:'2027-07-31',from:'2027-06-01',w:{he:'יוני–יולי 2027',ru:'Июнь–июль 2027',en:'Jun–Jul 2027'},x:{he:'לוודא באתרים הרשמיים את כל חלונות ההזמנה שנלקחו מפוסט שמור (USJ Express Pass, Pokémon Café, מוזיאון Nintendo) — הכללים לאוקטובר 2027 עשויים להשתנות.',ru:'Проверить на официальных сайтах все окна бронирования, взятые из сохранённого поста (USJ Express Pass, Pokémon Café, музей Nintendo) — правила на октябрь 2027 могут измениться.',en:'Verify on the official sites every booking window taken from a saved post (USJ Express Pass, Pokémon Café, Nintendo Museum) — the rules for Oct 2027 may change.'}},
   {id:'c31',due:'2027-09-27',from:'2027-09-13',w:{he:'שבועיים לפני',ru:'За 2 недели',en:'2 weeks out'},x:{he:'להוריד אפליקציות: Flush (שירותים ציבוריים), Kuli Kuli (תרגום תפריטים ושלטים), GO Taxi.',ru:'Скачать приложения: Flush (общественные туалеты), Kuli Kuli (перевод меню и вывесок), GO Taxi.',en:'Download apps: Flush (public toilets), Kuli Kuli (menu/sign translation), GO Taxi.'}},
  ],
@@ -1233,8 +1233,8 @@ const PX2={
    ['Imo Pippi','Imo Pippi Asakusa',2,'קרם ברולה בטטה','Крем-брюле из батата','Sweet-potato crème brûlée'],
    ['Chacha Kobo Futatsume','Chacha Kobo Futatsume Asakusa',2,'מון בלאן מאצ׳ה','Матча-монблан','Matcha Mont Blanc'],
    ['ICHIRAN Asakusa','Ichiran Asakusa',2,'ראמן, גיבוי קל','Рамэн, простой запасной вариант','Easy ramen fallback'],
-   ['Flipper’s Shibuya','Flipper’s pancake Shibuya',19,'פנקייק אוורירי — בית הקפה שבחרנו','Воздушные панкейки — выбранное кафе','Fluffy pancakes — café pick'],
-   ['Micasadeco & Café','Micasadeco and Cafe Shibuya',19,'פנקייק ריקוטה — בית הקפה שבחרנו','Панкейки с рикоттой — выбранное кафе','Ricotta pancakes — café pick'],
+   ['Flipper’s Shibuya','Flipper’s pancake Shibuya',19,'פנקייק אוורירי — דירוג בינוני (Tabelog 3.11), בלי הזמנות, תור','Воздушные панкейки — рейтинг средний (Tabelog 3.11), без брони, очередь','Fluffy pancakes — middling rating (Tabelog 3.11), no reservations, queues'],
+   ['Micasadeco & Café','Micasadeco and Cafe 6-13-2 Jingumae',19,'פנקייק ריקוטה — עבר ל-6-13-2 Jingumae; בלי הזמנות, ייתכן מעל שעה המתנה','Панкейки с рикоттой — переехало на 6-13-2 Jingumae; без брони, ожидание может быть больше часа','Ricotta pancakes — moved to 6-13-2 Jingumae; no reservations, waits can exceed 1h'],
    ['Nabezo Shibuya','Nabezo Shibuya',19,'שאבו-שאבו ללא הגבלה — ארוחת הערב שבחרנו','Сябу-сябу без ограничений — выбранный ужин','All-you-can-eat shabu-shabu — dinner pick'],
    ['Gyukatsu Motomura','Gyukatsu Motomura Shibuya',19,'קציצת בקר בציפוי שמבשלים לבד','Говяжий катлет, дожариваете сами','Cook-your-own beef cutlet'],
    ['Kura Sushi','Kura Sushi Shibuya',19,'סושי זול וידידותי לילדים','Недорогие суши, удобно с детьми','Cheap, kid-proof sushi'],
@@ -1242,7 +1242,7 @@ const PX2={
    ['I’m Donut?','I’m donut Shibuya',19,'סופגניות ענן, לצפות לתור','Воздушные пончики, будет очередь','Cloud donuts, expect a queue'],
    ['Kumachan Onsen','Kumachan Onsen Shibuya',19,'סיר חם עם דובון','Хот-пот с мишкой','Bear hot pot'],
    ['Menchirashi','Menchirashi carbonara udon Shibuya',19,'אודון קרבונרה','Удон карбонара','Carbonara udon'],
-   ['EDW Yellow','EDW omurice Shibuya',19,'אומוריס עם המבורג','Омурайс с гамбургским стейком','Hamburg omurice'],
+   ['EDW Yellow','EDW omurice Shibuya',19,'אומוריס — תור של 1.5–2 שעות דווח, בלי הזמנות; לא מתאים ל-7','Омурайс — сообщают об очередях 1,5–2 ч, без брони; не для 7 человек','Omurice — 1.5–2h queues reported, no reservations; poor for 7'],
    ['Hakata Furyu Ramen','Hakata Furyu Ramen Shibuya',19,'מילוי אטריות חינם','Бесплатная добавка лапши','Free noodle refills'],
    ['Little Pool Cafe','Little Pool Cafe Omotesando',19,'בית קפה ב-Omotesando','Кафе на Omotesando','Omotesando café'],
    ['Dolce Tacubo','Dolce Tacubo Ginza',20,'גלידה רכה, רק אם עוברים','Мягкое мороженое, только если по пути','Soft serve, only if passing']],
@@ -1250,7 +1250,7 @@ const PX2={
    ['Naniwa Sushi','Naniwa Sushi Namba Dotonbori',4,'מקבל הזמנות, מ-¥3,000 בערך','Есть бронь, от ~¥3 000','Takes reservations, from ~¥3,000'],
    ['Salmon Kat Namba','Salmon Kat Namba',4,'קערות אורז עם סלמון','Рисовые миски с лососем','Salmon rice bowls'],
    ['Unagi Izumo Namba','Unagi Izumo Namba',4,'קערת אורז עם צלופח וחביתה','Рис с угрём и омлетом','Eel and omelette rice bowl'],
-   ['Yoshitake','Yoshitake sukiyaki Nishihonmachi Osaka',6,'צהרי סוקיאקי וואגיו מ-¥2,200 בערך','Обед: сукияки из вагю от ~¥2 200','Wagyu sukiyaki lunch from ~¥2,200'],
+   ['Yoshitake','Yoshitake sukiyaki 1-3-9 Minamihonmachi Osaka',6,'צהרי סוקיאקי וואגיו מ-¥2,200 בערך','Обед: сукияки из вагю от ~¥2 200','Wagyu sukiyaki lunch from ~¥2,200'],
    ['Cafe+82','Cafe+82 Osaka Shinmachi',6,'פודינג קפיברה ¥850, בלי הזמנות','Пудинг-капибара ¥850, только без брони','Capybara pudding ¥850, walk-ins only']],
   kyoto:[
    ['GANSAN','GANSAN Pontocho Kyoto',7,'בשר Matsusaka — ארוחת הגאלה, להזמין ל-7','Говядина Matsusaka — праздничный ужин, бронь на 7','Matsusaka beef — the splurge dinner, book for 7'],
@@ -1279,6 +1279,94 @@ const PX2={
   {t:{he:'לשים לב',ru:'Обратите внимание',en:'Watch out'},x:{he:'ב-Golden Gai יש דמי כניסה; שוק Kizu סגור בימי ראשון, בחגים ובחלק מימי רביעי; Kyo-train Garaku רק בסופי שבוע ובחגים.',ru:'В Golden Gai берут плату за вход; рынок Kizu закрыт по воскресеньям, праздникам и некоторым средам; Kyo-train Garaku — только в выходные и праздники.',en:'Golden Gai bars charge cover; Kizu Market is closed Sundays, holidays and some Wednesdays; the Kyo-train Garaku runs weekends and holidays only.'}}
  ]
 };
+/* ----- Restaurant research (28 Dec 2026). Hours and ratings are as of Dec 2026. Pins are APPROXIMATE (placed by hand next to the nearest
+   station or landmark, not geocoded). food rows: [name, map query, day, he, ru, en, lat, lng]. Applied by px3Apply() after PX2. ----- */
+const PX3={
+ swap:{
+  3:[[' אם בוחרים Tsukiji — ללכת ב-08:00–10:00 לפני teamLab; Toyosu נשאר האופציה שאחרי.',' שימו לב: 3 באוקטובר הוא יום ראשון, ורוב דוכני Tsukiji Outer Market סגורים — לא לבנות עליו לארוחה; אוכלים ב-Toyosu או ב-Odaiba.'],
+     [' Если выбираете Tsukiji — идите 08:00–10:00, до teamLab; Toyosu остаётся вариантом после.',' Внимание: 3 октября — воскресенье, большинство лавок Tsukiji Outer Market закрыто — не рассчитывайте там поесть; ешьте в Toyosu или на Odaiba.'],
+     [' If you pick Tsukiji, go 08:00–10:00 before teamLab; Toyosu stays the after-teamLab option.',' Note: 3 Oct is a Sunday and most Tsukiji Outer Market stalls are shut, so do not count on it for a meal; eat at Toyosu or Odaiba.']]
+ },
+ add:{
+  14:[' ארוחות צהריים במטסומוטו: Okinado (להזמין); חנויות הסובה Kobayashi ו-Kitamon סגורות בימי חמישי.',
+      ' Обед в Мацумото: Okinado (бронировать); соба-рестораны Kobayashi и Kitamon по четвергам закрыты.',
+      ' Matsumoto lunch: Okinado (reserve); the soba shops Kobayashi and Kitamon are closed on Thursdays.'],
+  5:[' אוכל ב-USJ: בכרטיס רגיל אין כניסה חוזרת, ולכן צהריים בתוך הפארק ו-CityWalk רק אחרי היציאה הסופית. Priority Seating ל-Park Side Grille או SAIDO — נפתח בערך ב-5 בספטמבר, 11:00 ביפן.',
+     ' Еда в USJ: по обычному билету повторного входа нет, поэтому обед — в парке, а CityWalk — только после окончательного выхода. Priority Seating в Park Side Grille или SAIDO открывается примерно 5 сентября в 11:00 по Японии.',
+     ' USJ meals: standard passes have no re-entry, so lunch is inside the park and CityWalk only after the final exit. Priority Seating for Park Side Grille or SAIDO opens around 5 Sep, 11:00 JST.'],
+  12:[' ⚠️ מוזיאון Toyota צפוי להיות סגור ביום שלישי 12 באוקטובר (אחרי החג ביום שני הסגירה השבועית עוברת לשלישי). לבדוק בלוח הרשמי ולסדר מחדש את ימי נגויה; SCMaglev סגור בימי שלישי, כך שהחלפה פשוטה לא תעבוד.',
+      ' ⚠️ Музей Toyota, по данным исследования, закрыт во вторник 12 октября (после праздника в понедельник выходной переносится на вторник). Проверьте официальный календарь и переставьте дни в Нагое; SCMaglev по вторникам закрыт, простой обмен не получится.',
+      ' ⚠️ The Toyota Museum is reported closed on Tue 12 Oct (the weekly closure moves to Tuesday after the Monday holiday). Check the official calendar and reorder the Nagoya days; SCMaglev closes Tuesdays, so a straight swap fails.']
+ },
+ food:{
+  tokyo:[
+   ['Kizuna Sushi Akihabara','Kizuna Sushi Akihabara 1-15-18 Sotokanda',1,'ארוחת ערב מאוחרת ליד המלון, עד 23:00 (הזמנה אחרונה); כדאי להזמין','Поздний ужин у отеля, последний заказ 23:00; лучше забронировать','Late dinner near the hotel, last order 23:00; better to book',35.6999,139.7719],
+   ['COCO’S Akihabara','COCO’S Akihabara 2-4-4 Sotokanda',1,'מסעדת משפחות פתוחה עד לפנות בוקר, אם מגיעים מאוחר; איכות בינונית','Семейный ресторан до раннего утра, если приедете поздно; качество среднее','Family restaurant open into the early hours if you arrive late; modest quality',35.7010,139.7708],
+   ['Asakusa Mugitoro Honten','Asakusa Mugitoro Honten Kaminarimon 2-2-4',2,'אורז עם בטטת הרים, ליד Kaminarimon; בסופ״ש ייתכן מינימום הזמנה מ-¥6,050 למבוגר — לאשר','Рис с тёртым ямсом у Kaminarimon; в выходные возможен минимум от ¥6 050 на взрослого — уточнить','Grated-yam rice by Kaminarimon; weekend booking minimum from ¥6,050/adult reported — confirm',35.7101,139.7958],
+   ['Asakusa Kagetsudo','Asakusa Kagetsudo melon pan 2-7-13 Asakusa',2,'מלון-פאן ענק ליד Senso-ji, עד שאוזל; מזומן','Большая мелонпан у Senso-ji, пока не раскупят; наличные','Jumbo melon pan by Senso-ji, until sold out; cash',35.7153,139.7952],
+   ['bills Odaiba','bills Odaiba DECKS',3,'פנקייק ריקוטה ב-DECKS, תפריט ילדים; אפשר להזמין','Панкейки с рикоттой в DECKS, детское меню; можно бронировать','Ricotta pancakes at DECKS, kids menu; bookable',35.6293,139.7757],
+   ['Sushi Zanmai Honten','Sushizanmai Honten Tsukiji 4-11-9',3,'פתוח 24 שעות, גם ביום ראשון; בלי הזמנות','Круглосуточно, в том числе в воскресенье; без брони','Open 24 hours incl. Sunday; no reservations',35.6657,139.7710],
+   ['SATOMI Fooding Akihabara','trattoria Italian SATOMI Fooding Akihabara Izumicho',1,'איטלקי ליד המלון לערבים בימים ב׳–ה׳ ושבת; סגור בראשון ובחגים; קומה 2','Итальянский у отеля, пн–чт и сб; закрыт в вс и праздники; 2 этаж','Italian near the hotel, Mon–Thu and Sat dinners; closed Sun/holidays; 2F',35.6989,139.7748],
+   ['KICHIRI Akihabara','KICHIRI Akihabara ChomChom',17,'איזקאיה עם חדר פרטי, פתוח בראשון; דירוג בינוני','Идзакая с отдельной комнатой, открыта в воскресенье; рейтинг средний','Izakaya with private rooms, open Sunday; modest rating',35.6983,139.7740],
+   ['Inshotei','Inshotei Ueno Park',17,'מטבח יפני בפארק Ueno (גם לצהריים ביום 20); להזמין, לבקש שולחן עם כיסאות','Японская кухня в парке Уэно (или обед в день 20); бронировать, просить стол со стульями','Japanese dining in Ueno Park (or lunch on day 20); book, ask for a chair table',35.7137,139.7726],
+   ['Backlot Cafe (Studio Tour)','Warner Bros Studio Tour Tokyo Backlot Cafe',18,'צהריים בתוך הסיור, בערך באמצע המסלול (הליכה ארוכה עד אליו עם ילד בן 5)','Обед внутри тура, примерно на середине маршрута (долго идти с 5-летним)','Lunch inside the tour, about halfway (a long walk to it with a 5-year-old)',35.7426,139.6470],
+   ['FAMiRES Harajuku','FAMiRES Harakado Harajuku',19,'מסעדת משפחות עם פינת משחק ותפריט ילדים; להזמין','Семейный ресторан с игровым уголком и детским меню; бронировать','Family restaurant with play corner and kids menu; book',35.6692,139.7054],
+   ['Harajuku Sakura-tei','Sakura-tei Harajuku okonomiyaki',19,'אוקונומיאקי שמכינים בשולחן; להיזהר מהפלטה עם ילד בן 5','Окономияки жарите сами; осторожно с плитой и 5-летним','Cook-at-table okonomiyaki; watch the griddle with a 5-year-old',35.6693,139.7075],
+   ['LA COCORICO Shibuya','LA COCORICO GEMS Shibuya',19,'ארוחת ערב אחרי Shibuya Sky; להזמין את החדר הפרטי ל-7','Ужин после Shibuya Sky; бронируйте комнату на 7','Dinner after Shibuya Sky; book the private room for 7',35.6563,139.7030],
+   ['Ponta Honke','Ponta Honke Ueno 3-23-3',20,'טונקאצו ותיק ליד Ameyoko; להזמין בטלפון ל-7, סגור ביום שני','Классический тонкацу у Ameyoko; бронь на 7 по телефону, закрыт в пн','Classic tonkatsu near Ameyoko; book for 7 by phone, closed Mon',35.7079,139.7731],
+   ['Nezu Kamachiku','Nezu Kamachiku udon',20,'אודון ליד מקדש Nezu; ערב בהזמנה בלבד, צהריים בלי הזמנה','Удон у святилища Nezu; ужин только по брони, обед без брони','Udon near Nezu Shrine; dinner by reservation only, lunch walk-in',35.7195,139.7625],
+   ['Kanda Matsuya Honten','Kanda Matsuya soba Sudacho',21,'סובה ותיקה; מזומן בלבד, בלי הזמנות — להגיע מוקדם','Старая соба; только наличные, без брони — приходить пораньше','Old-school soba; cash only, no reservations — go early',35.6961,139.7693],
+   ['Gyuu no Tatsujin Akihabara','Gyuu no Tatsujin private room yakiniku Akihabara Sotokanda 4-4-3',21,'צהרי יאקיניקו בחדר פרטי לפני היציאה ל-Narita; להזמין','Якинику-обед в отдельной комнате перед выездом в Нариту; бронировать','Private-room yakiniku lunch before leaving for Narita; book',35.7003,139.7716]],
+  osaka:[
+   ['Dotonbori Imai Honten','Dotonbori Imai Honten udon',4,'אודון רגוע, חדר פרטי ל-8; להזמין','Спокойный удон, отдельная комната на 8; бронировать','Calm udon, private room for 8; book',34.6686,135.5024],
+   ['Hozenji Yokocho Yakizen','Hozenji Yokocho Yakizen okonomiyaki',4,'אוקונומיאקי שהצוות מבשל, להזמין ל-7; מדרגות, וייתכן פיצול שולחנות','Окономияки готовит персонал, бронь на 7; лестница, могут рассадить','Staff-cooked okonomiyaki, book for 7; stairs, may split tables',34.6678,135.5022],
+   ['ITADAKIMASU Namba Parks','ITADAKIMASU Namba Parks 7F',4,'ליד המלון, מעלית, מטבח עד 22:00; טוב גם אחרי USJ','Рядом с отелем, лифт, кухня до 22:00; годится и после USJ','Near the hotel, lift, kitchen to 22:00; also works after USJ',34.6615,135.5018],
+   ['Park Side Grille (USJ)','Park Side Grille Universal Studios Japan',5,'צהריים בתוך הפארק עם Priority Seating, מנת ילדים','Обед в парке с Priority Seating, детское блюдо','In-park lunch with Priority Seating, kids meal',34.6668,135.4338],
+   ['SAIDO (USJ)','SAIDO Japanese restaurant Universal Studios Japan',5,'ארוחות יפניות בתוך הפארק עם Priority Seating','Японские сеты в парке с Priority Seating','Japanese sets in the park with Priority Seating',34.6663,135.4329],
+   ['Hard Rock Cafe CityWalk','Hard Rock Cafe Universal CityWalk Osaka',5,'ערב אחרי היציאה מהפארק, אפשר להזמין; רועש','Ужин после выхода из парка, можно бронировать; шумно','Dinner after leaving the park, bookable; loud',34.6656,135.4343],
+   ['Italian Dining NATURA','NATURA JO-TERRACE Osaka',6,'צהריים ליד הטירה (JO-TERRACE), אפשר להזמין; כ-15 דקות מהמגדל','Обед у замка (JO-TERRACE), можно бронировать; ~15 мин от башни','Castle lunch at JO-TERRACE, bookable; ~15 min from the keep',34.6883,135.5331],
+   ['Kushikatsu Daruma Janjan','Kushikatsu Daruma Janjan Shinsekai',6,'שיפודים בטיגון ב-Shinsekai, להזמין; חובה סט לאדם מגיל בית ספר; 90 דקות','Кусикацу в Shinsekai, бронировать; сет на каждого школьного возраста; 90 минут','Kushikatsu in Shinsekai, book; a set per person of school age and up; 90 min',34.6508,135.5062]],
+  kyoto:[
+   ['Gontaro Shijo Honten','Gontaro Shijo Honten Kyoto',7,'אודון/סובה ליד Nishiki, בלי הזמנת מקום; סגור ביום רביעי','Удон/соба у Nishiki, без брони мест; закрыт по средам','Udon/soba near Nishiki, no seat booking; closed Wed',35.0042,135.7640],
+   ['Kyo Yakiniku Hiro Pontocho','Kyo Yakiniku Hiro Pontocho Bettei',7,'יאקיניקו וואגיו, להזמין מראש ולבקש קומת קרקע','Вагю якинику, бронировать заранее, просить первый этаж','Wagyu yakiniku, book ahead and ask for the ground floor',35.0050,135.7708],
+   ['Arashiyama Yoshimura','Arashiyama Yoshimura soba',8,'סובה ליד Togetsukyo, בלי הזמנות — להגיע בפתיחה','Соба у Togetsukyo, без брони — приходить к открытию','Soba by Togetsukyo, no booking — arrive at opening',35.0139,135.6776],
+   ['eX cafe Arashiyama','eX cafe Kyoto Arashiyama',8,'צולים דנגו בשולחן; לבדוק ימי סגירה','Жарите данго за столом; проверить выходные','Grill-your-own dango; check closing days',35.0158,135.6774],
+   ['Katsukura Shijo Teramachi','Katsukura Shijo Teramachi',8,'ארוחת ערב טונקאצו ליד המלון, בלי הזמנות','Ужин тонкацу рядом с отелем, без брони','Tonkatsu dinner near the hotel, no booking',35.0038,135.7670],
+   ['Vermillion Cafe','Vermillion Cafe Fushimi Inari',9,'בראנץ׳ אחרי Fushimi Inari; תור בלי הזמנות','Бранч после Fushimi Inari; живая очередь','Brunch after Fushimi Inari; walk-in queue',34.9668,135.7715],
+   ['Okutan Kiyomizu','Sohonke Yudofu Okutan Kiyomizu',9,'טופו חם; להזמין חודש מראש, מזומן בלבד; ישיבה על טאטאמי ומדרגות — קשה לברכיים','Тофу; бронь за месяц, только наличные; татами и ступени — тяжело для коленей','Yudofu; book 1 month ahead, cash only; tatami and steps — hard on knees',34.9962,135.7808],
+   ['Sushi no Musashi Sanjo','Sushi no Musashi Sanjo Honten',9,'סושי על מסוע, ערב; להגיע לפני 18:00','Конвейерные суши на ужин; прийти до 18:00','Conveyor sushi dinner; arrive before 18:00',35.0089,135.7692],
+   ['Todaiji Monzen Nagomi','Todaiji Monzen Nagomi Yumekaze Hiroba',10,'טפניאקי וואגיו ליד Todai-ji, מ-¥7,000 בערך; להזמין ל-7','Вагю теппаньяки у Todai-ji, от ~¥7 000; бронь на 7','Wagyu teppanyaki by Todai-ji, from ~¥7,000; book for 7',34.6848,135.8388],
+   ['Kyoya Kiyomizu Nishiki','Kyoya Kiyomizu Nishiki Fuyacho',10,'ערב ליד המלון, חדר פרטי ל-7 — להזמין','Ужин у отеля, отдельная комната на 7 — бронировать','Dinner by the hotel, private room for 7 — book',35.0057,135.7649]],
+  nagoya:[
+   ['Yamamotoya Sohonke Honke','Yamamotoya Sohonke Honke 3-12-19 Sakae',11,'מיסו ניקומי אודון; פתוח בחג, סגור שלישי–רביעי; להזמין','Мисо-никоми удон; открыт в праздник, закрыт вт–ср; бронировать','Miso-nikomi udon; open on the holiday, closed Tue–Wed; book',35.1650,136.9080],
+   ['GARB CASTELLO','GARB CASTELLO tonarino Meijo Park',11,'איטלקי מרווח בפארק Meijo, להזמין עד חודש מראש','Просторный итальянский в парке Meijo, бронь за месяц','Roomy Italian in Meijo Park, bookable 1 month ahead',35.1915,136.9010],
+   ['Kisoji Kurokawa','Kisoji Kurokawa Nagoya',11,'שאבו-שאבו ליד המלון, אפשר להזמין','Сябу-сябу рядом с отелем, можно бронировать','Shabu-shabu near the hotel, bookable',35.1987,136.9113],
+   ['Misokatsu Yabaton LACHIC','Yabaton Sakae LACHIC',12,'מיסו קאצו, 7F, להזמין ל-7','Мисо-кацу, 7 этаж, бронь на 7','Miso katsu, 7F, book for 7',35.1683,136.9078],
+   ['Hitsumabushi Bincho LACHIC','Hitsumabushi Nagoya Bincho LACHIC',12,'צלופח hitsumabushi, להזמין אונליין; תפריט ילדים','Хицумабуси, бронь онлайн; детское меню','Hitsumabushi eel, book online; kids menu',35.1678,136.9084],
+   ['PLUSTA Bento (SCMaglev)','SCMaglev and Railway Park PLUSTA bento',13,'קופסאות אוכל בצורת רכבת בתוך המוזיאון; לאכול מוקדם','Бенто-поезда в музее; есть пораньше','Train-shaped bento inside the museum; eat early',35.0491,136.8516],
+   ['Shin-Suzume Honten','Shin-Suzume Honten dango Osu',13,'דנגו ב-Osu; לא בטוח שפתוח ביום רביעי, מזומן','Данго в Osu; в среду может быть закрыто, наличные','Dango in Osu; Wednesday opening not guaranteed, cash',35.1593,136.9017],
+   ['Kurokawa Yuan-tei','Kurokawa Yuantei Shimizu Kita-ku Nagoya',13,'ארוחות סט שקטות ליד המלון; להזמין, נגישות לא ברורה','Тихие сеты у отеля; бронировать, доступность не проверена','Quiet set meals near the hotel; book, accessibility unverified',35.1955,136.9155]]
+ ,
+  matsumoto:[
+   ['Okinado','Okinado Matsumoto 2-4-10 Chuo',14,'אוכל מערבי-יפני מ-1933; להזמין, לבקש קומת קרקע','Японо-западная кухня с 1933 года; бронировать, просить 1 этаж','Japanese-Western diner since 1933; reserve, ask for the ground floor',36.2341,137.9704],
+   ['Taiyaki Furusato','Taiyaki Furusato Nawate Matsumoto',14,'טאיאקי ב-Nawate-dori, עד 17:00','Тайяки на Nawate-dori, до 17:00','Taiyaki on Nawate-dori, until 17:00',36.2347,137.9683]],
+  fuji:[
+   ['Fuji Tempura Idaten','Fuji Tempura Idaten Kawaguchiko honten',14,'טמפורה עד 22:00 (הזמנה אחרונה 21:30) — טוב להגעה מאוחרת; להזמין','Тэмпура до 22:00 (посл. заказ 21:30) — на случай позднего приезда; бронировать','Tempura to 22:00 (last order 21:30), good for a late arrival; book',35.4981,138.7672],
+   ['MaxValu Fujikawaguchiko','MaxValu Fujikawaguchiko Kodachi',14,'סופרמרקט עד 23:30','Супермаркет до 23:30','Supermarket open to 23:30',35.4965,138.7520],
+   ['Satoyama (Iyashi no Sato)','Satoyama restaurant Saiko Iyashi no Sato Nenba',15,'הוטו בתוך הכפר (דמי כניסה); שבילים משופעים','Хото внутри деревни (вход платный); неровные дорожки','Hoto inside the village (admission needed); sloping paths',35.5035,138.6616],
+   ['Hoto Kenkyujo','Hoto Kenkyujo Kawaguchi Fujikawaguchiko',15,'הוטו עם פירות ים בצפון האגם; צהריים או ערב מוקדם','Хото с морепродуктами на северном берегу; обед или ранний ужин','Seafood hoto on the north shore; lunch or early dinner',35.5215,138.7640],
+   ['Hotokura Funari','Hotokura Funari Kawaguchiko',15,'ארוחת ערב הוטו באולם גדול, עד בערך 20:30; לבקש שולחן ולא טאטאמי','Ужин хото в большом зале, примерно до 20:30; просить стол, не татами','Hoto dinner in a large hall, to about 20:30; ask for a table, not tatami',35.5005,138.7640],
+   ['Menkyo Kaiden','Menkyo Kaiden Yoshida udon Fujiyoshida',16,'אודון Yoshida; להגיע לפני 11:00, שולחנות טאטאמי נמוכים, מזומן','Ёсида-удон; прийти до 11:00, низкие столы на татами, наличные','Yoshida udon; arrive before 11:00, low tatami tables, cash',35.4770,138.7965],
+   ['Ikemoto Chaya','Ikemoto Chaya Oshino Hakkai',16,'סובה/נשנוש ליד הבריכות; מזומן','Соба или перекус у прудов; наличные','Soba or snack by the ponds; cash',35.4605,138.8332],
+   ['Moose Hills Burger','Moose Hills Burger Katsuyama Fujikawaguchiko',16,'המבורגרים בדרך חזרה מ-Saiko; להזמין בטלפון 0555-72-6691 (לא מאומת)','Бургеры по пути с Saiko; бронь по тел. 0555-72-6691 (не проверено)','Burgers on the way back from Saiko; phone 0555-72-6691 to book (unverified)',35.4975,138.7390]]
+ }
+};
+const px3Apply=()=>{
+ const L3=['he','ru','en'];
+ DAYS=DAYS.map(d=>{const sw=PX3.swap[d.day],add=PX3.add[d.day];if(!sw&&!add)return d;
+  return {...d,x:Object.fromEntries(L3.map((l,i)=>[l,(sw?d.x[l].replace(sw[i][0],sw[i][1]):d.x[l])+(add?add[i]:'')]))}});
+ FOOD=FOOD.map(f=>PX3.food[f[0]]?[f[0],f[1].concat(PX3.food[f[0]].map(([n,q,d,he,ru,en,lat,lng])=>{FLL[n]=[lat,lng];return FD(n,q,'יום '+d+' · '+he+' · 📍≈','День '+d+' · '+ru+' · 📍≈',en+' (day '+d+') · 📍≈')}))]:f);
+};
 const px2Apply=()=>{
  const L3=['he','ru','en'],plus=(o,a)=>Object.fromEntries(L3.map((l,i)=>[l,o[l]+a[i]]));
  DAYS=DAYS.map(d=>{let x=d.x;const sw=PX2.swap[d.day],add=PX2.add[d.day];
@@ -1288,6 +1376,7 @@ const px2Apply=()=>{
  FOOD=FOOD.map(f=>PX2.food[f[0]]?[f[0],f[1].concat(PX2.food[f[0]].map(([n,q,d,he,ru,en])=>FD(n,q,'יום '+d+' · '+he,'День '+d+' · '+ru,en+' (day '+d+')')))]:f);
  CHECKS=CHECKS.map(c=>c.id==='c22'?{...c,...PX2.c22}:PX2[c.id]?{...c,x:plus(c.x,PX2[c.id])}:c).concat(PX2.checks);
  BUDGET=BUDGET.concat([PX2.budget]);
+ px3Apply();
 };
 const pxApply=()=>{
  const L3=['he','ru','en'],tri=a=>({he:a[0],ru:a[1],en:a[2]});
