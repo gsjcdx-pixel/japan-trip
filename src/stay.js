@@ -38,7 +38,7 @@ const PC={
  /* ----- Kyoto, days 4–7 [day numbers = Plan B / base arrays; Plan A numbering differs] ----- */
  '1|Kyoto Four Sisters Residence':{
   rp:[B('Nakagyo: שוק Nishiki (יום 4) ואזור Kamogawa המרכזי','Nakagyo: рынок Nishiki (день 4) и центр у реки Kamogawa','Nakagyo: Nishiki Market (day 4) and the central Kamogawa district')],
-  gc:[B('נראה כמו מגורים בסגנון דירה — לוודא שיש מקום ל-7','Похоже на апартаменты — проверить, что вмещает 7','Looks like an apartment-style residence — check it sleeps 7')]},
+  gc:[]},
  '1|RESI STAY Hotel SUN CHLORELLA':{
   rp:[B('כנראה הקרוב ביותר לתחנת Kyoto — נוח בימים 4, 5, 7 ו-8','Вероятно, ближе всех к станции Kyoto — удобно в дни 4, 5, 7 и 8','Probably the closest to Kyoto Station — handy on days 4, 5, 7 and 8')]},
  '1|Kyoto Sanjo Ohashi':{
