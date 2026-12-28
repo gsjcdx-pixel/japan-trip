@@ -204,7 +204,7 @@ const BOOKINFO={
   N('3 חדרים: Deluxe Studio Twin, Deluxe Studio Double ו-Executive One-Bedroom Apartment Double.','3 номера: Deluxe Studio Twin, Deluxe Studio Double и Executive One-Bedroom Apartment Double.','3 rooms: Deluxe Studio Twin, Deluxe Studio Double, Executive One-Bedroom Apartment Double.'),
   N('צ׳ק-אין 15:00–24:00, צ׳ק-אאוט 11:00. אחסון מזוודות חינם לפני הצ׳ק-אין ואחריו. להביא תעודה מזהה וכרטיס אשראי.','Заселение 15:00–24:00, выезд до 11:00. Бесплатное хранение багажа до заселения и после выезда. Нужны документ с фото и кредитная карта.','Check-in 3:00 PM–12:00 AM, check-out 11:00 AM. Free luggage storage before check-in and after check-out. Bring a photo ID and a credit card.',1),
   N('מס הלינה של אוסקה משולם בנכס (לאדם ללילה).','Налог на проживание в Осаке платится на месте (с человека за ночь).','Pay the Osaka accommodation tax at the property (per person, per night).',1),
-  N('אופציונלי: לכתוב לנכס מראש כדי להכין ספה נפתחת ב-Executive One-Bedroom Apartment Double (בתוספת תשלום).','По желанию: написать в отель заранее, чтобы в Executive One-Bedroom Apartment Double поставили диван-кровать (за доплату).','Optional: message the property ahead to set up a sofa bed in the Executive One-Bedroom Apartment Double (extra charge).'),
+  N('ספה נפתחת אושרה ב-One Bedroom Executive King ב-¥9,000 ללילה. נרשמה העדפה: שני חדרי Deluxe באותה קומה וחדר ה-Executive קומה מעליהם — לפי זמינות בהגעה, לא מובטח.','Диван-кровать подтверждён в One Bedroom Executive King за ¥9 000 за ночь. Пожелание отмечено: два номера Deluxe на одном этаже, Executive этажом выше — по наличию при заезде, не гарантируется.','Sofa bed arranged in the One Bedroom Executive King at ¥9,000 per night. Preference noted: two Deluxe rooms on the same floor, the Executive room one floor above — subject to availability on arrival, not guaranteed.'),
   N('ארוחת בוקר (אופציונלי): ¥2,500 לאדם ללילה; תוספת לילדים בני 6–11 שחולקים מיטות קיימות.','Завтрак по желанию: ¥2 500 с человека за ночь; доплата за детей 6–11 лет на существующих кроватях.','Optional breakfast: ¥2,500 per person per night; extra fee for children aged 6–11 sharing existing beds.')]},
  '1|Kyoto Four Sisters Residence':{ref:'REDACTED',n:[
   N('ביקשנו חדרים קרובים זה לזה (לא מובטח).','Мы просили номера рядом друг с другом (не гарантируется).','Rooms close together were requested (not guaranteed).'),
@@ -583,6 +583,126 @@ const PX={
   {t:{he:'ראות Mt. Fuji',ru:'Видимость Mt. Fuji',en:'Mt. Fuji visibility'},x:{he:'לבדוק את התחזית בלילה שלפני 15 ו-16 באוקטובר; הבקרים הם הבהירים ביותר. אוקטובר הוא מחוץ לחלון הטוב ביותר (נובמבר–פברואר), ולכן 3 לילות ב-Kawaguchiko הם הגידור הנכון.',ru:'Проверяйте прогноз накануне вечером 15 и 16 октября; утра самые ясные. Октябрь вне лучшего окна (ноябрь–февраль), поэтому 3 ночи в Kawaguchiko — правильная страховка.',en:'Check the forecast the night before 15 and 16 Oct; mornings are clearest. October is outside the best Nov–Feb window, which is why 3 nights in Kawaguchiko is the right hedge.'}}
  ]
 };
+/* ----- Reel-review edits, round 2 (27 Dec 2026): sentence swaps, day-text additions, food pins, checklist, budget, tips. Applied by pxApply() after PX ----- */
+const PX2={
+ swap:{
+  4:[['(כ-2 שעות ו-30 דקות; כדאי להזמין מושבים D ו-E בצד ימין לנוף להר פוג׳י, ובמזוודות גדולות מושבים עם מקום למטען)','(כ-2 שעות ו-30 דקות). לנוף להר פוג׳י — מושב E (ברכב Green: D). ל-7: שורה של 3 (A+B+C) ועוד שתי שורות של 2 (D+E), כדי שאף אחד לא יישאר לבד במושב אמצעי. מזוודות מעל 160 ס״מ (סך המידות, עד 250) מחייבות הזמנת מושב עם אזור מטען גדול — למדוד לפני ההזמנה. ההזמנה נפתחת חודש מראש ב-10:00 שעון יפן'],
+     ['(около 2 ч 30 мин; бронируйте места D и E справа — вид на Фудзи, а для больших чемоданов — места с багажным отсеком)','(около 2 ч 30 мин). Для вида на Фудзи — место E (в вагоне Green — D). На 7 человек: ряд из 3 мест (A+B+C) и два ряда по 2 (D+E), чтобы никто не сидел один на среднем месте. Чемоданы более 160 см (сумма измерений, до 250 см) требуют бронирования места с отсеком для крупного багажа — измерьте заранее. Бронирование открывается за месяц в 10:00 по Японии'],
+     ['(~2h 30m; reserve seats D & E on the right side for Mt. Fuji views, and seats with oversized-luggage space for big suitcases)','(~2h 30m). For Mt. Fuji views take seat E (D in the Green car). For 7: one 3-seat row (A+B+C) plus two 2-seat rows (D+E), so nobody is alone in a middle seat. Suitcases over 160 cm total dimensions (up to 250 cm) need an oversized-baggage seat reservation — measure them before booking. Seats open one month ahead at 10:00 JST']],
+  7:[[' ערב: טיול לילי בקיוטו — גשר Shijo ← סמטת Pontocho (ארוחת ערב) ← Gion.',' ערב (חלוקה לקבוצות, למי שיש כוח): Yasaka Pagoda בדמדומים ← מקדש Yasaka עם הפנסים הדולקים (חינם) ← Hanamikoji (לצלם רק ברחוב הראשי; בסמטאות הפרטיות קנס ¥10,000) ← תעלת Shirakawa ← סמטת Pontocho, ארוחת ערב חגיגית ב-GANSAN (בשר Matsusaka).'],
+     [' Вечер: ночная прогулка по Киото — мост Shijo → переулок Pontocho (ужин) → Gion.',' Вечер (для тех, у кого есть силы): Yasaka Pagoda в сумерках → святилище Yasaka с зажжёнными фонарями (бесплатно) → Hanamikoji (фото только на главной улице; в частных переулках штраф ¥10,000) → канал Shirakawa → переулок Pontocho, праздничный ужин в GANSAN (говядина Matsusaka).'],
+     [' Evening: a Kyoto night walk — Shijo Bridge → Pontocho Alley (dinner) → Gion.',' Evening (split-group, whoever has energy): Yasaka Pagoda at dusk → Yasaka Shrine with the lanterns lit (free) → Hanamikoji (photos on the main street only; ¥10,000 fine in the private side lanes) → Shirakawa canal → Pontocho Alley for the splurge dinner at GANSAN (Matsusaka beef).']],
+  10:[['טיול חצי יום ברכבת לפארק Nara (כ-45 דקות): מאכילים את האיילים שמרכינים ראש ורואים את הבודהה הגדול ב-Todai-ji. טיפ: הפארק שטוח אבל פרוס — מונית או אוטובוס בין Todai-ji ל-Kasuga Taisha, ומגיעים מוקדם.','טיול חצי יום ברכבת לנארה (כ-45 דקות). לא לעצור בפארק האיילים העמוס שליד התחנה: להמשיך 15–20 דקות ל-Todai-ji (הבודהה הגדול) ולגנים השקטים Yoshikien ו-Isuien. האיילים חיות בר ועלולים להיות אגרסיביים ליד אוכל — להרחיק עוגיות מלירון, לא להאכיל בגובה הפנים שלו, והסבים שומרים מרחק כשאחרים מאכילים. טיפ: מגיעים מוקדם; מונית או אוטובוס למרחקים.'],
+      ['Полдня в парке Nara (поездом около 45 мин): кормим кланяющихся оленей и смотрим на Большого Будду в Todai-ji. Совет: парк ровный, но большой — между Todai-ji и Kasuga Taisha на такси или автобусе, приходите пораньше.','Полдня в Наре (поездом около 45 мин). Не задерживайтесь в людном оленьем парке у станции: пройдите ещё 15–20 минут к Todai-ji (Большой Будда) и тихим садам Yoshikien и Isuien. Олени дикие и могут быть агрессивны из-за еды — держите крекеры подальше от Лирона, не кормите на уровне его лица, бабушка и дедушка держатся в стороне. Совет: приходите пораньше; длинные отрезки — на такси или автобусе.'],
+      ['Half-day trip by train to Nara Park (~45 min): feed the bowing deer and see the Great Buddha at Todai-ji. Tip: the park is flat but spread out — taxi or bus between Todai-ji and Kasuga Taisha, and go early.','Half-day trip by train to Nara (~45 min). Do not stop at the crowded deer park by the station: walk 15–20 minutes further to Todai-ji (Great Buddha) and the quiet Yoshikien and Isuien gardens. The deer are wild and can get aggressive around food — keep crackers away from Liron, no feeding at his face height, and the grandparents keep their distance when others feed. Tip: go early, and taxi or bus the longer stretches.']],
+  18:[[/ ערב \(חלוקה לקבוצות\) ב-Shinjuku:.*$/,' ערב (חלוקה לקבוצות), טיול לילי ב-Shinjuku (כ-1.5 ק״מ, 2–3 שעות, מ-18:00): Omoide Yokocho (לאכול כאן) ← שלט החתול התלת-ממדי ← אולם האוכל ב-Kabukicho Tower ← ראש Godzilla ← Golden Gai (ברים זעירים, לרוב עם דמי כניסה — למבוגרים בלבד). לירון והסבים חוזרים אחרי Godzilla. אם יש כוח, פותחים לפני החשכה בתצפית החינמית בבניין הממשלה המטרופוליטני. רמן וואגיו מאוחר: Wagyu Ramen Goku (לבדוק איזה סניף).'],
+      [/ Вечер \(для части группы\) в Shinjuku:.*$/,' Вечер (для части группы), ночная прогулка по Shinjuku (около 1,5 км, 2–3 ч, с 18:00): Omoide Yokocho (ужинаем здесь) → 3D-кот на экране → фуд-холл Kabukicho Tower → голова Годзиллы → Golden Gai (крошечные бары, часто с платой за вход — только взрослые). Лирон и бабушка с дедушкой уходят после Годзиллы. Если есть силы, начните засветло с бесплатной смотровой в здании мэрии. Поздний рамэн с вагю: Wagyu Ramen Goku (проверьте, какой филиал).'],
+      [/ Evening \(split-group\) in Shinjuku:.*$/,' Evening (split-group), a Shinjuku night walk (~1.5 km, 2–3 hrs, from ~18:00): Omoide Yokocho (eat here) → 3D cat billboard → Kabukicho Tower food hall → Godzilla Head → Golden Gai (tiny bars, many with a cover charge — adults only). Liron and the grandparents peel off after Godzilla. If energy allows, start before dark at the free Metropolitan Government Building deck. Late wagyu ramen: Wagyu Ramen Goku (check which branch).']]
+ },
+ add:{
+  2:[' שעון העומס: Senso-ji ב-06:00–08:00 או אחרי 20:00; ב-Skytree להגיע לפתיחה. אוכל רחוב ב-Asakusa (לבחור 2–3): כריך עוגת גבינה מטוגן של Age.3, דנגו/שייק תות ב-Asakusa Soratsuki, קרם ברולה בטטה של Imo Pippi, מון בלאן מאצ׳ה של Chacha Kobo; ראמן ICHIRAN כגיבוי. אופציונלי: רחוב Kappabashi לכלי מטבח.',
+     ' Часы пик: Senso-ji — 06:00–08:00 или после 20:00; на Skytree приходите к открытию. Уличная еда в Asakusa (выберите 2–3): жареный сэндвич-чизкейк Age.3, данго/клубничный смузи Asakusa Soratsuki, крем-брюле из батата Imo Pippi, матча-монблан Chacha Kobo; рамэн ICHIRAN как запасной вариант. По желанию: улица Kappabashi (кухонная утварь).',
+     ' Crowd clock: Senso-ji 06:00–08:00 or after 20:00; be at Skytree for opening. Asakusa street food (pick 2–3): Age.3 fried cheesecake sandwich, Asakusa Soratsuki dango / strawberry smoothie, Imo Pippi sweet-potato crème brûlée, Chacha Kobo matcha Mont Blanc; ICHIRAN ramen as the fallback. Optional: Kappabashi Street for kitchenware.'],
+  3:[' אם בוחרים Tsukiji — ללכת ב-08:00–10:00 לפני teamLab; Toyosu נשאר האופציה שאחרי.',
+     ' Если выбираете Tsukiji — идите 08:00–10:00, до teamLab; Toyosu остаётся вариантом после.',
+     ' If you pick Tsukiji, go 08:00–10:00 before teamLab; Toyosu stays the after-teamLab option.'],
+  4:[' אם יש כוח: מקדש Namba Yasaka (במת ראש האריה, כ-20 דקות, תמונה יפה ללירון). חלופה לארוחת ערב (במקום, לא בנוסף): Naniwa Sushi (מקבל הזמנות), Salmon Kat Namba או Unagi Izumo Namba.',
+     ' Если есть силы: святилище Namba Yasaka (сцена-голова льва, около 20 минут, отличное фото для Лирона). Альтернатива ужину (вместо, не в дополнение): Naniwa Sushi (есть бронь), Salmon Kat Namba или Unagi Izumo Namba.',
+     ' If energy allows: Namba Yasaka Shrine (lion-head stage, ~20 minutes, a great photo for Liron). Dinner alternative (instead, not in addition): Naniwa Sushi (takes reservations), Salmon Kat Namba or Unagi Izumo Namba.'],
+  5:[' תוכנית USJ: להגיע עד 07:30 ולפתוח באטרקציה שה-Express Pass לא מכסה. לרשום את כל 7 הכרטיסים באפליקציה מראש; בפנים לקחת כרטיס כניסה חוזרת ל-Nintendo World (חינם). Yoyakunori להמתנה חינמית ל-Snoopy ול-Minion Freeze Ray; Child Switch כדי שמבוגרים יתחלפו ליד לירון; תור ל-Kinopio’s Café ב-LINE/מייל בסביבות 10:00. 3 צמידי Power-Up Band (לכל הילדים, ¥5,600 כל אחד). לבדוק תאריכי Halloween Horror Nights 2027 — אם יש זומבים אחרי 18:00, לתכנן מסלול שעוקף אותם או לצאת לפני.',
+     ' План USJ: прийти к 07:30 и начать с аттракциона, не входящего в Express Pass. Заранее зарегистрировать все 7 билетов в приложении; внутри взять бесплатный билет повторного входа в Nintendo World. Yoyakunori — бесплатная запись на Snoopy и Minion Freeze Ray; Child Switch, чтобы взрослые менялись с Лироном; очередь в Kinopio’s Café через LINE/почту около 10:00. 3 браслета Power-Up Band (всем детям, по ¥5,600). Проверить даты Halloween Horror Nights 2027 — если зомби выходят после 18:00, продумать обход или уйти раньше.',
+     ' USJ game plan: arrive by 07:30 and start with a priority ride the Express Pass does not cover. Register all 7 tickets in the app beforehand; inside, grab the free Nintendo World re-entry ticket. Yoyakunori free standby for the Snoopy and Minion Freeze Ray rides; Child Switch so adults take turns with Liron; join the Kinopio’s Café queue by LINE/email around 10:00. 3 Power-Up Bands (all kids, ¥5,600 each). Check the 2027 Halloween Horror Nights dates — if zombies are out after 18:00, plan a route around them or leave before.'],
+  6:[' צהריים (במקום נשנושי Kuromon): סוקיאקי וואגיו ב-Yoshitake. בדרך, אם עוברים: פודינג קפיברה ב-Cafe+82. כלל הקושיקאטסו ב-Shinsekai: טובלים ברוטב פעם אחת בלבד. שוק Kizu כנראה לא רלוונטי (סגור בימי ראשון, בחגים ובחלק מימי רביעי) — להחליף רק אם לוח אוקטובר 2027 מראה שהוא פתוח. לקבוצה נפרדת: ארקדת Tenjinbashisuji או בתי הקפה ב-Nakazakicho. Osaka Amazing Pass — לא משתלם ביום הזה.',
+     ' Обед (вместо перекусов на Kuromon): сукияки из вагю в Yoshitake. По пути, если мимо: пудинг-капибара в Cafe+82. Правило кусикацу в Shinsekai: макать в соус только один раз. Рынок Kizu вряд ли подойдёт (закрыт по воскресеньям, праздникам и в некоторые среды) — менять только если в календаре на октябрь 2027 он открыт. Для части группы: крытая аркада Tenjinbashisuji или кафе Nakazakicho. Osaka Amazing Pass в этот день не окупается.',
+     ' Lunch (instead of a Kuromon graze): wagyu sukiyaki at Yoshitake. Only if passing: the capybara pudding at Cafe+82. Kushikatsu rule in Shinsekai: dip in the shared sauce once only. Kizu Market probably does not work (closed Sundays, holidays and some Wednesdays) — swap only if its Oct 2027 calendar shows it open. Split-group option: the Tenjinbashisuji arcade or the Nakazakicho café streets. The Osaka Amazing Pass does not pay off this day — skip.'],
+  7:[' שוק Nishiki נסגר לקראת ערב — להגיע לפני כן. אופציונלי לקבוצה נפרדת: Kinkaku-ji (מקדש הזהב) אחה״צ — לא לכל הקבוצה.',
+     ' Рынок Nishiki к вечеру закрывается — приходите раньше. По желанию для части группы: Kinkaku-ji (Золотой павильон) после обеда — не всей группой.',
+     ' Nishiki stalls wind down toward evening, so go before then. Optional split-group: Kinkaku-ji (Golden Pavilion) in the afternoon — not the whole group.'],
+  8:[' אפשר גם Otagi Nenbutsuji (פסלי אבן מיסטיים). GANSAN היא ארוחת הגאלה בקיוטו — Menbaka רק אם רוצים שתי ארוחות גדולות.',
+     ' Также можно Otagi Nenbutsuji (мистические каменные статуи). Праздничный ужин в Киото — GANSAN; Menbaka только если хочется два больших ужина.',
+     ' Otagi Nenbutsuji (mystical stone statues) is also worth it. GANSAN is the Kyoto splurge — add Menbaka only if the group wants two big dinners.'],
+  9:[' צופים לעומס ב-Kiyomizu — לא להתעכב בדוחק עם לירון. את טיול הלילה ב-Gion אפשר לקצר ולחזור עליו למי שפספס.',
+     ' В Kiyomizu будет людно — не задерживайтесь в толпе с Лироном. Кто пропустил ночную прогулку по Gion, может повторить её в коротком варианте.',
+     ' Expect Kiyomizu crowds — do not linger in the crush with Liron. Whoever missed the Gion night walk can do a short version tonight.'],
+  11:[' לטעום בנגויה: miso katsu ו-hitsumabushi.',' Попробовать в Нагое: miso katsu и hitsumabushi.',' Try once in Nagoya: miso katsu and hitsumabushi.'],
+  14:[' נשנוש לרכבת מנגויה: tenmusu (כדורי אורז עם טמפורה שרימפס).',' Перекус в поезд из Нагои: tenmusu (рисовые шарики с креветкой в темпуре).',' Station snack leaving Nagoya: tenmusu (shrimp-tempura rice balls).'],
+  15:[' לפני שיוצאים בודקים במצלמות החיות (Fuji-san Watcher). הרכבל (כ-¥1,200 הלוך-חזור) רק בבוקר בהיר ורגוע. Oishi Park בשעות אחה״צ המאוחרות (kochia אדום באמצע אוקטובר).',
+      ' Перед выходом проверьте веб-камеры (Fuji-san Watcher). Канатка (около ¥1,200 туда-обратно) — только ясным тихим утром. Oishi Park — ближе к вечеру (красная кохия в середине октября).',
+      ' Check the live cameras (Fuji-san Watcher) before setting out. Ropeway (~¥1,200 return) only on a clear, calm morning. Oishi Park in the late afternoon (red kochia in mid-October).'],
+  16:[' צהריים: Yoshida udon ב-Fujiyoshida (¥500–900, עם משחת suridane; בחלק מהמקומות בשר סוס — לבדוק לפני שמזמינים לילדים).',
+      ' Обед: Yoshida udon в Fujiyoshida (¥500–900, с пастой suridane; кое-где кладут конину — проверьте перед заказом детям).',
+      ' Lunch: Yoshida udon in Fujiyoshida (¥500–900, with suridane spice paste; some shops use horse meat — check before ordering for the kids).'],
+  19:[' להתחיל ב-Meiji Jingu לפני 09:00; Shibuya Crossing הכי יפה אחרי 20:00. בית קפה: פנקייק ב-Flipper’s או Micasadeco (אם התור קצר). ארוחת ערב: Nabezo (שאבו-שאבו/סוקיאקי ללא הגבלה, קל ל-7).',
+      ' Начните с Meiji Jingu до 09:00; Shibuya Crossing красивее всего после 20:00. Кафе: панкейки в Flipper’s или Micasadeco (если очередь короткая). Ужин: Nabezo (сябу-сябу/сукияки без ограничений, удобно на 7).',
+      ' Start at Meiji Jingu before 09:00; Shibuya Crossing is best after 20:00. Café: pancakes at Flipper’s or Micasadeco (if the queue is short). Dinner: Nabezo (all-you-can-eat shabu-shabu / sukiyaki, easy for 7).'],
+  20:[' אם עוברים בגינזה: גלידה רכה ב-Dolce Tacubo. קופונים דיגיטליים (taxfreeshops.jp) אולי מצטברים עם הפטור ממס — לא מאומת, לבדוק ב-2027.',
+      ' Если будете в Гиндзе: мягкое мороженое Dolce Tacubo. Цифровые купоны (taxfreeshops.jp), возможно, суммируются с tax-free — не проверено, уточнить в 2027.',
+      ' If passing through Ginza: Dolce Tacubo soft serve. Digital coupons (taxfreeshops.jp) may stack with tax-free — unverified, re-check in 2027.']
+ },
+ /* food rows: [name, map query, day, he, ru, en] */
+ food:{
+  tokyo:[
+   ['Age.3 Asakusa','Age.3 Asakusa',2,'כריך עוגת גבינה מטוגן','Жареный сэндвич-чизкейк','Fried cheesecake sandwich'],
+   ['Asakusa Soratsuki','Asakusa Soratsuki',2,'דנגו ושייק תות','Данго и клубничный смузи','Dango and strawberry smoothie'],
+   ['Imo Pippi','Imo Pippi Asakusa',2,'קרם ברולה בטטה','Крем-брюле из батата','Sweet-potato crème brûlée'],
+   ['Chacha Kobo Futatsume','Chacha Kobo Futatsume Asakusa',2,'מון בלאן מאצ׳ה','Матча-монблан','Matcha Mont Blanc'],
+   ['ICHIRAN Asakusa','Ichiran Asakusa',2,'ראמן, גיבוי קל','Рамэн, простой запасной вариант','Easy ramen fallback'],
+   ['Flipper’s Shibuya','Flipper’s pancake Shibuya',19,'פנקייק אוורירי — בית הקפה שבחרנו','Воздушные панкейки — выбранное кафе','Fluffy pancakes — café pick'],
+   ['Micasadeco & Café','Micasadeco and Cafe Shibuya',19,'פנקייק ריקוטה — בית הקפה שבחרנו','Панкейки с рикоттой — выбранное кафе','Ricotta pancakes — café pick'],
+   ['Nabezo Shibuya','Nabezo Shibuya',19,'שאבו-שאבו ללא הגבלה — ארוחת הערב שבחרנו','Сябу-сябу без ограничений — выбранный ужин','All-you-can-eat shabu-shabu — dinner pick'],
+   ['Gyukatsu Motomura','Gyukatsu Motomura Shibuya',19,'קציצת בקר בציפוי שמבשלים לבד','Говяжий катлет, дожариваете сами','Cook-your-own beef cutlet'],
+   ['Kura Sushi','Kura Sushi Shibuya',19,'סושי זול וידידותי לילדים','Недорогие суши, удобно с детьми','Cheap, kid-proof sushi'],
+   ['Nanaya Aoyama','Nanaya Aoyama matcha gelato',19,'ג׳לטו מאצ׳ה ב-7 עוצמות','Матча-джелато, 7 степеней крепости','Matcha gelato, 7 intensities'],
+   ['I’m Donut?','I’m donut Shibuya',19,'סופגניות ענן, לצפות לתור','Воздушные пончики, будет очередь','Cloud donuts, expect a queue'],
+   ['Kumachan Onsen','Kumachan Onsen Shibuya',19,'סיר חם עם דובון','Хот-пот с мишкой','Bear hot pot'],
+   ['Menchirashi','Menchirashi carbonara udon Shibuya',19,'אודון קרבונרה','Удон карбонара','Carbonara udon'],
+   ['EDW Yellow','EDW omurice Shibuya',19,'אומוריס עם המבורג','Омурайс с гамбургским стейком','Hamburg omurice'],
+   ['Hakata Furyu Ramen','Hakata Furyu Ramen Shibuya',19,'מילוי אטריות חינם','Бесплатная добавка лапши','Free noodle refills'],
+   ['Little Pool Cafe','Little Pool Cafe Omotesando',19,'בית קפה ב-Omotesando','Кафе на Omotesando','Omotesando café'],
+   ['Dolce Tacubo','Dolce Tacubo Ginza',20,'גלידה רכה, רק אם עוברים','Мягкое мороженое, только если по пути','Soft serve, only if passing']],
+  osaka:[
+   ['Naniwa Sushi','Naniwa Sushi Namba Dotonbori',4,'מקבל הזמנות, מ-¥3,000 בערך','Есть бронь, от ~¥3 000','Takes reservations, from ~¥3,000'],
+   ['Salmon Kat Namba','Salmon Kat Namba',4,'קערות אורז עם סלמון','Рисовые миски с лососем','Salmon rice bowls'],
+   ['Unagi Izumo Namba','Unagi Izumo Namba',4,'קערת אורז עם צלופח וחביתה','Рис с угрём и омлетом','Eel and omelette rice bowl'],
+   ['Yoshitake','Yoshitake sukiyaki Nishihonmachi Osaka',6,'צהרי סוקיאקי וואגיו מ-¥2,200 בערך','Обед: сукияки из вагю от ~¥2 200','Wagyu sukiyaki lunch from ~¥2,200'],
+   ['Cafe+82','Cafe+82 Osaka Shinmachi',6,'פודינג קפיברה ¥850, בלי הזמנות','Пудинг-капибара ¥850, только без брони','Capybara pudding ¥850, walk-ins only']],
+  kyoto:[
+   ['GANSAN','GANSAN Pontocho Kyoto',7,'בשר Matsusaka — ארוחת הגאלה, להזמין ל-7','Говядина Matsusaka — праздничный ужин, бронь на 7','Matsusaka beef — the splurge dinner, book for 7'],
+   ['Hanamoto Steak House','Hanamoto Steak House Gion',7,'דלפק טפניאקי קטן — חלופה','Небольшая стойка теппаньяки — альтернатива','Small teppanyaki counter — alternative'],
+   ['Kyo-Unawa','Kyo-Unawa Gion Yasaka',7,'צלופח על גחלים — חלופה','Угорь на углях — альтернатива','Charcoal-grilled eel — alternative']]
+ },
+ c4:[' לקנות חבילה עם כניסה מובטחת ל-Super Nintendo World (כרטיסי הכניסה בנפרד) ולבדוק קודם את הגובה של כל רוכב.',' Берите пакет с гарантированным входом в Super Nintendo World (входные билеты отдельно) и заранее проверьте рост каждого.',' Buy a bundle with guaranteed Super Nintendo World entry (admission tickets are separate) and check every rider’s height first.'],
+ c30:[' גם: מחיר ושעות של Yoshitake, כניסה ללא הזמנה ב-Cafe+82, התור ל-Kinopio’s Café ומחיר ה-Power-Up Band.',' Также: цена и часы Yoshitake, вход без брони в Cafe+82, очередь в Kinopio’s Café и цена Power-Up Band.',' Also: Yoshitake price and hours, Cafe+82 walk-in policy, the Kinopio’s Café queue and the Power-Up Band price.'],
+ /* Fraser confirmed the sofa bed by email (24 Dec 2026) */
+ c22:{w:{he:'אושר · בהגעה לאוסקה',ru:'Подтверждено · по приезде в Осаку',en:'Confirmed · on the Osaka arrival'},
+  x:{he:'Fraser Residence Nankai Osaka: הספה הנפתחת אושרה (¥9,000 ללילה) — אין צורך לכתוב שוב. בהגעה לוודא שהוכנה, ולשאול על שני חדרי Deluxe באותה קומה.',ru:'Fraser Residence Nankai Osaka: диван-кровать подтверждён (¥9 000 за ночь) — писать повторно не нужно. По приезде проверить, что он готов, и спросить про два номера Deluxe на одном этаже.',en:'Fraser Residence Nankai Osaka: the sofa bed is confirmed (¥9,000 per night) — no need to write again. On arrival check it is set up and ask about the two Deluxe rooms on the same floor.'}},
+ fraserNote:['ספה נפתחת אושרה ב-One Bedroom Executive King ב-¥9,000 ללילה. נרשמה העדפה: שני חדרי Deluxe באותה קומה וחדר ה-Executive קומה מעליהם — לפי זמינות בהגעה, לא מובטח.','Диван-кровать подтверждён в One Bedroom Executive King за ¥9 000 за ночь. Пожелание отмечено: два номера Deluxe на одном этаже, Executive этажом выше — по наличию при заезде, не гарантируется.','Sofa bed arranged in the One Bedroom Executive King at ¥9,000 per night. Preference noted: two Deluxe rooms on the same floor, the Executive room one floor above — subject to availability on arrival, not guaranteed.'],
+ checks:[
+  {id:'c33',due:'2027-08-31',from:'2027-07-01',w:{he:'קיץ 2027',ru:'Лето 2027',en:'Summer 2027'},x:{he:'כשמתפרסם לוח ה-Halloween של USJ: לבדוק אם יש זומבים ב-5 באוקטובר ומאיזו שעה.',ru:'Когда USJ опубликует расписание Halloween: будут ли зомби 5 октября и с какого часа.',en:'When USJ publishes its Halloween schedule: check whether zombies run on 5 Oct and from what time.'}},
+  {id:'c34',due:'2027-09-27',from:'2027-09-13',w:{he:'שבועיים לפני',ru:'За 2 недели',en:'2 weeks out'},x:{he:'להוריד את אפליקציית USJ, לפתוח חשבון ולהתכונן לרשום את 7 הכרטיסים לפני 5 באוקטובר.',ru:'Скачать приложение USJ, создать аккаунт и зарегистрировать 7 билетов до 5 октября.',en:'Download the USJ app, create an account and plan to register all 7 tickets before 5 Oct.'}},
+  {id:'c35',due:'2027-08-31',from:'2027-07-01',w:{he:'קיץ 2027',ru:'Лето 2027',en:'Summer 2027'},x:{he:'להזמין ארוחת ערב ב-GANSAN (Pontocho) ל-7 ב-7 באוקטובר, ולוודא ישיבה ללירון.',ru:'Забронировать ужин в GANSAN (Pontocho) на 7 человек на 7 октября, уточнить место для Лирона.',en:'Book GANSAN (Pontocho) for 7 on 7 Oct and confirm seating for Liron.'}},
+  {id:'c36',due:'2027-09-20',from:'2027-09-01',w:{he:'ספטמבר 2027',ru:'Сентябрь 2027',en:'Sep 2027'},x:{he:'אופציונלי: להזמין Naniwa Sushi (אוסקה) ל-7 ל-4 באוקטובר.',ru:'По желанию: забронировать Naniwa Sushi (Осака) на 7 человек на 4 октября.',en:'Optional: reserve Naniwa Sushi (Osaka) for 7 on 4 Oct.'}},
+  {id:'c37',due:'2027-08-31',from:'2027-07-01',w:{he:'לפני קניית כרטיסי רכבת',ru:'До покупки проездных',en:'Before buying any rail pass'},x:{he:'להריץ מחשבון JR Pass עם מחירי אוקטובר 2027 ל-7 (כולל ילדים) — כנראה כרטיסים בודדים משתלמים יותר.',ru:'Посчитать в калькуляторе JR Pass по ценам октября 2027 на 7 человек (с детскими) — вероятно, отдельные билеты выгоднее.',en:'Run a JR Pass calculator with Oct 2027 fares for 7 (child fares too) — individual tickets likely win.'}}
+ ],
+ budget:{k:{he:'תוספות USJ: 3 צמידי Power-Up Band',ru:'USJ: 3 браслета Power-Up Band',en:'USJ extras: 3 Power-Up Bands'},lo:16800,hi:16800},
+ prac:[
+  {t:{he:'נימוסים ב-Gion',ru:'Этикет в Gion',en:'Gion etiquette'},x:{he:'מותר לצלם ברחוב הראשי Hanamikoji; בסמטאות הפרטיות קנס ¥10,000.',ru:'Фото на главной улице Hanamikoji можно; в частных переулках штраф ¥10,000.',en:'Photos on Hanamikoji main street are fine; the private side lanes carry a ¥10,000 fine.'}},
+  {t:{he:'איילים בנארה',ru:'Олени в Наре',en:'Nara deer'},x:{he:'חיות בר שתוקפות בשביל אוכל — לשמור חטיפים היטב ליד לירון והסבים.',ru:'Дикие и агрессивны из-за еды — прячьте снеки рядом с Лироном и старшими.',en:'Wild and food-aggressive — keep snacks secured around Liron and the grandparents.'}},
+  {t:{he:'USJ',ru:'USJ',en:'USJ'},x:{he:'Child Switch, המתנה חינמית Yoyakunori, רישום כרטיסים באפליקציה וכרטיס כניסה חוזרת ל-Nintendo World — ראו יום 5.',ru:'Child Switch, бесплатная запись Yoyakunori, регистрация билетов в приложении и повторный вход в Nintendo World — см. день 5.',en:'Child Switch, Yoyakunori free standby, app ticket registration and the Nintendo World re-entry ticket — see day 5.'}},
+  {t:{he:'קודים ברכבת התחתית בטוקיו',ru:'Коды метро Токио',en:'Tokyo subway codes'},x:{he:'צבע + אות + מספר (G19 = קו Ginza, תחנה 19, Asakusa). המספרים רצים לפי הסדר. קווים עיקריים: Ginza (כתום), Marunouchi (אדום), Hibiya (כסף), Hanzomon (סגול), Oedo (מג׳נטה).',ru:'Цвет + буква + номер (G19 = линия Ginza, станция 19, Asakusa). Номера идут по порядку. Основные линии: Ginza (оранжевая), Marunouchi (красная), Hibiya (серебристая), Hanzomon (фиолетовая), Oedo (пурпурная).',en:'Colour + letter + number (G19 = Ginza Line, station 19, Asakusa). Numbers run in order. Main lines: Ginza (orange), Marunouchi (red), Hibiya (silver), Hanzomon (purple), Oedo (magenta).'}},
+  {t:{he:'לשים לב',ru:'Обратите внимание',en:'Watch out'},x:{he:'ב-Golden Gai יש דמי כניסה; שוק Kizu סגור בימי ראשון, בחגים ובחלק מימי רביעי; Kyo-train Garaku רק בסופי שבוע ובחגים.',ru:'В Golden Gai берут плату за вход; рынок Kizu закрыт по воскресеньям, праздникам и некоторым средам; Kyo-train Garaku — только в выходные и праздники.',en:'Golden Gai bars charge cover; Kizu Market is closed Sundays, holidays and some Wednesdays; the Kyo-train Garaku runs weekends and holidays only.'}}
+ ]
+};
+const px2Apply=()=>{
+ const L3=['he','ru','en'],plus=(o,a)=>Object.fromEntries(L3.map((l,i)=>[l,o[l]+a[i]]));
+ DAYS=DAYS.map(d=>{let x=d.x;const sw=PX2.swap[d.day],add=PX2.add[d.day];
+  if(sw)x=Object.fromEntries(L3.map((l,i)=>[l,x[l].replace(sw[i][0],sw[i][1])]));
+  if(add)x=plus(x,add);
+  return sw||add?{...d,x}:d});
+ FOOD=FOOD.map(f=>PX2.food[f[0]]?[f[0],f[1].concat(PX2.food[f[0]].map(([n,q,d,he,ru,en])=>FD(n,q,'יום '+d+' · '+he,'День '+d+' · '+ru,en+' (day '+d+')')))]:f);
+ CHECKS=CHECKS.map(c=>c.id==='c22'?{...c,...PX2.c22}:PX2[c.id]?{...c,x:plus(c.x,PX2[c.id])}:c).concat(PX2.checks);
+ BUDGET=BUDGET.concat([PX2.budget]);
+};
 const pxApply=()=>{
  const L3=['he','ru','en'],tri=a=>({he:a[0],ru:a[1],en:a[2]});
  DAYS=DAYS.map(d=>{const q=PX.days[d.day];if(!q)return d;
@@ -598,6 +718,7 @@ const pxApply=()=>{
  CHECKS=CHECKS.map(c=>c.id==='c4'?{...c,x:Object.fromEntries(L3.map((l,i)=>[l,c.x[l]+PX.c4[i]]))}:c).concat(PX.checks);
  TRANSPORT=TRANSPORT.concat([PX.transport]);
  BUDGET=BUDGET.map((b,i)=>i===5?{...b,k:{he:'קניות ומרווח ביטחון (מזכרות בלבד — קניות אישיות בנפרד)',ru:'Покупки и запас (только сувениры — личные покупки отдельно)',en:'Souvenirs & buffer (souvenirs only — personal shopping extra)'}}:b);
+ px2Apply();
 };
 function applyPlan(p,m,s){
  const a=p!=='b';MTM=a&&m!==false;MSM=a&&!MTM;SWL=null;
