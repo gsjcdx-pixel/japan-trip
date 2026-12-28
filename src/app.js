@@ -1185,3 +1185,12 @@ go(TABS.includes(location.hash.slice(1))?location.hash.slice(1):'home',false);
     leg.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(x=>x.classList.add('hl'));
   });
 })();
+
+/* RTL text shows "16–24" as "24–16": isolate every number range as left-to-right, wherever it gets rendered */
+(()=>{
+  const N='[¥₪$€~≈−+]?\d(?:[\d.,:]*\d)?(?:°C|°|%|[kK](?![a-z]))?',RE=new RegExp(N+'(?:[–—]'+N+')+','g');
+  const fix=n=>{const s=n.nodeValue;if(s.includes('⁦')||n.parentNode&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName))return;const r=s.replace(RE,'⁦$&⁩');if(r!==s)n.nodeValue=r};
+  const walk=el=>{if(el.nodeType===3)return fix(el);const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);for(let n;(n=w.nextNode());)fix(n)};
+  walk(document.body);
+  new MutationObserver(l=>l.forEach(m=>m.type==='characterData'?fix(m.target):m.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
