@@ -3077,7 +3077,7 @@ document.addEventListener('click',e=>{
  const sa=e.target.closest('[data-st]');if(sa){if(sa.dataset.st==='d'&&!confirm(t('st_delc')))return;const sk=decodeURIComponent(sa.dataset.k),sv=sa.dataset.st;stayAct(sv,sk);rerender('stay','home','days','map','plan');refocus('[data-st="'+sv+'"][data-k="'+CSS.escape(sa.dataset.k)+'"]');return}
  const f=e.target.closest('#flt [data-f]');if(f){cityFilter=f.dataset.f;renderView('days');return}
   if(e.target.closest('#icsbtn')){icsDl();return}
-  const sb=e.target.closest('#subbtn');if(sb){const x=$('#subbox');x.hidden=!x.hidden;sb.setAttribute('aria-expanded',String(!x.hidden));return}
+  const sbt=e.target.closest('#subbtn');if(sbt){const x=$('#subbox');x.hidden=!x.hidden;sbt.setAttribute('aria-expanded',String(!x.hidden));return}
   if(e.target.closest('#budtog')){budTable=!budTable;renderView('plan');return}
   const sd=e.target.closest('[data-spdel]');if(sd){LS.s('jp27.spend',JSON.stringify(spendL().filter(x=>x.i!==+sd.dataset.spdel)));renderView('plan');const b=$('#spendbox');if(b)b.open=true;return}
   const cu=e.target.closest('[data-cur]');if(cu){cur$=cu.dataset.cur;LS.s('jp27.cur',cur$);renderView('plan');return}
