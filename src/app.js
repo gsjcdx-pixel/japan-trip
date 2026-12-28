@@ -23,7 +23,6 @@ const T={
  allDone:{he:'כל המשימות סומנו — מצוין!',ru:'Все задачи отмечены — отлично!',en:'Every task is ticked — great!'},
  open:{he:'דברים שעדיין פתוחים',ru:'Что ещё не решено',en:'Still open'},
  openBookA:{he:'הוזמנו הטיסות וכל הלינות — עדיין פתוחים: רכב, כרטיסים, רכבות וביטוח',ru:'Рейсы и все ночлеги забронированы — осталось: машина, билеты, поезда и страховка',en:'Flights and all stays are booked — still open: car, tickets, trains and insurance'},
- openBook:{he:'חוץ מהטיסות — עדיין לא הוזמן דבר',ru:'Кроме рейсов, пока ничего не забронировано',en:'Besides the flights, nothing is booked yet'},
  album:{he:'אלבום משפחתי',ru:'Семейный альбом',en:'Family album'},
  crew:{he:'המשפחה',ru:'Семья',en:'The family'},
  age:{he:'גיל',ru:'возраст',en:'age'},
@@ -152,9 +151,6 @@ const T={
  m_rec:{he:'מיקום משוער',ru:'Примерное положение',en:'Approximate position'},
  fly_out:{he:'הלוך',ru:'Туда',en:'Outbound'},
  fly_back:{he:'חזור',ru:'Обратно',en:'Return'},
- plan:{he:'תוכנית מסלול',ru:'План маршрута',en:'Route plan'},
- plan_a:{he:'מסלול נגויה',ru:'Маршрут через Нагою',en:'Nagoya route'},
- plan_b:{he:'גיבוי: קאנאזאווה + טקאיאמה',ru:'Запасной: Каназава + Такаяма',en:'Backup: Kanazawa + Takayama'},
  st_nocand:{he:'עדיין אין מועמדים לעיר הזו — הוסיפו מלונות לרשימת המשאלות ב-Booking.',ru:'Для этого города пока нет кандидатов — добавьте отели в список желаний Booking.',en:'No candidates for this city yet — add hotels to your Booking wishlist.'},
  cur:{he:'מטבע',ru:'Валюта',en:'Currency'},
  rate:{he:'שערי המרה (ניתנים לעריכה)',ru:'Курсы (можно изменить)',en:'Exchange rates (editable)'},
@@ -208,8 +204,8 @@ function routeStrip(){
   const b=(c,n,x)=>`<button type="button" style="${x}" data-city="${c}" aria-label="${cityName(c)} ${n}">`;
   return `<div class="route">${ROUTE.map(([c,n])=>b(c,n,`flex:${n};--c:var(--c-${c})`)+`<i></i></button>`).join('')}</div><div class="rleg">${ROUTE.map(([c,n])=>b(c,n,`--c:var(--c-${c})`)+`<u></u>${cityName(c)} · ${n}</button>`).join('')}</div>`;
 }
-const PLAN_B_UI=false;let plan=PLAN_B_UI?LS.g('jp27.plan','a'):'a';if(plan!=='b')plan='a';const MTM_UI=false;/* Matsumoto variant is hidden; data kept, set MTM_UI=true to bring the switch back */let mtm=MTM_UI?LS.g('jp27.mtm','1')!=='0':false;const SWP_UI=false;/* Osaka-then-Kyoto is the default; Kyoto-then-Osaka is the hidden backup (set SWP_UI=true to bring the switch back) */let swp=SWP_UI?LS.g('jp27.swp','1')==='1':true;applyPlan(plan,mtm,swp);
-const planBar=()=>`${/* Plan B (Kanazawa + Takayama) is hidden; data kept, set PLAN_B_UI=true to bring the switch back */PLAN_B_UI?`<div class="curbar"><span class="small muted">${t('plan')}</span><div class="seg" role="group" aria-label="${t('plan')}">${['a','b'].map(c=>`<button type="button" data-plan="${c}" aria-pressed="${c===plan}">${t('plan_'+c)}</button>`).join('')}</div></div>`:''}${plan==='b'?'':`${MTM_UI?`<div class="curbar"><span class="small muted">${t('mtm_l')}</span><div class="seg" role="group" aria-label="${t('mtm_l')}">${[['1','mtm_on'],['0','mtm_off']].map(([v,k])=>`<button type="button" data-mtm="${v}" aria-pressed="${(v==='1')===mtm}">${t(k)}</button>`).join('')}</div></div>`:''}${SWP_UI?`<div class="curbar"><span class="small muted">${t('swp_l')}</span><div class="seg" role="group" aria-label="${t('swp_l')}">${[['0','swp_off'],['1','swp_on']].map(([v,k])=>`<button type="button" data-swp="${v}" aria-pressed="${(v==='1')===swp}">${t(k)}</button>`).join('')}</div></div>`:''}`}`;
+const MTM_UI=false;/* Matsumoto variant is hidden; data kept, set MTM_UI=true to bring the switch back */let mtm=MTM_UI?LS.g('jp27.mtm','1')!=='0':false;const SWP_UI=false;/* Osaka-then-Kyoto is the default; Kyoto-then-Osaka is the hidden backup (set SWP_UI=true to bring the switch back) */let swp=SWP_UI?LS.g('jp27.swp','1')==='1':true;applyPlan(mtm,swp);
+const planBar=()=>`${MTM_UI?`<div class="curbar"><span class="small muted">${t('mtm_l')}</span><div class="seg" role="group" aria-label="${t('mtm_l')}">${[['1','mtm_on'],['0','mtm_off']].map(([v,k])=>`<button type="button" data-mtm="${v}" aria-pressed="${(v==='1')===mtm}">${t(k)}</button>`).join('')}</div></div>`:''}${SWP_UI?`<div class="curbar"><span class="small muted">${t('swp_l')}</span><div class="seg" role="group" aria-label="${t('swp_l')}">${[['0','swp_off'],['1','swp_on']].map(([v,k])=>`<button type="button" data-swp="${v}" aria-pressed="${(v==='1')===swp}">${t(k)}</button>`).join('')}</div></div>`:''}`;
 const lIso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const isoAdd=(iso,n)=>{const [y,m,d]=iso.split('-').map(Number);return lIso(new Date(y,m-1,d+n))};
 const isoDiff=(a,b)=>{const f=x=>{const [y,m,d]=x.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((f(a)-f(b))/864e5)};
@@ -257,7 +253,7 @@ function calPanel(iso){
   return `<div class="cal-panel" id="calpanel">${o||`<p class="small muted">${t('cal_none')}</p>`}</div>`;
 }
 /* Sun times (NOAA approximation, JST) and typical October climate per city; works offline */
-const WX={tokyo:[35.68,139.76,25,16],kyoto:[35.01,135.77,23,13],osaka:[34.69,135.5,24,16],nagoya:[35.18,136.91,24,15],kanazawa:[36.56,136.65,21,14],takayama:[36.14,137.25,19,8],matsumoto:[36.24,137.97,19,7],fuji:[35.5,138.77,18,8]};
+const WX={tokyo:[35.68,139.76,25,16],kyoto:[35.01,135.77,23,13],osaka:[34.69,135.5,24,16],nagoya:[35.18,136.91,24,15],matsumoto:[36.24,137.97,19,7],fuji:[35.5,138.77,18,8]};
 function sunT(iso,lat,lon){const dt0=new Date(iso+'T00:00:00Z'),N=Math.round((dt0-Date.UTC(2027,0,0))/864e5),g=2*Math.PI/365*(N-1),r=Math.PI/180,
   eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g)),
   dc=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g),
@@ -301,7 +297,7 @@ function vHome(){
   else if(nextTask)nextCard=`<div class="card"><h3>${t('next')}</h3><p><span class="pill">${t('due')} ${dt(nextTask.due.split('-').map((x,i)=>i==1?x-1:+x),{day:'numeric',month:'short',year:'numeric'})}</span></p><p style="margin-top:8px">${L(nextTask.x)}</p></div>`;
   else nextCard=`<div class="card"><h3>${t('next')}</h3><p>${t('allDone')}</p></div>`;
   const open=[];
-  open.push(t(plan==='b'?'openBook':'openBookA'));
+  open.push(t('openBookA'));
   return `
   <div class="hero"><span class="jp jp-big" aria-hidden="true">日本</span><h1>${t('hero1')}</h1><p>${t('hero2').replace('{n}',nCities)}</p>${hero}${routeStrip()}<p class="small muted hl">${DAYS.length} ${tlab('days',DAYS.length,['день','дня','дней'])} · ${nCities} ${tlab('cities',nCities,['город','города','городов'])} · ${ORDER.length} ${t('tl.ppl')} · ${LEGS.length} ${t('tl.fl')}</p></div>
   ${stayTimeline()}
@@ -564,7 +560,7 @@ function dayCard(d,td){
   <div class="dstrip" style="--dc:${col}">${strip}</div>
   <details class="dmap"${td===d.day?' open':''}><summary>🗺 ${t('d_map')}</summary>${pins.length?mapBox(pins,foodPins(d.city),false,260,d.city,true,{days:[d.day],h:()=>hotelRef(h)}):''}<div class="dmap-r">${rt}</div></details></div></article>`;
 }
-const dayCol=()=>{try{const a=JSON.parse(LS.g(('jp27.daycol.'+plan),'[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
+const dayCol=()=>{try{const a=JSON.parse(LS.g(('jp27.daycol.a'),'[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
 function stopHtml(s,td){
   const f=s.days[0].day,l=s.days[s.days.length-1].day;
   const hs=HOTELS.filter(h=>h.c===s.city&&h.a[2]>=f&&h.a[2]<=l);
@@ -605,7 +601,7 @@ function vDays(){
 }
 /* Stay: Booking.com candidates per city, with pros/cons and a local booked/archived state */
 let stayEdit=false;
-const stayCol=()=>{try{const a=JSON.parse(LS.g(('jp27.staycol.'+plan),'[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
+const stayCol=()=>{try{const a=JSON.parse(LS.g(('jp27.staycol.a'),'[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
 /* Stay marks (b booked, a archived, d erased) live in the committed file stay-state.json, embedded at build time as STAY_BASE.
    On localhost (python serve.py) the file is the single source of truth and every change is written back to it, so a build commits it.
    On the published site the file is the baseline and each browser keeps only its own differences in localStorage ('' = cleared locally). */
@@ -782,14 +778,14 @@ function mapPins(){
   if(t0&&t6&&t0.name===t6.name){a.splice(a.indexOf(t6),1);t0.hs=[t0.h,t6.h]}
   a.forEach(p=>{if(!p.hs&&p.h)p.hs=[p.h]});
   if(MSM)a.push({id:'msm',kind:'stn',c:'fuji',name:'Mishima Station',label:t('m_msm'),ll:[35.1264,138.9108]}); // minivan pickup and return point (no Matsumoto stop)
-  if(MTM)a.push({id:'mtm',kind:'stn',c:'matsumoto',name:'Matsumoto Station',label:t('m_mtm'),ll:[36.2300,137.9640]}); // pass-through stop of Plan A (no overnight)
+  if(MTM)a.push({id:'mtm',kind:'stn',c:'matsumoto',name:'Matsumoto Station',label:t('m_mtm'),ll:[36.2300,137.9640]}); // pass-through stop (no overnight)
   a.forEach(p=>{const k=LK[p.name];if(k&&k.ll)p.ll=k.ll;});
   return a;
 }
 /* ordered stops of the route (flight in, hotels, flight out) with the leg between each pair */
 function mapLegs(){
   const ids=HOTELS.map((h,i)=>'h'+(h.k??i)).filter(id=>MAP.pins.some(p=>p.id===id));
-  if(MAP.pins.some(p=>p.id==='mtm'))ids.splice(ids.indexOf('h5')<0?ids.length:ids.indexOf('h5'),0,'mtm'); // Plan A goes through Matsumoto between Nagoya and Kawaguchiko
+  if(MAP.pins.some(p=>p.id==='mtm'))ids.splice(ids.indexOf('h5')<0?ids.length:ids.indexOf('h5'),0,'mtm'); // the route goes through Matsumoto between Nagoya and Kawaguchiko
   if(!ids.includes('h6'))ids.push('h0'); // single Tokyo pin: the route returns to it before the flight home
   if(MAP.pins.some(p=>p.id==='msm')&&ids.indexOf('h5')!==-1){ids.splice(ids.indexOf('h5'),0,'msm');ids.splice(ids.length-1,0,'msm')} // minivan is picked up at Mishima and returned there: Nagoya -> Mishima -> Kawaguchiko -> Mishima -> Tokyo
   const seq=['nrt',...ids,'nrt'].map(id=>MAP.pins.find(p=>p.id===id));
@@ -1097,8 +1093,8 @@ document.addEventListener('click',e=>{
   const cm=e.target.closest('[data-calm]');if(cm){const i=CAL_M.indexOf(calM)+ +cm.dataset.calm;if(i>=0&&i<CAL_M.length){calM=CAL_M[i];const b=$('#calbox');if(b)b.innerHTML=calHtml()}return}
   if(e.target.closest('#icstrip')){icsTrip();return}
   const id1=e.target.closest('[data-icsday]');if(id1){icsTrip(+id1.dataset.icsday);return}
-  if(e.target.closest('#prbtn')){const c=dayCol();if(c.length){LS.s(('jp27.daycol.'+plan),'[]');renderView('days');setTimeout(()=>{print();LS.s(('jp27.daycol.'+plan),JSON.stringify(c))},250)}else print();return}
-  const cf=e.target.closest('[data-calfull]');if(cf){const n=+cf.dataset.calfull;setSub('days','days');cityFilter='all';const st=dayStops().find(x=>x.days.some(y=>y.day===n)),c=dayCol(),j=st?c.indexOf(st.days[0].day):-1;if(j>=0)c.splice(j,1);LS.s(('jp27.daycol.'+plan),JSON.stringify(c));renderView('days');const el=document.getElementById('day-'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('#prbtn')){const c=dayCol();if(c.length){LS.s(('jp27.daycol.a'),'[]');renderView('days');setTimeout(()=>{print();LS.s(('jp27.daycol.a'),JSON.stringify(c))},250)}else print();return}
+  const cf=e.target.closest('[data-calfull]');if(cf){const n=+cf.dataset.calfull;setSub('days','days');cityFilter='all';const st=dayStops().find(x=>x.days.some(y=>y.day===n)),c=dayCol(),j=st?c.indexOf(st.days[0].day):-1;if(j>=0)c.splice(j,1);LS.s(('jp27.daycol.a'),JSON.stringify(c));renderView('days');const el=document.getElementById('day-'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(e.target.closest('#offref')){const b=e.target.closest('#offref');if(navigator.onLine===false)return;b.disabled=true;(async()=>{try{for(const k of await caches.keys())if(k.startsWith('japan-'))await caches.delete(k);const r=await navigator.serviceWorker.getRegistration();if(r)await r.update();location.reload()}catch(_){b.disabled=false}})();return}
   const cp=e.target.closest('[data-copy]');if(cp){const v=cp.dataset.copy,ok=()=>{const o=cp.textContent;cp.textContent=t('td_copied');setTimeout(()=>{cp.textContent=o},1500)};if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,()=>{});return}
   const l=e.target.closest('#lang [data-l]');if(l){setLang(l.dataset.l);return}
@@ -1110,13 +1106,12 @@ document.addEventListener('click',e=>{
   const mp=e.target.closest('.mp');if(mp){mmPick(mp);return}
   const mb=e.target.closest('.mm');if(mb&&MM[mb.id]&&MM[mb.id].route==='seq'&&MM[mb.id].sel!=null){mmSel(mb.closest('.mmw'),null);return}
   const hc=e.target.closest('.sc[data-hi]');if(hc&&!e.target.closest('a,button')){const w=hc.closest('.stay-body').querySelector('.mmw');if(w){const m=MM[w.querySelector('.mm').id],j=m?m.pins.findIndex(p=>p.k==='h'&&String(p.tx)===hc.dataset.hi):-1;if(j>=0){mmSel(w,hc.classList.contains('sel')?null:j);return}}}
-  const mt=e.target.closest('[data-mtm]');if(mt){mtm=mt.dataset.mtm==='1';LS.s('jp27.mtm',mtm?'1':'0');applyPlan(plan,mtm,swp);renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();if(typeof WL!=='undefined')WL.text();return}
-  const sw=e.target.closest('[data-swp]');if(sw){swp=sw.dataset.swp==='1';LS.s('jp27.swp',swp?'1':'0');applyPlan(plan,mtm,swp);renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();if(typeof WL!=='undefined')WL.text();return}
-  const pl=e.target.closest('[data-plan]');if(pl){plan=pl.dataset.plan;LS.s('jp27.plan',plan);applyPlan(plan,mtm,swp);cityFilter='all';renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();if(typeof WL!=='undefined')WL.text();return}
-  const sc=e.target.closest('[data-stcol]');if(sc){const i=+sc.dataset.stcol,c=stayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s(('jp27.staycol.'+plan),JSON.stringify(c));renderView('stay');refocus('[data-stcol="'+i+'"]');return}
-  const dg=e.target.closest('[data-dcol]');if(dg){const i=+dg.dataset.dcol,c=dayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s(('jp27.daycol.'+plan),JSON.stringify(c));renderView('days');refocus('[data-dcol="'+i+'"]');return}
-  const da=e.target.closest('[data-dall]');if(da){LS.s(('jp27.daycol.'+plan),JSON.stringify(da.dataset.dall==='c'?dayStops().map(x=>x.days[0].day):[]));renderView('days');return}
-  const sl=e.target.closest('[data-stall]');if(sl){LS.s(('jp27.staycol.'+plan),JSON.stringify(sl.dataset.stall==='c'?HOTELS.map((h,i)=>i):[]));renderView('stay');return}
+  const mt=e.target.closest('[data-mtm]');if(mt){mtm=mt.dataset.mtm==='1';LS.s('jp27.mtm',mtm?'1':'0');applyPlan(mtm,swp);renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();if(typeof WL!=='undefined')WL.text();return}
+  const sw=e.target.closest('[data-swp]');if(sw){swp=sw.dataset.swp==='1';LS.s('jp27.swp',swp?'1':'0');applyPlan(mtm,swp);renderAll();$('#v-'+cur).classList.add('on');if(cur==='map')mapInit();if(typeof WL!=='undefined')WL.text();return}
+  const sc=e.target.closest('[data-stcol]');if(sc){const i=+sc.dataset.stcol,c=stayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s(('jp27.staycol.a'),JSON.stringify(c));renderView('stay');refocus('[data-stcol="'+i+'"]');return}
+  const dg=e.target.closest('[data-dcol]');if(dg){const i=+dg.dataset.dcol,c=dayCol(),j=c.indexOf(i);if(j<0)c.push(i);else c.splice(j,1);LS.s(('jp27.daycol.a'),JSON.stringify(c));renderView('days');refocus('[data-dcol="'+i+'"]');return}
+  const da=e.target.closest('[data-dall]');if(da){LS.s(('jp27.daycol.a'),JSON.stringify(da.dataset.dall==='c'?dayStops().map(x=>x.days[0].day):[]));renderView('days');return}
+  const sl=e.target.closest('[data-stall]');if(sl){LS.s(('jp27.staycol.a'),JSON.stringify(sl.dataset.stall==='c'?HOTELS.map((h,i)=>i):[]));renderView('stay');return}
   const se=e.target.closest('[data-stedit]');if(se){stayEdit=!stayEdit;renderView('stay');return}
  const sa=e.target.closest('[data-st]');if(sa){if(sa.dataset.st==='d'&&!confirm(t('st_delc')))return;const sk=decodeURIComponent(sa.dataset.k),sv=sa.dataset.st;stayAct(sv,sk);rerender('stay','home','days','map','plan');refocus('[data-st="'+sv+'"][data-k="'+CSS.escape(sa.dataset.k)+'"]');return}
  const f=e.target.closest('#flt [data-f]');if(f){cityFilter=f.dataset.f;renderView('days');return}

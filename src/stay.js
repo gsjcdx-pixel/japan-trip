@@ -3,10 +3,10 @@
    gp / gc = general pros / cons. Price, rating, reviews and cancellation bullets are derived from the data text. */
 const B=(he,ru,en)=>({he,ru,en});
 const PC={
- /* ----- Tokyo, days 1–3 (arrival, Asakusa, teamLab/Odaiba, Shinkansen on day 4) [day numbers = Plan B / base arrays; Plan A numbering differs] ----- */
+ /* ----- Tokyo, days 1–3 (arrival, Asakusa, teamLab/Odaiba, Shinkansen on day 4) ----- */
  '0|新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel':{
   rp:[B('Ueno ברגל ל-Skyliner מנריטה (יום 1)','Уэно пешком до Skyliner из Нариты (день 1)','Ueno on foot for the Skyliner from Narita (day 1)'),B('Tsukuba Express תחנה אחת ל-Asakusa (יום 2)','Tsukuba Express — одна остановка до Асакусы (день 2)','Tsukuba Express one stop to Asakusa (day 2)'),B('תחנת Tokyo קרובה ב-Yamanote לשינקנסן (יום 4)','Станция Tokyo рядом по Yamanote для синкансэн (день 4)','Tokyo Station close on the Yamanote for the Shinkansen (day 4)')],
-  gc:[B('לוודא שיש מקום ל-7','Проверить, что вмещает 7','Check it sleeps 7')]},
+  gc:[]},
  '0|Section L Tsukiji':{
   rp:[B('Toyosu (teamLab) במרחק קצר (יום 3)','Toyosu (teamLab) рядом (день 3)','Toyosu (teamLab) is a short hop (day 3)'),B('תחנת Tokyo קרובה לשינקנסן (יום 4)','Станция Tokyo близко для синкансэн (день 4)','Tokyo Station close for the Shinkansen (day 4)'),B('Asakusa דרך קו Ginza (יום 2)','Асакуса по линии Ginza (день 2)','Asakusa via the Ginza line (day 2)')]},
  '0|Section L Shimbashi West':{
@@ -35,7 +35,7 @@ const PC={
  '0|LoveTokyo Maisonette Terrace':{
   rc:[B('4.8 ק״מ מהמרכז — פחות נוח למסלול','4,8 км от центра — менее удобно для маршрута','4.8 km out — less central for the route'),B('תפוס ב-17–21 באוקטובר, לא ניתן להשתמש בו גם כמלון האחרון','Занят 17–21 октября — не подойдёт и как последний отель','Sold out 17–21 Oct, so it can’t double as the final hotel')]},
 
- /* ----- Kyoto, days 4–7 [day numbers = Plan B / base arrays; Plan A numbering differs] ----- */
+ /* ----- Kyoto, days 4–7 ----- */
  '1|Kyoto Four Sisters Residence':{
   rp:[B('Nakagyo: שוק Nishiki (יום 4) ואזור Kamogawa המרכזי','Nakagyo: рынок Nishiki (день 4) и центр у реки Kamogawa','Nakagyo: Nishiki Market (day 4) and the central Kamogawa district')],
   gc:[]},
@@ -46,7 +46,7 @@ const PC={
   rc:[B('יותר החלפות בימי השינקנסן, נארה ואוסקה','Больше пересадок в дни синкансэн, Нары и Осаки','More transfers on the Shinkansen, Nara and Osaka days')]},
  '1|RESI STAY Kuon':{
   rp:[B('Nakagyo, בין Karasuma ל-Kawaramachi — קרוב לשוק Nishiki (יום 4) ול-Kamogawa','Nakagyo, между Karasuma и Kawaramachi — рядом с рынком Nishiki (день 4) и Kamogawa','Nakagyo, between Karasuma and Kawaramachi — close to Nishiki Market (day 4) and the Kamogawa')],
-  rc:[B('רק 172 ביקורות; לוודא שהמחיר כולל חדרים ל-7','Всего 172 отзыва; проверить, что цена включает номера на 7','Only 172 reviews; check the price covers rooms for 7')]},
+  rc:[B('רק 172 ביקורות','Всего 172 отзыва','Only 172 reviews')]},
  '1|HIZ HOTEL Kyoto-Nijo Castle':{
   rp:[B('ליד קו JR ל-Arashiyama (יום 5)','Рядом с линией JR до Арасиямы (день 5)','Close to the JR line to Arashiyama (day 5)')],
   rc:[B('צריך החלפות כדי להגיע לתחנת Kyoto','Нужны пересадки до станции Kyoto','Transfers needed to reach Kyoto Station')]},
@@ -54,7 +54,7 @@ const PC={
   rp:[B('ממש ליד Kiyomizu-dera (יום 6)','Прямо у Киёмидзу-дэра (день 6)','Right by Kiyomizu-dera (day 6)')],
   rc:[B('באזור הררי ורחוק מהתחנה — קשה לוותיקים ולילד בן 5 ביום ההגעה ועם מזוודות','Холмистый район, далеко от станции — тяжело старшим и 5-летнему ребёнку в день приезда и с багажом','Hilly and far from the station — hard on the seniors and the 5-year-old on arrival day and with luggage')]},
 
- /* ----- Osaka, days 8–9 [day numbers = Plan B / base arrays; Plan A numbering differs] ----- */
+ /* ----- Osaka, days 8–9 ----- */
  '2|最大15名 大阪中心部 築浅 難波 心斎橋':{
   rp:[B('הכי קרוב ל-Dotonbori ול-Kuromon (שני יעדי הביקור)','Ближе всего к Дотонбори и Куромон — главным пунктам плана','Closest to Dotonbori and Kuromon, the two main stops')],
   gp:[B('עד 15 אורחים — ל-7 יש מקום בקלות','Вмещает до 15 гостей — 7 помещаются легко','Sleeps up to 15 — 7 fit easily')]},
@@ -83,37 +83,7 @@ const PC={
   rc:[B('6.3 ק״מ מהמרכז','6,3 км от центра','6.3 km out')],
   gc:[B('באזור שחלק מהמטיילים מוצאים פחות נעים בלילה — לבדוק ביקורות עדכניות','Район, который некоторые находят менее приятным ночью — проверить свежие отзывы','An area some travellers find less pleasant at night — check recent reviews')]},
 
- /* ----- Kanazawa, days 10–11 [day numbers = Plan B / base arrays; Plan A numbering differs] ----- */
- '3|INOVA Kanazawa':{
-  rp:[B('1.7 ק״מ מהמרכז','1,7 км от центра','1.7 km from downtown')],
-  gp:[B('סוויטת דירה עם סלון לפי התמונות','Апартаменты с гостиной по фото','Apartment-style suite with a living room from the photos')]},
- '3|RUFF - Hosai -':{
-  rp:[B('1.2 ק״מ מהמרכז','1,2 км от центра','1.2 km from downtown')],
-  gc:[B('לוודא שיש מקום ל-7 ולבדוק מרחק מתחנת Kanazawa','Проверить, что вмещает 7, и расстояние до станции Kanazawa','Check it sleeps 7 and the distance to Kanazawa Station')]},
- '3|SOKI Kanazawa':{
-  rp:[B('1.2 ק״מ מהמרכז','1,2 км от центра','1.2 km from downtown')],
-  gc:[B('חדרים קומפקטיים לפי התמונה — לבדוק שמתאים למשפחה של 7','Компактные номера по фото — проверить, подойдёт ли семье из 7','Compact rooms in the photo — check it suits a family of 7')]},
- '3|UAN kanazawa':{
-  rp:[B('הכי קרוב למרכז (0.9 ק״מ)','Ближе всех к центру (0,9 км)','Closest to downtown (0.9 km)')],
-  gc:[B('לבדוק את המיקום המדויק ביחס לתחנה','Проверить точное расположение относительно станции','Check the exact location relative to the station')]},
-
- /* ----- Takayama, days 12–13 (rental minivan) [day numbers = Plan B / base arrays; Plan A numbering differs] ----- */
- '4|Relax Hotel Takayama Station':{
-  rp:[B('100 מ׳ מהמרכז ומהתחנה','100 м от центра и у станции','100 m from downtown and by the station')],
-  gc:[B('לבדוק חניה למיניוואן ושיש מקום ל-7','Проверить парковку для минивэна и что вмещает 7','Check parking for the minivan and that it sleeps 7')]},
- '4|FAV LUX Hida Takayama':{
-  rp:[B('200 מ׳ מהמרכז','200 м от центра','200 m from downtown')],
-  gp:[B('עיצוב מודרני','Современный дизайн','Modern design')],
-  gc:[B('לבדוק חניה למיניוואן ושיש מקום ל-7','Проверить парковку для минивэна и что вмещает 7','Check parking for the minivan and that it sleeps 7')]},
- '4|Chisun Grand Takayama':{
-  rp:[B('100 מ׳ מהמרכז','100 м от центра','100 m from downtown')],
-  gc:[B('לבדוק חניה למיניוואן','Проверить парковку для минивэна','Check parking for the minivan')]},
- '4|Wat Hotel & Spa Hida Takayama':{
-  rp:[B('0.5 ק״מ מהמרכז','0,5 км от центра','0.5 km from downtown')],
-  gp:[B('ספא','Спа','Spa')],
-  gc:[B('אין ערך מוסף ברור לשני לילות בעיר','Нет явной пользы за две ночи в городе','No clear added value for two nights in town')]},
-
- /* ----- Fuji / Kawaguchiko, days 14–16 (rental minivan) [day numbers = Plan B / base arrays; Plan A numbering differs] ----- */
+ /* ----- Fuji / Kawaguchiko, days 14–16 (rental minivan) ----- */
  '5|Habitacion Cottage Suzu':{
   rp:[B('400 מ׳ מהמרכז','400 м от центра','400 m from downtown')],
   gp:[B('חניה למיניוואן, ואפשר לשכן 7 (דירה ווילה)','Парковка для минивэна, можно разместить 7 (квартира и вилла)','Parking for the minivan, and it can sleep 7 (an apartment and a villa)')]},
@@ -130,10 +100,10 @@ const PC={
   rc:[B('עיר אחרת (Fujiyoshida) — רחוק יותר מהאגם ומהרכבל','Другой город (Fujiyoshida) — дальше от озера и канатной дороги','A different town (Fujiyoshida) — farther from the lake and ropeway')],
   gp:[B('נוף ל-Fuji לפי התמונות','Вид на Фудзи по фото','Fuji views in the photos')]},
 
- /* ----- Tokyo, days 17–20 (final hotel; Skyliner from Ueno on day 21) [day numbers = Plan B / base arrays; Plan A numbering differs] ----- */
+ /* ----- Tokyo, days 17–20 (final hotel; Skyliner from Ueno on day 21) ----- */
  '6|新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel':{
   rp:[B('Ueno ברגל ל-Skyliner לנריטה (~41 דק׳)','Уэно пешком до Skyliner в Нариту (~41 мин)','Ueno on foot for the Skyliner to Narita (~41 min)'),B('Akihabara ו-Ueno קרובים ליום 18','Акихабара и Уэно рядом для дня 18','Akihabara and Ueno close for day 18'),B('תחנת Tokyo ליום 19','Станция Tokyo для дня 19','Tokyo Station for day 19')],
-  gc:[B('לוודא שיש מקום ל-7','Проверить, что вмещает 7','Check it sleeps 7')]},
+  gc:[]},
  '6|Hotel Resol Stay Akihabara':{
   rp:[B('על מסלול יום 18 (Ueno ו-Akihabara)','На маршруте дня 18 (Уэно и Акихабара)','On the day-18 route (Ueno and Akihabara)'),B('קרוב לארמון ול-Ginza (יום 19); Skyliner דרך Ueno','Рядом с дворцом и Гинзой (день 19); Skyliner через Уэно','Close to the Palace and Ginza (day 19); Skyliner via Ueno')]},
  '6|Section L Tsukiji':{
@@ -159,7 +129,7 @@ const PC={
  '6|Vacances Skytree Plaza':{
   rc:[B('8.1 ק״מ מהמרכז; Skytree לא במסלול החלק הזה — מתאים פחות','8,1 км от центра; Skytree не в этой части маршрута — подходит хуже','8.1 km out; Skytree is not on this part of the route, so it fits less well')]},
 
- /* ----- Nagoya plan ----- */
+ /* ----- Nagoya, days 11-13 ----- */
  '3|Oyadoya Kurokawa':{
   rp:[B('1.9 ק״מ מהמרכז','1,9 км от центра','1.9 km from downtown')],
   gp:[B('הוזמן ל-3 לילות','Забронирован на 3 ночи','Booked for 3 nights')]}
