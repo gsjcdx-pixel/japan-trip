@@ -35,23 +35,23 @@ const PC={
  '0|LoveTokyo Maisonette Terrace':{
   rc:[B('4.8 ק״מ מהמרכז — פחות נוח למסלול','4,8 км от центра — менее удобно для маршрута','4.8 km out — less central for the route'),B('תפוס ב-17–21 באוקטובר, לא ניתן להשתמש בו גם כמלון האחרון','Занят 17–21 октября — не подойдёт и как последний отель','Sold out 17–21 Oct, so it can’t double as the final hotel')]},
 
- /* ----- Kyoto, days 4–7 ----- */
+ /* ----- Kyoto, days 7–11 ----- */
  '1|Kyoto Four Sisters Residence':{
-  rp:[B('Nakagyo: שוק Nishiki (יום 4) ואזור Kamogawa המרכזי','Nakagyo: рынок Nishiki (день 4) и центр у реки Kamogawa','Nakagyo: Nishiki Market (day 4) and the central Kamogawa district')],
+  rp:[B('Nakagyo: שוק Nishiki (יום 7) ואזור Kamogawa המרכזי','Nakagyo: рынок Nishiki (день 7) и центр у реки Kamogawa','Nakagyo: Nishiki Market (day 7) and the central Kamogawa district')],
   gc:[]},
  '1|RESI STAY Hotel SUN CHLORELLA':{
-  rp:[B('כנראה הקרוב ביותר לתחנת Kyoto — נוח בימים 4, 5, 7 ו-8','Вероятно, ближе всех к станции Kyoto — удобно в дни 4, 5, 7 и 8','Probably the closest to Kyoto Station — handy on days 4, 5, 7 and 8')]},
+  rp:[B('כנראה הקרוב ביותר לתחנת Kyoto — נוח בימים 7, 8, 10 ו-11','Вероятно, ближе всех к станции Kyoto — удобно в дни 7, 8, 10 и 11','Probably the closest to Kyoto Station — handy on days 7, 8, 10 and 11')]},
  '1|Kyoto Sanjo Ohashi':{
-  rp:[B('ליד Gion ו-Kiyomizu-dera; קו Keihan ישיר ל-Fushimi Inari (יום 6)','Рядом с Гионом и Киёмидзу-дэра; прямая линия Keihan до Фусими Инари (день 6)','Near Gion and Kiyomizu-dera; direct Keihan line to Fushimi Inari (day 6)')],
+  rp:[B('ליד Gion ו-Kiyomizu-dera; קו Keihan ישיר ל-Fushimi Inari (יום 9)','Рядом с Гионом и Киёмидзу-дэра; прямая линия Keihan до Фусими Инари (день 9)','Near Gion and Kiyomizu-dera; direct Keihan line to Fushimi Inari (day 9)')],
   rc:[B('יותר החלפות בימי השינקנסן, נארה ואוסקה','Больше пересадок в дни синкансэн, Нары и Осаки','More transfers on the Shinkansen, Nara and Osaka days')]},
  '1|RESI STAY Kuon':{
-  rp:[B('Nakagyo, בין Karasuma ל-Kawaramachi — קרוב לשוק Nishiki (יום 4) ול-Kamogawa','Nakagyo, между Karasuma и Kawaramachi — рядом с рынком Nishiki (день 4) и Kamogawa','Nakagyo, between Karasuma and Kawaramachi — close to Nishiki Market (day 4) and the Kamogawa')],
+  rp:[B('Nakagyo, בין Karasuma ל-Kawaramachi — קרוב לשוק Nishiki (יום 7) ול-Kamogawa','Nakagyo, между Karasuma и Kawaramachi — рядом с рынком Nishiki (день 7) и Kamogawa','Nakagyo, between Karasuma and Kawaramachi — close to Nishiki Market (day 7) and the Kamogawa')],
   rc:[B('רק 172 ביקורות','Всего 172 отзыва','Only 172 reviews')]},
  '1|HIZ HOTEL Kyoto-Nijo Castle':{
-  rp:[B('ליד קו JR ל-Arashiyama (יום 5)','Рядом с линией JR до Арасиямы (день 5)','Close to the JR line to Arashiyama (day 5)')],
+  rp:[B('ליד קו JR ל-Arashiyama (יום 8)','Рядом с линией JR до Арасиямы (день 8)','Close to the JR line to Arashiyama (day 8)')],
   rc:[B('צריך החלפות כדי להגיע לתחנת Kyoto','Нужны пересадки до станции Kyoto','Transfers needed to reach Kyoto Station')]},
  '1|EnSe Kiyomizu Villa':{
-  rp:[B('ממש ליד Kiyomizu-dera (יום 6)','Прямо у Киёмидзу-дэра (день 6)','Right by Kiyomizu-dera (day 6)')],
+  rp:[B('ממש ליד Kiyomizu-dera (יום 9)','Прямо у Киёмидзу-дэра (день 9)','Right by Kiyomizu-dera (day 9)')],
   rc:[B('באזור הררי ורחוק מהתחנה — קשה לוותיקים ולילד בן 5 ביום ההגעה ועם מזוודות','Холмистый район, далеко от станции — тяжело старшим и 5-летнему ребёнку в день приезда и с багажом','Hilly and far from the station — hard on the seniors and the 5-year-old on arrival day and with luggage')]},
 
  /* ----- Osaka, days 8–9 ----- */
@@ -102,26 +102,26 @@ const PC={
 
  /* ----- Tokyo, days 17–20 (final hotel; Skyliner from Ueno on day 21) ----- */
  '6|新御徒町駅徒歩3分 ZAITO Tokyo Okachimachi Hotel':{
-  rp:[B('Ueno ברגל ל-Skyliner לנריטה (~41 דק׳)','Уэно пешком до Skyliner в Нариту (~41 мин)','Ueno on foot for the Skyliner to Narita (~41 min)'),B('Akihabara ו-Ueno קרובים ליום 18','Акихабара и Уэно рядом для дня 18','Akihabara and Ueno close for day 18'),B('תחנת Tokyo ליום 19','Станция Tokyo для дня 19','Tokyo Station for day 19')],
+  rp:[B('Ueno ברגל ל-Skyliner לנריטה (~45 דק׳)','Уэно пешком до Skyliner в Нариту (~45 мин)','Ueno on foot for the Skyliner to Narita (~45 min)'),B('Akihabara ו-Ueno קרובים לימים 17 ו-20','Акихабара и Уэно рядом для дней 17 и 20','Akihabara and Ueno close for days 17 and 20')],
   gc:[]},
  '6|Hotel Resol Stay Akihabara':{
-  rp:[B('על מסלול יום 18 (Ueno ו-Akihabara)','На маршруте дня 18 (Уэно и Акихабара)','On the day-18 route (Ueno and Akihabara)'),B('קרוב לארמון ול-Ginza (יום 19); Skyliner דרך Ueno','Рядом с дворцом и Гинзой (день 19); Skyliner через Уэно','Close to the Palace and Ginza (day 19); Skyliner via Ueno')]},
+  rp:[B('על מסלול הימים 17 ו-20 (Akihabara ו-Ueno)','На маршруте дней 17 и 20 (Акихабара и Уэно)','On the day 17 and 20 route (Akihabara and Ueno)'),B('לנריטה ב-Skyliner דרך Ueno','В Нариту на Skyliner через Уэно','To Narita by Skyliner via Ueno')]},
  '6|Section L Tsukiji':{
-  rp:[B('Ginza ברגל (יום 19)','Гинза пешком (день 19)','Ginza on foot (day 19)'),B('קו Hibiya ישיר ל-Akihabara ול-Ueno (יום 18)','Прямая линия Hibiya до Акихабары и Уэно (день 18)','Direct Hibiya line to Akihabara and Ueno (day 18)')],
+  rp:[B('Ginza ברגל (אופציה ביום 20)','Гинза пешком (по желанию в день 20)','Ginza on foot (optional on day 20)'),B('קו Hibiya ישיר ל-Akihabara ול-Ueno (ימים 17 ו-20)','Прямая линия Hibiya до Акихабары и Уэно (дни 17 и 20)','Direct Hibiya line to Akihabara and Ueno (days 17 and 20)')],
   rc:[B('לנריטה דרך Ueno או Tokyo (החלפה)','В Нариту через Уэно или Tokyo (с пересадкой)','To Narita via Ueno or Tokyo (a change)')]},
  '6|Hotel Tomos Asakusa':{
   rp:[B('Ueno ו-Akihabara בנסיעה קצרה','Уэно и Акихабара — недалеко','Ueno and Akihabara a short ride away')],
-  rc:[B('Asakusa לא במסלול ימים 17–19','Асакуса не входит в маршрут дней 17–19','Asakusa is not on the day 17–19 route')]},
+  rc:[B('Asakusa לא במסלול ימים 17–20','Асакуса не входит в маршрут дней 17–20','Asakusa is not on the day 17–20 route')]},
  '6|Section L Akihabara':{
-  rp:[B('על מסלול יום 18','На маршруте дня 18','On the day-18 route'),B('קרוב לתחנת Tokyo ולארמון (יום 19)','Рядом со станцией Tokyo и дворцом (день 19)','Close to Tokyo Station and the Palace (day 19)')]},
+  rp:[B('על מסלול הימים 17 ו-20','На маршруте дней 17 и 20','On the day 17 and 20 route'),B('קרוב לתחנת Tokyo','Рядом со станцией Tokyo','Close to Tokyo Station')]},
  '6|Section L Shimbashi West':{
-  rp:[B('מרכזי ל-Ginza ול-Tokyo (יום 19)','В центре для Гинзы и Tokyo (день 19)','Central for Ginza and Tokyo (day 19)')],
+  rp:[B('מרכזי ל-Ginza ול-Tokyo','В центре для Гинзы и Tokyo','Central for Ginza and Tokyo')],
   rc:[B('רחוק יותר מ-Ueno והנסיעה לנריטה פחות ישירה','Дальше от Уэно, дорога в Нариту менее прямая','Farther from Ueno and the Narita trip is less direct')]},
  '6|Section L Hamamatsucho':{
   rp:[B('Yamanote ל-Shibuya ול-Ueno','Yamanote до Сибуи и Уэно','Yamanote to Shibuya and Ueno')],
   rc:[B('הנסיעה לנריטה דורשת החלפה — פחות נוח מ-Ueno','В Нариту нужна пересадка — менее удобно, чем из Уэно','Narita needs a change — less convenient than Ueno')]},
  '6|Section L Ginza East':{
-  rp:[B('טוב ליום 19 (הארמון ו-Ginza)','Хорошо для дня 19 (дворец и Гинза)','Good for day 19 (Palace and Ginza)'),B('יום 18 בקווי Hibiya/Ginza','День 18 по линиям Hibiya/Ginza','Day 18 by the Hibiya/Ginza lines')]},
+  rp:[B('טוב ל-Ginza (אופציה ביום 20)','Удобно для Гинзы (по желанию в день 20)','Good for Ginza (optional on day 20)'),B('ימים 17 ו-20 בקווי Hibiya/Ginza','Дни 17 и 20 по линиям Hibiya/Ginza','Days 17 and 20 by the Hibiya/Ginza lines')]},
  '6|銀座線徒歩9分 松が谷アパート':{
   rp:[B('9 דקות לקו Ginza (Tawaramachi), Ueno קרוב','9 минут до линии Ginza (Tawaramachi), Уэно рядом','9 min to the Ginza line (Tawaramachi), Ueno close')]},
  '6|Stay SAKURA Tokyo Asakusa ART':{
