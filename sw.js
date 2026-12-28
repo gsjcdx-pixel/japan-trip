@@ -1,4 +1,4 @@
-const V='japan-5d45ceb020';
+const V='japan-d9ccc37e6d';
 const FILES=['index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png'];
 const OPT=['intro.mp4']; /* big, best-effort: a failure here must not break the install */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(async c=>{await c.addAll(FILES);await Promise.all(OPT.map(u=>c.add(u).catch(()=>{})))}));self.skipWaiting()});
