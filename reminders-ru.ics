@@ -1,0 +1,1739 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//japan-trip//reminders//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Япония 2027 · напоминания
+X-WR-CALNAME:Япония 2027 · напоминания
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c2-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:⏳ Скоро 31/03/2027: Заранее проверить 8-ме
+ стные минивэны с выдачей и сдачей в Mishima T
+ ra…
+DESCRIPTION:Заранее проверить 8-местные минивэ
+ ны с выдачей и сдачей в Mishima Train Station (14–17 
+ октября) на агрегаторах.\n\nСрок: 31/03/2027\nhttp
+ s://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 31/03/2027: Заранее проверить 8-
+ местные минивэны с выдачей и сдачей в Mishi
+ ma Tra…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c2-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:🔔 Срок 31/03/2027: Заранее проверить 8-ме
+ стные минивэны с выдачей и сдачей в Mishima T
+ ra…
+DESCRIPTION:Заранее проверить 8-местные минивэ
+ ны с выдачей и сдачей в Mishima Train Station (14–17 
+ октября) на агрегаторах.\n\nСрок: 31/03/2027\nhttp
+ s://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 31/03/2027: Заранее проверить 8-
+ местные минивэны с выдачей и сдачей в Mishi
+ ma Tra…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c14-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:⏳ Скоро 30/04/2027: Проверить\, что все 7 п
+ аспортов действительны минимум до апрел
+ я 2028 (…
+DESCRIPTION:Проверить\, что все 7 паспортов дей
+ ствительны минимум до апреля 2028 (взрослы
+ е\, старшие и дети).\n\nСрок: 30/04/2027\nhttps://gsjcdx-
+ pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 30/04/2027: Проверить\, что все 7
+  паспортов действительны минимум до апр
+ еля 2028 (…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c14-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:🔔 Срок 30/04/2027: Проверить\, что все 7 па
+ спортов действительны минимум до апреля
+  2028 (…
+DESCRIPTION:Проверить\, что все 7 паспортов дей
+ ствительны минимум до апреля 2028 (взрослы
+ е\, старшие и дети).\n\nСрок: 30/04/2027\nhttps://gsjcdx-
+ pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 30/04/2027: Проверить\, что все 7 
+ паспортов действительны минимум до апре
+ ля 2028 (…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c3-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270628
+DTEND;VALUE=DATE:20270629
+SUMMARY:⏳ Скоро 12/07/2027: Забронировать напрям
+ ую в Toyota Rent a Car 8-местный минивэн (выдача…
+DESCRIPTION:Забронировать напрямую в Toyota Rent a Ca
+ r 8-местный минивэн (выдача и сдача в Mishima T
+ rain Station\, 14–17 октября\, без платы one-way) + де
+ тское кресло + карту ETC. На Booking: ORIX Honda Stepwag
+ on у Mishima Train Station\, около ₪1 438 за 3 суток аре
+ нды всё включено (страховка и детское кр
+ есло\, возврат на той же станции)\, беспла
+ тная отмена — всего 5 больших чемоданов\,
+  поэтому проверьте\, что весь багаж помес
+ тится.\n\nСрок: 12/07/2027\nhttps://gsjcdx-pixel.github.io/japan-
+ trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 12/07/2027: Забронировать напр
+ ямую в Toyota Rent a Car 8-местный минивэн (выдач
+ а…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c3-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:🔔 Срок 12/07/2027: Забронировать напряму
+ ю в Toyota Rent a Car 8-местный минивэн (выдача…
+DESCRIPTION:Забронировать напрямую в Toyota Rent a Ca
+ r 8-местный минивэн (выдача и сдача в Mishima T
+ rain Station\, 14–17 октября\, без платы one-way) + де
+ тское кресло + карту ETC. На Booking: ORIX Honda Stepwag
+ on у Mishima Train Station\, около ₪1 438 за 3 суток аре
+ нды всё включено (страховка и детское кр
+ есло\, возврат на той же станции)\, беспла
+ тная отмена — всего 5 больших чемоданов\,
+  поэтому проверьте\, что весь багаж помес
+ тится.\n\nСрок: 12/07/2027\nhttps://gsjcdx-pixel.github.io/japan-
+ trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 12/07/2027: Забронировать напря
+ мую в Toyota Rent a Car 8-местный минивэн (выдача
+ …
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c13-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:⏳ Скоро 31/07/2027: Заказать один частный
+  минивэн (Hiace Grand Cabin\, 9 мест\, 8+ чемодано…
+DESCRIPTION:Заказать один частный минивэн (Hiace 
+ Grand Cabin\, 9 мест\, 8+ чемоданов\; не два минив
+ эна и не Alphard) из Нариты в Hotel Resol Stay Akihabara н
+ а 1 октября (посадка 19:40)\, около ¥28 000–38 000.
+  21 октября: такси до Уэно и Skyliner (¥16 680 + ок
+ оло ¥3 000 на такси).\n\nСрок: 31/07/2027\nhttps://gsjcdx-p
+ ixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 31/07/2027: Заказать один частн
+ ый минивэн (Hiace Grand Cabin\, 9 мест\, 8+ чемодано
+ …
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c13-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:🔔 Срок 31/07/2027: Заказать один частный 
+ минивэн (Hiace Grand Cabin\, 9 мест\, 8+ чемодано…
+DESCRIPTION:Заказать один частный минивэн (Hiace 
+ Grand Cabin\, 9 мест\, 8+ чемоданов\; не два минив
+ эна и не Alphard) из Нариты в Hotel Resol Stay Akihabara н
+ а 1 октября (посадка 19:40)\, около ¥28 000–38 000.
+  21 октября: такси до Уэно и Skyliner (¥16 680 + ок
+ оло ¥3 000 на такси).\n\nСрок: 31/07/2027\nhttps://gsjcdx-p
+ ixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 31/07/2027: Заказать один частн
+ ый минивэн (Hiace Grand Cabin\, 9 мест\, 8+ чемодано
+ …
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c19-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:⏳ Скоро 31/07/2027: Купить билеты в Warner Bros
+ . Studio Tour Tokyo — The Making of Harry…
+DESCRIPTION:Купить билеты в Warner Bros. Studio Tour Tokyo —
+  The Making of Harry Potter на 18 октября (понедельник
+ )\, утренний слот на 7 человек.\n\nСрок: 31/07/20
+ 27\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 31/07/2027: Купить билеты в Warner 
+ Bros. Studio Tour Tokyo — The Making of Harry…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c19-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:🔔 Срок 31/07/2027: Купить билеты в Warner Bros.
+  Studio Tour Tokyo — The Making of Harry…
+DESCRIPTION:Купить билеты в Warner Bros. Studio Tour Tokyo —
+  The Making of Harry Potter на 18 октября (понедельник
+ )\, утренний слот на 7 человек.\n\nСрок: 31/07/20
+ 27\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 31/07/2027: Купить билеты в Warner B
+ ros. Studio Tour Tokyo — The Making of Harry…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c28-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:⏳ Скоро 31/07/2027: Решить\, участвовать л
+ и в лотерее билетов в музей Nintendo (Киото/Uji
+ )…
+DESCRIPTION:Решить\, участвовать ли в лотерее б
+ илетов в музей Nintendo (Киото/Uji) на октябрь\;
+  результаты примерно 1 августа. Участвуе
+ м\, только если группа согласна\, какое вр
+ емя в Киото это заменит.\n\nСрок: 31/07/2027\nhttps
+ ://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 31/07/2027: Решить\, участвоват
+ ь ли в лотерее билетов в музей Nintendo (Киот
+ о/Uji)…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c28-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:🔔 Срок 31/07/2027: Решить\, участвовать л
+ и в лотерее билетов в музей Nintendo (Киото/Uji
+ )…
+DESCRIPTION:Решить\, участвовать ли в лотерее б
+ илетов в музей Nintendo (Киото/Uji) на октябрь\;
+  результаты примерно 1 августа. Участвуе
+ м\, только если группа согласна\, какое вр
+ емя в Киото это заменит.\n\nСрок: 31/07/2027\nhttps
+ ://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 31/07/2027: Решить\, участвовать
+  ли в лотерее билетов в музей Nintendo (Киото/
+ Uji)…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c30-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:⏳ Скоро 31/07/2027: Проверить на официаль
+ ных сайтах все окна бронирования\, взяты
+ е из сохр…
+DESCRIPTION:Проверить на официальных сайтах в
+ се окна бронирования\, взятые из сохранё
+ нного поста (USJ Express Pass\, Pokémon Café\, музей Nint
+ endo) — правила на октябрь 2027 могут измени
+ ться. Также: цена и часы Yoshitake\, вход без б
+ рони в Cafe+82\, очередь в Kinopio’s Café и цена Powe
+ r-Up Band.\n\nСрок: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-t
+ rip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 31/07/2027: Проверить на официа
+ льных сайтах все окна бронирования\, взя
+ тые из сохр…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c30-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:🔔 Срок 31/07/2027: Проверить на официаль
+ ных сайтах все окна бронирования\, взяты
+ е из сохр…
+DESCRIPTION:Проверить на официальных сайтах в
+ се окна бронирования\, взятые из сохранё
+ нного поста (USJ Express Pass\, Pokémon Café\, музей Nint
+ endo) — правила на октябрь 2027 могут измени
+ ться. Также: цена и часы Yoshitake\, вход без б
+ рони в Cafe+82\, очередь в Kinopio’s Café и цена Powe
+ r-Up Band.\n\nСрок: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-t
+ rip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 31/07/2027: Проверить на официа
+ льных сайтах все окна бронирования\, взя
+ тые из сохр…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c40-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:⏳ Скоро 31/07/2027: Убедиться\, что минивэ
+ н (14–17 октября) вмещает 7 человек и 5+ боль
+ ших…
+DESCRIPTION:Убедиться\, что минивэн (14–17 октяб
+ ря) вмещает 7 человек и 5+ больших чемодан
+ ов и что вписан второй водитель.\n\nСрок: 31
+ /07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 31/07/2027: Убедиться\, что мини
+ вэн (14–17 октября) вмещает 7 человек и 5+ бо
+ льших…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c40-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:🔔 Срок 31/07/2027: Убедиться\, что минивэ
+ н (14–17 октября) вмещает 7 человек и 5+ боль
+ ших…
+DESCRIPTION:Убедиться\, что минивэн (14–17 октяб
+ ря) вмещает 7 человек и 5+ больших чемодан
+ ов и что вписан второй водитель.\n\nСрок: 31
+ /07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 31/07/2027: Убедиться\, что мини
+ вэн (14–17 октября) вмещает 7 человек и 5+ бо
+ льших…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c4-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:⏳ Скоро 06/08/2027: Купить Universal Studios Japan: St
+ udio Pass + Express Pass (вт 5 октя…
+DESCRIPTION:Купить Universal Studios Japan: Studio Pass + Express Pas
+ s (вт 5 октября). Следить за окном открытия
+  продаж с 5 июля по 6 августа\; на входе в USJ
+  билеты не продаются. Express Pass на 5 октября 
+ поступает в продажу примерно за 60 дней: 5 
+ августа 18:00 по Израилю (6 августа 00:00 по Яп
+ онии) — зайдите в аккаунт до полуночи по 
+ Японии и проверьте на официальном сайте.
+  Берите пакет с гарантированным входом в
+  Super Nintendo World (входные билеты отдельно) и з
+ аранее проверьте рост каждого.\n\nСрок: 06/0
+ 8/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 06/08/2027: Купить Universal Studios Japan
+ : Studio Pass + Express Pass (вт 5 октя…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c4-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270807
+SUMMARY:🔔 Срок 06/08/2027: Купить Universal Studios Japan: Stu
+ dio Pass + Express Pass (вт 5 октя…
+DESCRIPTION:Купить Universal Studios Japan: Studio Pass + Express Pas
+ s (вт 5 октября). Следить за окном открытия
+  продаж с 5 июля по 6 августа\; на входе в USJ
+  билеты не продаются. Express Pass на 5 октября 
+ поступает в продажу примерно за 60 дней: 5 
+ августа 18:00 по Израилю (6 августа 00:00 по Яп
+ онии) — зайдите в аккаунт до полуночи по 
+ Японии и проверьте на официальном сайте.
+  Берите пакет с гарантированным входом в
+  Super Nintendo World (входные билеты отдельно) и з
+ аранее проверьте рост каждого.\n\nСрок: 06/0
+ 8/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 06/08/2027: Купить Universal Studios Japan:
+  Studio Pass + Express Pass (вт 5 октя…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c20-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:⏳ Скоро 09/08/2027: Купить билеты в teamLab Pla
+ nets Tokyo на воскресенье 3 октября — слот…
+DESCRIPTION:Купить билеты в teamLab Planets Tokyo на вос
+ кресенье 3 октября — слот ближе к полудн
+ ю (10:30–12:00).\n\nСрок: 09/08/2027\nhttps://gsjcdx-pixel.github.i
+ o/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 09/08/2027: Купить билеты в teamLab
+  Planets Tokyo на воскресенье 3 октября — слот
+ …
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c20-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:🔔 Срок 09/08/2027: Купить билеты в teamLab Plan
+ ets Tokyo на воскресенье 3 октября — слот…
+DESCRIPTION:Купить билеты в teamLab Planets Tokyo на вос
+ кресенье 3 октября — слот ближе к полудн
+ ю (10:30–12:00).\n\nСрок: 09/08/2027\nhttps://gsjcdx-pixel.github.i
+ o/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 09/08/2027: Купить билеты в teamLab 
+ Planets Tokyo на воскресенье 3 октября — слот…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c12-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:⏳ Скоро 31/08/2027: Завести аккаунт SmartEX (
+ онлайн-бронирование билетов на синкансэ
+ н) до…
+DESCRIPTION:Завести аккаунт SmartEX (онлайн-брони
+ рование билетов на синкансэн) до открыти
+ я продаж 4 сентября.\n\nСрок: 31/08/2027\nhttps://gsjcd
+ x-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 31/08/2027: Завести аккаунт SmartE
+ X (онлайн-бронирование билетов на синкан
+ сэн) до…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c12-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:🔔 Срок 31/08/2027: Завести аккаунт SmartEX (о
+ нлайн-бронирование билетов на синкансэн
+ ) до…
+DESCRIPTION:Завести аккаунт SmartEX (онлайн-брони
+ рование билетов на синкансэн) до открыти
+ я продаж 4 сентября.\n\nСрок: 31/08/2027\nhttps://gsjcd
+ x-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 31/08/2027: Завести аккаунт SmartEX
+  (онлайн-бронирование билетов на синканс
+ эн) до…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c15-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:⏳ Скоро 31/08/2027: Оформить полную семей
+ ную туристическую и медицинскую страхов
+ ку: покры…
+DESCRIPTION:Оформить полную семейную туристич
+ ескую и медицинскую страховку: покрытие 
+ для старших и франшизы / CDW по арендованн
+ ой машине.\n\nСрок: 31/08/2027\nhttps://gsjcdx-pixel.github.io
+ /japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 31/08/2027: Оформить полную сем
+ ейную туристическую и медицинскую страх
+ овку: покры…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c15-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:🔔 Срок 31/08/2027: Оформить полную семей
+ ную туристическую и медицинскую страхов
+ ку: покры…
+DESCRIPTION:Оформить полную семейную туристич
+ ескую и медицинскую страховку: покрытие 
+ для старших и франшизы / CDW по арендованн
+ ой машине.\n\nСрок: 31/08/2027\nhttps://gsjcdx-pixel.github.io
+ /japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 31/08/2027: Оформить полную сем
+ ейную туристическую и медицинскую страх
+ овку: покры…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c33-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:⏳ Скоро 31/08/2027: Когда USJ опубликует ра
+ списание Halloween: будут ли зомби 5 октября и
+ …
+DESCRIPTION:Когда USJ опубликует расписание Hallow
+ een: будут ли зомби 5 октября и с какого час
+ а.\n\nСрок: 31/08/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 31/08/2027: Когда USJ опубликует 
+ расписание Halloween: будут ли зомби 5 октябр
+ я и…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c33-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:🔔 Срок 31/08/2027: Когда USJ опубликует ра
+ списание Halloween: будут ли зомби 5 октября и
+ …
+DESCRIPTION:Когда USJ опубликует расписание Hallow
+ een: будут ли зомби 5 октября и с какого час
+ а.\n\nСрок: 31/08/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 31/08/2027: Когда USJ опубликует 
+ расписание Halloween: будут ли зомби 5 октябр
+ я и…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c35-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:⏳ Скоро 31/08/2027: Забронировать ужин в G
+ ANSAN (Pontocho) на 7 человек на 7 октября\, уто…
+DESCRIPTION:Забронировать ужин в GANSAN (Pontocho) на 7
+  человек на 7 октября\, уточнить место для
+  Лирона.\n\nСрок: 31/08/2027\nhttps://gsjcdx-pixel.github.io/jap
+ an-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 31/08/2027: Забронировать ужин 
+ в GANSAN (Pontocho) на 7 человек на 7 октября\, уто
+ …
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c35-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:🔔 Срок 31/08/2027: Забронировать ужин в GA
+ NSAN (Pontocho) на 7 человек на 7 октября\, уто…
+DESCRIPTION:Забронировать ужин в GANSAN (Pontocho) на 7
+  человек на 7 октября\, уточнить место для
+  Лирона.\n\nСрок: 31/08/2027\nhttps://gsjcdx-pixel.github.io/jap
+ an-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 31/08/2027: Забронировать ужин 
+ в GANSAN (Pontocho) на 7 человек на 7 октября\, уто
+ …
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c37-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:⏳ Скоро 31/08/2027: Посчитать в калькулят
+ оре JR Pass по ценам октября 2027 на 7 человек (
+ …
+DESCRIPTION:Посчитать в калькуляторе JR Pass по ц
+ енам октября 2027 на 7 человек (с детскими) 
+ — вероятно\, отдельные билеты выгоднее.\n
+ \nСрок: 31/08/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 31/08/2027: Посчитать в калькул
+ яторе JR Pass по ценам октября 2027 на 7 челове
+ к (…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c37-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:🔔 Срок 31/08/2027: Посчитать в калькулят
+ оре JR Pass по ценам октября 2027 на 7 человек (
+ …
+DESCRIPTION:Посчитать в калькуляторе JR Pass по ц
+ енам октября 2027 на 7 человек (с детскими) 
+ — вероятно\, отдельные билеты выгоднее.\n
+ \nСрок: 31/08/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 31/08/2027: Посчитать в калькул
+ яторе JR Pass по ценам октября 2027 на 7 челове
+ к (…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c29-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+SUMMARY:⏳ Скоро 01/09/2027: По желанию: бронь в Poké
+ mon Café на 20 октября (весь месяц открываетс
+ …
+DESCRIPTION:По желанию: бронь в Pokémon Café на 20 ок
+ тября (весь месяц открывается сразу\; про
+ верьте дату на официальном сайте в конце
+  августа\; на 7 человек могут понадобитьс
+ я отдельные брони — не подтверждено\; ме
+ ста разлетаются меньше чем за минуту — и
+ мена всех гостей заранее готовы к вставк
+ е). Не вышло — отказываемся от идеи.\n\nСро
+ к: 01/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 01/09/2027: По желанию: бронь в P
+ okémon Café на 20 октября (весь месяц открывае
+ тс…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c29-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:🔔 Срок 01/09/2027: По желанию: бронь в Pokém
+ on Café на 20 октября (весь месяц открываетс
+ …
+DESCRIPTION:По желанию: бронь в Pokémon Café на 20 ок
+ тября (весь месяц открывается сразу\; про
+ верьте дату на официальном сайте в конце
+  августа\; на 7 человек могут понадобитьс
+ я отдельные брони — не подтверждено\; ме
+ ста разлетаются меньше чем за минуту — и
+ мена всех гостей заранее готовы к вставк
+ е). Не вышло — отказываемся от идеи.\n\nСро
+ к: 01/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 01/09/2027: По желанию: бронь в Po
+ kémon Café на 20 октября (весь месяц открывае
+ тс…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c5-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
+SUMMARY:⏳ Скоро 04/09/2027: Места на синкансэн То
+ кио → Shin-Osaka на 4 октября (двумя подряд бр
+ он…
+DESCRIPTION:Места на синкансэн Токио → Shin-Osaka н
+ а 4 октября (двумя подряд бронированиями\
+ ; 7 мест). Поезд по плану: около 10:30.\n\nСрок: 
+ 04/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 04/09/2027: Места на синкансэн 
+ Токио → Shin-Osaka на 4 октября (двумя подряд 
+ брон…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c5-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270905
+SUMMARY:🔔 Срок 04/09/2027: Места на синкансэн Ток
+ ио → Shin-Osaka на 4 октября (двумя подряд бро
+ н…
+DESCRIPTION:Места на синкансэн Токио → Shin-Osaka н
+ а 4 октября (двумя подряд бронированиями\
+ ; 7 мест). Поезд по плану: около 10:30.\n\nСрок: 
+ 04/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 04/09/2027: Места на синкансэн Т
+ окио → Shin-Osaka на 4 октября (двумя подряд б
+ рон…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c38-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270825
+DTEND;VALUE=DATE:20270826
+SUMMARY:⏳ Скоро 05/09/2027: USJ Priority Seating на обед во 
+ вторник 5 октября: Park Side Grille (…
+DESCRIPTION:USJ Priority Seating на обед во вторник 5 окт
+ ября: Park Side Grille (лучший вариант на 7) или SAI
+ DO. Только эти два ресторана\; заявки онла
+ йн открываются за месяц.\n\nСрок: 05/09/2027\nhttp
+ s://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 05/09/2027: USJ Priority Seating на обед 
+ во вторник 5 октября: Park Side Grille (…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c38-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270905
+DTEND;VALUE=DATE:20270906
+SUMMARY:🔔 Срок 05/09/2027: USJ Priority Seating на обед во 
+ вторник 5 октября: Park Side Grille (…
+DESCRIPTION:USJ Priority Seating на обед во вторник 5 окт
+ ября: Park Side Grille (лучший вариант на 7) или SAI
+ DO. Только эти два ресторана\; заявки онла
+ йн открываются за месяц.\n\nСрок: 05/09/2027\nhttp
+ s://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 05/09/2027: USJ Priority Seating на обед в
+ о вторник 5 октября: Park Side Grille (…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c27-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+SUMMARY:⏳ Скоро 10/09/2027: Футбольный матч в Ток
+ ио (по желанию): на jleague.jp посмотреть расп
+ ис…
+DESCRIPTION:Футбольный матч в Токио (по желани
+ ю): на jleague.jp посмотреть расписание сезон
+ а 2027-28 для FC Tokyo\, Tokyo Verdy\, Machida и Kawasaki. Вероя
+ тные дни: воскресенье 17 или среда 20 октяб
+ ря (суббота 16 — вы у Фудзи). Если матч ест
+ ь\, купить билеты через J.League Ticket\, Ticket Pia и
+ ли Lawson и подогнать расписание.\n\nСрок: 10/09
+ /2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 10/09/2027: Футбольный матч в Т
+ окио (по желанию): на jleague.jp посмотреть ра
+ спис…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c27-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270911
+SUMMARY:🔔 Срок 10/09/2027: Футбольный матч в Токи
+ о (по желанию): на jleague.jp посмотреть распи
+ с…
+DESCRIPTION:Футбольный матч в Токио (по желани
+ ю): на jleague.jp посмотреть расписание сезон
+ а 2027-28 для FC Tokyo\, Tokyo Verdy\, Machida и Kawasaki. Вероя
+ тные дни: воскресенье 17 или среда 20 октяб
+ ря (суббота 16 — вы у Фудзи). Если матч ест
+ ь\, купить билеты через J.League Ticket\, Ticket Pia и
+ ли Lawson и подогнать расписание.\n\nСрок: 10/09
+ /2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 10/09/2027: Футбольный матч в То
+ кио (по желанию): на jleague.jp посмотреть рас
+ пис…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c6-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270829
+SUMMARY:⏳ Скоро 11/09/2027: Места на синкансэн Hikar
+ i Нагоя → Mishima на 14 октября (бронирование
+ …
+DESCRIPTION:Места на синкансэн Hikari Нагоя → Mishim
+ a на 14 октября (бронирование открывается 
+ за месяц). Места на синкансэн Киото → Наг
+ оя на 11 октября (праздник Sports Day — бронир
+ уйте сразу при открытии продаж 11 сентябр
+ я).\n\nСрок: 11/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 11/09/2027: Места на синкансэн H
+ ikari Нагоя → Mishima на 14 октября (бронирован
+ ие…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c6-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:🔔 Срок 11/09/2027: Места на синкансэн Hikari
+  Нагоя → Mishima на 14 октября (бронирование
+ …
+DESCRIPTION:Места на синкансэн Hikari Нагоя → Mishim
+ a на 14 октября (бронирование открывается 
+ за месяц). Места на синкансэн Киото → Наг
+ оя на 11 октября (праздник Sports Day — бронир
+ уйте сразу при открытии продаж 11 сентябр
+ я).\n\nСрок: 11/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 11/09/2027: Места на синкансэн Hi
+ kari Нагоя → Mishima на 14 октября (бронировани
+ е…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c41-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270911
+SUMMARY:⏳ Скоро 17/09/2027: Проверить расписание 
+ и забронировать места Mishima → Tokyo на воскр
+ ес…
+DESCRIPTION:Проверить расписание и заброниров
+ ать места Mishima → Tokyo на воскресенье 17 окт
+ ября. По плану отправление из Mishima около 1
+ 1:15.\n\nСрок: 17/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 17/09/2027: Проверить расписан
+ ие и забронировать места Mishima → Tokyo на во
+ скрес…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c41-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270918
+SUMMARY:🔔 Срок 17/09/2027: Проверить расписание 
+ и забронировать места Mishima → Tokyo на воскр
+ ес…
+DESCRIPTION:Проверить расписание и заброниров
+ ать места Mishima → Tokyo на воскресенье 17 окт
+ ября. По плану отправление из Mishima около 1
+ 1:15.\n\nСрок: 17/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 17/09/2027: Проверить расписани
+ е и забронировать места Mishima → Tokyo на вос
+ крес…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c16-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:⏳ Скоро 20/09/2027: Заказать наличные иен
+ ы и подготовить карты без комиссии. Физи
+ ческая к…
+DESCRIPTION:Заказать наличные иены и подготов
+ ить карты без комиссии. Физическая карта
+  на имя основного водителя — для залога 
+ за минивэн\, наличные — для небольших ка
+ фе и храмов. Заложить налоги на проживан
+ ие в Осаке и Киото (платятся при заселени
+ и) и необязательный завтрак в Fraser (¥2 500 с 
+ человека за ночь\; доплата за детей 6–11 л
+ ет).\n\nСрок: 20/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 20/09/2027: Заказать наличные и
+ ены и подготовить карты без комиссии. Фи
+ зическая к…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c16-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:🔔 Срок 20/09/2027: Заказать наличные иен
+ ы и подготовить карты без комиссии. Физи
+ ческая к…
+DESCRIPTION:Заказать наличные иены и подготов
+ ить карты без комиссии. Физическая карта
+  на имя основного водителя — для залога 
+ за минивэн\, наличные — для небольших ка
+ фе и храмов. Заложить налоги на проживан
+ ие в Осаке и Киото (платятся при заселени
+ и) и необязательный завтрак в Fraser (¥2 500 с 
+ человека за ночь\; доплата за детей 6–11 л
+ ет).\n\nСрок: 20/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 20/09/2027: Заказать наличные и
+ ены и подготовить карты без комиссии. Фи
+ зическая к…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c36-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:⏳ Скоро 20/09/2027: По желанию: заброниро
+ вать Naniwa Sushi (Осака) на 7 человек на 4 октя
+ …
+DESCRIPTION:По желанию: забронировать Naniwa Sushi (
+ Осака) на 7 человек на 4 октября.\n\nСрок: 20/0
+ 9/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 20/09/2027: По желанию: заброни
+ ровать Naniwa Sushi (Осака) на 7 человек на 4 окт
+ я…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c36-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:🔔 Срок 20/09/2027: По желанию: заброниров
+ ать Naniwa Sushi (Осака) на 7 человек на 4 октя…
+DESCRIPTION:По желанию: забронировать Naniwa Sushi (
+ Осака) на 7 человек на 4 октября.\n\nСрок: 20/0
+ 9/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 20/09/2027: По желанию: забронир
+ овать Naniwa Sushi (Осака) на 7 человек на 4 октя
+ …
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c8-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:⏳ Скоро 20/09/2027: Каждому водителю полу
+ чить в Израиле (MEMSI) бумажное международн
+ ое во…
+DESCRIPTION:Каждому водителю получить в Израи
+ ле (MEMSI) бумажное международное водитель
+ ское удостоверение IDP по Женевской конве
+ нции 1949 г. не ранее чем за 12 месяцев до по
+ ездки.\n\nСрок: 20/09/2027\nhttps://gsjcdx-pixel.github.io/japan-
+ trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 20/09/2027: Каждому водителю по
+ лучить в Израиле (MEMSI) бумажное междунаро
+ дное во…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c8-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:🔔 Срок 20/09/2027: Каждому водителю полу
+ чить в Израиле (MEMSI) бумажное международн
+ ое во…
+DESCRIPTION:Каждому водителю получить в Израи
+ ле (MEMSI) бумажное международное водитель
+ ское удостоверение IDP по Женевской конве
+ нции 1949 г. не ранее чем за 12 месяцев до по
+ ездки.\n\nСрок: 20/09/2027\nhttps://gsjcdx-pixel.github.io/japan-
+ trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 20/09/2027: Каждому водителю по
+ лучить в Израиле (MEMSI) бумажное междунаро
+ дное во…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c18-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
+SUMMARY:⏳ Скоро 23/09/2027: Заполнить Visit Japan Web (им
+ миграция и таможня) на всех 7 путешестве
+ …
+DESCRIPTION:Заполнить Visit Japan Web (иммиграция и т
+ аможня) на всех 7 путешественников и сохр
+ анить скриншот QR-кода каждого.\n\nСрок: 23/09
+ /2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 23/09/2027: Заполнить Visit Japan Web (
+ иммиграция и таможня) на всех 7 путешеств
+ е…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c18-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+SUMMARY:🔔 Срок 23/09/2027: Заполнить Visit Japan Web (им
+ миграция и таможня) на всех 7 путешестве
+ …
+DESCRIPTION:Заполнить Visit Japan Web (иммиграция и т
+ аможня) на всех 7 путешественников и сохр
+ анить скриншот QR-кода каждого.\n\nСрок: 23/09
+ /2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 23/09/2027: Заполнить Visit Japan Web (
+ иммиграция и таможня) на всех 7 путешеств
+ е…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c22-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
+SUMMARY:⏳ Скоро 23/09/2027: Fraser Residence Nankai Osaka: дива
+ н-кровать подтверждён (¥9 000 за н…
+DESCRIPTION:Fraser Residence Nankai Osaka: диван-кровать под
+ тверждён (¥9 000 за ночь) — писать повторно
+  не нужно. По приезде проверить\, что он г
+ отов\, и спросить про два номера Deluxe на од
+ ном этаже.\n\nСрок: 23/09/2027\nhttps://gsjcdx-pixel.github.io
+ /japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 23/09/2027: Fraser Residence Nankai Osaka: ди
+ ван-кровать подтверждён (¥9 000 за н…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c22-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+SUMMARY:🔔 Срок 23/09/2027: Fraser Residence Nankai Osaka: диван
+ -кровать подтверждён (¥9 000 за н…
+DESCRIPTION:Fraser Residence Nankai Osaka: диван-кровать под
+ тверждён (¥9 000 за ночь) — писать повторно
+  не нужно. По приезде проверить\, что он г
+ отов\, и спросить про два номера Deluxe на од
+ ном этаже.\n\nСрок: 23/09/2027\nhttps://gsjcdx-pixel.github.io
+ /japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 23/09/2027: Fraser Residence Nankai Osaka: див
+ ан-кровать подтверждён (¥9 000 за н…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c9-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
+SUMMARY:⏳ Скоро 23/09/2027: Активировать eSIM (или в
+ зять карманный Wi-Fi) и добавить Suica/PASMO…
+DESCRIPTION:Активировать eSIM (или взять карманн
+ ый Wi-Fi) и добавить Suica/PASMO в Apple Wallet. Навига
+ ция должна надёжно работать при поездка
+ х вокруг Фудзи.\n\nСрок: 23/09/2027\nhttps://gsjcdx-pixel.
+ github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 23/09/2027: Активировать eSIM (ил
+ и взять карманный Wi-Fi) и добавить Suica/PASMO…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c9-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+SUMMARY:🔔 Срок 23/09/2027: Активировать eSIM (или в
+ зять карманный Wi-Fi) и добавить Suica/PASMO…
+DESCRIPTION:Активировать eSIM (или взять карманн
+ ый Wi-Fi) и добавить Suica/PASMO в Apple Wallet. Навига
+ ция должна надёжно работать при поездка
+ х вокруг Фудзи.\n\nСрок: 23/09/2027\nhttps://gsjcdx-pixel.
+ github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 23/09/2027: Активировать eSIM (или
+  взять карманный Wi-Fi) и добавить Suica/PASMO…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c39-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:⏳ Скоро 25/09/2027: Купить билеты на Tokyo Sky
+ tree на 2 октября.
+DESCRIPTION:Купить билеты на Tokyo Skytree на 2 октяб
+ ря.\n\nСрок: 25/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 25/09/2027: Купить билеты на Tokyo
+  Skytree на 2 октября.
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c39-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:🔔 Срок 25/09/2027: Купить билеты на Tokyo Skyt
+ ree на 2 октября.
+DESCRIPTION:Купить билеты на Tokyo Skytree на 2 октяб
+ ря.\n\nСрок: 25/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 25/09/2027: Купить билеты на Tokyo 
+ Skytree на 2 октября.
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c10-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:⏳ Скоро 27/09/2027: Ещё раз проверить вре
+ мя рейсов (в билетах: «Please verify flight time…
+DESCRIPTION:Ещё раз проверить время рейсов (в б
+ илетах: «Please verify flight times prior to departure»).\n\nСр
+ ок: 27/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 27/09/2027: Ещё раз проверить в
+ ремя рейсов (в билетах: «Please verify flight time…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c10-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:🔔 Срок 27/09/2027: Ещё раз проверить врем
+ я рейсов (в билетах: «Please verify flight time…
+DESCRIPTION:Ещё раз проверить время рейсов (в б
+ илетах: «Please verify flight times prior to departure»).\n\nСр
+ ок: 27/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 27/09/2027: Ещё раз проверить вр
+ емя рейсов (в билетах: «Please verify flight time…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c17-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:⏳ Скоро 27/09/2027: Собрать многослойную 
+ осеннюю одежду и удобную обувь для ходьб
+ ы: в сер…
+DESCRIPTION:Собрать многослойную осеннюю одеж
+ ду и удобную обувь для ходьбы: в середине
+  октября в Токио и Киото мягко (15–22°C)\, у 
+ озера Kawaguchi прохладно (8–16°C). В вилле в Kawa
+ guchiko нет зубных щёток (зубная паста\, шамп
+ унь\, кондиционер\, мыло\, фен и гелевые ша
+ рики для стирки есть)\; по одному комплек
+ ту полотенец на человека\, дополнительны
+ й — ¥200.\n\nСрок: 27/09/2027\nhttps://gsjcdx-pixel.github.io/japa
+ n-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 27/09/2027: Собрать многослойн
+ ую осеннюю одежду и удобную обувь для хо
+ дьбы: в сер…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c17-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:🔔 Срок 27/09/2027: Собрать многослойную 
+ осеннюю одежду и удобную обувь для ходьб
+ ы: в сер…
+DESCRIPTION:Собрать многослойную осеннюю одеж
+ ду и удобную обувь для ходьбы: в середине
+  октября в Токио и Киото мягко (15–22°C)\, у 
+ озера Kawaguchi прохладно (8–16°C). В вилле в Kawa
+ guchiko нет зубных щёток (зубная паста\, шамп
+ унь\, кондиционер\, мыло\, фен и гелевые ша
+ рики для стирки есть)\; по одному комплек
+ ту полотенец на человека\, дополнительны
+ й — ¥200.\n\nСрок: 27/09/2027\nhttps://gsjcdx-pixel.github.io/japa
+ n-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 27/09/2027: Собрать многослойну
+ ю осеннюю одежду и удобную обувь для ход
+ ьбы: в сер…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c21-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:⏳ Скоро 27/09/2027: Взять документ с фото 
+ и физическую кредитную карту для заселе
+ ния в от…
+DESCRIPTION:Взять документ с фото и физическую
+  кредитную карту для заселения в отели (н
+ ужны в Fraser Residence Nankai Osaka и обычно по всей Я
+ понии).\n\nСрок: 27/09/2027\nhttps://gsjcdx-pixel.github.io/japan
+ -trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 27/09/2027: Взять документ с фо
+ то и физическую кредитную карту для засе
+ ления в от…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c21-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:🔔 Срок 27/09/2027: Взять документ с фото 
+ и физическую кредитную карту для заселе
+ ния в от…
+DESCRIPTION:Взять документ с фото и физическую
+  кредитную карту для заселения в отели (н
+ ужны в Fraser Residence Nankai Osaka и обычно по всей Я
+ понии).\n\nСрок: 27/09/2027\nhttps://gsjcdx-pixel.github.io/japan
+ -trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 27/09/2027: Взять документ с фот
+ о и физическую кредитную карту для засел
+ ения в от…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c31-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:⏳ Скоро 27/09/2027: Скачать приложения: Flu
+ sh (общественные туалеты)\, Kuli Kuli (перевод
+ …
+DESCRIPTION:Скачать приложения: Flush (обществен
+ ные туалеты)\, Kuli Kuli (перевод меню и вывес
+ ок)\, GO Taxi.\n\nСрок: 27/09/2027\nhttps://gsjcdx-pixel.github.io/j
+ apan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 27/09/2027: Скачать приложения:
+  Flush (общественные туалеты)\, Kuli Kuli (перево
+ д…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c31-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:🔔 Срок 27/09/2027: Скачать приложения: Flus
+ h (общественные туалеты)\, Kuli Kuli (перевод…
+DESCRIPTION:Скачать приложения: Flush (обществен
+ ные туалеты)\, Kuli Kuli (перевод меню и вывес
+ ок)\, GO Taxi.\n\nСрок: 27/09/2027\nhttps://gsjcdx-pixel.github.io/j
+ apan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 27/09/2027: Скачать приложения: 
+ Flush (общественные туалеты)\, Kuli Kuli (перево
+ д…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c34-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:⏳ Скоро 27/09/2027: Скачать приложение USJ\
+ , создать аккаунт и зарегистрировать 7 би
+ летов…
+DESCRIPTION:Скачать приложение USJ\, создать акк
+ аунт и зарегистрировать 7 билетов до 5 ок
+ тября.\n\nСрок: 27/09/2027\nhttps://gsjcdx-pixel.github.io/japan-
+ trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 27/09/2027: Скачать приложение 
+ USJ\, создать аккаунт и зарегистрировать 7 
+ билетов…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c34-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:🔔 Срок 27/09/2027: Скачать приложение USJ\,
+  создать аккаунт и зарегистрировать 7 би
+ летов…
+DESCRIPTION:Скачать приложение USJ\, создать акк
+ аунт и зарегистрировать 7 билетов до 5 ок
+ тября.\n\nСрок: 27/09/2027\nhttps://gsjcdx-pixel.github.io/japan-
+ trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 27/09/2027: Скачать приложение U
+ SJ\, создать аккаунт и зарегистрировать 7 
+ билетов…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c23-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:⏳ Скоро 30/09/2027: Fraser Residence Nankai Osaka: посл
+ едний день бесплатной отмены (до 3…
+DESCRIPTION:Fraser Residence Nankai Osaka: последний день бе
+ сплатной отмены (до 30 сентября\, 23:59). Посл
+ е этого бронь нельзя отменить бесплатно.
+ \n\nСрок: 30/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 30/09/2027: Fraser Residence Nankai Osaka: по
+ следний день бесплатной отмены (до 3…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c23-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:🔔 Срок 30/09/2027: Fraser Residence Nankai Osaka: после
+ дний день бесплатной отмены (до 3…
+DESCRIPTION:Fraser Residence Nankai Osaka: последний день бе
+ сплатной отмены (до 30 сентября\, 23:59). Посл
+ е этого бронь нельзя отменить бесплатно.
+ \n\nСрок: 30/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 30/09/2027: Fraser Residence Nankai Osaka: пос
+ ледний день бесплатной отмены (до 3…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c24-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270928
+DTEND;VALUE=DATE:20270929
+SUMMARY:⏳ Скоро 05/10/2027: Kyoto Four Sisters Residence: напис
+ ать через Booking.com примерное вр…
+DESCRIPTION:Kyoto Four Sisters Residence: написать через Booki
+ ng.com примерное время прибытия. Ресепшен р
+ аботает 9:00–11:00 и 15:00–18:00\; после 18:00 — сам
+ остоятельное заселение через планшет. С
+ просить также\, можно ли оставить багаж о
+ коло 11:15.\n\nСрок: 05/10/2027\nhttps://gsjcdx-pixel.github.io/ja
+ pan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 05/10/2027: Kyoto Four Sisters Residence: нап
+ исать через Booking.com примерное вр…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c24-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271006
+SUMMARY:🔔 Срок 05/10/2027: Kyoto Four Sisters Residence: напис
+ ать через Booking.com примерное вр…
+DESCRIPTION:Kyoto Four Sisters Residence: написать через Booki
+ ng.com примерное время прибытия. Ресепшен р
+ аботает 9:00–11:00 и 15:00–18:00\; после 18:00 — сам
+ остоятельное заселение через планшет. С
+ просить также\, можно ли оставить багаж о
+ коло 11:15.\n\nСрок: 05/10/2027\nhttps://gsjcdx-pixel.github.io/ja
+ pan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 05/10/2027: Kyoto Four Sisters Residence: нап
+ исать через Booking.com примерное вр…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c7-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+SUMMARY:⏳ Скоро 05/10/2027: Купить билеты в Shibuya Sky
+  на закат 19 октября (ещё не куплены\; прод
+ …
+DESCRIPTION:Купить билеты в Shibuya Sky на закат 19 о
+ ктября (ещё не куплены\; продажа открывае
+ тся за 14 дней). В Японии это полночь с 4 на 
+ 5 октября (будильник в 23:55).\n\nСрок: 05/10/2027\nh
+ ttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 05/10/2027: Купить билеты в Shibuya
+  Sky на закат 19 октября (ещё не куплены\; пр
+ од…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c7-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271006
+SUMMARY:🔔 Срок 05/10/2027: Купить билеты в Shibuya Sky 
+ на закат 19 октября (ещё не куплены\; прод
+ …
+DESCRIPTION:Купить билеты в Shibuya Sky на закат 19 о
+ ктября (ещё не куплены\; продажа открывае
+ тся за 14 дней). В Японии это полночь с 4 на 
+ 5 октября (будильник в 23:55).\n\nСрок: 05/10/2027\nh
+ ttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 05/10/2027: Купить билеты в Shibuya 
+ Sky на закат 19 октября (ещё не куплены\; про
+ д…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c25-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:⏳ Скоро 07/10/2027: Вилла в Kawaguchiko (宝栄villas 
+ house A棟B棟): отправить по email копию и…
+DESCRIPTION:Вилла в Kawaguchiko (宝栄villas house A棟B棟): отп
+ равить по email копию или фото одного иност
+ ранного паспорта на hoei.villasvip@gmail.com.\n\nСрок
+ : 07/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 07/10/2027: Вилла в Kawaguchiko (宝栄vil
+ las house A棟B棟): отправить по email копию и…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c25-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:🔔 Срок 07/10/2027: Вилла в Kawaguchiko (宝栄villas h
+ ouse A棟B棟): отправить по email копию и…
+DESCRIPTION:Вилла в Kawaguchiko (宝栄villas house A棟B棟): отп
+ равить по email копию или фото одного иност
+ ранного паспорта на hoei.villasvip@gmail.com.\n\nСрок
+ : 07/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 07/10/2027: Вилла в Kawaguchiko (宝栄vill
+ as house A棟B棟): отправить по email копию и…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c26-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20270925
+SUMMARY:⏳ Скоро 08/10/2027: Oyadoya Kurokawa (Нагоя): прой
+ ти онлайн-регистрацию в SmartInnx для в…
+DESCRIPTION:Oyadoya Kurokawa (Нагоя): пройти онлайн-рег
+ истрацию в SmartInnx для всех 7 гостей — на ка
+ ждого полное имя\, транскрипция\, дата ро
+ ждения\, пол\, профессия\, гражданство\, ад
+ рес и индекс\, фото страницы паспорта\; дл
+ я главного гостя ещё email и телефон.\n\nСрок
+ : 08/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 08/10/2027: Oyadoya Kurokawa (Нагоя): пр
+ ойти онлайн-регистрацию в SmartInnx для в…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c26-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271009
+SUMMARY:🔔 Срок 08/10/2027: Oyadoya Kurokawa (Нагоя): пройт
+ и онлайн-регистрацию в SmartInnx для в…
+DESCRIPTION:Oyadoya Kurokawa (Нагоя): пройти онлайн-рег
+ истрацию в SmartInnx для всех 7 гостей — на ка
+ ждого полное имя\, транскрипция\, дата ро
+ ждения\, пол\, профессия\, гражданство\, ад
+ рес и индекс\, фото страницы паспорта\; дл
+ я главного гостя ещё email и телефон.\n\nСрок
+ : 08/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 08/10/2027: Oyadoya Kurokawa (Нагоя): про
+ йти онлайн-регистрацию в SmartInnx для в…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

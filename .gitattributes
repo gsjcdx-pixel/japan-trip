@@ -1,0 +1,2 @@
+# calendar feeds need CRLF line ends as written (RFC 5545)
+*.ics -text

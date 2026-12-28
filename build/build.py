@@ -19,6 +19,10 @@ FAV='<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,'+urllib.par
 img = {f.stem: uri(f) for f in sorted(A.iterdir()) if f.suffix in ('.webp', '.jpg')}
 v=A/'intro.mp4'
 vid='intro.mp4' if v.exists() else ''  # served as a separate file (copied to the site root below), not embedded
+import re, subprocess
+# live GitHub Pages address, derived from the git remote (used by the calendar feeds)
+_m = re.search(r'github\.com[:/]([^/]+)/(.+?)(?:\.git)?/?$', subprocess.run(['git', '-C', str(R), 'remote', 'get-url', 'origin'], capture_output=True, text=True).stdout.strip())
+site_url = f'https://{_m[1]}.github.io/{_m[2]}/'
 html = f'''<!doctype html>
 <html lang="he" dir="rtl">
 <head>
@@ -35,6 +39,7 @@ html = f'''<!doctype html>
 {rd('src/body.html')}
 <script>
 window.IMG={json.dumps(img)};
+window.SITE_URL={json.dumps(site_url)};
 window.INTRO_VIDEO={json.dumps(vid)};
 window.STAY_BASE={json.dumps(json.loads(rd('stay-state.json')) if (R / 'stay-state.json').exists() else {}, ensure_ascii=False)};
 window.CHECKS_BASE={json.dumps(json.loads(rd('checks-state.json')) if (R / 'checks-state.json').exists() else {}, ensure_ascii=False)};
@@ -84,8 +89,8 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.a
 const ok=r=>r&&r.status===200&&r.type==='basic';
 const put=(k,r)=>caches.open(V).then(c=>c.put(k,r)).catch(()=>{});
 self.addEventListener('fetch',e=>{
-  const q=e.request;
-  if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;
+  const q=e.request,u=new URL(q.url);
+  if(q.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('.ics'))return; /* calendar feeds are never cached: always from the network */
   if(q.mode==='navigate'){
     /* network first, but give up after 3.5s and serve the cached shell */
     e.respondWith((async()=>{
@@ -127,6 +132,8 @@ self.addEventListener('fetch',e=>{
 (SITE / 'sw.js').write_text(SW_JS.replace('__VER__', ver), encoding='utf-8')
 if v.exists(): shutil.copyfile(v, SITE / 'intro.mp4')
 print('site ->', SITE, 'version', ver)
+
+subprocess.run(['node', str(R / 'build' / 'ics.js'), site_url], check=True)
 
 # ---- auto commit + push (only once a git remote exists) ----
 import subprocess

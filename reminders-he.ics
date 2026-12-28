@@ -1,0 +1,1699 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//japan-trip//reminders//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:יפן 2027 · תזכורות
+X-WR-CALNAME:יפן 2027 · תזכורות
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c2-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:⏳ מתקרב 31/03/2027: לבדוק מוקדם מחירי מינ
+ יוואן ל-8 באיסוף ובהחזרה באותה נקודה\, Mishim
+ a Tr…
+DESCRIPTION:לבדוק מוקדם מחירי מיניוואן ל-8 באיס
+ וף ובהחזרה באותה נקודה\, Mishima Train Station (14–17
+  באוקטובר) באתרי השוואה.\n\nמועד אחרון: 31/03/
+ 2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 31/03/2027: לבדוק מוקדם מחירי מ
+ יניוואן ל-8 באיסוף ובהחזרה באותה נקודה\, Mi
+ shima Tr…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c2-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:🔔 מועד אחרון 31/03/2027: לבדוק מוקדם מחיר
+ י מיניוואן ל-8 באיסוף ובהחזרה באותה נקודה
+ \, Mishima Tr…
+DESCRIPTION:לבדוק מוקדם מחירי מיניוואן ל-8 באיס
+ וף ובהחזרה באותה נקודה\, Mishima Train Station (14–17
+  באוקטובר) באתרי השוואה.\n\nמועד אחרון: 31/03/
+ 2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 31/03/2027: לבדוק מוקדם מח
+ ירי מיניוואן ל-8 באיסוף ובהחזרה באותה נקו
+ דה\, Mishima Tr…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c14-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:⏳ מתקרב 30/04/2027: לבדוק ש-7 הדרכונים תקפ
+ ים לפחות עד אפריל 2028 (מבוגרים\, ותיקים ויל
+ דים).
+DESCRIPTION:לבדוק ש-7 הדרכונים תקפים לפחות עד א
+ פריל 2028 (מבוגרים\, ותיקים וילדים).\n\nמועד א
+ חרון: 30/04/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 30/04/2027: לבדוק ש-7 הדרכונים ת
+ קפים לפחות עד אפריל 2028 (מבוגרים\, ותיקים ו
+ ילדים).
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c14-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:🔔 מועד אחרון 30/04/2027: לבדוק ש-7 הדרכוני
+ ם תקפים לפחות עד אפריל 2028 (מבוגרים\, ותיקי
+ ם וילדים).
+DESCRIPTION:לבדוק ש-7 הדרכונים תקפים לפחות עד א
+ פריל 2028 (מבוגרים\, ותיקים וילדים).\n\nמועד א
+ חרון: 30/04/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 30/04/2027: לבדוק ש-7 הדרכו
+ נים תקפים לפחות עד אפריל 2028 (מבוגרים\, ותי
+ קים וילדים).
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c3-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270628
+DTEND;VALUE=DATE:20270629
+SUMMARY:⏳ מתקרב 12/07/2027: להזמין ישירות ב-Toyota Rent
+  a Car מיניוואן ל-8 (איסוף והחזרה ב-Mishim…
+DESCRIPTION:להזמין ישירות ב-Toyota Rent a Car מיניוואן
+  ל-8 (איסוף והחזרה ב-Mishima Train Station\, 14–17 באוק
+ טובר\, בלי דמי one-way) + מושב ילד + כרטיס ETC. נר
+ אה ב-Booking: ORIX Honda Stepwagon ב-Mishima Train Station\, כ-₪1\,
+ 438 ל-3 ימי שכירות (14–17 באוקטובר) הכול כלול 
+ (ביטוח ומושב ילד\, החזרה באותה תחנה)\, ביטו
+ ל חינם — רק 5 מזוודות גדולות\, ולכן לבדוק 
+ שכל המזוודות נכנסות.\n\nמועד אחרון: 12/07/2027\n
+ https://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 12/07/2027: להזמין ישירות ב-Toyota 
+ Rent a Car מיניוואן ל-8 (איסוף והחזרה ב-Mishim…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c3-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:🔔 מועד אחרון 12/07/2027: להזמין ישירות ב-T
+ oyota Rent a Car מיניוואן ל-8 (איסוף והחזרה ב-Mishim
+ …
+DESCRIPTION:להזמין ישירות ב-Toyota Rent a Car מיניוואן
+  ל-8 (איסוף והחזרה ב-Mishima Train Station\, 14–17 באוק
+ טובר\, בלי דמי one-way) + מושב ילד + כרטיס ETC. נר
+ אה ב-Booking: ORIX Honda Stepwagon ב-Mishima Train Station\, כ-₪1\,
+ 438 ל-3 ימי שכירות (14–17 באוקטובר) הכול כלול 
+ (ביטוח ומושב ילד\, החזרה באותה תחנה)\, ביטו
+ ל חינם — רק 5 מזוודות גדולות\, ולכן לבדוק 
+ שכל המזוודות נכנסות.\n\nמועד אחרון: 12/07/2027\n
+ https://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 12/07/2027: להזמין ישירות 
+ ב-Toyota Rent a Car מיניוואן ל-8 (איסוף והחזרה ב-Mis
+ him…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c13-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:⏳ מתקרב 31/07/2027: להזמין ואן פרטי אחד (Hia
+ ce Grand Cabin\, 9 מושבים\, 8+ מזוודות\; לא שני…
+DESCRIPTION:להזמין ואן פרטי אחד (Hiace Grand Cabin\, 9 מו
+ שבים\, 8+ מזוודות\; לא שני ואנים ולא Alphard) מנ
+ ריטה ל-Hotel Resol Stay Akihabara ב-1 באוקטובר (נחיתה 1
+ 9:40)\, כ-¥28\,000–38\,000. ב-21 באוקטובר: מונית ל-Ueno
+  ו-Skyliner (¥16\,680 + כ-¥3\,000 מוניות).\n\nמועד אחרו
+ ן: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 31/07/2027: להזמין ואן פרטי אחד 
+ (Hiace Grand Cabin\, 9 מושבים\, 8+ מזוודות\; לא שני…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c13-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:🔔 מועד אחרון 31/07/2027: להזמין ואן פרטי 
+ אחד (Hiace Grand Cabin\, 9 מושבים\, 8+ מזוודות\; לא שנ
+ י…
+DESCRIPTION:להזמין ואן פרטי אחד (Hiace Grand Cabin\, 9 מו
+ שבים\, 8+ מזוודות\; לא שני ואנים ולא Alphard) מנ
+ ריטה ל-Hotel Resol Stay Akihabara ב-1 באוקטובר (נחיתה 1
+ 9:40)\, כ-¥28\,000–38\,000. ב-21 באוקטובר: מונית ל-Ueno
+  ו-Skyliner (¥16\,680 + כ-¥3\,000 מוניות).\n\nמועד אחרו
+ ן: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 31/07/2027: להזמין ואן פרט
+ י אחד (Hiace Grand Cabin\, 9 מושבים\, 8+ מזוודות\; לא 
+ שני…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c19-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:⏳ מתקרב 31/07/2027: לקנות כרטיסי Warner Bros. Stu
+ dio Tour Tokyo — The Making of Harry Pot…
+DESCRIPTION:לקנות כרטיסי Warner Bros. Studio Tour Tokyo — The 
+ Making of Harry Potter ל-18 באוקטובר (יום שני)\, משבצת
+  בוקר ל-7.\n\nמועד אחרון: 31/07/2027\nhttps://gsjcdx-pixel.g
+ ithub.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 31/07/2027: לקנות כרטיסי Warner Bros.
+  Studio Tour Tokyo — The Making of Harry Pot…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c19-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:🔔 מועד אחרון 31/07/2027: לקנות כרטיסי Warner
+  Bros. Studio Tour Tokyo — The Making of Harry Pot…
+DESCRIPTION:לקנות כרטיסי Warner Bros. Studio Tour Tokyo — The 
+ Making of Harry Potter ל-18 באוקטובר (יום שני)\, משבצת
+  בוקר ל-7.\n\nמועד אחרון: 31/07/2027\nhttps://gsjcdx-pixel.g
+ ithub.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 31/07/2027: לקנות כרטיסי Wa
+ rner Bros. Studio Tour Tokyo — The Making of Harry Pot…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c28-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:⏳ מתקרב 31/07/2027: להחליט אם להירשם להגר
+ לת הכרטיסים של מוזיאון Nintendo (קיוטו/Uji) לבי
+ ק…
+DESCRIPTION:להחליט אם להירשם להגרלת הכרטיסים ש
+ ל מוזיאון Nintendo (קיוטו/Uji) לביקור באוקטובר\
+ ; התוצאות בערך ב-1 באוגוסט. נרשמים רק אם הק
+ בוצה מסכימה איזה זמן בקיוטו זה מחליף.\n\nמ
+ ועד אחרון: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 31/07/2027: להחליט אם להירשם לה
+ גרלת הכרטיסים של מוזיאון Nintendo (קיוטו/Uji) ל
+ ביק…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c28-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:🔔 מועד אחרון 31/07/2027: להחליט אם להירשם
+  להגרלת הכרטיסים של מוזיאון Nintendo (קיוטו/Uj
+ i) לביק…
+DESCRIPTION:להחליט אם להירשם להגרלת הכרטיסים ש
+ ל מוזיאון Nintendo (קיוטו/Uji) לביקור באוקטובר\
+ ; התוצאות בערך ב-1 באוגוסט. נרשמים רק אם הק
+ בוצה מסכימה איזה זמן בקיוטו זה מחליף.\n\nמ
+ ועד אחרון: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 31/07/2027: להחליט אם להיר
+ שם להגרלת הכרטיסים של מוזיאון Nintendo (קיוט
+ ו/Uji) לביק…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c30-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:⏳ מתקרב 31/07/2027: לוודא באתרים הרשמיים 
+ את כל חלונות ההזמנה שנלקחו מפוסט שמור (USJ 
+ Expre…
+DESCRIPTION:לוודא באתרים הרשמיים את כל חלונות 
+ ההזמנה שנלקחו מפוסט שמור (USJ Express Pass\, Pokémon
+  Café\, מוזיאון Nintendo) — הכללים לאוקטובר 2027 
+ עשויים להשתנות. גם: מחיר ושעות של Yoshitake\, כ
+ ניסה ללא הזמנה ב-Cafe+82\, התור ל-Kinopio’s Café ומ
+ חיר ה-Power-Up Band.\n\nמועד אחרון: 31/07/2027\nhttps://gsjcd
+ x-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 31/07/2027: לוודא באתרים הרשמיי
+ ם את כל חלונות ההזמנה שנלקחו מפוסט שמור (U
+ SJ Expre…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c30-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:🔔 מועד אחרון 31/07/2027: לוודא באתרים הרש
+ מיים את כל חלונות ההזמנה שנלקחו מפוסט שמ
+ ור (USJ Expre…
+DESCRIPTION:לוודא באתרים הרשמיים את כל חלונות 
+ ההזמנה שנלקחו מפוסט שמור (USJ Express Pass\, Pokémon
+  Café\, מוזיאון Nintendo) — הכללים לאוקטובר 2027 
+ עשויים להשתנות. גם: מחיר ושעות של Yoshitake\, כ
+ ניסה ללא הזמנה ב-Cafe+82\, התור ל-Kinopio’s Café ומ
+ חיר ה-Power-Up Band.\n\nמועד אחרון: 31/07/2027\nhttps://gsjcd
+ x-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 31/07/2027: לוודא באתרים ה
+ רשמיים את כל חלונות ההזמנה שנלקחו מפוסט 
+ שמור (USJ Expre…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c40-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:⏳ מתקרב 31/07/2027: לוודא שהמיניוואן (14–17
+  באוקטובר) מתאים ל-7 אנשים ועוד 5 מזוודות ג
+ דול…
+DESCRIPTION:לוודא שהמיניוואן (14–17 באוקטובר) מת
+ אים ל-7 אנשים ועוד 5 מזוודות גדולות או יות
+ ר\, ושיש נהג שני רשום.\n\nמועד אחרון: 31/07/2027\n
+ https://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 31/07/2027: לוודא שהמיניוואן (14
+ –17 באוקטובר) מתאים ל-7 אנשים ועוד 5 מזוודו
+ ת גדול…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c40-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:🔔 מועד אחרון 31/07/2027: לוודא שהמיניווא
+ ן (14–17 באוקטובר) מתאים ל-7 אנשים ועוד 5 מזו
+ ודות גדול…
+DESCRIPTION:לוודא שהמיניוואן (14–17 באוקטובר) מת
+ אים ל-7 אנשים ועוד 5 מזוודות גדולות או יות
+ ר\, ושיש נהג שני רשום.\n\nמועד אחרון: 31/07/2027\n
+ https://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 31/07/2027: לוודא שהמיניו
+ ואן (14–17 באוקטובר) מתאים ל-7 אנשים ועוד 5 מ
+ זוודות גדול…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c4-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:⏳ מתקרב 06/08/2027: להזמין Universal Studios Japan: St
+ udio Pass + Express Pass (יום ג׳ 5…
+DESCRIPTION:להזמין Universal Studios Japan: Studio Pass + Express Pas
+ s (יום ג׳ 5 באוקטובר). לעקוב אחרי חלון הפתי
+ חה מ-5 ביולי עד 6 באוגוסט\; ל-USJ אין מכירת כר
+ טיסים בשער. Express Pass ל-5 באוקטובר נפתח למכי
+ רה כ-60 יום מראש: 5 באוגוסט 18:00 שעון ישראל (6 
+ באוגוסט 00:00 ביפן) — להיות מחוברים לפני חצ
+ ות ביפן\, ולוודא באתר הרשמי. לקנות חבילה ע
+ ם כניסה מובטחת ל-Super Nintendo World (כרטיסי הכני
+ סה בנפרד) ולבדוק קודם את הגובה של כל רוכב.
+ \n\nמועד אחרון: 06/08/2027\nhttps://gsjcdx-pixel.github.io/japan-
+ trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 06/08/2027: להזמין Universal Studios Japan
+ : Studio Pass + Express Pass (יום ג׳ 5…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c4-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270807
+SUMMARY:🔔 מועד אחרון 06/08/2027: להזמין Universal Studios
+  Japan: Studio Pass + Express Pass (יום ג׳ 5…
+DESCRIPTION:להזמין Universal Studios Japan: Studio Pass + Express Pas
+ s (יום ג׳ 5 באוקטובר). לעקוב אחרי חלון הפתי
+ חה מ-5 ביולי עד 6 באוגוסט\; ל-USJ אין מכירת כר
+ טיסים בשער. Express Pass ל-5 באוקטובר נפתח למכי
+ רה כ-60 יום מראש: 5 באוגוסט 18:00 שעון ישראל (6 
+ באוגוסט 00:00 ביפן) — להיות מחוברים לפני חצ
+ ות ביפן\, ולוודא באתר הרשמי. לקנות חבילה ע
+ ם כניסה מובטחת ל-Super Nintendo World (כרטיסי הכני
+ סה בנפרד) ולבדוק קודם את הגובה של כל רוכב.
+ \n\nמועד אחרון: 06/08/2027\nhttps://gsjcdx-pixel.github.io/japan-
+ trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 06/08/2027: להזמין Universal Stu
+ dios Japan: Studio Pass + Express Pass (יום ג׳ 5…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c20-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:⏳ מתקרב 09/08/2027: לקנות כרטיסים ל-teamLab Pla
+ nets Tokyo ליום א׳ 3 באוקטובר — משבצת סוף…
+DESCRIPTION:לקנות כרטיסים ל-teamLab Planets Tokyo ליום א
+ ׳ 3 באוקטובר — משבצת סוף בוקר (10:30–12:00).\n\n
+ מועד אחרון: 09/08/2027\nhttps://gsjcdx-pixel.github.io/japan-trip
+ /
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 09/08/2027: לקנות כרטיסים ל-teamLab
+  Planets Tokyo ליום א׳ 3 באוקטובר — משבצת סוף…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c20-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:🔔 מועד אחרון 09/08/2027: לקנות כרטיסים ל-t
+ eamLab Planets Tokyo ליום א׳ 3 באוקטובר — משבצת סו
+ ף…
+DESCRIPTION:לקנות כרטיסים ל-teamLab Planets Tokyo ליום א
+ ׳ 3 באוקטובר — משבצת סוף בוקר (10:30–12:00).\n\n
+ מועד אחרון: 09/08/2027\nhttps://gsjcdx-pixel.github.io/japan-trip
+ /
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 09/08/2027: לקנות כרטיסים 
+ ל-teamLab Planets Tokyo ליום א׳ 3 באוקטובר — משבצת 
+ סוף…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c12-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:⏳ מתקרב 31/08/2027: לפתוח חשבון SmartEX (הזמנ
+ ת כרטיסי שינקנסן אונליין) לפני פתיחת ההז
+ מנות…
+DESCRIPTION:לפתוח חשבון SmartEX (הזמנת כרטיסי שינק
+ נסן אונליין) לפני פתיחת ההזמנות ב-4 בספטמ
+ בר.\n\nמועד אחרון: 31/08/2027\nhttps://gsjcdx-pixel.github.io/j
+ apan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 31/08/2027: לפתוח חשבון SmartEX (הז
+ מנת כרטיסי שינקנסן אונליין) לפני פתיחת ה
+ הזמנות…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c12-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:🔔 מועד אחרון 31/08/2027: לפתוח חשבון SmartEX 
+ (הזמנת כרטיסי שינקנסן אונליין) לפני פתיח
+ ת ההזמנות…
+DESCRIPTION:לפתוח חשבון SmartEX (הזמנת כרטיסי שינק
+ נסן אונליין) לפני פתיחת ההזמנות ב-4 בספטמ
+ בר.\n\nמועד אחרון: 31/08/2027\nhttps://gsjcdx-pixel.github.io/j
+ apan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 31/08/2027: לפתוח חשבון Smar
+ tEX (הזמנת כרטיסי שינקנסן אונליין) לפני פת
+ יחת ההזמנות…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c15-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:⏳ מתקרב 31/08/2027: לרכוש ביטוח נסיעות ור
+ פואי משפחתי מקיף: כיסוי לוותיקים\, וכיסוי
+  השתתפות…
+DESCRIPTION:לרכוש ביטוח נסיעות ורפואי משפחתי מ
+ קיף: כיסוי לוותיקים\, וכיסוי השתתפות עצמי
+ ת / CDW לרכב שכור.\n\nמועד אחרון: 31/08/2027\nhttps://gs
+ jcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 31/08/2027: לרכוש ביטוח נסיעות 
+ ורפואי משפחתי מקיף: כיסוי לוותיקים\, וכיס
+ וי השתתפות…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c15-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:🔔 מועד אחרון 31/08/2027: לרכוש ביטוח נסיע
+ ות ורפואי משפחתי מקיף: כיסוי לוותיקים\, ו
+ כיסוי השתתפות…
+DESCRIPTION:לרכוש ביטוח נסיעות ורפואי משפחתי מ
+ קיף: כיסוי לוותיקים\, וכיסוי השתתפות עצמי
+ ת / CDW לרכב שכור.\n\nמועד אחרון: 31/08/2027\nhttps://gs
+ jcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 31/08/2027: לרכוש ביטוח נס
+ יעות ורפואי משפחתי מקיף: כיסוי לוותיקים\,
+  וכיסוי השתתפות…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c33-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:⏳ מתקרב 31/08/2027: כשמתפרסם לוח ה-Halloween ש
+ ל USJ: לבדוק אם יש זומבים ב-5 באוקטובר ומאי
+ …
+DESCRIPTION:כשמתפרסם לוח ה-Halloween של USJ: לבדוק אם 
+ יש זומבים ב-5 באוקטובר ומאיזו שעה.\n\nמועד 
+ אחרון: 31/08/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 31/08/2027: כשמתפרסם לוח ה-Halloween
+  של USJ: לבדוק אם יש זומבים ב-5 באוקטובר ומא
+ י…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c33-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:🔔 מועד אחרון 31/08/2027: כשמתפרסם לוח ה-Hal
+ loween של USJ: לבדוק אם יש זומבים ב-5 באוקטובר 
+ ומאי…
+DESCRIPTION:כשמתפרסם לוח ה-Halloween של USJ: לבדוק אם 
+ יש זומבים ב-5 באוקטובר ומאיזו שעה.\n\nמועד 
+ אחרון: 31/08/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 31/08/2027: כשמתפרסם לוח ה
+ -Halloween של USJ: לבדוק אם יש זומבים ב-5 באוקטוב
+ ר ומאי…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c35-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:⏳ מתקרב 31/08/2027: להזמין ארוחת ערב ב-GANSAN
+  (Pontocho) ל-7 ב-7 באוקטובר\, ולוודא ישיבה ל…
+DESCRIPTION:להזמין ארוחת ערב ב-GANSAN (Pontocho) ל-7 ב-7 
+ באוקטובר\, ולוודא ישיבה ללירון.\n\nמועד אח
+ רון: 31/08/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 31/08/2027: להזמין ארוחת ערב ב-GA
+ NSAN (Pontocho) ל-7 ב-7 באוקטובר\, ולוודא ישיבה ל…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c35-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:🔔 מועד אחרון 31/08/2027: להזמין ארוחת ערב
+  ב-GANSAN (Pontocho) ל-7 ב-7 באוקטובר\, ולוודא ישיבה
+  ל…
+DESCRIPTION:להזמין ארוחת ערב ב-GANSAN (Pontocho) ל-7 ב-7 
+ באוקטובר\, ולוודא ישיבה ללירון.\n\nמועד אח
+ רון: 31/08/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 31/08/2027: להזמין ארוחת ע
+ רב ב-GANSAN (Pontocho) ל-7 ב-7 באוקטובר\, ולוודא ישי
+ בה ל…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c37-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:⏳ מתקרב 31/08/2027: להריץ מחשבון JR Pass עם מ
+ חירי אוקטובר 2027 ל-7 (כולל ילדים) — כנראה כ
+ …
+DESCRIPTION:להריץ מחשבון JR Pass עם מחירי אוקטובר 
+ 2027 ל-7 (כולל ילדים) — כנראה כרטיסים בודדים
+  משתלמים יותר.\n\nמועד אחרון: 31/08/2027\nhttps://gsjc
+ dx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 31/08/2027: להריץ מחשבון JR Pass עם
+  מחירי אוקטובר 2027 ל-7 (כולל ילדים) — כנראה 
+ כ…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c37-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:🔔 מועד אחרון 31/08/2027: להריץ מחשבון JR Pas
+ s עם מחירי אוקטובר 2027 ל-7 (כולל ילדים) — כנ
+ ראה כ…
+DESCRIPTION:להריץ מחשבון JR Pass עם מחירי אוקטובר 
+ 2027 ל-7 (כולל ילדים) — כנראה כרטיסים בודדים
+  משתלמים יותר.\n\nמועד אחרון: 31/08/2027\nhttps://gsjc
+ dx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 31/08/2027: להריץ מחשבון JR
+  Pass עם מחירי אוקטובר 2027 ל-7 (כולל ילדים) — 
+ כנראה כ…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c29-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+SUMMARY:⏳ מתקרב 01/09/2027: אופציונלי: הזמנה ל-Pokém
+ on Café ב-20 באוקטובר (כל אוקטובר נפתח בבת אח
+ …
+DESCRIPTION:אופציונלי: הזמנה ל-Pokémon Café ב-20 באוק
+ טובר (כל אוקטובר נפתח בבת אחת\; לאשר את הת
+ אריך באתר הרשמי בסוף אוגוסט\; ייתכן של-7 צ
+ ריך הזמנות נפרדות — לא אומת\; המקומות נגמ
+ רים בפחות מדקה — כל שמות האורחים מוכנים 
+ להדבקה). לא הצלחנו — מוותרים על הרעיון.\n\n
+ מועד אחרון: 01/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip
+ /
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 01/09/2027: אופציונלי: הזמנה ל-Po
+ kémon Café ב-20 באוקטובר (כל אוקטובר נפתח בבת 
+ אח…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c29-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:🔔 מועד אחרון 01/09/2027: אופציונלי: הזמנה
+  ל-Pokémon Café ב-20 באוקטובר (כל אוקטובר נפתח ב
+ בת אח…
+DESCRIPTION:אופציונלי: הזמנה ל-Pokémon Café ב-20 באוק
+ טובר (כל אוקטובר נפתח בבת אחת\; לאשר את הת
+ אריך באתר הרשמי בסוף אוגוסט\; ייתכן של-7 צ
+ ריך הזמנות נפרדות — לא אומת\; המקומות נגמ
+ רים בפחות מדקה — כל שמות האורחים מוכנים 
+ להדבקה). לא הצלחנו — מוותרים על הרעיון.\n\n
+ מועד אחרון: 01/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip
+ /
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 01/09/2027: אופציונלי: הזמ
+ נה ל-Pokémon Café ב-20 באוקטובר (כל אוקטובר נפת
+ ח בבת אח…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c5-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
+SUMMARY:⏳ מתקרב 04/09/2027: מושבי שינקנסן טוקיו ←
+  Shin-Osaka ל-4 באוקטובר (בשתי הזמנות רצופות\; 7
+ …
+DESCRIPTION:מושבי שינקנסן טוקיו ← Shin-Osaka ל-4 באו
+ קטובר (בשתי הזמנות רצופות\; 7 מושבים). הרכב
+ ת בתוכנית: בסביבות 10:30.\n\nמועד אחרון: 04/09/202
+ 7\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 04/09/2027: מושבי שינקנסן טוקיו
+  ← Shin-Osaka ל-4 באוקטובר (בשתי הזמנות רצופות\
+ ; 7…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c5-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270905
+SUMMARY:🔔 מועד אחרון 04/09/2027: מושבי שינקנסן טו
+ קיו ← Shin-Osaka ל-4 באוקטובר (בשתי הזמנות רצו
+ פות\; 7…
+DESCRIPTION:מושבי שינקנסן טוקיו ← Shin-Osaka ל-4 באו
+ קטובר (בשתי הזמנות רצופות\; 7 מושבים). הרכב
+ ת בתוכנית: בסביבות 10:30.\n\nמועד אחרון: 04/09/202
+ 7\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 04/09/2027: מושבי שינקנסן 
+ טוקיו ← Shin-Osaka ל-4 באוקטובר (בשתי הזמנות ר
+ צופות\; 7…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c38-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270825
+DTEND;VALUE=DATE:20270826
+SUMMARY:⏳ מתקרב 05/09/2027: USJ Priority Seating לצהריים בי
+ ום שלישי 5 באוקטובר: Park Side Grille…
+DESCRIPTION:USJ Priority Seating לצהריים ביום שלישי 5 בא
+ וקטובר: Park Side Grille (עדיפות ל-7) או SAIDO. רק שתי
+  המסעדות האלה\; הבקשות באתר נפתחות חודש ל
+ פני.\n\nמועד אחרון: 05/09/2027\nhttps://gsjcdx-pixel.github.io
+ /japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 05/09/2027: USJ Priority Seating לצהריים 
+ ביום שלישי 5 באוקטובר: Park Side Grille…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c38-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270905
+DTEND;VALUE=DATE:20270906
+SUMMARY:🔔 מועד אחרון 05/09/2027: USJ Priority Seating לצהר
+ יים ביום שלישי 5 באוקטובר: Park Side Grille…
+DESCRIPTION:USJ Priority Seating לצהריים ביום שלישי 5 בא
+ וקטובר: Park Side Grille (עדיפות ל-7) או SAIDO. רק שתי
+  המסעדות האלה\; הבקשות באתר נפתחות חודש ל
+ פני.\n\nמועד אחרון: 05/09/2027\nhttps://gsjcdx-pixel.github.io
+ /japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 05/09/2027: USJ Priority Seating לצ
+ הריים ביום שלישי 5 באוקטובר: Park Side Grille…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c27-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+SUMMARY:⏳ מתקרב 10/09/2027: משחק כדורגל בטוקיו (או
+ פציה): לבדוק ב-jleague.jp את לוח עונת 2027-28 ל…
+DESCRIPTION:משחק כדורגל בטוקיו (אופציה): לבדוק 
+ ב-jleague.jp את לוח עונת 2027-28 ל-FC Tokyo\, Tokyo Verdy\, Mac
+ hida ו-Kawasaki. הימים הסבירים: ראשון 17 או רביעי
+  20 באוקטובר (שבת 16 בפוג׳י). אם יש משחק\, לקנ
+ ות כרטיסים ב-J.League Ticket\, Ticket Pia או Lawson ולהתא
+ ים את הלו״ז.\n\nמועד אחרון: 10/09/2027\nhttps://gsjcdx-p
+ ixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 10/09/2027: משחק כדורגל בטוקיו (
+ אופציה): לבדוק ב-jleague.jp את לוח עונת 2027-28 ל…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c27-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270911
+SUMMARY:🔔 מועד אחרון 10/09/2027: משחק כדורגל בטוק
+ יו (אופציה): לבדוק ב-jleague.jp את לוח עונת 2027-28
+  ל…
+DESCRIPTION:משחק כדורגל בטוקיו (אופציה): לבדוק 
+ ב-jleague.jp את לוח עונת 2027-28 ל-FC Tokyo\, Tokyo Verdy\, Mac
+ hida ו-Kawasaki. הימים הסבירים: ראשון 17 או רביעי
+  20 באוקטובר (שבת 16 בפוג׳י). אם יש משחק\, לקנ
+ ות כרטיסים ב-J.League Ticket\, Ticket Pia או Lawson ולהתא
+ ים את הלו״ז.\n\nמועד אחרון: 10/09/2027\nhttps://gsjcdx-p
+ ixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 10/09/2027: משחק כדורגל בט
+ וקיו (אופציה): לבדוק ב-jleague.jp את לוח עונת 202
+ 7-28 ל…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c6-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270829
+SUMMARY:⏳ מתקרב 11/09/2027: מושבי שינקנסן Hikari נגו
+ יה ← Mishima ל-14 באוקטובר (ההזמנה נפתחת חודש
+ …
+DESCRIPTION:מושבי שינקנסן Hikari נגויה ← Mishima ל-14 
+ באוקטובר (ההזמנה נפתחת חודש לפני). מושבי 
+ שינקנסן קיוטו ← נגויה ל-11 באוקטובר (חג Spor
+ ts Day — להזמין ברגע שההזמנות נפתחות ב-11 בס
+ פטמבר).\n\nמועד אחרון: 11/09/2027\nhttps://gsjcdx-pixel.gith
+ ub.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 11/09/2027: מושבי שינקנסן Hikari נ
+ גויה ← Mishima ל-14 באוקטובר (ההזמנה נפתחת חו
+ דש…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c6-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:🔔 מועד אחרון 11/09/2027: מושבי שינקנסן Hika
+ ri נגויה ← Mishima ל-14 באוקטובר (ההזמנה נפתחת 
+ חודש…
+DESCRIPTION:מושבי שינקנסן Hikari נגויה ← Mishima ל-14 
+ באוקטובר (ההזמנה נפתחת חודש לפני). מושבי 
+ שינקנסן קיוטו ← נגויה ל-11 באוקטובר (חג Spor
+ ts Day — להזמין ברגע שההזמנות נפתחות ב-11 בס
+ פטמבר).\n\nמועד אחרון: 11/09/2027\nhttps://gsjcdx-pixel.gith
+ ub.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 11/09/2027: מושבי שינקנסן 
+ Hikari נגויה ← Mishima ל-14 באוקטובר (ההזמנה נפת
+ חת חודש…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c41-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270911
+SUMMARY:⏳ מתקרב 17/09/2027: לבדוק שעות ולהזמין מו
+ שבים Mishima → Tokyo ביום ראשון 17 באוקטובר. בתו
+ …
+DESCRIPTION:לבדוק שעות ולהזמין מושבים Mishima → Tok
+ yo ביום ראשון 17 באוקטובר. בתוכנית: יציאה מ-
+ Mishima בסביבות 11:15.\n\nמועד אחרון: 17/09/2027\nhttps://
+ gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 17/09/2027: לבדוק שעות ולהזמין 
+ מושבים Mishima → Tokyo ביום ראשון 17 באוקטובר. ב
+ תו…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c41-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270918
+SUMMARY:🔔 מועד אחרון 17/09/2027: לבדוק שעות ולהזמ
+ ין מושבים Mishima → Tokyo ביום ראשון 17 באוקטוב
+ ר. בתו…
+DESCRIPTION:לבדוק שעות ולהזמין מושבים Mishima → Tok
+ yo ביום ראשון 17 באוקטובר. בתוכנית: יציאה מ-
+ Mishima בסביבות 11:15.\n\nמועד אחרון: 17/09/2027\nhttps://
+ gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 17/09/2027: לבדוק שעות ולה
+ זמין מושבים Mishima → Tokyo ביום ראשון 17 באוקט
+ ובר. בתו…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c16-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:⏳ מתקרב 20/09/2027: להזמין ין במזומן ולהכ
+ ין כרטיסי אשראי ללא עמלה. כרטיס פיזי על ש
+ ם הנהג…
+DESCRIPTION:להזמין ין במזומן ולהכין כרטיסי אשר
+ אי ללא עמלה. כרטיס פיזי על שם הנהג הראשי ל
+ פיקדון המיניוואן\, ומזומן לאוכל קטן ולמק
+ דשים. לתקצב גם את מס הלינה באוסקה ובקיוטו
+  (משולם בצ׳ק-אין) ואת ארוחת הבוקר האופציו
+ נלית ב-Fraser (¥2\,500 לאדם ללילה\; תוספת לילדים
+  בני 6–11).\n\nמועד אחרון: 20/09/2027\nhttps://gsjcdx-pixel.
+ github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 20/09/2027: להזמין ין במזומן ול
+ הכין כרטיסי אשראי ללא עמלה. כרטיס פיזי על
+  שם הנהג…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c16-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:🔔 מועד אחרון 20/09/2027: להזמין ין במזומן
+  ולהכין כרטיסי אשראי ללא עמלה. כרטיס פיזי
+  על שם הנהג…
+DESCRIPTION:להזמין ין במזומן ולהכין כרטיסי אשר
+ אי ללא עמלה. כרטיס פיזי על שם הנהג הראשי ל
+ פיקדון המיניוואן\, ומזומן לאוכל קטן ולמק
+ דשים. לתקצב גם את מס הלינה באוסקה ובקיוטו
+  (משולם בצ׳ק-אין) ואת ארוחת הבוקר האופציו
+ נלית ב-Fraser (¥2\,500 לאדם ללילה\; תוספת לילדים
+  בני 6–11).\n\nמועד אחרון: 20/09/2027\nhttps://gsjcdx-pixel.
+ github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 20/09/2027: להזמין ין במזו
+ מן ולהכין כרטיסי אשראי ללא עמלה. כרטיס פי
+ זי על שם הנהג…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c36-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:⏳ מתקרב 20/09/2027: אופציונלי: להזמין Naniwa 
+ Sushi (אוסקה) ל-7 ל-4 באוקטובר.
+DESCRIPTION:אופציונלי: להזמין Naniwa Sushi (אוסקה) ל-7
+  ל-4 באוקטובר.\n\nמועד אחרון: 20/09/2027\nhttps://gsjcdx
+ -pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 20/09/2027: אופציונלי: להזמין Nan
+ iwa Sushi (אוסקה) ל-7 ל-4 באוקטובר.
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c36-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:🔔 מועד אחרון 20/09/2027: אופציונלי: להזמי
+ ן Naniwa Sushi (אוסקה) ל-7 ל-4 באוקטובר.
+DESCRIPTION:אופציונלי: להזמין Naniwa Sushi (אוסקה) ל-7
+  ל-4 באוקטובר.\n\nמועד אחרון: 20/09/2027\nhttps://gsjcdx
+ -pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 20/09/2027: אופציונלי: להז
+ מין Naniwa Sushi (אוסקה) ל-7 ל-4 באוקטובר.
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c8-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:⏳ מתקרב 20/09/2027: כל נהג מוציא בישראל (MEM
+ SI) פנקס רישיון בינלאומי IDP לפי אמנת ז׳נבה 
+ 1…
+DESCRIPTION:כל נהג מוציא בישראל (MEMSI) פנקס רישיו
+ ן בינלאומי IDP לפי אמנת ז׳נבה 1949\, עד 12 חודש
+ ים לפני הנסיעה.\n\nמועד אחרון: 20/09/2027\nhttps://gs
+ jcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 20/09/2027: כל נהג מוציא בישראל 
+ (MEMSI) פנקס רישיון בינלאומי IDP לפי אמנת ז׳נ
+ בה 1…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c8-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:🔔 מועד אחרון 20/09/2027: כל נהג מוציא ביש
+ ראל (MEMSI) פנקס רישיון בינלאומי IDP לפי אמנת 
+ ז׳נבה 1…
+DESCRIPTION:כל נהג מוציא בישראל (MEMSI) פנקס רישיו
+ ן בינלאומי IDP לפי אמנת ז׳נבה 1949\, עד 12 חודש
+ ים לפני הנסיעה.\n\nמועד אחרון: 20/09/2027\nhttps://gs
+ jcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 20/09/2027: כל נהג מוציא ב
+ ישראל (MEMSI) פנקס רישיון בינלאומי IDP לפי אמ
+ נת ז׳נבה 1…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c18-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
+SUMMARY:⏳ מתקרב 23/09/2027: למלא Visit Japan Web (הגירה ו
+ מכס) ל-7 הנוסעים\, ולשמור צילום מסך של קו…
+DESCRIPTION:למלא Visit Japan Web (הגירה ומכס) ל-7 הנוסע
+ ים\, ולשמור צילום מסך של קוד ה-QR של כל אחד.\
+ n\nמועד אחרון: 23/09/2027\nhttps://gsjcdx-pixel.github.io/japan-t
+ rip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 23/09/2027: למלא Visit Japan Web (הגירה
+  ומכס) ל-7 הנוסעים\, ולשמור צילום מסך של קו
+ …
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c18-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+SUMMARY:🔔 מועד אחרון 23/09/2027: למלא Visit Japan Web (הג
+ ירה ומכס) ל-7 הנוסעים\, ולשמור צילום מסך של
+  קו…
+DESCRIPTION:למלא Visit Japan Web (הגירה ומכס) ל-7 הנוסע
+ ים\, ולשמור צילום מסך של קוד ה-QR של כל אחד.\
+ n\nמועד אחרון: 23/09/2027\nhttps://gsjcdx-pixel.github.io/japan-t
+ rip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 23/09/2027: למלא Visit Japan Web (
+ הגירה ומכס) ל-7 הנוסעים\, ולשמור צילום מסך 
+ של קו…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c22-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
+SUMMARY:⏳ מתקרב 23/09/2027: Fraser Residence Nankai Osaka: הספה 
+ הנפתחת אושרה (¥9\,000 ללילה) — אין…
+DESCRIPTION:Fraser Residence Nankai Osaka: הספה הנפתחת אושרה
+  (¥9\,000 ללילה) — אין צורך לכתוב שוב. בהגעה 
+ לוודא שהוכנה\, ולשאול על שני חדרי Deluxe באו
+ תה קומה.\n\nמועד אחרון: 23/09/2027\nhttps://gsjcdx-pixel.gi
+ thub.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 23/09/2027: Fraser Residence Nankai Osaka: הס
+ פה הנפתחת אושרה (¥9\,000 ללילה) — אין…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c22-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+SUMMARY:🔔 מועד אחרון 23/09/2027: Fraser Residence Nankai Osaka:
+  הספה הנפתחת אושרה (¥9\,000 ללילה) — אין…
+DESCRIPTION:Fraser Residence Nankai Osaka: הספה הנפתחת אושרה
+  (¥9\,000 ללילה) — אין צורך לכתוב שוב. בהגעה 
+ לוודא שהוכנה\, ולשאול על שני חדרי Deluxe באו
+ תה קומה.\n\nמועד אחרון: 23/09/2027\nhttps://gsjcdx-pixel.gi
+ thub.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 23/09/2027: Fraser Residence Nankai Os
+ aka: הספה הנפתחת אושרה (¥9\,000 ללילה) — אין…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c9-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
+SUMMARY:⏳ מתקרב 23/09/2027: להפעיל eSIM (או לשכור Wi-Fi
+  כיס) ולטעון Suica/PASMO ל-Apple Wallet. ה…
+DESCRIPTION:להפעיל eSIM (או לשכור Wi-Fi כיס) ולטעון S
+ uica/PASMO ל-Apple Wallet. הניווט חייב לעבוד בנסיעה 
+ סביב הר פוג׳י.\n\nמועד אחרון: 23/09/2027\nhttps://gsjc
+ dx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 23/09/2027: להפעיל eSIM (או לשכור W
+ i-Fi כיס) ולטעון Suica/PASMO ל-Apple Wallet. ה…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c9-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+SUMMARY:🔔 מועד אחרון 23/09/2027: להפעיל eSIM (או לשכ
+ ור Wi-Fi כיס) ולטעון Suica/PASMO ל-Apple Wallet. ה…
+DESCRIPTION:להפעיל eSIM (או לשכור Wi-Fi כיס) ולטעון S
+ uica/PASMO ל-Apple Wallet. הניווט חייב לעבוד בנסיעה 
+ סביב הר פוג׳י.\n\nמועד אחרון: 23/09/2027\nhttps://gsjc
+ dx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 23/09/2027: להפעיל eSIM (או ל
+ שכור Wi-Fi כיס) ולטעון Suica/PASMO ל-Apple Wallet. ה…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c39-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:⏳ מתקרב 25/09/2027: להזמין כרטיסים ל-Tokyo Sky
+ tree ליום 2 באוקטובר.
+DESCRIPTION:להזמין כרטיסים ל-Tokyo Skytree ליום 2 באו
+ קטובר.\n\nמועד אחרון: 25/09/2027\nhttps://gsjcdx-pixel.githu
+ b.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 25/09/2027: להזמין כרטיסים ל-Tokyo
+  Skytree ליום 2 באוקטובר.
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c39-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:🔔 מועד אחרון 25/09/2027: להזמין כרטיסים ל
+ -Tokyo Skytree ליום 2 באוקטובר.
+DESCRIPTION:להזמין כרטיסים ל-Tokyo Skytree ליום 2 באו
+ קטובר.\n\nמועד אחרון: 25/09/2027\nhttps://gsjcdx-pixel.githu
+ b.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 25/09/2027: להזמין כרטיסי
+ ם ל-Tokyo Skytree ליום 2 באוקטובר.
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c10-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:⏳ מתקרב 27/09/2027: לוודא שוב את שעות הטיס
+ ות (בכרטיסים כתוב "Please verify flight times p…
+DESCRIPTION:לוודא שוב את שעות הטיסות (בכרטיסים 
+ כתוב "Please verify flight times prior to departure").\n\nמועד א
+ חרון: 27/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 27/09/2027: לוודא שוב את שעות הט
+ יסות (בכרטיסים כתוב "Please verify flight times p…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c10-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:🔔 מועד אחרון 27/09/2027: לוודא שוב את שעו
+ ת הטיסות (בכרטיסים כתוב "Please verify flight times p
+ …
+DESCRIPTION:לוודא שוב את שעות הטיסות (בכרטיסים 
+ כתוב "Please verify flight times prior to departure").\n\nמועד א
+ חרון: 27/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 27/09/2027: לוודא שוב את ש
+ עות הטיסות (בכרטיסים כתוב "Please verify flight times
+  p…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c17-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:⏳ מתקרב 27/09/2027: לארוז בגדי שכבות לסתי
+ ו ונעלי הליכה נוחות: אמצע אוקטובר נעים בט
+ וקיו וק…
+DESCRIPTION:לארוז בגדי שכבות לסתיו ונעלי הליכה
+  נוחות: אמצע אוקטובר נעים בטוקיו וקיוטו (1
+ 5–22°C) וקריר סביב אגם Kawaguchi (8–16°C). בווילה 
+ ב-Kawaguchiko אין מברשות שיניים (משחת שיניים\, 
+ שמפו\, מרכך\, סבון גוף\, מייבש שיער וכדורי 
+ ג׳ל לכביסה כלולים)\; סט מגבות אחד לאדם\, סט
+  נוסף ¥200.\n\nמועד אחרון: 27/09/2027\nhttps://gsjcdx-pixel.
+ github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 27/09/2027: לארוז בגדי שכבות לס
+ תיו ונעלי הליכה נוחות: אמצע אוקטובר נעים 
+ בטוקיו וק…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c17-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:🔔 מועד אחרון 27/09/2027: לארוז בגדי שכבות
+  לסתיו ונעלי הליכה נוחות: אמצע אוקטובר נע
+ ים בטוקיו וק…
+DESCRIPTION:לארוז בגדי שכבות לסתיו ונעלי הליכה
+  נוחות: אמצע אוקטובר נעים בטוקיו וקיוטו (1
+ 5–22°C) וקריר סביב אגם Kawaguchi (8–16°C). בווילה 
+ ב-Kawaguchiko אין מברשות שיניים (משחת שיניים\, 
+ שמפו\, מרכך\, סבון גוף\, מייבש שיער וכדורי 
+ ג׳ל לכביסה כלולים)\; סט מגבות אחד לאדם\, סט
+  נוסף ¥200.\n\nמועד אחרון: 27/09/2027\nhttps://gsjcdx-pixel.
+ github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 27/09/2027: לארוז בגדי שכב
+ ות לסתיו ונעלי הליכה נוחות: אמצע אוקטובר 
+ נעים בטוקיו וק…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c21-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:⏳ מתקרב 27/09/2027: להכין תעודה מזהה עם תמ
+ ונה וכרטיס אשראי פיזי לצ׳ק-אין במלונות (נ
+ דרש ב-…
+DESCRIPTION:להכין תעודה מזהה עם תמונה וכרטיס א
+ שראי פיזי לצ׳ק-אין במלונות (נדרש ב-Fraser Resid
+ ence Nankai Osaka ובדרך כלל ביפן).\n\nמועד אחרון: 27/
+ 09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 27/09/2027: להכין תעודה מזהה עם 
+ תמונה וכרטיס אשראי פיזי לצ׳ק-אין במלונות
+  (נדרש ב-…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c21-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:🔔 מועד אחרון 27/09/2027: להכין תעודה מזהה
+  עם תמונה וכרטיס אשראי פיזי לצ׳ק-אין במלו
+ נות (נדרש ב-…
+DESCRIPTION:להכין תעודה מזהה עם תמונה וכרטיס א
+ שראי פיזי לצ׳ק-אין במלונות (נדרש ב-Fraser Resid
+ ence Nankai Osaka ובדרך כלל ביפן).\n\nמועד אחרון: 27/
+ 09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 27/09/2027: להכין תעודה מז
+ הה עם תמונה וכרטיס אשראי פיזי לצ׳ק-אין במ
+ לונות (נדרש ב-…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c31-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:⏳ מתקרב 27/09/2027: להוריד אפליקציות: Flush (
+ שירותים ציבוריים)\, Kuli Kuli (תרגום תפריטים…
+DESCRIPTION:להוריד אפליקציות: Flush (שירותים ציבו
+ ריים)\, Kuli Kuli (תרגום תפריטים ושלטים)\, GO Taxi.\
+ n\nמועד אחרון: 27/09/2027\nhttps://gsjcdx-pixel.github.io/japan-t
+ rip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 27/09/2027: להוריד אפליקציות: Flu
+ sh (שירותים ציבוריים)\, Kuli Kuli (תרגום תפריטי
+ ם…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c31-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:🔔 מועד אחרון 27/09/2027: להוריד אפליקציו
+ ת: Flush (שירותים ציבוריים)\, Kuli Kuli (תרגום תפר
+ יטים…
+DESCRIPTION:להוריד אפליקציות: Flush (שירותים ציבו
+ ריים)\, Kuli Kuli (תרגום תפריטים ושלטים)\, GO Taxi.\
+ n\nמועד אחרון: 27/09/2027\nhttps://gsjcdx-pixel.github.io/japan-t
+ rip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 27/09/2027: להוריד אפליקצ
+ יות: Flush (שירותים ציבוריים)\, Kuli Kuli (תרגום ת
+ פריטים…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c34-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:⏳ מתקרב 27/09/2027: להוריד את אפליקציית USJ
+ \, לפתוח חשבון ולהתכונן לרשום את 7 הכרטיסי
+ ם לפנ…
+DESCRIPTION:להוריד את אפליקציית USJ\, לפתוח חשבו
+ ן ולהתכונן לרשום את 7 הכרטיסים לפני 5 באוק
+ טובר.\n\nמועד אחרון: 27/09/2027\nhttps://gsjcdx-pixel.github.
+ io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 27/09/2027: להוריד את אפליקציית
+  USJ\, לפתוח חשבון ולהתכונן לרשום את 7 הכרטי
+ סים לפנ…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c34-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:🔔 מועד אחרון 27/09/2027: להוריד את אפליקצ
+ יית USJ\, לפתוח חשבון ולהתכונן לרשום את 7 הכ
+ רטיסים לפנ…
+DESCRIPTION:להוריד את אפליקציית USJ\, לפתוח חשבו
+ ן ולהתכונן לרשום את 7 הכרטיסים לפני 5 באוק
+ טובר.\n\nמועד אחרון: 27/09/2027\nhttps://gsjcdx-pixel.github.
+ io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 27/09/2027: להוריד את אפלי
+ קציית USJ\, לפתוח חשבון ולהתכונן לרשום את 7 
+ הכרטיסים לפנ…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c23-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:⏳ מתקרב 30/09/2027: Fraser Residence Nankai Osaka: היום 
+ האחרון לביטול חינם (עד 30 בספטמבר…
+DESCRIPTION:Fraser Residence Nankai Osaka: היום האחרון לביטו
+ ל חינם (עד 30 בספטמבר\, 23:59). אחרי זה ההזמנה 
+ כבר לא ניתנת לביטול ללא עלות.\n\nמועד אחרו
+ ן: 30/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 30/09/2027: Fraser Residence Nankai Osaka: הי
+ ום האחרון לביטול חינם (עד 30 בספטמבר…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c23-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:🔔 מועד אחרון 30/09/2027: Fraser Residence Nankai Osaka:
+  היום האחרון לביטול חינם (עד 30 בספטמבר…
+DESCRIPTION:Fraser Residence Nankai Osaka: היום האחרון לביטו
+ ל חינם (עד 30 בספטמבר\, 23:59). אחרי זה ההזמנה 
+ כבר לא ניתנת לביטול ללא עלות.\n\nמועד אחרו
+ ן: 30/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 30/09/2027: Fraser Residence Nankai Os
+ aka: היום האחרון לביטול חינם (עד 30 בספטמבר
+ …
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c24-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270928
+DTEND;VALUE=DATE:20270929
+SUMMARY:⏳ מתקרב 05/10/2027: Kyoto Four Sisters Residence: לשלוח
+  בהודעה ב-Booking.com את שעת ההגעה…
+DESCRIPTION:Kyoto Four Sisters Residence: לשלוח בהודעה ב-Bookin
+ g.com את שעת ההגעה המשוערת. קבלה פתוחה 9:00–11
+ :00 ו-15:00–18:00\; אחרי 18:00 צ׳ק-אין עצמי בטאבלט.
+  לשאול גם אם אפשר להשאיר מזוודות בסביבות 
+ 11:15.\n\nמועד אחרון: 05/10/2027\nhttps://gsjcdx-pixel.github.io/
+ japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 05/10/2027: Kyoto Four Sisters Residence: לשל
+ וח בהודעה ב-Booking.com את שעת ההגעה…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c24-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271006
+SUMMARY:🔔 מועד אחרון 05/10/2027: Kyoto Four Sisters Residence: 
+ לשלוח בהודעה ב-Booking.com את שעת ההגעה…
+DESCRIPTION:Kyoto Four Sisters Residence: לשלוח בהודעה ב-Bookin
+ g.com את שעת ההגעה המשוערת. קבלה פתוחה 9:00–11
+ :00 ו-15:00–18:00\; אחרי 18:00 צ׳ק-אין עצמי בטאבלט.
+  לשאול גם אם אפשר להשאיר מזוודות בסביבות 
+ 11:15.\n\nמועד אחרון: 05/10/2027\nhttps://gsjcdx-pixel.github.io/
+ japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 05/10/2027: Kyoto Four Sisters Residen
+ ce: לשלוח בהודעה ב-Booking.com את שעת ההגעה…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c7-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+SUMMARY:⏳ מתקרב 05/10/2027: להזמין כרטיסי Shibuya Sky ל
+ שקיעה ב-19 באוקטובר (עוד לא הוזמן\; המכירה
+ …
+DESCRIPTION:להזמין כרטיסי Shibuya Sky לשקיעה ב-19 באו
+ קטובר (עוד לא הוזמן\; המכירה נפתחת 14 יום מ
+ ראש). ביפן זה חצות שבין 4 ל-5 באוקטובר (שעון
+  מעורר ב-23:55).\n\nמועד אחרון: 05/10/2027\nhttps://gsjcdx-
+ pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 05/10/2027: להזמין כרטיסי Shibuya Sk
+ y לשקיעה ב-19 באוקטובר (עוד לא הוזמן\; המכיר
+ ה…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c7-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271006
+SUMMARY:🔔 מועד אחרון 05/10/2027: להזמין כרטיסי Shib
+ uya Sky לשקיעה ב-19 באוקטובר (עוד לא הוזמן\; המ
+ כירה…
+DESCRIPTION:להזמין כרטיסי Shibuya Sky לשקיעה ב-19 באו
+ קטובר (עוד לא הוזמן\; המכירה נפתחת 14 יום מ
+ ראש). ביפן זה חצות שבין 4 ל-5 באוקטובר (שעון
+  מעורר ב-23:55).\n\nמועד אחרון: 05/10/2027\nhttps://gsjcdx-
+ pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 05/10/2027: להזמין כרטיסי 
+ Shibuya Sky לשקיעה ב-19 באוקטובר (עוד לא הוזמן\; 
+ המכירה…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c25-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:⏳ מתקרב 07/10/2027: וילה ב-Kawaguchiko (宝栄villas ho
+ use A棟B棟): לשלוח במייל צילום של דרכון…
+DESCRIPTION:וילה ב-Kawaguchiko (宝栄villas house A棟B棟): לשלו
+ ח במייל צילום של דרכון אחד לא-יפני אל hoei.vi
+ llasvip@gmail.com.\n\nמועד אחרון: 07/10/2027\nhttps://gsjcdx-pixe
+ l.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 07/10/2027: וילה ב-Kawaguchiko (宝栄villa
+ s house A棟B棟): לשלוח במייל צילום של דרכון…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c25-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:🔔 מועד אחרון 07/10/2027: וילה ב-Kawaguchiko (宝
+ 栄villas house A棟B棟): לשלוח במייל צילום של דרכו
+ ן…
+DESCRIPTION:וילה ב-Kawaguchiko (宝栄villas house A棟B棟): לשלו
+ ח במייל צילום של דרכון אחד לא-יפני אל hoei.vi
+ llasvip@gmail.com.\n\nמועד אחרון: 07/10/2027\nhttps://gsjcdx-pixe
+ l.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 07/10/2027: וילה ב-Kawaguchiko (
+ 宝栄villas house A棟B棟): לשלוח במייל צילום של דרכ
+ ון…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c26-soon@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20270925
+SUMMARY:⏳ מתקרב 08/10/2027: Oyadoya Kurokawa (נגויה): למלא 
+ צ׳ק-אין מקוון ב-SmartInnx ל-7 האורחים…
+DESCRIPTION:Oyadoya Kurokawa (נגויה): למלא צ׳ק-אין מקוו
+ ן ב-SmartInnx ל-7 האורחים — לכל אחד שם מלא\, קרי
+ אה פונטית\, תאריך לידה\, מגדר\, עיסוק\, אזרח
+ ות\, כתובת ומיקוד\, וצילום עמוד הדרכון\; למ
+ ארח הראשי גם מייל וטלפון.\n\nמועד אחרון: 08/1
+ 0/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 08/10/2027: Oyadoya Kurokawa (נגויה): למ
+ לא צ׳ק-אין מקוון ב-SmartInnx ל-7 האורחים…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c26-due@japan-trip-2027
+DTSTAMP:20261228T163217Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271009
+SUMMARY:🔔 מועד אחרון 08/10/2027: Oyadoya Kurokawa (נגויה):
+  למלא צ׳ק-אין מקוון ב-SmartInnx ל-7 האורחים…
+DESCRIPTION:Oyadoya Kurokawa (נגויה): למלא צ׳ק-אין מקוו
+ ן ב-SmartInnx ל-7 האורחים — לכל אחד שם מלא\, קרי
+ אה פונטית\, תאריך לידה\, מגדר\, עיסוק\, אזרח
+ ות\, כתובת ומיקוד\, וצילום עמוד הדרכון\; למ
+ ארח הראשי גם מייל וטלפון.\n\nמועד אחרון: 08/1
+ 0/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 08/10/2027: Oyadoya Kurokawa (נגוי
+ ה): למלא צ׳ק-אין מקוון ב-SmartInnx ל-7 האורחים…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

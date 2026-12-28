@@ -1,4 +1,4 @@
-const V='japan-36a689c0d7';
+const V='japan-6f7bc2a749';
 const FILES=['index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png'];
 const OPT=['intro.mp4']; /* big, best-effort: a failure here must not break the install */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(async c=>{await c.addAll(FILES);await Promise.all(OPT.map(u=>c.add(u).catch(()=>{})))}));self.skipWaiting()});
@@ -6,8 +6,8 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.a
 const ok=r=>r&&r.status===200&&r.type==='basic';
 const put=(k,r)=>caches.open(V).then(c=>c.put(k,r)).catch(()=>{});
 self.addEventListener('fetch',e=>{
-  const q=e.request;
-  if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;
+  const q=e.request,u=new URL(q.url);
+  if(q.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('.ics'))return; /* calendar feeds are never cached: always from the network */
   if(q.mode==='navigate'){
     /* network first, but give up after 3.5s and serve the cached shell */
     e.respondWith((async()=>{
