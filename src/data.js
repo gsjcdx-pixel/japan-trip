@@ -669,7 +669,7 @@ const PX3={
 };
 const px3Apply=()=>{
  const L3=['he','ru','en'];
- DAYS=DAYS.map(d=>{const sw=PX3.swap[d.day],add=PX3.add[d.day];if(!sw&&!add)return d;
+ DAYS=DAYS.map(d=>{const sw=PX3.swap[d.day],add=d.day===14&&!MTM?undefined:PX3.add[d.day];if(!sw&&!add)return d; /* day 14 lunch note is Matsumoto-only */
   return {...d,x:Object.fromEntries(L3.map((l,i)=>[l,(sw?d.x[l].replace(sw[i][0],sw[i][1]):d.x[l])+(add?add[i]:'')]))}});
  FOOD=FOOD.map(f=>PX3.food[f[0]]?[f[0],f[1].concat(PX3.food[f[0]].map(([n,q,d,he,ru,en,lat,lng])=>{FLL[n]=[lat,lng];return FD(n,q,'יום '+d+' · '+he+' · 📍≈','День '+d+' · '+ru+' · 📍≈',en+' (day '+d+') · 📍≈')}))]:f);
 };
