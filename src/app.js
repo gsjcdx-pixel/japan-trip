@@ -322,7 +322,8 @@ document.addEventListener('keydown',e=>{
   if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('polaroid')){e.preventDefault();e.target.click()}
 });
 /* ----- links ----- */
-const mapsUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const MAPS_ADDR={'Hotel Resol Stay Akihabara':'Hotel Resol Stay Akihabara, 2-17-10 Kanda Sudacho, Chiyoda-ku, Tokyo 101-0041'};
+const mapsUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(MAPS_ADDR[q.replace(/, Japan$/,'')]||q);
 const ICO_WEB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/></svg>';
 const ICO_PIN='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>';
 function links(name,q,extra){

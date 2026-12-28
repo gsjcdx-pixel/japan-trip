@@ -293,39 +293,41 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T165430Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
 SUMMARY:⏳ Coming up 31/07/2027: Confirm the minivan (14–17 Oct) takes 7
-  people plus 5+ large bags and…
+  people plus 5+ large bags\, an…
 DESCRIPTION:Confirm the minivan (14–17 Oct) takes 7 people plus 5+ large 
- bags and has a second driver.\n\nDue: 31/07/2027\nhttps://gsjcdx-pixel.git
- hub.io/japan-trip/
+ bags\, and that Evgeny is registered as second driver and has their own in
+ ternational driving permit (IDP).\n\nDue: 31/07/2027\nhttps://gsjcdx-pixel
+ .github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏳ Coming up 31/07/2027: Confirm the minivan (14–17 Oct) tak
- es 7 people plus 5+ large bags and…
+ es 7 people plus 5+ large bags\, an…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T165430Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 SUMMARY:🔔 Due 31/07/2027: Confirm the minivan (14–17 Oct) takes 7 peop
- le plus 5+ large bags and…
+ le plus 5+ large bags\, an…
 DESCRIPTION:Confirm the minivan (14–17 Oct) takes 7 people plus 5+ large 
- bags and has a second driver.\n\nDue: 31/07/2027\nhttps://gsjcdx-pixel.git
- hub.io/japan-trip/
+ bags\, and that Evgeny is registered as second driver and has their own in
+ ternational driving permit (IDP).\n\nDue: 31/07/2027\nhttps://gsjcdx-pixel
+ .github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔔 Due 31/07/2027: Confirm the minivan (14–17 Oct) takes 7 
- people plus 5+ large bags and…
+ people plus 5+ large bags\, an…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
@@ -965,39 +967,39 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c8-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T165430Z
 DTSTART;VALUE=DATE:20270906
 DTEND;VALUE=DATE:20270907
-SUMMARY:⏳ Coming up 20/09/2027: Every driver gets the physical 1949 Genev
- a IDP booklet in Israel (MEM…
-DESCRIPTION:Every driver gets the physical 1949 Geneva IDP booklet in Israe
- l (MEMSI)\, within 12 months before travel.\n\nDue: 20/09/2027\nhttps://gs
- jcdx-pixel.github.io/japan-trip/
+SUMMARY:⏳ Coming up 20/09/2027: Every driver (including Evgeny\, the seco
+ nd driver) gets the physical…
+DESCRIPTION:Every driver (including Evgeny\, the second driver) gets the ph
+ ysical 1949 Geneva IDP booklet in Israel (MEMSI)\, within 12 months before
+  travel.\n\nDue: 20/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 20/09/2027: Every driver gets the physical 1949 G
- eneva IDP booklet in Israel (MEM…
+DESCRIPTION:⏳ Coming up 20/09/2027: Every driver (including Evgeny\, the 
+ second driver) gets the physical…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c8-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T165430Z
 DTSTART;VALUE=DATE:20270920
 DTEND;VALUE=DATE:20270921
-SUMMARY:🔔 Due 20/09/2027: Every driver gets the physical 1949 Geneva IDP
-  booklet in Israel (MEM…
-DESCRIPTION:Every driver gets the physical 1949 Geneva IDP booklet in Israe
- l (MEMSI)\, within 12 months before travel.\n\nDue: 20/09/2027\nhttps://gs
- jcdx-pixel.github.io/japan-trip/
+SUMMARY:🔔 Due 20/09/2027: Every driver (including Evgeny\, the second dr
+ iver) gets the physical…
+DESCRIPTION:Every driver (including Evgeny\, the second driver) gets the ph
+ ysical 1949 Geneva IDP booklet in Israel (MEMSI)\, within 12 months before
+  travel.\n\nDue: 20/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔔 Due 20/09/2027: Every driver gets the physical 1949 Geneva
-  IDP booklet in Israel (MEM…
+DESCRIPTION:🔔 Due 20/09/2027: Every driver (including Evgeny\, the secon
+ d driver) gets the physical…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT

@@ -341,7 +341,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T165430Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
 SUMMARY:⏳ Скоро 31/07/2027: Убедиться\, что минивэ
@@ -349,8 +349,10 @@ SUMMARY:⏳ Скоро 31/07/2027: Убедиться\, что минивэ
  ших…
 DESCRIPTION:Убедиться\, что минивэн (14–17 октяб
  ря) вмещает 7 человек и 5+ больших чемодан
- ов и что вписан второй водитель.\n\nСрок: 31
- /07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ ов что Евгений вписан вторым водителем и
+  что у него есть своё международное води
+ тельское удостоверение (IDP).\n\nСрок: 31/07/2027
+ \nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -363,7 +365,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T165430Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 SUMMARY:🔔 Срок 31/07/2027: Убедиться\, что минивэ
@@ -371,8 +373,10 @@ SUMMARY:🔔 Срок 31/07/2027: Убедиться\, что минивэ
  ших…
 DESCRIPTION:Убедиться\, что минивэн (14–17 октяб
  ря) вмещает 7 человек и 5+ больших чемодан
- ов и что вписан второй водитель.\n\nСрок: 31
- /07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ ов что Евгений вписан вторым водителем и
+  что у него есть своё международное води
+ тельское удостоверение (IDP).\n\nСрок: 31/07/2027
+ \nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1123,49 +1127,49 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c8-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T165430Z
 DTSTART;VALUE=DATE:20270906
 DTEND;VALUE=DATE:20270907
-SUMMARY:⏳ Скоро 20/09/2027: Каждому водителю полу
- чить в Израиле (MEMSI) бумажное международн
- ое во…
-DESCRIPTION:Каждому водителю получить в Израи
- ле (MEMSI) бумажное международное водитель
- ское удостоверение IDP по Женевской конве
- нции 1949 г. не ранее чем за 12 месяцев до по
- ездки.\n\nСрок: 20/09/2027\nhttps://gsjcdx-pixel.github.io/japan-
- trip/
+SUMMARY:⏳ Скоро 20/09/2027: Каждому водителю (вкл
+ ючая Евгения\, второго водителя) получит
+ ь в Израи…
+DESCRIPTION:Каждому водителю (включая Евгения\
+ , второго водителя) получить в Израиле (MEM
+ SI) бумажное международное водительское 
+ удостоверение IDP по Женевской конвенции 
+ 1949 г. не ранее чем за 12 месяцев до поездки
+ .\n\nСрок: 20/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏳ Скоро 20/09/2027: Каждому водителю по
- лучить в Израиле (MEMSI) бумажное междунаро
- дное во…
+DESCRIPTION:⏳ Скоро 20/09/2027: Каждому водителю (в
+ ключая Евгения\, второго водителя) получ
+ ить в Израи…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c8-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T165430Z
 DTSTART;VALUE=DATE:20270920
 DTEND;VALUE=DATE:20270921
-SUMMARY:🔔 Срок 20/09/2027: Каждому водителю полу
- чить в Израиле (MEMSI) бумажное международн
- ое во…
-DESCRIPTION:Каждому водителю получить в Израи
- ле (MEMSI) бумажное международное водитель
- ское удостоверение IDP по Женевской конве
- нции 1949 г. не ранее чем за 12 месяцев до по
- ездки.\n\nСрок: 20/09/2027\nhttps://gsjcdx-pixel.github.io/japan-
- trip/
+SUMMARY:🔔 Срок 20/09/2027: Каждому водителю (вклю
+ чая Евгения\, второго водителя) получить 
+ в Израи…
+DESCRIPTION:Каждому водителю (включая Евгения\
+ , второго водителя) получить в Израиле (MEM
+ SI) бумажное международное водительское 
+ удостоверение IDP по Женевской конвенции 
+ 1949 г. не ранее чем за 12 месяцев до поездки
+ .\n\nСрок: 20/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔔 Срок 20/09/2027: Каждому водителю по
- лучить в Израиле (MEMSI) бумажное междунаро
- дное во…
+DESCRIPTION:🔔 Срок 20/09/2027: Каждому водителю (вк
+ лючая Евгения\, второго водителя) получи
+ ть в Израи…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
