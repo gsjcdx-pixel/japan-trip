@@ -9,39 +9,39 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:c2-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270317
 DTEND;VALUE=DATE:20270318
-SUMMARY:⏳ Coming up 31/03/2027: Check early 8-seater minivan aggregators 
- for pickup and return at Mis…
-DESCRIPTION:Check early 8-seater minivan aggregators for pickup and return 
- at Mishima Train Station (14–17 Oct).\n\nDue: 31/03/2027\nhttps://gsjcdx
- -pixel.github.io/japan-trip/
+SUMMARY:⏳ Coming up 31/03/2027: Compare minivans at Mishima (14–17 Oct)
+ : named 8-seat model\, child se…
+DESCRIPTION:Compare minivans at Mishima (14–17 Oct): named 8-seat model\,
+  child seat\, ETC\, fit for 5+ large bags confirmed in writing.\n\nDue: 31
+ /03/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 31/03/2027: Check early 8-seater minivan aggregat
- ors for pickup and return at Mis…
+DESCRIPTION:⏳ Coming up 31/03/2027: Compare minivans at Mishima (14–17 
+ Oct): named 8-seat model\, child se…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c2-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
-SUMMARY:🔔 Due 31/03/2027: Check early 8-seater minivan aggregators for p
- ickup and return at Mis…
-DESCRIPTION:Check early 8-seater minivan aggregators for pickup and return 
- at Mishima Train Station (14–17 Oct).\n\nDue: 31/03/2027\nhttps://gsjcdx
- -pixel.github.io/japan-trip/
+SUMMARY:🔔 Due 31/03/2027: Compare minivans at Mishima (14–17 Oct): nam
+ ed 8-seat model\, child se…
+DESCRIPTION:Compare minivans at Mishima (14–17 Oct): named 8-seat model\,
+  child seat\, ETC\, fit for 5+ large bags confirmed in writing.\n\nDue: 31
+ /03/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔔 Due 31/03/2027: Check early 8-seater minivan aggregators f
- or pickup and return at Mis…
+DESCRIPTION:🔔 Due 31/03/2027: Compare minivans at Mishima (14–17 Oct):
+  named 8-seat model\, child se…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
@@ -85,89 +85,49 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270629
-SUMMARY:⏳ Coming up 12/07/2027: Book the Toyota Rent a Car 8-seater miniv
- an directly (pickup and retu…
-DESCRIPTION:Book the Toyota Rent a Car 8-seater minivan directly (pickup an
- d return at Mishima Train Station\, 14–17 Oct\, no one-way fee) + child 
- seat + ETC card. Seen on Booking: ORIX Honda Stepwagon at Mishima Train St
- ation\, about ₪1\,438 for 3 rental days all-in (protection and booster s
- eat included\, same-station return\, no one-way fee)\, free cancellation 
- — only 5 checked bags\, so check that all the luggage fits.\n\nDue: 12/0
- 7/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+SUMMARY:⏳ Coming up 12/07/2027: Book the Toyota Rent a Car minivan: named
+  8-seat model (not a 7-seat…
+DESCRIPTION:Book the Toyota Rent a Car minivan: named 8-seat model (not a 7
+ -seat layout)\, fit for 5+ large bags confirmed in writing (pickup and ret
+ urn at Mishima Train Station\, 14–17 Oct\, no one-way fee) + child seat 
+ + ETC card. Seen on Booking: ORIX Honda Stepwagon at Mishima Train Station
+ \, about ₪1\,438 for 3 rental days all-in (protection and booster seat i
+ ncluded\, same-station return\, no one-way fee)\, free cancellation — on
+ ly 5 checked bags\, so check that all the luggage fits.\n\nDue: 12/07/2027
+ \nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 12/07/2027: Book the Toyota Rent a Car 8-seater m
- inivan directly (pickup and retu…
+DESCRIPTION:⏳ Coming up 12/07/2027: Book the Toyota Rent a Car minivan: n
+ amed 8-seat model (not a 7-seat…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270713
-SUMMARY:🔔 Due 12/07/2027: Book the Toyota Rent a Car 8-seater minivan di
- rectly (pickup and retu…
-DESCRIPTION:Book the Toyota Rent a Car 8-seater minivan directly (pickup an
- d return at Mishima Train Station\, 14–17 Oct\, no one-way fee) + child 
- seat + ETC card. Seen on Booking: ORIX Honda Stepwagon at Mishima Train St
- ation\, about ₪1\,438 for 3 rental days all-in (protection and booster s
- eat included\, same-station return\, no one-way fee)\, free cancellation 
- — only 5 checked bags\, so check that all the luggage fits.\n\nDue: 12/0
- 7/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+SUMMARY:🔔 Due 12/07/2027: Book the Toyota Rent a Car minivan: named 8-se
+ at model (not a 7-seat…
+DESCRIPTION:Book the Toyota Rent a Car minivan: named 8-seat model (not a 7
+ -seat layout)\, fit for 5+ large bags confirmed in writing (pickup and ret
+ urn at Mishima Train Station\, 14–17 Oct\, no one-way fee) + child seat 
+ + ETC card. Seen on Booking: ORIX Honda Stepwagon at Mishima Train Station
+ \, about ₪1\,438 for 3 rental days all-in (protection and booster seat i
+ ncluded\, same-station return\, no one-way fee)\, free cancellation — on
+ ly 5 checked bags\, so check that all the luggage fits.\n\nDue: 12/07/2027
+ \nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔔 Due 12/07/2027: Book the Toyota Rent a Car 8-seater miniva
- n directly (pickup and retu…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c13-soon@japan-trip-2027
-DTSTAMP:20261228T221348Z
-DTSTART;VALUE=DATE:20270717
-DTEND;VALUE=DATE:20270718
-SUMMARY:⏳ Coming up 31/07/2027: Book one private van (9-seat Hiace Grand 
- Cabin class\, 8+ suitcases\; n…
-DESCRIPTION:Book one private van (9-seat Hiace Grand Cabin class\, 8+ suitc
- ases\; not two vans\, not an Alphard) from Narita to Hotel Resol Stay Akih
- abara for Oct 1 (lands 19:40)\, about ¥28\,000–38\,000. Oct 21: taxi to
-  Ueno and the Skyliner (¥18\,070 + about ¥3\,000 taxis).\n\nDue: 31/07/2
- 027\nhttps://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 31/07/2027: Book one private van (9-seat Hiace Gr
- and Cabin class\, 8+ suitcases\; n…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c13-due@japan-trip-2027
-DTSTAMP:20261228T221348Z
-DTSTART;VALUE=DATE:20270731
-DTEND;VALUE=DATE:20270801
-SUMMARY:🔔 Due 31/07/2027: Book one private van (9-seat Hiace Grand Cabin
-  class\, 8+ suitcases\; n…
-DESCRIPTION:Book one private van (9-seat Hiace Grand Cabin class\, 8+ suitc
- ases\; not two vans\, not an Alphard) from Narita to Hotel Resol Stay Akih
- abara for Oct 1 (lands 19:40)\, about ¥28\,000–38\,000. Oct 21: taxi to
-  Ueno and the Skyliner (¥18\,070 + about ¥3\,000 taxis).\n\nDue: 31/07/2
- 027\nhttps://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 Due 31/07/2027: Book one private van (9-seat Hiace Grand C
- abin class\, 8+ suitcases\; n…
+DESCRIPTION:🔔 Due 12/07/2027: Book the Toyota Rent a Car minivan: named 
+ 8-seat model (not a 7-seat…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
@@ -293,41 +253,47 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-soon@japan-trip-2027
-DTSTAMP:20261228T165430Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
-SUMMARY:⏳ Coming up 31/07/2027: Confirm the minivan (14–17 Oct) takes 7
-  people plus 5+ large bags\, an…
-DESCRIPTION:Confirm the minivan (14–17 Oct) takes 7 people plus 5+ large 
- bags\, and that Evgeny is registered as second driver and has their own in
- ternational driving permit (IDP).\n\nDue: 31/07/2027\nhttps://gsjcdx-pixel
- .github.io/japan-trip/
+SUMMARY:⏳ Coming up 31/07/2027: Minivan (14–17 Oct): send the rental co
+ mpany the case count and dimen…
+DESCRIPTION:Minivan (14–17 Oct): send the rental company the case count a
+ nd dimensions (7 people\, 5+ large bags) and get the fit confirmed in writ
+ ing\; test-load at pickup. Both drivers (Evgeny registered as second) at p
+ ickup with passport\, licence and IDP — a driver can’t be added later.
+  Check the villa yard fits the vehicle. Identify a fuel station near Mishi
+ ma\; carry cash and coins for Oshino/Chureito parking.\n\nDue: 31/07/2027\
+ nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 31/07/2027: Confirm the minivan (14–17 Oct) tak
- es 7 people plus 5+ large bags\, an…
+DESCRIPTION:⏳ Coming up 31/07/2027: Minivan (14–17 Oct): send the renta
+ l company the case count and dimen…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-due@japan-trip-2027
-DTSTAMP:20261228T165430Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
-SUMMARY:🔔 Due 31/07/2027: Confirm the minivan (14–17 Oct) takes 7 peop
- le plus 5+ large bags\, an…
-DESCRIPTION:Confirm the minivan (14–17 Oct) takes 7 people plus 5+ large 
- bags\, and that Evgeny is registered as second driver and has their own in
- ternational driving permit (IDP).\n\nDue: 31/07/2027\nhttps://gsjcdx-pixel
- .github.io/japan-trip/
+SUMMARY:🔔 Due 31/07/2027: Minivan (14–17 Oct): send the rental company
+  the case count and dimen…
+DESCRIPTION:Minivan (14–17 Oct): send the rental company the case count a
+ nd dimensions (7 people\, 5+ large bags) and get the fit confirmed in writ
+ ing\; test-load at pickup. Both drivers (Evgeny registered as second) at p
+ ickup with passport\, licence and IDP — a driver can’t be added later.
+  Check the villa yard fits the vehicle. Identify a fuel station near Mishi
+ ma\; carry cash and coins for Oshino/Chureito parking.\n\nDue: 31/07/2027\
+ nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔔 Due 31/07/2027: Confirm the minivan (14–17 Oct) takes 7 
- people plus 5+ large bags\, an…
+DESCRIPTION:🔔 Due 31/07/2027: Minivan (14–17 Oct): send the rental com
+ pany the case count and dimen…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
@@ -419,14 +385,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c12-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270818
 SUMMARY:⏳ Coming up 31/08/2027: Set up a SmartEX account (online Shinkans
  en tickets) before bookings…
 DESCRIPTION:Set up a SmartEX account (online Shinkansen tickets) before boo
- kings open on 4 Sep.\n\nDue: 31/08/2027\nhttps://gsjcdx-pixel.github.io/ja
- pan-trip/
+ kings open on 4 Sep. SmartEX covers all 4 Shinkansen legs (incl. Mishima):
+  max 6 per reservation\; booking opens one month ahead at 10:00 JST\, or r
+ equest seats up to a year ahead. Seat maps are unavailable 23:30–05:30 J
+ ST.\n\nDue: 31/08/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -438,14 +406,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c12-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270831
 DTEND;VALUE=DATE:20270901
 SUMMARY:🔔 Due 31/08/2027: Set up a SmartEX account (online Shinkansen ti
  ckets) before bookings…
 DESCRIPTION:Set up a SmartEX account (online Shinkansen tickets) before boo
- kings open on 4 Sep.\n\nDue: 31/08/2027\nhttps://gsjcdx-pixel.github.io/ja
- pan-trip/
+ kings open on 4 Sep. SmartEX covers all 4 Shinkansen legs (incl. Mishima):
+  max 6 per reservation\; booking opens one month ahead at 10:00 JST\, or r
+ equest seats up to a year ahead. Seat maps are unavailable 23:30–05:30 J
+ ST.\n\nDue: 31/08/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -649,14 +619,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c5-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270821
 DTEND;VALUE=DATE:20270822
 SUMMARY:⏳ Coming up 04/09/2027: Shinkansen seats Tokyo → Shin-Osaka for
   4 Oct (two back-to-back booki…
 DESCRIPTION:Shinkansen seats Tokyo → Shin-Osaka for 4 Oct (two back-to-ba
- ck bookings\; 7 seats). Planned train: about 10:30.\n\nDue: 04/09/2027\nht
- tps://gsjcdx-pixel.github.io/japan-trip/
+ ck bookings\; 7 seats). Planned train: about 10:30. SmartEX: max 6 per res
+ ervation\, so 6+1 on the same train\, seats together\; a QR ticket each\, 
+ Liron too.\n\nDue: 04/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -668,14 +639,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c5-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270904
 DTEND;VALUE=DATE:20270905
 SUMMARY:🔔 Due 04/09/2027: Shinkansen seats Tokyo → Shin-Osaka for 4 Oc
  t (two back-to-back booki…
 DESCRIPTION:Shinkansen seats Tokyo → Shin-Osaka for 4 Oct (two back-to-ba
- ck bookings\; 7 seats). Planned train: about 10:30.\n\nDue: 04/09/2027\nht
- tps://gsjcdx-pixel.github.io/japan-trip/
+ ck bookings\; 7 seats). Planned train: about 10:30. SmartEX: max 6 per res
+ ervation\, so 6+1 on the same train\, seats together\; a QR ticket each\, 
+ Liron too.\n\nDue: 04/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -769,40 +741,46 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c6-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20270828
-DTEND;VALUE=DATE:20270829
-SUMMARY:⏳ Coming up 11/09/2027: Hikari Shinkansen seats Nagoya → Mishim
+DTSTAMP:20261228T221939Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270828
+SUMMARY:⏳ Coming up 10/09/2027: Hikari Shinkansen seats Nagoya → Mishim
  a for 14 Oct (booking opens a…
 DESCRIPTION:Hikari Shinkansen seats Nagoya → Mishima for 14 Oct (booking 
  opens a month ahead). Shinkansen seats Kyoto → Nagoya for 11 Oct (Sports
-  Day holiday — book the moment seats open on 11 Sep).\n\nDue: 11/09/2027
- \nhttps://gsjcdx-pixel.github.io/japan-trip/
+  Day holiday — book the moment seats open on 11 Sep). SmartEX: 6+1 per l
+ eg. Seats can be requested up to a year ahead — do it for 11 Oct (holida
+ y) above all. Optional: Aoniyoshi return only (10 Oct\, 15:55 from Nara) 
+ — book 10 Sep 2027 10:30 JST or drop it.\n\nDue: 10/09/2027\nhttps://gsj
+ cdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 11/09/2027: Hikari Shinkansen seats Nagoya → Mi
+DESCRIPTION:⏳ Coming up 10/09/2027: Hikari Shinkansen seats Nagoya → Mi
  shima for 14 Oct (booking opens a…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c6-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20270911
-DTEND;VALUE=DATE:20270912
-SUMMARY:🔔 Due 11/09/2027: Hikari Shinkansen seats Nagoya → Mishima for
+DTSTAMP:20261228T221939Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270911
+SUMMARY:🔔 Due 10/09/2027: Hikari Shinkansen seats Nagoya → Mishima for
   14 Oct (booking opens a…
 DESCRIPTION:Hikari Shinkansen seats Nagoya → Mishima for 14 Oct (booking 
  opens a month ahead). Shinkansen seats Kyoto → Nagoya for 11 Oct (Sports
-  Day holiday — book the moment seats open on 11 Sep).\n\nDue: 11/09/2027
- \nhttps://gsjcdx-pixel.github.io/japan-trip/
+  Day holiday — book the moment seats open on 11 Sep). SmartEX: 6+1 per l
+ eg. Seats can be requested up to a year ahead — do it for 11 Oct (holida
+ y) above all. Optional: Aoniyoshi return only (10 Oct\, 15:55 from Nara) 
+ — book 10 Sep 2027 10:30 JST or drop it.\n\nDue: 10/09/2027\nhttps://gsj
+ cdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔔 Due 11/09/2027: Hikari Shinkansen seats Nagoya → Mishima
+DESCRIPTION:🔔 Due 10/09/2027: Hikari Shinkansen seats Nagoya → Mishima
   for 14 Oct (booking opens a…
 TRIGGER:PT9H
 END:VALARM
@@ -849,14 +827,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c41-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270910
 DTEND;VALUE=DATE:20270911
 SUMMARY:⏳ Coming up 17/09/2027: Check train times and book Mishima → To
  kyo seats for Sun 17 Oct. Plan…
 DESCRIPTION:Check train times and book Mishima → Tokyo seats for Sun 17 O
- ct. Plan: leave Mishima about 11:15.\n\nDue: 17/09/2027\nhttps://gsjcdx-pi
- xel.github.io/japan-trip/
+ ct. Plan: leave Mishima about 11:15. SmartEX: max 6 per reservation — tw
+ o bookings (6+1)\, same train.\n\nDue: 17/09/2027\nhttps://gsjcdx-pixel.gi
+ thub.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -868,14 +847,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c41-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270917
 DTEND;VALUE=DATE:20270918
 SUMMARY:🔔 Due 17/09/2027: Check train times and book Mishima → Tokyo s
  eats for Sun 17 Oct. Plan…
 DESCRIPTION:Check train times and book Mishima → Tokyo seats for Sun 17 O
- ct. Plan: leave Mishima about 11:15.\n\nDue: 17/09/2027\nhttps://gsjcdx-pi
- xel.github.io/japan-trip/
+ ct. Plan: leave Mishima about 11:15. SmartEX: max 6 per reservation — tw
+ o bookings (6+1)\, same train.\n\nDue: 17/09/2027\nhttps://gsjcdx-pixel.gi
+ thub.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -967,39 +947,91 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c8-soon@japan-trip-2027
-DTSTAMP:20261228T165430Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270906
 DTEND;VALUE=DATE:20270907
-SUMMARY:⏳ Coming up 20/09/2027: Every driver (including Evgeny\, the seco
- nd driver) gets the physical…
-DESCRIPTION:Every driver (including Evgeny\, the second driver) gets the ph
- ysical 1949 Geneva IDP booklet in Israel (MEMSI)\, within 12 months before
-  travel.\n\nDue: 20/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+SUMMARY:⏳ Coming up 20/09/2027: Every driver (incl. Evgeny) gets the prin
+ ted IDP booklet in Israel (M…
+DESCRIPTION:Every driver (incl. Evgeny) gets the printed IDP booklet in Isr
+ ael (MEMSI): 1949 Geneva only (not Vienna\, not digital)\, category B stam
+ p\; valid 1 year — issue Aug–Sep 2027. At the car: child seat (require
+ d under 6) pre-fitted and checked before loading\; the ETC card is rented 
+ separately from the unit\, tolls settled at return\; return with a full ta
+ nk\; photograph any damage\; ask for English navigation.\n\nDue: 20/09/202
+ 7\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 20/09/2027: Every driver (including Evgeny\, the 
- second driver) gets the physical…
+DESCRIPTION:⏳ Coming up 20/09/2027: Every driver (incl. Evgeny) gets the 
+ printed IDP booklet in Israel (M…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c8-due@japan-trip-2027
-DTSTAMP:20261228T165430Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270920
 DTEND;VALUE=DATE:20270921
-SUMMARY:🔔 Due 20/09/2027: Every driver (including Evgeny\, the second dr
- iver) gets the physical…
-DESCRIPTION:Every driver (including Evgeny\, the second driver) gets the ph
- ysical 1949 Geneva IDP booklet in Israel (MEMSI)\, within 12 months before
-  travel.\n\nDue: 20/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+SUMMARY:🔔 Due 20/09/2027: Every driver (incl. Evgeny) gets the printed I
+ DP booklet in Israel (M…
+DESCRIPTION:Every driver (incl. Evgeny) gets the printed IDP booklet in Isr
+ ael (MEMSI): 1949 Geneva only (not Vienna\, not digital)\, category B stam
+ p\; valid 1 year — issue Aug–Sep 2027. At the car: child seat (require
+ d under 6) pre-fitted and checked before loading\; the ETC card is rented 
+ separately from the unit\, tolls settled at return\; return with a full ta
+ nk\; photograph any damage\; ask for English navigation.\n\nDue: 20/09/202
+ 7\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔔 Due 20/09/2027: Every driver (including Evgeny\, the secon
- d driver) gets the physical…
+DESCRIPTION:🔔 Due 20/09/2027: Every driver (incl. Evgeny) gets the print
+ ed IDP booklet in Israel (M…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c13-soon@japan-trip-2027
+DTSTAMP:20261228T221939Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:⏳ Coming up 21/09/2027: Book one private van (9-seat Hiace Grand 
+ Cabin class\, 8+ suitcases\; n…
+DESCRIPTION:Book one private van (9-seat Hiace Grand Cabin class\, 8+ suitc
+ ases\; not two vans\, not an Alphard) from Narita to Hotel Resol Stay Akih
+ abara for Oct 1 (lands 19:40)\, about ¥28\,000–38\,000. Oct 21: taxi to
+  Ueno and the Skyliner (¥18\,070 + about ¥3\,000 taxis). Skyliner on 21 
+ Oct (16:45): buy regular tickets 21 Sep 2027 09:00 JST — 6 adult + 1 chi
+ ld seat.\n\nDue: 21/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Coming up 21/09/2027: Book one private van (9-seat Hiace Gr
+ and Cabin class\, 8+ suitcases\; n…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c13-due@japan-trip-2027
+DTSTAMP:20261228T221939Z
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270922
+SUMMARY:🔔 Due 21/09/2027: Book one private van (9-seat Hiace Grand Cabin
+  class\, 8+ suitcases\; n…
+DESCRIPTION:Book one private van (9-seat Hiace Grand Cabin class\, 8+ suitc
+ ases\; not two vans\, not an Alphard) from Narita to Hotel Resol Stay Akih
+ abara for Oct 1 (lands 19:40)\, about ¥28\,000–38\,000. Oct 21: taxi to
+  Ueno and the Skyliner (¥18\,070 + about ¥3\,000 taxis). Skyliner on 21 
+ Oct (16:45): buy regular tickets 21 Sep 2027 09:00 JST — 6 adult + 1 chi
+ ld seat.\n\nDue: 21/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Due 21/09/2027: Book one private van (9-seat Hiace Grand C
+ abin class\, 8+ suitcases\; n…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
@@ -1083,39 +1115,43 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c9-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270909
 DTEND;VALUE=DATE:20270910
-SUMMARY:⏳ Coming up 23/09/2027: Activate eSIMs (or rent pocket Wi-Fi) and
-  load Apple Wallet Suica/PAS…
-DESCRIPTION:Activate eSIMs (or rent pocket Wi-Fi) and load Apple Wallet Sui
- ca/PASMO cards. Navigation data has to work reliably for driving around Mt
- . Fuji.\n\nDue: 23/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+SUMMARY:⏳ Coming up 23/09/2027: Activate eSIMs (or rent pocket Wi-Fi)\; n
+ avigation has to work reliabl…
+DESCRIPTION:Activate eSIMs (or rent pocket Wi-Fi)\; navigation has to work 
+ reliably around Mt. Fuji. One IC card type nationwide: 6 adult Welcome Sui
+ ca (28-day validity covers the trip)\, no ICOCA needed. Liron (5) rides lo
+ cal transport free with no card\; reserved seats use a QR ticket.\n\nDue: 
+ 23/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏳ Coming up 23/09/2027: Activate eSIMs (or rent pocket Wi-Fi)
-  and load Apple Wallet Suica/PAS…
+ \; navigation has to work reliabl…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c9-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270923
 DTEND;VALUE=DATE:20270924
-SUMMARY:🔔 Due 23/09/2027: Activate eSIMs (or rent pocket Wi-Fi) and load
-  Apple Wallet Suica/PAS…
-DESCRIPTION:Activate eSIMs (or rent pocket Wi-Fi) and load Apple Wallet Sui
- ca/PASMO cards. Navigation data has to work reliably for driving around Mt
- . Fuji.\n\nDue: 23/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+SUMMARY:🔔 Due 23/09/2027: Activate eSIMs (or rent pocket Wi-Fi)\; naviga
+ tion has to work reliabl…
+DESCRIPTION:Activate eSIMs (or rent pocket Wi-Fi)\; navigation has to work 
+ reliably around Mt. Fuji. One IC card type nationwide: 6 adult Welcome Sui
+ ca (28-day validity covers the trip)\, no ICOCA needed. Liron (5) rides lo
+ cal transport free with no card\; reserved seats use a QR ticket.\n\nDue: 
+ 23/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔔 Due 23/09/2027: Activate eSIMs (or rent pocket Wi-Fi) and 
- load Apple Wallet Suica/PAS…
+DESCRIPTION:🔔 Due 23/09/2027: Activate eSIMs (or rent pocket Wi-Fi)\; na
+ vigation has to work reliabl…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
@@ -1273,14 +1309,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c31-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270913
 DTEND;VALUE=DATE:20270914
 SUMMARY:⏳ Coming up 27/09/2027: Download apps: Flush (public toilets)\, K
  uli Kuli (menu/sign translati…
 DESCRIPTION:Download apps: Flush (public toilets)\, Kuli Kuli (menu/sign tr
- anslation)\, GO Taxi.\n\nDue: 27/09/2027\nhttps://gsjcdx-pixel.github.io/j
- apan-trip/
+ anslation)\, GO Taxi. GO: register before departure (foreign Visa/Masterca
+ rd/JCB/Amex/Diners via GO Pay\; Apple Pay with JCB/Amex only\; ¥200 inter
+ national fee per request). An SMS code may be needed\, which a data-only e
+ SIM may not receive — keep cash as a fallback. 7 people = two cars\, an 
+ adult in each\; no child seat is legally required in taxis.\n\nDue: 27/09/
+ 2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1292,14 +1332,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c31-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270927
 DTEND;VALUE=DATE:20270928
 SUMMARY:🔔 Due 27/09/2027: Download apps: Flush (public toilets)\, Kuli K
  uli (menu/sign translati…
 DESCRIPTION:Download apps: Flush (public toilets)\, Kuli Kuli (menu/sign tr
- anslation)\, GO Taxi.\n\nDue: 27/09/2027\nhttps://gsjcdx-pixel.github.io/j
- apan-trip/
+ anslation)\, GO Taxi. GO: register before departure (foreign Visa/Masterca
+ rd/JCB/Amex/Diners via GO Pay\; Apple Pay with JCB/Amex only\; ¥200 inter
+ national fee per request). An SMS code may be needed\, which a data-only e
+ SIM may not receive — keep cash as a fallback. 7 people = two cars\, an 
+ adult in each\; no child seat is legally required in taxis.\n\nDue: 27/09/
+ 2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1387,16 +1431,17 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c24-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261229T075725Z
 DTSTART;VALUE=DATE:20270928
 DTEND;VALUE=DATE:20270929
 SUMMARY:⏳ Coming up 05/10/2027: Kyoto Four Sisters Residence: message you
  r approximate arrival time v…
 DESCRIPTION:Kyoto Four Sisters Residence: message your approximate arrival 
  time via Booking.com. Reception is open 9:00–11:00 AM and 3:00–6:00 PM
- \; after 6:00 PM it is self-check-in on a tablet. Also ask whether bags ca
- n be dropped at about 11:15.\n\nDue: 05/10/2027\nhttps://gsjcdx-pixel.gith
- ub.io/japan-trip/
+ \; after 6:00 PM it is self-check-in on a tablet. The 11:15 bag drop on Da
+ y 7 is confirmed: the desk is closed for cleaning 11:00–15:00\, press th
+ e call button.\n\nDue: 05/10/2027\nhttps://gsjcdx-pixel.github.io/japan-tr
+ ip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1408,16 +1453,17 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c24-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261229T075725Z
 DTSTART;VALUE=DATE:20271005
 DTEND;VALUE=DATE:20271006
 SUMMARY:🔔 Due 05/10/2027: Kyoto Four Sisters Residence: message your app
  roximate arrival time v…
 DESCRIPTION:Kyoto Four Sisters Residence: message your approximate arrival 
  time via Booking.com. Reception is open 9:00–11:00 AM and 3:00–6:00 PM
- \; after 6:00 PM it is self-check-in on a tablet. Also ask whether bags ca
- n be dropped at about 11:15.\n\nDue: 05/10/2027\nhttps://gsjcdx-pixel.gith
- ub.io/japan-trip/
+ \; after 6:00 PM it is self-check-in on a tablet. The 11:15 bag drop on Da
+ y 7 is confirmed: the desk is closed for cleaning 11:00–15:00\, press th
+ e call button.\n\nDue: 05/10/2027\nhttps://gsjcdx-pixel.github.io/japan-tr
+ ip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1507,7 +1553,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c26-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270925
 SUMMARY:⏳ Coming up 08/10/2027: Oyadoya Kurokawa (Nagoya): complete the S
@@ -1515,8 +1561,9 @@ SUMMARY:⏳ Coming up 08/10/2027: Oyadoya Kurokawa (Nagoya): complete the S
 DESCRIPTION:Oyadoya Kurokawa (Nagoya): complete the SmartInnx online pre-ch
  eck-in for all 7 guests — per guest full name\, phonetic reading\, date 
  of birth\, gender\, occupation\, nationality\, address and postal code\, a
- nd a passport ID-page photo\; email and phone for the lead guest.\n\nDue: 
- 08/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ nd a passport ID-page photo\; email and phone for the lead guest. Also con
+ firm they can hold bags before check-in on 11 Oct\, around 11:00 (not yet 
+ confirmed).\n\nDue: 08/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1528,7 +1575,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c26-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261228T221939Z
 DTSTART;VALUE=DATE:20271008
 DTEND;VALUE=DATE:20271009
 SUMMARY:🔔 Due 08/10/2027: Oyadoya Kurokawa (Nagoya): complete the SmartI
@@ -1536,8 +1583,9 @@ SUMMARY:🔔 Due 08/10/2027: Oyadoya Kurokawa (Nagoya): complete the SmartI
 DESCRIPTION:Oyadoya Kurokawa (Nagoya): complete the SmartInnx online pre-ch
  eck-in for all 7 guests — per guest full name\, phonetic reading\, date 
  of birth\, gender\, occupation\, nationality\, address and postal code\, a
- nd a passport ID-page photo\; email and phone for the lead guest.\n\nDue: 
- 08/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ nd a passport ID-page photo\; email and phone for the lead guest. Also con
+ firm they can hold bags before check-in on 11 Oct\, around 11:00 (not yet 
+ confirmed).\n\nDue: 08/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

@@ -416,7 +416,7 @@ function dayLoop(d,h,o){
     if(A&&B){wk(f.ll,A.ll,w0,f.h);edge(A.ll,B.ll,m);wk(B.ll,n.ll,w1,n.h)}
     else if(A){wk(f.ll,A.ll,w0,f.h);edge(A.ll,n.ll,m)}
     else if(B){edge(f.ll,B.ll,m);wk(B.ll,n.ll,w1,n.h)}
-    else edge(f.ll,n.ll,m);
+    else edge(f.ll,n.ll,m==='split'?'walk':m);
     if(!(skip&&i===1))[A,B].forEach(x=>x&&!sts.some(y=>y.id===x.id)&&sts.push(x));
     items.push({m,t:tm,l:ln,A,B,w0,w1});
   });
@@ -426,12 +426,15 @@ const dlegHtml=it=>{
   const mi={walk:'🚶',rail:'🚆',bus:'🚌',shin:'🚄',car:'🚐',taxi:'🚕',tbd:'🏨'}[it.m]||'🚆',w=x=>x?`🚶 ${x}′ `:'';
   let x;
   if(it.m==='tbd')x=t('lg_tbd');
+ else if(it.m==='split')return `<span class="lg lg-split">${L(it.l)}</span>`;
   else if(it.m==='walk')x=`🚶 ${it.t?it.t+'′':''}`;
   else if(it.m==='taxi')x=`🚕 ${it.t?'~'+it.t+'′':t('lg_taxi')}`;
-  else if(it.A||it.B)x=`${w(it.w0)}${it.A?`🚉 ${bdi(it.A.n)} `:''}${mi} ${it.l?bdi(it.l)+' ':''}${it.t?it.t+'′':''}${it.B?` 🚉 ${bdi(it.B.n)}`:''}${it.w1?` ${w(it.w1)}`:''}`;
-  else x=`${mi} ${it.l?bdi(it.l):t('lg_tr')} ${it.t?it.t+'′':''}`;
-  const hh=(it.m!=='tbd'&&it.m!=='walk'&&((it.A&&it.w0==null)||(it.B&&it.w1==null)))?` <span title="${t('lg_tbd')}">🏨⋯</span>`:'';
-  return `<span class="lg lg-${it.m}"${it.m==='tbd'?'':' dir="ltr"'}>${x}${hh}</span>`;
+  else if(it.A||it.B){const l=it.l||'',pre=it.A&&l.match(/^🚕 (?:([\d–]+′) )?\+ /),post=l.match(/ \+ 🚕(?: ([\d–]+′))?$/),ln=l.slice(pre?pre[0].length:0,post?post.index:l.length),tx=m=>m[1]?`🚕 ${m[1]}`:'🚕';
+    x=`${w(it.w0)}${pre?tx(pre)+' → ':''}${it.A?`🚉 ${bdi(it.A.n)} `:''}${ln.startsWith('🚐')?'':mi+' '}${ln?bdi(ln)+' ':''}${it.t?it.t+'′':''}${it.B?` 🚉 ${bdi(it.B.n)}`:''}${post?' → '+tx(post):''}${it.w1?` ${w(it.w1)}`:''}`;}
+  else x=`${it.l&&it.l.startsWith('🚐')?'':mi+' '}${it.l?bdi(it.l):t('lg_tr')} ${it.t?it.t+'′':''}`;
+  /* 🏨⋯ = unknown walk, shown on the side of the leg where it happens */
+  const hm=it.m!=='tbd'&&it.m!=='walk',hh=`<span title="${t('lg_tbd')}">🏨⋯</span>`,h0=hm&&it.A&&it.w0==null?hh+' ':'',h1=hm&&it.B&&it.w1==null?' '+hh:'';
+  return `<span class="lg lg-${it.m}"${it.m==='tbd'?'':' dir="ltr"'}>${h0}${x}${h1}</span>`;
 };
 const legKey=()=>['walk','rail','taxi','shin','car'].map(k=>`<span class="mk"><i class="k-${k}"></i>${{walk:'🚶',rail:'🚆',taxi:'🚕',shin:'🚄',car:'🚐'}[k]} ${t('lg_'+k)}</span>`).join('');
 const MM={};let mmN=0;
@@ -678,9 +681,11 @@ function stayCommute(c,h){
   const rows=DAYS.filter(d=>d.city===h.c&&d.day>=h.a[2]&&d.day<h.b[2]).map(d=>{
     const id=(DAYPL[d.day]||[]).find(x=>PL[x]);if(!id)return '';
     const k=kmBetween(ll,[PL[id][1],PL[id][2]]);
-    return `<li><b style="color:${dcolor(d.day)}">${d.day}</b> ${est(k)} <span class="muted">${bdi(PL[id][0])}</span></li>`}).join('');
-  if(!ns&&!rows)return '';
-  return `<div class="pcsec cm"><div class="pch">🧭 ${t('st_cm')}</div>${ns?`<div>🚉 ${t('st_nst')}: ${bdi(ST[ns.id][0])} · ${est(ns.k)}</div>`:''}${rows?`<ul class="cml">${rows}</ul>`:''}</div>`;
+    const o=((HGEO[c.name]||{}).days||{})[d.day];
+    return `<li><b style="color:${dcolor(d.day)}">${d.day}</b> ${o?L(o):est(k)} <span class="muted">${bdi(PL[id][0])}</span></li>`}).join('');
+  const off=(HGEO[c.name]||{}).st;
+  if(!off&&!ns&&!rows)return '';
+  return `<div class="pcsec cm"><div class="pch">🧭 ${t('st_cm')}</div>${off?`<div>🚉 ${L(off)}</div>`:ns?`<div>🚉 ${t('st_nst')}: ${bdi(ST[ns.id][0])} · ${est(ns.k)}</div>`:''}${rows?`<ul class="cml">${rows}</ul>`:''}</div>`;
 }
 function stayMap(i,h,cands){
   const seen={},pins=[],days=[];

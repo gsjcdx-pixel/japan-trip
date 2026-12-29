@@ -113,6 +113,7 @@ main{max-width:1080px;margin:auto;padding:18px 16px}
 .sched .ap b{font-size:1.9rem;letter-spacing:.02em;display:block;line-height:1}
 .sched .ap .t{font-size:1.15rem;font-weight:600;font-variant-numeric:tabular-nums}
 .sched .ap small{display:block;color:var(--muted);line-height:1.3}
+@media (max-width:420px){.sched .ap small.pill{white-space:normal;border-radius:10px}}
 .sched .mid{display:flex;flex-direction:column;align-items:center;color:var(--muted);font-size:.8rem;min-width:70px}
 .sched .mid .line{height:2px;width:100%;background:repeating-linear-gradient(90deg,var(--muted) 0 6px,transparent 6px 10px);margin:4px 0;position:relative}
 .sched .mid .line::after{content:"";position:absolute;inset-inline-end:-2px;top:-4px;border:5px solid transparent;border-inline-start:8px solid var(--muted);border-inline-end:0}
