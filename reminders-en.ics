@@ -8,44 +8,6 @@ X-WR-CALNAME:Japan 2027 reminders
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:c2-soon@japan-trip-2027
-DTSTAMP:20261228T221939Z
-DTSTART;VALUE=DATE:20270317
-DTEND;VALUE=DATE:20270318
-SUMMARY:⏳ Coming up 31/03/2027: Compare minivans at Mishima (14–17 Oct)
- : named 8-seat model\, child se…
-DESCRIPTION:Compare minivans at Mishima (14–17 Oct): named 8-seat model\,
-  child seat\, ETC\, fit for 5+ large bags confirmed in writing.\n\nDue: 31
- /03/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 31/03/2027: Compare minivans at Mishima (14–17 
- Oct): named 8-seat model\, child se…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c2-due@japan-trip-2027
-DTSTAMP:20261228T221939Z
-DTSTART;VALUE=DATE:20270331
-DTEND;VALUE=DATE:20270401
-SUMMARY:🔔 Due 31/03/2027: Compare minivans at Mishima (14–17 Oct): nam
- ed 8-seat model\, child se…
-DESCRIPTION:Compare minivans at Mishima (14–17 Oct): named 8-seat model\,
-  child seat\, ETC\, fit for 5+ large bags confirmed in writing.\n\nDue: 31
- /03/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 Due 31/03/2027: Compare minivans at Mishima (14–17 Oct):
-  named 8-seat model\, child se…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:c14-soon@japan-trip-2027
 DTSTAMP:20261228T163217Z
 DTSTART;VALUE=DATE:20270416
@@ -85,49 +47,47 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-soon@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261229T134303Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270629
-SUMMARY:⏳ Coming up 12/07/2027: Book the Toyota Rent a Car minivan: named
-  8-seat model (not a 7-seat…
-DESCRIPTION:Book the Toyota Rent a Car minivan: named 8-seat model (not a 7
- -seat layout)\, fit for 5+ large bags confirmed in writing (pickup and ret
- urn at Mishima Train Station\, 14–17 Oct\, no one-way fee) + child seat 
- + ETC card. Seen on Booking: ORIX Honda Stepwagon at Mishima Train Station
- \, about ₪1\,438 for 3 rental days all-in (protection and booster seat i
- ncluded\, same-station return\, no one-way fee)\, free cancellation — on
- ly 5 checked bags\, so check that all the luggage fits.\n\nDue: 12/07/2027
- \nhttps://gsjcdx-pixel.github.io/japan-trip/
+SUMMARY:⏳ Coming up 12/07/2027: Book Alphard/Vellfire (7 seats) via Rakut
+ en\, Toyota Rent-a-Car Mishim…
+DESCRIPTION:Book Alphard/Vellfire (7 seats) via Rakuten\, Toyota Rent-a-Car
+  Mishima\, 14–17 Oct\; add booster seat for Liron (not a child seat\; ag
+ e 5\; Toyota booster range 15–36 kg / 100–150 cm\, child seat only up 
+ to 100 cm\; ¥1\,650) and ask for high-back if available (some backless bo
+ osters not suitable under 125 cm)\; free cancellation until 7 Oct 2027. Pa
+ ck medium cases + small bags (no 5 large cases).\n\nDue: 12/07/2027\nhttps
+ ://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 12/07/2027: Book the Toyota Rent a Car minivan: n
- amed 8-seat model (not a 7-seat…
+DESCRIPTION:⏳ Coming up 12/07/2027: Book Alphard/Vellfire (7 seats) via R
+ akuten\, Toyota Rent-a-Car Mishim…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-due@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261229T134303Z
 DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270713
-SUMMARY:🔔 Due 12/07/2027: Book the Toyota Rent a Car minivan: named 8-se
- at model (not a 7-seat…
-DESCRIPTION:Book the Toyota Rent a Car minivan: named 8-seat model (not a 7
- -seat layout)\, fit for 5+ large bags confirmed in writing (pickup and ret
- urn at Mishima Train Station\, 14–17 Oct\, no one-way fee) + child seat 
- + ETC card. Seen on Booking: ORIX Honda Stepwagon at Mishima Train Station
- \, about ₪1\,438 for 3 rental days all-in (protection and booster seat i
- ncluded\, same-station return\, no one-way fee)\, free cancellation — on
- ly 5 checked bags\, so check that all the luggage fits.\n\nDue: 12/07/2027
- \nhttps://gsjcdx-pixel.github.io/japan-trip/
+SUMMARY:🔔 Due 12/07/2027: Book Alphard/Vellfire (7 seats) via Rakuten\, 
+ Toyota Rent-a-Car Mishim…
+DESCRIPTION:Book Alphard/Vellfire (7 seats) via Rakuten\, Toyota Rent-a-Car
+  Mishima\, 14–17 Oct\; add booster seat for Liron (not a child seat\; ag
+ e 5\; Toyota booster range 15–36 kg / 100–150 cm\, child seat only up 
+ to 100 cm\; ¥1\,650) and ask for high-back if available (some backless bo
+ osters not suitable under 125 cm)\; free cancellation until 7 Oct 2027. Pa
+ ck medium cases + small bags (no 5 large cases).\n\nDue: 12/07/2027\nhttps
+ ://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔔 Due 12/07/2027: Book the Toyota Rent a Car minivan: named 
- 8-seat model (not a 7-seat…
+DESCRIPTION:🔔 Due 12/07/2027: Book Alphard/Vellfire (7 seats) via Rakute
+ n\, Toyota Rent-a-Car Mishim…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
@@ -253,47 +213,45 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-soon@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261229T133749Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
-SUMMARY:⏳ Coming up 31/07/2027: Minivan (14–17 Oct): send the rental co
- mpany the case count and dimen…
-DESCRIPTION:Minivan (14–17 Oct): send the rental company the case count a
- nd dimensions (7 people\, 5+ large bags) and get the fit confirmed in writ
- ing\; test-load at pickup. Both drivers (Evgeny registered as second) at p
- ickup with passport\, licence and IDP — a driver can’t be added later.
-  Check the villa yard fits the vehicle. Identify a fuel station near Mishi
- ma\; carry cash and coins for Oshino/Chureito parking.\n\nDue: 31/07/2027\
- nhttps://gsjcdx-pixel.github.io/japan-trip/
+SUMMARY:⏳ Coming up 31/07/2027: Minivan (14–17 Oct): pack medium cases 
+ + small bags\; at pickup slide…
+DESCRIPTION:Minivan (14–17 Oct): pack medium cases + small bags\; at pick
+ up slide the 3rd row forward and test-load. Both drivers (Evgeny registere
+ d as second) at pickup with passport\, licence and IDP — a driver can’
+ t be added later. Check the villa yard fits the vehicle. Identify a fuel s
+ tation near Mishima\; carry cash and coins for Oshino/Chureito parking.\n\
+ nDue: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 31/07/2027: Minivan (14–17 Oct): send the renta
- l company the case count and dimen…
+DESCRIPTION:⏳ Coming up 31/07/2027: Minivan (14–17 Oct): pack medium ca
+ ses + small bags\; at pickup slide…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-due@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261229T133749Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
-SUMMARY:🔔 Due 31/07/2027: Minivan (14–17 Oct): send the rental company
-  the case count and dimen…
-DESCRIPTION:Minivan (14–17 Oct): send the rental company the case count a
- nd dimensions (7 people\, 5+ large bags) and get the fit confirmed in writ
- ing\; test-load at pickup. Both drivers (Evgeny registered as second) at p
- ickup with passport\, licence and IDP — a driver can’t be added later.
-  Check the villa yard fits the vehicle. Identify a fuel station near Mishi
- ma\; carry cash and coins for Oshino/Chureito parking.\n\nDue: 31/07/2027\
- nhttps://gsjcdx-pixel.github.io/japan-trip/
+SUMMARY:🔔 Due 31/07/2027: Minivan (14–17 Oct): pack medium cases + sma
+ ll bags\; at pickup slide…
+DESCRIPTION:Minivan (14–17 Oct): pack medium cases + small bags\; at pick
+ up slide the 3rd row forward and test-load. Both drivers (Evgeny registere
+ d as second) at pickup with passport\, licence and IDP — a driver can’
+ t be added later. Check the villa yard fits the vehicle. Identify a fuel s
+ tation near Mishima\; carry cash and coins for Oshino/Chureito parking.\n\
+ nDue: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔔 Due 31/07/2027: Minivan (14–17 Oct): send the rental com
- pany the case count and dimen…
+DESCRIPTION:🔔 Due 31/07/2027: Minivan (14–17 Oct): pack medium cases +
+  small bags\; at pickup slide…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
@@ -947,18 +905,19 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c8-soon@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261229T134303Z
 DTSTART;VALUE=DATE:20270906
 DTEND;VALUE=DATE:20270907
 SUMMARY:⏳ Coming up 20/09/2027: Every driver (incl. Evgeny) gets the prin
  ted IDP booklet in Israel (M…
 DESCRIPTION:Every driver (incl. Evgeny) gets the printed IDP booklet in Isr
  ael (MEMSI): 1949 Geneva only (not Vienna\, not digital)\, category B stam
- p\; valid 1 year — issue Aug–Sep 2027. At the car: child seat (require
- d under 6) pre-fitted and checked before loading\; the ETC card is rented 
- separately from the unit\, tolls settled at return\; return with a full ta
- nk\; photograph any damage\; ask for English navigation.\n\nDue: 20/09/202
- 7\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ p\; valid 1 year — issue Aug–Sep 2027. At the car: booster seat for Li
+ ron (a child restraint is required under 6) pre-fitted and checked before 
+ loading\; ETC reader included\; rent an ETC card for ¥550 (limited stock 
+ — reserve in advance)\, tolls extra\, settled at return\; return with a 
+ full tank\; photograph any damage\; ask for English navigation.\n\nDue: 20
+ /09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -970,18 +929,19 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c8-due@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261229T134303Z
 DTSTART;VALUE=DATE:20270920
 DTEND;VALUE=DATE:20270921
 SUMMARY:🔔 Due 20/09/2027: Every driver (incl. Evgeny) gets the printed I
  DP booklet in Israel (M…
 DESCRIPTION:Every driver (incl. Evgeny) gets the printed IDP booklet in Isr
  ael (MEMSI): 1949 Geneva only (not Vienna\, not digital)\, category B stam
- p\; valid 1 year — issue Aug–Sep 2027. At the car: child seat (require
- d under 6) pre-fitted and checked before loading\; the ETC card is rented 
- separately from the unit\, tolls settled at return\; return with a full ta
- nk\; photograph any damage\; ask for English navigation.\n\nDue: 20/09/202
- 7\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ p\; valid 1 year — issue Aug–Sep 2027. At the car: booster seat for Li
+ ron (a child restraint is required under 6) pre-fitted and checked before 
+ loading\; ETC reader included\; rent an ETC card for ¥550 (limited stock 
+ — reserve in advance)\, tolls extra\, settled at return\; return with a 
+ full tank\; photograph any damage\; ask for English navigation.\n\nDue: 20
+ /09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

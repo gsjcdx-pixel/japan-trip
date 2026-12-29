@@ -416,18 +416,17 @@ function dayLoop(d,h,o){
     if(A&&B){wk(f.ll,A.ll,w0,f.h);edge(A.ll,B.ll,m);wk(B.ll,n.ll,w1,n.h)}
     else if(A){wk(f.ll,A.ll,w0,f.h);edge(A.ll,n.ll,m)}
     else if(B){edge(f.ll,B.ll,m);wk(B.ll,n.ll,w1,n.h)}
-    else edge(f.ll,n.ll,m==='split'?'walk':m);
+    else edge(f.ll,n.ll,m);
     if(!(skip&&i===1))[A,B].forEach(x=>x&&!sts.some(y=>y.id===x.id)&&sts.push(x));
     items.push({m,t:tm,l:ln,A,B,w0,w1});
   });
   return {d,col:dcolor(d),segs,sts,items,nodes};
 }
 const dlegHtml=it=>{
-  const mi={walk:'🚶',rail:'🚆',bus:'🚌',shin:'🚄',car:'🚐',taxi:'🚕',tbd:'🏨'}[it.m]||'🚆',w=x=>x?`🚶 ${x}′ `:'';
+  const mi={walk:'🚶',rail:'🚆',bus:'🚌',shin:'🚄',car:'🚐',taxi:'🚕',tbd:'🏨'}[it.m]||'🚆',w=x=>!x?'':x.g?`🚶 <bdi>${L({he:`הליכה ~${x.g}′${x.to?' ל-'+x.to:''} (מרווח לקבוצה)`,ru:`пешком ~${x.g}′${x.to?' до '+x.to:''} (запас для группы)`,en:`walk ~${x.g}′${x.to?' to '+x.to:''} (group allowance)`})}</bdi> `:`🚶 ${x}′ `;
   let x;
   if(it.m==='tbd')x=t('lg_tbd');
- else if(it.m==='split')return `<span class="lg lg-split">${L(it.l)}</span>`;
-  else if(it.m==='walk')x=`🚶 ${it.t?it.t+'′':''}`;
+ else if(it.m==='walk')x=`🚶 ${it.l?`<bdi>${L(it.l)}</bdi>`:it.t?it.t+'′':''}`;
   else if(it.m==='taxi')x=`🚕 ${it.t?'~'+it.t+'′':t('lg_taxi')}`;
   else if(it.A||it.B){const l=it.l||'',pre=it.A&&l.match(/^🚕 (?:([\d–]+′) )?\+ /),post=l.match(/ \+ 🚕(?: ([\d–]+′))?$/),ln=l.slice(pre?pre[0].length:0,post?post.index:l.length),tx=m=>m[1]?`🚕 ${m[1]}`:'🚕';
     x=`${w(it.w0)}${pre?tx(pre)+' → ':''}${it.A?`🚉 ${bdi(it.A.n)} `:''}${ln.startsWith('🚐')?'':mi+' '}${ln?bdi(ln)+' ':''}${it.t?it.t+'′':''}${it.B?` 🚉 ${bdi(it.B.n)}`:''}${post?' → '+tx(post):''}${it.w1?` ${w(it.w1)}`:''}`;}

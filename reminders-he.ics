@@ -8,50 +8,6 @@ X-WR-CALNAME:יפן 2027 · תזכורות
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:c2-soon@japan-trip-2027
-DTSTAMP:20261228T221939Z
-DTSTART;VALUE=DATE:20270317
-DTEND;VALUE=DATE:20270318
-SUMMARY:⏳ מתקרב 31/03/2027: להשוות מיניוואן ב-Mishima
-  (14–17 באוקטובר): דגם 8 מושבים בשמו\, מושב י
- …
-DESCRIPTION:להשוות מיניוואן ב-Mishima (14–17 באוקטו
- בר): דגם 8 מושבים בשמו\, מושב ילד\, ETC\, ואישו
- ר בכתב שנכנסות 5+ מזוודות גדולות.\n\nמועד א
- חרון: 31/03/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ מתקרב 31/03/2027: להשוות מיניוואן ב-Mis
- hima (14–17 באוקטובר): דגם 8 מושבים בשמו\, מושב
-  י…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c2-due@japan-trip-2027
-DTSTAMP:20261228T221939Z
-DTSTART;VALUE=DATE:20270331
-DTEND;VALUE=DATE:20270401
-SUMMARY:🔔 מועד אחרון 31/03/2027: להשוות מיניוואן 
- ב-Mishima (14–17 באוקטובר): דגם 8 מושבים בשמו\, מ
- ושב י…
-DESCRIPTION:להשוות מיניוואן ב-Mishima (14–17 באוקטו
- בר): דגם 8 מושבים בשמו\, מושב ילד\, ETC\, ואישו
- ר בכתב שנכנסות 5+ מזוודות גדולות.\n\nמועד א
- חרון: 31/03/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 מועד אחרון 31/03/2027: להשוות מיניוו
- אן ב-Mishima (14–17 באוקטובר): דגם 8 מושבים בשמו
- \, מושב י…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:c14-soon@japan-trip-2027
 DTSTAMP:20261228T163217Z
 DTSTART;VALUE=DATE:20270416
@@ -95,55 +51,53 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-soon@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261229T134303Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270629
-SUMMARY:⏳ מתקרב 12/07/2027: להזמין ב-Toyota Rent a Car מינ
- יוואן: דגם 8 מושבים בשמו (לא תצורת 7)\,…
-DESCRIPTION:להזמין ב-Toyota Rent a Car מיניוואן: דגם 8 מ
- ושבים בשמו (לא תצורת 7)\, אישור בכתב שנכנסו
- ת 5+ מזוודות גדולות (איסוף והחזרה ב-Mishima Trai
- n Station\, 14–17 באוקטובר\, בלי דמי one-way) + מושב 
- ילד + כרטיס ETC. נראה ב-Booking: ORIX Honda Stepwagon ב-Mish
- ima Train Station\, כ-₪1\,438 ל-3 ימי שכירות (14–17 באו
- קטובר) הכול כלול (ביטוח ומושב ילד\, החזרה 
- באותה תחנה)\, ביטול חינם — רק 5 מזוודות גד
- ולות\, ולכן לבדוק שכל המזוודות נכנסות.\n\nמ
- ועד אחרון: 12/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+SUMMARY:⏳ מתקרב 12/07/2027: להזמין Alphard/Vellfire (7 מוש
+ בים) דרך Rakuten\, Toyota Rent-a-Car Mis…
+DESCRIPTION:להזמין Alphard/Vellfire (7 מושבים) דרך Rakuten\,
+  Toyota Rent-a-Car Mishima\, 14–17 באוקטובר\; להוסיף בו
+ סטר ללירון (לא כיסא ילד\; גיל 5\; טווח בוסטר
+  של Toyota הוא 15–36 ק״ג / 100–150 ס״מ\, כיסא ילד ר
+ ק עד 100 ס״מ\; ¥1\,650) ולבקש משענת גב אם יש (חל
+ ק מהבוסטרים בלי משענת לא מתאימים מתחת ל-12
+ 5 ס״מ)\; ביטול חינם עד 7 באוקטובר 2027. לארוז 
+ מזוודות בינוניות + תיקים קטנים (לא 5 מזווד
+ ות גדולות).\n\nמועד אחרון: 12/07/2027\nhttps://gsjcdx-pix
+ el.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏳ מתקרב 12/07/2027: להזמין ב-Toyota Rent a Car מ
- יניוואן: דגם 8 מושבים בשמו (לא תצורת 7)\,…
+DESCRIPTION:⏳ מתקרב 12/07/2027: להזמין Alphard/Vellfire (7 מ
+ ושבים) דרך Rakuten\, Toyota Rent-a-Car Mis…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-due@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261229T134303Z
 DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270713
-SUMMARY:🔔 מועד אחרון 12/07/2027: להזמין ב-Toyota Rent a 
- Car מיניוואן: דגם 8 מושבים בשמו (לא תצורת 7)\,
- …
-DESCRIPTION:להזמין ב-Toyota Rent a Car מיניוואן: דגם 8 מ
- ושבים בשמו (לא תצורת 7)\, אישור בכתב שנכנסו
- ת 5+ מזוודות גדולות (איסוף והחזרה ב-Mishima Trai
- n Station\, 14–17 באוקטובר\, בלי דמי one-way) + מושב 
- ילד + כרטיס ETC. נראה ב-Booking: ORIX Honda Stepwagon ב-Mish
- ima Train Station\, כ-₪1\,438 ל-3 ימי שכירות (14–17 באו
- קטובר) הכול כלול (ביטוח ומושב ילד\, החזרה 
- באותה תחנה)\, ביטול חינם — רק 5 מזוודות גד
- ולות\, ולכן לבדוק שכל המזוודות נכנסות.\n\nמ
- ועד אחרון: 12/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+SUMMARY:🔔 מועד אחרון 12/07/2027: להזמין Alphard/Vellfire 
+ (7 מושבים) דרך Rakuten\, Toyota Rent-a-Car Mis…
+DESCRIPTION:להזמין Alphard/Vellfire (7 מושבים) דרך Rakuten\,
+  Toyota Rent-a-Car Mishima\, 14–17 באוקטובר\; להוסיף בו
+ סטר ללירון (לא כיסא ילד\; גיל 5\; טווח בוסטר
+  של Toyota הוא 15–36 ק״ג / 100–150 ס״מ\, כיסא ילד ר
+ ק עד 100 ס״מ\; ¥1\,650) ולבקש משענת גב אם יש (חל
+ ק מהבוסטרים בלי משענת לא מתאימים מתחת ל-12
+ 5 ס״מ)\; ביטול חינם עד 7 באוקטובר 2027. לארוז 
+ מזוודות בינוניות + תיקים קטנים (לא 5 מזווד
+ ות גדולות).\n\nמועד אחרון: 12/07/2027\nhttps://gsjcdx-pix
+ el.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔔 מועד אחרון 12/07/2027: להזמין ב-Toyota Ren
- t a Car מיניוואן: דגם 8 מושבים בשמו (לא תצורת 
- 7)\,…
+DESCRIPTION:🔔 מועד אחרון 12/07/2027: להזמין Alphard/Vellf
+ ire (7 מושבים) דרך Rakuten\, Toyota Rent-a-Car Mis…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
@@ -285,57 +239,55 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-soon@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261229T133749Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
 SUMMARY:⏳ מתקרב 31/07/2027: מיניוואן (14–17 באוקטוב
- ר): לשלוח לחברת ההשכרה מספר מזוודות ומידו
- ת (7…
-DESCRIPTION:מיניוואן (14–17 באוקטובר): לשלוח לחב
- רת ההשכרה מספר מזוודות ומידות (7 אנשים\, 5+ 
- מזוודות גדולות) ולקבל אישור בכתב שהכול נ
- כנס\; לבדוק העמסה באיסוף. שני הנהגים (יבגנ
- י רשום כנהג שני) באיסוף עם דרכון\, רישיון 
- ו-IDP — אי אפשר להוסיף נהג אחר כך. לוודא שה
- חניה בחצר הווילה מתאימה לרכב. לאתר תחנת ד
- לק ליד Mishima\; מזומן ומטבעות לחניה ב-Oshino/Chure
- ito.\n\nמועד אחרון: 31/07/2027\nhttps://gsjcdx-pixel.github.io/ja
- pan-trip/
+ ר): לארוז מזוודות בינוניות + תיקים קטנים\; 
+ באיס…
+DESCRIPTION:מיניוואן (14–17 באוקטובר): לארוז מזו
+ ודות בינוניות + תיקים קטנים\; באיסוף להזי
+ ז את השורה השלישית קדימה ולבדוק העמסה. שנ
+ י הנהגים (יבגני רשום כנהג שני) באיסוף עם ד
+ רכון\, רישיון ו-IDP — אי אפשר להוסיף נהג אח
+ ר כך. לוודא שהחניה בחצר הווילה מתאימה לרכ
+ ב. לאתר תחנת דלק ליד Mishima\; מזומן ומטבעות ל
+ חניה ב-Oshino/Chureito.\n\nמועד אחרון: 31/07/2027\nhttps://g
+ sjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏳ מתקרב 31/07/2027: מיניוואן (14–17 באוקט
- ובר): לשלוח לחברת ההשכרה מספר מזוודות ומי
- דות (7…
+ ובר): לארוז מזוודות בינוניות + תיקים קטני
+ ם\; באיס…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-due@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261229T133749Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 SUMMARY:🔔 מועד אחרון 31/07/2027: מיניוואן (14–17 בא
- וקטובר): לשלוח לחברת ההשכרה מספר מזוודות 
- ומידות (7…
-DESCRIPTION:מיניוואן (14–17 באוקטובר): לשלוח לחב
- רת ההשכרה מספר מזוודות ומידות (7 אנשים\, 5+ 
- מזוודות גדולות) ולקבל אישור בכתב שהכול נ
- כנס\; לבדוק העמסה באיסוף. שני הנהגים (יבגנ
- י רשום כנהג שני) באיסוף עם דרכון\, רישיון 
- ו-IDP — אי אפשר להוסיף נהג אחר כך. לוודא שה
- חניה בחצר הווילה מתאימה לרכב. לאתר תחנת ד
- לק ליד Mishima\; מזומן ומטבעות לחניה ב-Oshino/Chure
- ito.\n\nמועד אחרון: 31/07/2027\nhttps://gsjcdx-pixel.github.io/ja
- pan-trip/
+ וקטובר): לארוז מזוודות בינוניות + תיקים ק
+ טנים\; באיס…
+DESCRIPTION:מיניוואן (14–17 באוקטובר): לארוז מזו
+ ודות בינוניות + תיקים קטנים\; באיסוף להזי
+ ז את השורה השלישית קדימה ולבדוק העמסה. שנ
+ י הנהגים (יבגני רשום כנהג שני) באיסוף עם ד
+ רכון\, רישיון ו-IDP — אי אפשר להוסיף נהג אח
+ ר כך. לוודא שהחניה בחצר הווילה מתאימה לרכ
+ ב. לאתר תחנת דלק ליד Mishima\; מזומן ומטבעות ל
+ חניה ב-Oshino/Chureito.\n\nמועד אחרון: 31/07/2027\nhttps://g
+ sjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔔 מועד אחרון 31/07/2027: מיניוואן (14–17 
- באוקטובר): לשלוח לחברת ההשכרה מספר מזווד
- ות ומידות (7…
+ באוקטובר): לארוז מזוודות בינוניות + תיקים
+  קטנים\; באיס…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
@@ -1084,7 +1036,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c8-soon@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261229T134303Z
 DTSTART;VALUE=DATE:20270906
 DTEND;VALUE=DATE:20270907
 SUMMARY:⏳ מתקרב 20/09/2027: כל נהג (כולל יבגני) מוצ
@@ -1094,12 +1046,13 @@ DESCRIPTION:כל נהג (כולל יבגני) מוציא בישראל (MEMS
  I) פנקס IDP מודפס לפי אמנת ז׳נבה 1949 בלבד (לא 
  וינה ולא דיגיטלי)\, עם חותמת לקטגוריה B\; ת
  קף שנה — להוציא באוגוסט–ספטמבר 2027. ברכב:
-  מושב ילד (חובה מתחת לגיל 6) מותקן מראש ונב
- דק לפני ההעמסה\; כרטיס ETC מושכר בנפרד מהמכ
- שיר\, אגרות משולמות בהחזרה\; להחזיר עם מיכ
- ל מלא\; לצלם נזקים\; לבקש ניווט באנגלית.\n\n
- מועד אחרון: 20/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip
- /
+  בוסטר ללירון (אביזר בטיחות חובה מתחת לגי
+ ל 6) מותקן מראש ונבדק לפני ההעמסה\; קורא ETC 
+ כלול\; לשכור כרטיס ETC ב-¥550 (מלאי מוגבל — ל
+ הזמין מראש)\, אגרות בנפרד ומשולמות בהחזרה
+ \; להחזיר עם מיכל מלא\; לצלם נזקים\; לבקש ני
+ ווט באנגלית.\n\nמועד אחרון: 20/09/2027\nhttps://gsjcdx-
+ pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1112,7 +1065,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c8-due@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261229T134303Z
 DTSTART;VALUE=DATE:20270920
 DTEND;VALUE=DATE:20270921
 SUMMARY:🔔 מועד אחרון 20/09/2027: כל נהג (כולל יבגנ
@@ -1122,12 +1075,13 @@ DESCRIPTION:כל נהג (כולל יבגני) מוציא בישראל (MEMS
  I) פנקס IDP מודפס לפי אמנת ז׳נבה 1949 בלבד (לא 
  וינה ולא דיגיטלי)\, עם חותמת לקטגוריה B\; ת
  קף שנה — להוציא באוגוסט–ספטמבר 2027. ברכב:
-  מושב ילד (חובה מתחת לגיל 6) מותקן מראש ונב
- דק לפני ההעמסה\; כרטיס ETC מושכר בנפרד מהמכ
- שיר\, אגרות משולמות בהחזרה\; להחזיר עם מיכ
- ל מלא\; לצלם נזקים\; לבקש ניווט באנגלית.\n\n
- מועד אחרון: 20/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip
- /
+  בוסטר ללירון (אביזר בטיחות חובה מתחת לגי
+ ל 6) מותקן מראש ונבדק לפני ההעמסה\; קורא ETC 
+ כלול\; לשכור כרטיס ETC ב-¥550 (מלאי מוגבל — ל
+ הזמין מראש)\, אגרות בנפרד ומשולמות בהחזרה
+ \; להחזיר עם מיכל מלא\; לצלם נזקים\; לבקש ני
+ ווט באנגלית.\n\nמועד אחרון: 20/09/2027\nhttps://gsjcdx-
+ pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
