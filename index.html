@@ -88,10 +88,11 @@ main{max-width:1080px;margin:auto;padding:18px 16px}
 .dot[class*="c-"]{background:var(--c)}
 
 /* hero */
-.hero{background:linear-gradient(160deg,#1f2a44,#3b3f78 55%,#c8564a);color:#fff;border-radius:22px;padding:22px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero{background:linear-gradient(160deg,#1f2a44,#3b3f78 55%,#b04a40);color:#fff;border-radius:22px;padding:22px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .hero h1{color:#fff;font-size:clamp(1.6rem,5vw,2.4rem)}
 .hero .jp-big{position:absolute;inset-inline-end:14px;top:-8px;font-size:7rem;opacity:.1;pointer-events:none;line-height:1}
 .hero p{opacity:.9}
+.hero p.muted{color:#fff;opacity:1}
 .cd{display:flex;gap:6px;margin:16px 0 4px;direction:ltr;flex-wrap:nowrap}
 .cd div{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 4px;min-width:0;flex:1 1 0;text-align:center}
 .cd b{display:block;font-size:clamp(1.3rem,6vw,1.8rem);line-height:1.1;font-variant-numeric:tabular-nums}
@@ -2022,7 +2023,7 @@ const T={
  d_ics:{he:'📅 ייצוא לוח הנסיעה ליומן',ru:'📅 Маршрут в календарь',en:'📅 Export itinerary to calendar'},d_ics1:{he:'📅 ליומן',ru:'📅 В календарь',en:'📅 Add to calendar'},
  pk_h:{he:'רשימת אריזה',ru:'Список вещей',en:'Packing list'},
  ph_h:{he:'משפטים ביפנית',ru:'Фразы на японском',en:'Japanese phrases'},
- sp_h:{he:'מעקב הוצאות בטיול',ru:'Учёт расходов в поездке',en:'Trip spending'},sp_n:{he:'הסכומים ביין (¥) ונשמרים רק בדפדפן הזה.',ru:'Суммы в иенах (¥), хранятся только в этом браузере.',en:'Amounts in yen (¥), saved only in this browser.'},sp_tot:{he:'סה״כ הוצאות',ru:'Всего потрачено',en:'Total spent'},sp_note:{he:'הערה (אופציונלי)',ru:'Заметка (необязательно)',en:'Note (optional)'},
+ sp_h:{he:'מעקב הוצאות בטיול',ru:'Учёт расходов в поездке',en:'Trip spending'},sp_n:{he:'הסכומים ביין (¥) ונשמרים רק בדפדפן הזה.',ru:'Суммы в иенах (¥), хранятся только в этом браузере.',en:'Amounts in yen (¥), saved only in this browser.'},sp_tot:{he:'סה״כ הוצאות',ru:'Всего потрачено',en:'Total spent'},sp_amt:{he:'סכום ביין',ru:'Сумма в иенах',en:'Amount in yen'},sp_cat:{he:'קטגוריה',ru:'Категория',en:'Category'},sp_add:{he:'הוספת הוצאה',ru:'Добавить расход',en:'Add expense'},sp_del:{he:'מחיקת הוצאה',ru:'Удалить расход',en:'Delete expense'},sp_note:{he:'הערה (אופציונלי)',ru:'Заметка (необязательно)',en:'Note (optional)'},
  wx_typ:{he:'(ממוצע אוקטובר)',ru:'(обычно в октябре)',en:'(October typical)'},
  sb_cal:{he:'לוח שנה',ru:'Календарь',en:'Calendar'},sb_days:{he:'ימים',ru:'Дни',en:'Days'},sb_tr:{he:'תחבורה',ru:'Транспорт',en:'Transport'},sb_food:{he:'אוכל',ru:'Еда',en:'Food'},sb_prac:{he:'שימושי',ru:'Полезное',en:'Practical'},sb_bud:{he:'תקציב',ru:'Бюджет',en:'Budget'},sb_chk:{he:'משימות',ru:'Задачи',en:'Checklist'},sb_pk:{he:'אריזה והוצאות',ru:'Вещи и траты',en:'Packing & spending'},
  tl_all:{he:'כל הלינות והמחירים',ru:'Все ночёвки и цены',en:'All stays & prices'},tl_open:{he:'פתח ביומן המסלול',ru:'Открыть в маршруте',en:'Open in itinerary'},tl_tap:{he:'לחצו על צבע כדי לראות פרטים',ru:'Нажмите на цвет, чтобы увидеть детали',en:'Tap a colour for details'},
@@ -2154,6 +2155,8 @@ const ico=k=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${
 const jpNow=()=>new Date(Date.now()+9*3600e3);
 function tripDay(){const d=jpNow();return d.getUTCFullYear()===2027&&d.getUTCMonth()===9&&d.getUTCDate()>=1&&d.getUTCDate()<=21?d.getUTCDate():0}
 const tripOver=()=>jpNow()>new Date(Date.UTC(2027,9,22,12));
+/* "today": the Japan date from departure until the trip is over, the device's date otherwise */
+const todayIso=()=>tripDay()||(Date.now()>=TRIP_START_UTC&&!tripOver())?jpNow().toISOString().slice(0,10):lIso(new Date());
 function cdParts(){const ms=Math.max(0,TRIP_START_UTC-Date.now());const s=Math.floor(ms/1000);return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
 const cdText=()=>{const p=cdParts();return `${p.d} ${t('u.d')} · ${p.h} ${t('u.h')} · ${p.m} ${t('u.m')}`};
 /* Checklist: checks-state.json (committed, embedded as CHECKS_BASE; 1 = done) and done:true on a CHECKS item (done for everyone and locked, reopen it in the code; also drops it from the reminders-*.ics feeds) are the baseline, each browser's own ticks override it (1/0 in localStorage 'jp27.checks').
@@ -2174,7 +2177,7 @@ const lIso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Str
 const isoAdd=(iso,n)=>{const [y,m,d]=iso.split('-').map(Number);return lIso(new Date(y,m-1,d+n))};
 const isoDiff=(a,b)=>{const f=x=>{const [y,m,d]=x.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((f(a)-f(b))/864e5)};
 /* an unticked check alerts from c.from (default: 14 days before due) until it is done */
-const alertsNow=()=>{const ck=checks(),td=lIso(new Date());return CHECKS.filter(c=>!ck[c.id]&&(c.from||isoAdd(c.due,-14))<=td).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0).map(c=>({c,d:isoDiff(c.due,td)}))};
+const alertsNow=()=>{if(tripOver())return[];const ck=checks(),td=todayIso();return CHECKS.filter(c=>!ck[c.id]&&(c.from||isoAdd(c.due,-14))<=td).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0).map(c=>({c,d:isoDiff(c.due,td)}))};
 const alStat=d=>d<0?t('al_od').replace('{n}',-d):d===0?t('al_td'):t('al_in').replace('{n}',d);
 function alertsCard(){const a=alertsNow();if(!a.length)return'';return `<div class="card alerts"><h3>🔔 ${t('al_h')} <span class="pill bad">${a.length}</span></h3><ul class="clean">${a.map(({c,d})=>`<li class="${d<0?'od':d<=3?'soon':''}"><span class="pill ${d<=0?'bad':'warn'}">${alStat(d)}</span> ${L(c.x)}</li>`).join('')}</ul><p class="small muted"><button type="button" class="chip" data-go="plan">${t('tabs.plan')} →</button></p></div>`}
 function subBox(){const u=window.SITE_URL+'reminders-'+(['he','ru'].includes(lang)?lang:'en')+'.ics';return `<div class="card small" id="subbox" hidden><p><a class="chip" href="${u.replace(/^https?:/,'webcal:')}">${t('al_iph')}</a> <button type="button" class="chip" data-copy="${u}">${t('al_copy')}</button></p><p style="overflow-wrap:anywhere"><bdi dir="ltr">${u}</bdi></p><p>${t('al_gcal')}</p><p class="muted">${t('al_subn')}</p></div>`}
@@ -2199,7 +2202,7 @@ const nightName=h=>{if(!h)return'';const bk=hotelBooked(h);return(bk&&bk.name)||
 const dueOn=iso=>{const ck=checks();return CHECKS.filter(c=>c.due===iso||(c.from&&c.from===iso)).map(c=>({c,done:!!ck[c.id],open:c.due!==iso}))};
 function calHtml(){
   if(calSel==null){const td=tripDay();calSel=calIso(9,td||1)}
-  const m=calM,first=new Date(Date.UTC(2027,m,1)).getUTCDay(),nd=new Date(Date.UTC(2027,m+1,0)).getUTCDate(),td=tripDay(),today=lIso(new Date());
+  const m=calM,first=new Date(Date.UTC(2027,m,1)).getUTCDay(),nd=new Date(Date.UTC(2027,m+1,0)).getUTCDate(),td=tripDay(),today=todayIso();
   let cells='';for(let i=0;i<first;i++)cells+='<i class="cal-e"></i>';
   for(let d=1;d<=nd;d++){const iso=calIso(m,d),n=tripN(iso),dy=n&&DAYS[n-1],h=n&&hotelFor(n),du=dueOn(iso),pend=du.filter(x=>!x.done&&!x.open).length;
     cells+=`<button type="button" class="cal-d${n?' trip c-'+dy.city:''}${iso===calSel?' sel':''}${iso===today?' now':''}${n&&n===td?' tday':''}" data-cal="${iso}" aria-pressed="${iso===calSel}" aria-label="${d}"><b>${d}</b>${n&&h&&h.a[2]===n?'<span>🏨</span>':''}${du.length?`<span class="${pend?'al':'ok'}">🔔${du.length>1?du.length:''}</span>`:''}</button>`}
@@ -2228,7 +2231,7 @@ function sunT(iso,lat,lon){const dt0=new Date(iso+'T00:00:00Z'),N=Math.round((dt
 const wxLine=d=>{const w=WX[d.city];if(!w)return'';const s=sunT(calIso(9,d.day),w[0],w[1]);return `<p class="small muted wx">🌅 ${s[0]} · 🌇 ${s[1]} · 🌡 ${w[3]}–${w[2]}°C ${t('wx_typ')}</p>`};
 function todayCard(td){
   const d=DAYS[td-1],h=hotelFor(td),nx=DAYS[td],bk=h&&hotelBooked(h),info=bk?bkOf(HOTELS.indexOf(h)):null,ci=h&&h.a[2]===td,co=h&&h.b[2]===td;
-  const nm=nightName(h),du=dueOn(lIso(new Date())).filter(x=>!x.done&&!x.open);
+  const nm=nightName(h),du=dueOn(todayIso()).filter(x=>!x.done&&!x.open);
   return `<div class="card today-card"><h3>${t('todayT')} · ${t('d_day')} ${td}</h3><div class="day c-${d.city}" style="margin-top:6px"><div class="dnum"><b>${td}</b><span>${t('d_day')}</span></div><div><h3>${dot(d.city)}${L(d.t)}</h3><p>${dayTx(d)}</p>${wxLine(d)}</div></div>
   ${h?`<p style="margin-top:10px"><b>🏨 ${t('td_hotel')}:</b> ${bdi(nm)}${bk?' ✓':' ≈'}${ci?` · <b>${t('cal_ci')}</b>`:''}</p><p class="small"><a class="lk" href="${mapsUrl(nm+', Japan')}" target="_blank" rel="noopener">${ICO_PIN}${t('td_maps')}</a> <button type="button" class="chip" data-copy="${qa(nm)}">${t('td_copy')}</button></p>`:''}
   ${co?`<div class="callout">${t('cal_co')}</div>`:''}${ci&&info?bkBox(info,true):''}
@@ -2268,7 +2271,7 @@ function vHome(){
   ${stayTimeline()}
   ${planBar()}
   ${alertsCard()}
-  <div class="grid g2">${nextCard}<div class="card"><h3>${t('open')}</h3><ul class="clean">${open.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+  ${over?'':`<div class="grid g2">${nextCard}<div class="card"><h3>${t('open')}</h3><ul class="clean">${open.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`}
   <details class="card fold"><summary><b>${t('crew')}</b></summary><div class="crew">${ORDER.map(k=>`<div class="card person"><img src="${IMG[k]||''}" alt=""><div><b>${bdi(L(PEOPLE[k].s))}</b><span class="small muted">${t('age')} ${PEOPLE[k].age}</span></div></div>`).join('')}</div>
   </div></details>
   <details class="card fold"><summary><b>${t('album')}</b></summary><div class="album">${ALBUM.map((p,i)=>`<figure class="polaroid" style="--r:${[-2.6,1.8,-1.2,2.8,-2][i%5]}deg" data-src="${IMG[p.img]||''}" tabindex="0" role="button"><img src="${IMG[p.img]||''}" alt="" loading="lazy"><figcaption>${p.who.map(k=>bdi(L(PEOPLE[k].s))).join(' · ')}</figcaption></figure>`).join('')}</div></details>`;
@@ -2280,12 +2283,15 @@ const ALBUM=[
   {img:'alb3',who:['shahar','alina']},
   {img:'alb4',who:['liron']}
 ];
+let lbFrom=null;
+const lbClose=()=>{const o=document.querySelector('.lightbox');if(!o)return;o.remove();if(lbFrom&&lbFrom.isConnected)lbFrom.focus({preventScroll:true});lbFrom=null};
 document.addEventListener('click',e=>{
   const f=e.target.closest&&e.target.closest('.polaroid');
-  if(f){const o=document.createElement('div');o.className='lightbox';o.innerHTML=`<img src="${f.dataset.src}" alt="">`;o.addEventListener('click',()=>o.remove());document.body.appendChild(o);return}
+  if(f){const o=document.createElement('div');o.className='lightbox';o.innerHTML=`<img src="${f.dataset.src}" alt="">`;o.tabIndex=-1;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',t('album'));o.addEventListener('click',lbClose);document.body.appendChild(o);lbFrom=f;o.focus({preventScroll:true});return}
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')document.querySelector('.lightbox')?.remove();
+  if(e.key==='Escape')lbClose();
+  const lb=document.querySelector('.lightbox');if(lb&&e.key==='Tab'){e.preventDefault();lb.focus()}
   if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('polaroid')){e.preventDefault();e.target.click()}
 });
 /* ----- links ----- */
@@ -2916,7 +2922,7 @@ function mapInit(){
     const li=e.target.closest('.plist [data-pin]');
     if(li&&!e.target.closest('a')){MAP.sel=li.dataset.pin;const p=MAP.pins.find(q=>q.id===MAP.sel);const c=mpx(p.ll);mapZoom(1,c[0],c[1]);MAP.vb.x=c[0]-MAP.vb.w/2;MAP.vb.y=c[1]-MAP.vb.h/2;mapDraw();$('#jmap').scrollIntoView({block:'center',behavior:'smooth'})}
   });
-  document.addEventListener('submit',e=>{if(e.target.id!=='spform')return;e.preventDefault();const y=Math.round(+$('#spy').value);if(!(y>0))return;const l=spendL(),dd=lIso(new Date());l.push({i:Date.now(),y,c:$('#spc').value,n:$('#spn').value.trim(),d:dd.slice(5)});LS.s('jp27.spend',JSON.stringify(l));renderView('plan');const b=$('#spendbox');if(b)b.open=true});
+  document.addEventListener('submit',e=>{if(e.target.id!=='spform')return;e.preventDefault();const y=Math.round(+$('#spy').value);if(!(y>0))return;const l=spendL(),dd=todayIso();l.push({i:Date.now(),y,c:$('#spc').value,n:$('#spn').value.trim(),d:dd.slice(5)});LS.s('jp27.spend',JSON.stringify(l));renderView('plan');const b=$('#spendbox');if(b)b.open=true});
 document.addEventListener('change',e=>{if(e.target.id==='mnames'){MAP.names=e.target.checked;mapDraw()}});
   addEventListener('resize',()=>{if(cur!=='map')return;const svg=$('#jmap');if(!svg||svg.clientWidth===MAP.cw)return;mapFit();mapDraw()}); // width change only: mobile address-bar show/hide must not reset zoom/pan
 })();
@@ -2979,13 +2985,14 @@ const packCard=()=>{const st=packSt(),all=PACK.reduce((a,g)=>a+g.i.length,0),n=P
 /* Spending tracker: entries in yen, kept in localStorage 'jp27.spend' (per browser) */
 const SPC=[['food','🍜',{he:'אוכל',ru:'Еда',en:'Food'}],['trn','🚄',{he:'תחבורה',ru:'Транспорт',en:'Transport'}],['tix','🎟',{he:'כרטיסים',ru:'Билеты',en:'Tickets'}],['shop','🛍',{he:'קניות',ru:'Покупки',en:'Shopping'}],['oth','•',{he:'אחר',ru:'Другое',en:'Other'}]];
 const spendL=()=>{try{const a=JSON.parse(LS.g('jp27.spend','[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
+const spDate=d=>{const m=/^(\d\d)-(\d\d)$/.exec(d);return m?dt([2027,m[1]-1,+m[2]],{day:'numeric',month:'short'}):d||''};
 const spendCard=open=>{const l=spendL(),tot=l.reduce((a,x)=>a+x.y,0),by=SPC.map(c=>[c,l.filter(x=>x.c===c[0]).reduce((a,x)=>a+x.y,0)]).filter(x=>x[1]);
   return `<details class="card spend" id="spendbox"${open?' open':''}><summary><b>💴 ${t('sp_h')}</b> <span class="pill ok">${money(tot/1)}</span></summary>
   <p class="small muted">${t('sp_n')}</p>
   <div class="tiles"><div class="tile"><b>${bdi(money(tot))}</b><span>${t('sp_tot')}</span></div><div class="tile"><b>${bdi(money(tot/ORDER.length))}</b><span>${t('pp')}</span></div></div>
   ${by.length?`<p class="small">${by.map(x=>`${x[0][1]} ${L(x[0][2])}: <bdi>${money(x[1])}</bdi>`).join(' · ')}</p>`:''}
-  <form id="spform" class="sprow"><input type="number" id="spy" min="1" step="1" inputmode="numeric" placeholder="¥" required><select id="spc">${SPC.map(c=>`<option value="${c[0]}">${c[1]} ${L(c[2])}</option>`).join('')}</select><input type="text" id="spn" placeholder="${t('sp_note')}" maxlength="60"><button class="chip" type="submit">＋</button></form>
-  <ul class="clean splist">${l.slice().reverse().map(x=>{const c=SPC.find(k=>k[0]===x.c)||SPC[4];return `<li><span>${c[1]} ${bdi(x.n||L(c[2]))}<em class="small muted"> ${x.d||''}</em></span><b><bdi>${money(x.y)}</bdi></b><button type="button" class="chip" data-spdel="${x.i}" aria-label="×">×</button></li>`}).join('')}</ul></details>`};
+  <form id="spform" class="sprow"><input type="number" id="spy" min="1" step="1" inputmode="numeric" placeholder="¥" aria-label="${t('sp_amt')}" required><select id="spc" aria-label="${t('sp_cat')}">${SPC.map(c=>`<option value="${c[0]}">${c[1]} ${L(c[2])}</option>`).join('')}</select><input type="text" id="spn" placeholder="${t('sp_note')}" aria-label="${t('sp_note')}" maxlength="60"><button class="chip" type="submit" aria-label="${t('sp_add')}">＋</button></form>
+  <ul class="clean splist">${l.slice().reverse().map(x=>{const c=SPC.find(k=>k[0]===x.c)||SPC[4];return `<li><span>${c[1]} ${bdi(x.n?qa(x.n):L(c[2]))}<em class="small muted"> ${qa(spDate(x.d))}</em></span><b><bdi>${money(x.y)}</bdi></b><button type="button" class="chip" data-spdel="${qa(x.i)}" aria-label="${t('sp_del')}">×</button></li>`}).join('')}</ul></details>`};
 function vPlan(){
   const BUDGET=budget();
   const sumLo=BUDGET.reduce((a,b)=>a+b.lo,0),sumHi=BUDGET.reduce((a,b)=>a+b.hi,0);
@@ -2997,9 +3004,9 @@ function vPlan(){
   const grid=ticks.map(x=>`<div class="gridl" style="inset-inline-start:${x/top*100}%"><span>${x?cs+compact(x):'0'}</span></div>`).join('');
   const chart=`<div class="key"><span><i></i>${t('p_lo')}</span><span><i class="w"></i>${t('p_hi')}</span></div><div class="chart" id="chart">${grid}${rows}</div>`;
   const tbl=`<div class="tscroll"><table class="table budt"><thead><tr><th>${t('p_item')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${CURS[c].s}</th>`).join('')}</tr></thead><tbody>${BUDGET.map(b=>`<tr><td>${L(b.k)}</td>${Object.keys(CURS).map(c=>`<td${c===cur$?' class="sel"':''}>${mrange(b.lo,b.hi,c)}</td>`).join('')}</tr>`).join('')}<tr><th>${t('p_tot')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${mrange(sumLo,sumHi,c)}</th>`).join('')}</tr></tbody></table></div>`;
-  const ck=checks(),done=CHECKS.filter(c=>ck[c.id]).length,today=lIso(new Date());
+  const ck=checks(),done=CHECKS.filter(c=>ck[c.id]).length,today=todayIso(),past=tripOver();
   const CG={c1:1,c2:1,c3:1,c11:1,c13:1,c4:2,c7:2,c19:2,c12:3,c5:3,c6:3,c8:4,c14:4,c15:4,c18:4,c9:5,c16:5,c17:5,c10:5,c20:2,c21:6,c22:6,c23:6,c24:6,c25:6,c26:6,c28:2,c29:2,c30:5,c31:5,c33:2,c34:5,c35:2,c36:2,c37:3,c39:2,c40:4,c41:3,c43:4},card=c=>{
-    const on=!!ck[c.id],over=!on&&c.due<today,al=!on&&!over&&(c.from||isoAdd(c.due,-14))<=today;
+    const on=!!ck[c.id],over=!past&&!on&&c.due<today,al=!past&&!on&&!over&&(c.from||isoAdd(c.due,-14))<=today;
     return `<div class="todo${on?' done':''}"><input type="checkbox" id="${c.id}" ${on?'checked':''}${CHECKS_AUTO[c.id]||c.done?' disabled':''}><div><label for="${c.id}">${L(c.x)}</label><div class="meta"><span class="pill">${L(c.w)}</span>${c.add?`<span class="pill">${t('c_add')}</span>`:''}${over?`<span class="pill bad">${t('c_over')}</span>`:al?`<span class="pill warn">🔔 ${alStat(isoDiff(c.due,today))}</span>`:''}</div></div></div>`;
   },todo=[1,2,3,4,5,6].map(g=>{const l=CHECKS.filter(c=>(CG[c.id]||5)===g).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0);return l.length?`<h3 class="cgh" style="margin:14px 0 4px">${t('cg'+g)}</h3>`+l.map(card).join(''):''}).join('');
   const seg=`<div class="seg curseg" role="group" aria-label="${t('cur')}">${Object.keys(CURS).map(c=>`<button type="button" data-cur="${c}" aria-pressed="${c===cur$}">${CURS[c].s} ${c}</button>`).join('')}</div>`;
@@ -3026,7 +3033,7 @@ const offUpdate=()=>{let b=document.getElementById('offbar'),f=document.getEleme
   if(!f){f=document.createElement('p');f.id='offst';f.className='small muted offst';$('#foot').after(f)}
   b.textContent=t('off_bar');b.hidden=navigator.onLine!==false;
   f.innerHTML=`${t(offReady?'off_ok':'off_no')} ${offReady?`<button type="button" class="chip" id="offref">${t('off_ref')}</button>`:''}`};
-const offCheck=()=>{if(!('caches'in window)){offUpdate();return}caches.keys().then(k=>{offReady=k.some(x=>x.startsWith('japan-'));offUpdate()}).catch(offUpdate)};
+const offCheck=()=>{if(!('caches'in window)){offUpdate();return}caches.keys().then(k=>{offReady=k.some(x=>x.startsWith('japan-')&&!x.startsWith('japan-media-'));offUpdate()}).catch(offUpdate)};
 addEventListener('online',offUpdate);addEventListener('offline',offUpdate);
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if('serviceWorker'in navigator)navigator.serviceWorker.ready.then(offCheck).catch(()=>{});
@@ -3082,7 +3089,7 @@ document.addEventListener('click',e=>{
   const id1=e.target.closest('[data-icsday]');if(id1){icsTrip(+id1.dataset.icsday);return}
   if(e.target.closest('#prbtn')){const c=dayCol();if(c.length){LS.s(('jp27.daycol.a'),'[]');renderView('days');setTimeout(()=>{print();LS.s(('jp27.daycol.a'),JSON.stringify(c))},250)}else print();return}
   const cf=e.target.closest('[data-calfull]');if(cf){const n=+cf.dataset.calfull;setSub('days','days');cityFilter='all';const st=dayStops().find(x=>x.days.some(y=>y.day===n)),c=dayCol(),j=st?c.indexOf(st.days[0].day):-1;if(j>=0)c.splice(j,1);LS.s(('jp27.daycol.a'),JSON.stringify(c));renderView('days');const el=document.getElementById('day-'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
-  if(e.target.closest('#offref')){const b=e.target.closest('#offref');if(navigator.onLine===false)return;b.disabled=true;(async()=>{try{for(const k of await caches.keys())if(k.startsWith('japan-'))await caches.delete(k);const r=await navigator.serviceWorker.getRegistration();if(r)await r.update();location.reload()}catch(_){b.disabled=false}})();return}
+  if(e.target.closest('#offref')){const b=e.target.closest('#offref');if(navigator.onLine===false)return;b.disabled=true;(async()=>{try{const n=await fetch('index.html',{cache:'reload'});if(!n.ok||!(await n.clone().text()).includes('<title>Japan 2027'))throw 0;const k=(await caches.keys()).find(x=>x.startsWith('japan-')&&!x.startsWith('japan-media-'));if(k)await(await caches.open(k)).put('index.html',n);const r=await navigator.serviceWorker.getRegistration();if(r)await r.update().catch(()=>{});location.reload()}catch(_){b.disabled=false}})();return}
   const cp=e.target.closest('[data-copy]');if(cp){const v=cp.dataset.copy,ok=()=>{const o=cp.textContent;cp.textContent=t('td_copied');setTimeout(()=>{cp.textContent=o},1500)};if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,()=>{});return}
   const l=e.target.closest('#lang [data-l]');if(l){setLang(l.dataset.l);return}
   const c=e.target.closest('[data-city]');if(c){cityFilter=c.dataset.city;setSub('days','days');renderView('days');go('days');return}
@@ -3139,12 +3146,12 @@ document.addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true}
 addEventListener('hashchange',()=>go(location.hash.slice(1),true));
 
 /* countdown tick */
-const homeSig=()=>tripDay()+'|'+(Date.now()>=TRIP_START_UTC)+'|'+tripOver();
+const homeSig=()=>todayIso()+'|'+tripDay()+'|'+(Date.now()>=TRIP_START_UTC)+'|'+tripOver();
 let lastTd=tripDay(),lastSig=homeSig();
 setInterval(()=>{
   const nt=tripDay(),sg=homeSig();
   if(nt!==lastTd){lastTd=nt;lastSig=sg;renderView('home');renderView('days')}
-  else if(sg!==lastSig){lastSig=sg;renderView('home')} // countdown -> travelling -> after-trip, without a reload
+  else if(sg!==lastSig){lastSig=sg;renderView('home');renderNav()} // countdown -> travelling -> after-trip, without a reload
   const el=$('#cd');if(!el)return;
   const p=cdParts();
   for(const k of 'dhms')el.querySelector(`[data-u=${k}]`).textContent=String(p[k]).padStart(2,'0');
