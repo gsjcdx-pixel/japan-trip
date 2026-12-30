@@ -614,3 +614,11 @@ html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidde
 .fold>summary{cursor:pointer;padding:2px 0}.fold[open]>summary{margin-bottom:10px}
 
 #v-home.on{display:flex;flex-direction:column;gap:16px}
+
+/* trip extras */
+.next5 li,.daybefore li,#tline li{margin:8px 0}#tline li.dn{opacity:.55}
+.term{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.xform{display:grid;gap:8px;margin:8px 0}.xform label{display:grid;gap:3px;font-size:.82rem;color:var(--ink2)}.xform input{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;min-width:0;width:100%}
+.showcard{background:#fff;color:#000;place-items:start center;overflow:auto;cursor:pointer}.sc-in{margin:auto;max-width:560px;width:100%;text-align:center;overflow-wrap:anywhere}.sc-in a{color:#0645ad}
+.sc-big{font-size:1.6rem;font-weight:700;margin:14px 0}.sc-mid{font-size:1.35rem;margin:10px 0}.sc-big,.sc-mid{text-wrap:balance}.sc-in [lang=ja],.sc-in[lang=ja]{word-break:auto-phrase}.sc-sub{font-size:.95rem;color:#555}.sc-in dl{text-align:start}.sc-in dt{font-size:.9rem;color:#555;margin-top:10px}.sc-in dd{margin:0;font-size:1.25rem}.sc-x{font-size:1.5rem;color:#777}.sc-big .lk,.sc-mid .lk{font-size:inherit}
+@media print{.showcard{display:none}}

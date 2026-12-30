@@ -8,6 +8,220 @@ X-WR-CALNAME:יפן 2027 · תזכורות
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:c44-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:⏳ מתקרב 15/01/2027: לרשום תנאי ביטול ותשל
+ ום לכל לינה שעוד חסרים בה (תקציב ← ביטולי
+ ם ותשלו…
+DESCRIPTION:לרשום תנאי ביטול ותשלום לכל לינה ש
+ עוד חסרים בה (תקציב ← ביטולים ותשלומים): 
+ תאריך ביטול אחרון\, מה שולם ומה ישולם בנכ
+ ס.\n\nמועד אחרון: 15/01/2027\nhttps://gsjcdx-pixel.github.io/jap
+ an-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 15/01/2027: לרשום תנאי ביטול ות
+ שלום לכל לינה שעוד חסרים בה (תקציב ← ביטו
+ לים ותשלו…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c44-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:🔔 מועד אחרון 15/01/2027: לרשום תנאי ביטול
+  ותשלום לכל לינה שעוד חסרים בה (תקציב ← ב
+ יטולים ותשלו…
+DESCRIPTION:לרשום תנאי ביטול ותשלום לכל לינה ש
+ עוד חסרים בה (תקציב ← ביטולים ותשלומים): 
+ תאריך ביטול אחרון\, מה שולם ומה ישולם בנכ
+ ס.\n\nמועד אחרון: 15/01/2027\nhttps://gsjcdx-pixel.github.io/jap
+ an-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 15/01/2027: לרשום תנאי ביט
+ ול ותשלום לכל לינה שעוד חסרים בה (תקציב ←
+  ביטולים ותשלו…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c45-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:⏳ מתקרב 15/01/2027: לבדוק אם הווילה ענתה ל
+ גבי חניה ל-Alphard\; אם לא\, לשלוח שוב.
+DESCRIPTION:לבדוק אם הווילה ענתה לגבי חניה ל-Alph
+ ard\; אם לא\, לשלוח שוב.\n\nמועד אחרון: 15/01/2027\nh
+ ttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 15/01/2027: לבדוק אם הווילה ענת
+ ה לגבי חניה ל-Alphard\; אם לא\, לשלוח שוב.
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c45-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:🔔 מועד אחרון 15/01/2027: לבדוק אם הווילה 
+ ענתה לגבי חניה ל-Alphard\; אם לא\, לשלוח שוב.
+DESCRIPTION:לבדוק אם הווילה ענתה לגבי חניה ל-Alph
+ ard\; אם לא\, לשלוח שוב.\n\nמועד אחרון: 15/01/2027\nh
+ ttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 15/01/2027: לבדוק אם הוויל
+ ה ענתה לגבי חניה ל-Alphard\; אם לא\, לשלוח שוב.
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c46-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:⏳ מתקרב 20/01/2027: לבדוק אם Oyadoya Kurokawa ענו 
+ לגבי השארת מזוודות ב-11 באוקטובר\; אם לא…
+DESCRIPTION:לבדוק אם Oyadoya Kurokawa ענו לגבי השארת מ
+ זוודות ב-11 באוקטובר\; אם לא\, לשלוח שוב.\n\nמ
+ ועד אחרון: 20/01/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 20/01/2027: לבדוק אם Oyadoya Kurokawa ע
+ נו לגבי השארת מזוודות ב-11 באוקטובר\; אם לא
+ …
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c46-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:🔔 מועד אחרון 20/01/2027: לבדוק אם Oyadoya Kuroka
+ wa ענו לגבי השארת מזוודות ב-11 באוקטובר\; אם
+  לא…
+DESCRIPTION:לבדוק אם Oyadoya Kurokawa ענו לגבי השארת מ
+ זוודות ב-11 באוקטובר\; אם לא\, לשלוח שוב.\n\nמ
+ ועד אחרון: 20/01/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 20/01/2027: לבדוק אם Oyadoya Ku
+ rokawa ענו לגבי השארת מזוודות ב-11 באוקטובר\; 
+ אם לא…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c47-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:⏳ מתקרב 28/02/2027: להחליט על ביטוח ביטול 
+ כבר עכשיו: לקבל הצעות ולבדוק אם כיסוי ביט
+ ול דור…
+DESCRIPTION:להחליט על ביטוח ביטול כבר עכשיו: לק
+ בל הצעות ולבדוק אם כיסוי ביטול דורש רכיש
+ ה סמוך להזמנות\, ומה הוא מכסה לוותיקים ול
+ מצב רפואי קיים.\n\nמועד אחרון: 28/02/2027\nhttps://gs
+ jcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 28/02/2027: להחליט על ביטוח ביט
+ ול כבר עכשיו: לקבל הצעות ולבדוק אם כיסוי 
+ ביטול דור…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c47-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:🔔 מועד אחרון 28/02/2027: להחליט על ביטוח 
+ ביטול כבר עכשיו: לקבל הצעות ולבדוק אם כיס
+ וי ביטול דור…
+DESCRIPTION:להחליט על ביטוח ביטול כבר עכשיו: לק
+ בל הצעות ולבדוק אם כיסוי ביטול דורש רכיש
+ ה סמוך להזמנות\, ומה הוא מכסה לוותיקים ול
+ מצב רפואי קיים.\n\nמועד אחרון: 28/02/2027\nhttps://gs
+ jcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 28/02/2027: להחליט על ביטו
+ ח ביטול כבר עכשיו: לקבל הצעות ולבדוק אם כ
+ יסוי ביטול דור…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c48-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:⏳ מתקרב 28/02/2027: לבקש מ-Ethiopian לשבת יחד: 
+ בטיסות ADD המשפחה מפוזרת (למשל יבגני 21C ו…
+DESCRIPTION:לבקש מ-Ethiopian לשבת יחד: בטיסות ADD המש
+ פחה מפוזרת (למשל יבגני 21C ואינסה 21J). לבקש 
+ להצמיד גם את Liron להורה.\n\nמועד אחרון: 28/02/202
+ 7\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 28/02/2027: לבקש מ-Ethiopian לשבת יח
+ ד: בטיסות ADD המשפחה מפוזרת (למשל יבגני 21C ו
+ …
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c48-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:🔔 מועד אחרון 28/02/2027: לבקש מ-Ethiopian לשבת
+  יחד: בטיסות ADD המשפחה מפוזרת (למשל יבגני 2
+ 1C ו…
+DESCRIPTION:לבקש מ-Ethiopian לשבת יחד: בטיסות ADD המש
+ פחה מפוזרת (למשל יבגני 21C ואינסה 21J). לבקש 
+ להצמיד גם את Liron להורה.\n\nמועד אחרון: 28/02/202
+ 7\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 28/02/2027: לבקש מ-Ethiopian לש
+ בת יחד: בטיסות ADD המשפחה מפוזרת (למשל יבגנ
+ י 21C ו…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c14-soon@japan-trip-2027
 DTSTAMP:20261228T163217Z
 DTSTART;VALUE=DATE:20270416
@@ -294,6 +508,50 @@ ACTION:DISPLAY
 DESCRIPTION:🔔 מועד אחרון 31/07/2027: מיניוואן (14–17 
  באוקטובר): לארוז מזוודות בינוניות + תיקים
   קטנים\; באיס…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c49-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:⏳ מתקרב 31/07/2027: לבדוק לכל תרופה שאנחנ
+ ו לוקחים שהיא מותרת ביפן ובאיזו כמות\, ול
+ מלא את ה…
+DESCRIPTION:לבדוק לכל תרופה שאנחנו לוקחים שהיא
+  מותרת ביפן ובאיזו כמות\, ולמלא את הכרטיס
+ ים הרפואיים.\n\nמועד אחרון: 31/07/2027\nhttps://gsjcdx-
+ pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 31/07/2027: לבדוק לכל תרופה שאנ
+ חנו לוקחים שהיא מותרת ביפן ובאיזו כמות\, 
+ ולמלא את ה…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c49-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:🔔 מועד אחרון 31/07/2027: לבדוק לכל תרופה 
+ שאנחנו לוקחים שהיא מותרת ביפן ובאיזו כמו
+ ת\, ולמלא את ה…
+DESCRIPTION:לבדוק לכל תרופה שאנחנו לוקחים שהיא
+  מותרת ביפן ובאיזו כמות\, ולמלא את הכרטיס
+ ים הרפואיים.\n\nמועד אחרון: 31/07/2027\nhttps://gsjcdx-
+ pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 31/07/2027: לבדוק לכל תרופ
+ ה שאנחנו לוקחים שהיא מותרת ביפן ובאיזו כ
+ מות\, ולמלא את ה…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT

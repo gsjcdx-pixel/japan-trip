@@ -126,7 +126,7 @@ const T={
  off_bar:{he:'אין חיבור לאינטרנט — מוצגת הגרסה השמורה במכשיר. הכול עובד חוץ מקישורים חיצוניים.',ru:'Нет интернета — показана сохранённая копия. Всё работает, кроме внешних ссылок.',en:'No connection — showing the copy saved on this device. Everything works except external links.'}, off_ok:{he:'✓ שמור לשימוש ללא חיבור',ru:'✓ Доступно без интернета',en:'✓ Saved for offline use'}, off_no:{he:'לא שמור עדיין לשימוש ללא חיבור — פתחו פעם אחת עם אינטרנט',ru:'Пока не сохранено для офлайна — откройте один раз с интернетом',en:'Not saved for offline yet — open it once with internet'}, off_ref:{he:'רענון הגרסה השמורה',ru:'Обновить сохранённую копию',en:'Refresh saved copy'},
  tl_h:{he:'איפה ישנים — {n} לילות',ru:'Где ночуем — {n} ноч.',en:'Where we sleep — {n} nights'}, tl_hint:{he:'לחצו על לינה כדי לראות את יום ההגעה בלוח השנה. 🚄 = יום מעבר בין ערים.',ru:'Нажмите на ночлег, чтобы открыть день заезда в календаре. 🚄 = переезд между городами.',en:'Tap a stay to open its check-in day in the calendar. 🚄 = travel day between cities.'}, tl_paid:{he:'שולם/הוזמן',ru:'Оплачено/забронировано',en:'Paid/booked'},
  c_over:{he:'באיחור',ru:'просрочено',en:'overdue'},
- foot:{he:'מבוסס על התוכנית המקורית ועל אישורי ההזמנה של Ethiopian Airlines. קודי ההזמנה והמושבים כלולים; מספרי הכרטיס ופרטי חבר מועדון הושמטו בכוונה. כל הנתונים נשמרים בקובץ בלבד. לחיצה על הלוגו מפעילה שוב את מסך הפתיחה.',ru:'Основано на исходном плане и подтверждениях Ethiopian Airlines. Коды бронирования и места включены; номера билетов и данные программы лояльности намеренно опущены. Все данные хранятся только в файле. Нажатие на логотип снова запускает приветствие.',en:'Based on the original plan and the Ethiopian Airlines confirmations. Booking codes and seats are included; e-ticket numbers and frequent-flyer details are deliberately left out. Everything stays inside this file. Tap the logo to replay the welcome.'},
+ foot:{he:'מבוסס על התוכנית המקורית ועל אישורי ההזמנה של Ethiopian Airlines. המושבים כלולים; קודי ההזמנה, מספרי הכרטיס ופרטי חבר המועדון הושמטו בכוונה. כל הנתונים נשמרים בקובץ בלבד. לחיצה על הלוגו מפעילה שוב את מסך הפתיחה.',ru:'Основано на исходном плане и подтверждениях Ethiopian Airlines. Места указаны; коды бронирования, номера билетов и данные программы лояльности намеренно опущены. Все данные хранятся только в файле. Нажатие на логотип снова запускает приветствие.',en:'Based on the original plan and the Ethiopian Airlines confirmations. Seats are included; booking codes, e-ticket numbers and frequent-flyer details are deliberately left out. Everything stays inside this file. Tap the logo to replay the welcome.'},
  theme:{he:'ערכת נושא',ru:'Тема',en:'Theme'},
  web:{he:'אתר',ru:'Сайт',en:'Website'},
  maps:{he:'מפות Google',ru:'Google Карты',en:'Google Maps'},
@@ -149,6 +149,7 @@ const T={
  fly_out:{he:'הלוך',ru:'Туда',en:'Outbound'},
  fly_back:{he:'חזור',ru:'Обратно',en:'Return'},
  st_nocand:{he:'עדיין אין מועמדים לעיר הזו — הוסיפו מלונות לרשימת המשאלות ב-Booking.',ru:'Для этого города пока нет кандидатов — добавьте отели в список желаний Booking.',en:'No candidates for this city yet — add hotels to your Booking wishlist.'},
+ sb_safe:{he:'כרטיסים ובטיחות',ru:'Карточки и безопасность',en:'Cards & safety'},
  cur:{he:'מטבע',ru:'Валюта',en:'Currency'},
  rate:{he:'שערי המרה (ניתנים לעריכה)',ru:'Курсы (можно изменить)',en:'Exchange rates (editable)'},
  pp:{he:'לאדם (אמצע הטווח)',ru:'На человека (середина)',en:'Per person (mid-range)'},
@@ -216,7 +217,7 @@ function subBox(){const u=window.SITE_URL+'reminders-'+(['he','ru'].includes(lan
 function icsDl(){const now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',ck=checks(),R='\r\n';
   const BS=String.fromCharCode(92),esc=x=>x.split(BS).join(BS+BS).split(';').join(BS+';').split(',').join(BS+',').split(String.fromCharCode(10)).join(BS+'n');
   const ev=CHECKS.filter(c=>!ck[c.id]).map(c=>{const d=c.due.replace(/-/g,''),e=isoAdd(c.due,1).replace(/-/g,''),x=L(c.x).replace(/<[^>]*>/g,''),tx=esc(x),sm=esc(('🔔 '+x).slice(0,70)),al=n=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+sm,'TRIGGER:-P'+n+'D','END:VALARM'];
-    return ['BEGIN:VEVENT','UID:'+c.id+'@japan-trip-2027','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+sm,'DESCRIPTION:'+tx,...al(Math.max(0,isoDiff(c.due,c.from||isoAdd(c.due,-14)))),...al(1),'END:VEVENT'].join(R)});
+    return ['BEGIN:VEVENT','UID:'+c.id+'-due@japan-trip-2027','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+sm,'DESCRIPTION:'+tx,...al(Math.max(0,isoDiff(c.due,c.from||isoAdd(c.due,-14)))),...al(1),'END:VEVENT'].join(R)});
   const b=new Blob(['BEGIN:VCALENDAR'+R+'VERSION:2.0'+R+'PRODID:-//japan-trip//EN'+R+ev.join(R)+R+'END:VCALENDAR'+R],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='japan-trip-reminders.ics';document.body.appendChild(a);a.click();a.remove()}
 function icsTrip(only){const now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',R=String.fromCharCode(13,10),BS=String.fromCharCode(92),NL=String.fromCharCode(10);
   const esc=x=>x.split(BS).join(BS+BS).split(';').join(BS+';').split(',').join(BS+',').split(NL).join(BS+'n'),strip=x=>String(x).replace(/<[^>]*>/g,'').split('&nbsp;').join(' ');
@@ -265,7 +266,7 @@ function todayCard(td){
   const d=DAYS[td-1],h=hotelFor(td),nx=DAYS[td],bk=h&&hotelBooked(h),info=bk?bkOf(HOTELS.indexOf(h)):null,ci=h&&h.a[2]===td,co=h&&h.b[2]===td;
   const nm=nightName(h),du=dueOn(todayIso()).filter(x=>!x.done&&!x.open);
   return `<div class="card today-card"><h3>${t('todayT')} · ${t('d_day')} ${td}</h3><div class="day c-${d.city}" style="margin-top:6px"><div class="dnum"><b>${td}</b><span>${t('d_day')}</span></div><div><h3>${dot(d.city)}${L(d.t)}</h3><p>${dayTx(d)}</p>${wxLine(d)}</div></div>
-  ${h?`<p style="margin-top:10px"><b>🏨 ${t('td_hotel')}:</b> ${bdi(nm)}${bk?' ✓':' ≈'}${ci?` · <b>${t('cal_ci')}</b>`:''}</p><p class="small"><a class="lk" href="${mapsUrl(nm+', Japan')}" target="_blank" rel="noopener">${ICO_PIN}${t('td_maps')}</a> <button type="button" class="chip" data-copy="${qa(nm)}">${t('td_copy')}</button></p>`:''}
+  ${h?`<p style="margin-top:10px"><b>🏨 ${t('td_hotel')}:</b> ${bdi(nm)}${bk?' ✓':' ≈'}${ci?` · <b>${t('cal_ci')}</b>`:''}</p><p class="small"><a class="lk" href="${mapsUrl(nm+', Japan')}" target="_blank" rel="noopener">${ICO_PIN}${t('td_maps')}</a> <button type="button" class="chip" data-copy="${qa(nm)}">${t('td_copy')}</button> ${drvBtn(nm)}</p>`:''}
   ${co?`<div class="callout">${t('cal_co')}</div>`:''}${ci&&info?bkBox(info,true):''}
   ${du.length?`<ul class="clean cal-due">${du.map(({c})=>`<li><span class="pill warn">${t('cal_due')}</span> ${L(c.x)}</li>`).join('')}</ul>`:''}
   ${nx?`<p class="small muted" style="margin-top:10px">${t('td_tom')}: <b>${L(nx.t)}</b></p>`:''}</div>`;
@@ -290,18 +291,15 @@ function vHome(){
   else if(over)hero=`<p>${t('afterTrip')}</p>`;
   else if(Date.now()>=TRIP_START_UTC)hero=`<p>${t('travelling')}</p>`;
   else hero=`<p>${t('cdl')}</p><div class="cd" id="cd">${['d','h','m','s'].map(k=>`<div><b data-u="${k}">${String(cd[k]).padStart(2,'0')}</b><span>${t('u.'+k)}</span></div>`).join('')}</div>`;
-  const nCities=new Set(ROUTE.map(r=>r[0])).size,ck=checks();
-  const nextTask=CHECKS.filter(c=>!ck[c.id]).sort((a,b)=>a.due<b.due?-1:1)[0];
-  let nextCard;
-  if(td)nextCard=todayCard(td);
-  else if(nextTask)nextCard=`<div class="card"><h3>${t('next')}</h3><p><span class="pill">${t('due')} ${dt(nextTask.due.split('-').map((x,i)=>i==1?x-1:+x),{day:'numeric',month:'short',year:'numeric'})}</span></p><p style="margin-top:8px">${L(nextTask.x)}</p></div>`;
-  else nextCard=`<div class="card"><h3>${t('next')}</h3><p>${t('allDone')}</p></div>`;
+  const nCities=new Set(ROUTE.map(r=>r[0])).size;
+  const nextCard=td?todayCard(td):nextFive();
   const open=[];
   open.push(t('openBookA'));
   return `
   <div class="hero"><span class="jp jp-big" aria-hidden="true">日本</span><h1>${t('hero1')}</h1><p>${t('hero2').replace('{n}',nCities)}</p>${hero}${routeStrip()}<p class="small muted hl">${DAYS.length} ${tlab('days',DAYS.length,['день','дня','дней'])} · ${nCities} ${tlab('cities',nCities,['город','города','городов'])} · ${ORDER.length} ${t('tl.ppl')} · ${LEGS.length} ${t('tl.fl')}</p></div>
   ${stayTimeline()}
   ${planBar()}
+  ${dayBeforeCard()}
   ${alertsCard()}
   ${over?'':`<div class="grid g2">${nextCard}<div class="card"><h3>${t('open')}</h3><ul class="clean">${open.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`}
   <details class="card fold"><summary><b>${t('crew')}</b></summary><div class="crew">${ORDER.map(k=>`<div class="card person"><img src="${IMG[k]||''}" alt=""><div><b>${bdi(L(PEOPLE[k].s))}</b><span class="small muted">${t('age')} ${PEOPLE[k].age}</span></div></div>`).join('')}</div>
@@ -954,7 +952,7 @@ function mapInit(){
     const li=e.target.closest('.plist [data-pin]');
     if(li&&!e.target.closest('a')){MAP.sel=li.dataset.pin;const p=MAP.pins.find(q=>q.id===MAP.sel);const c=mpx(p.ll);mapZoom(1,c[0],c[1]);MAP.vb.x=c[0]-MAP.vb.w/2;MAP.vb.y=c[1]-MAP.vb.h/2;mapDraw();$('#jmap').scrollIntoView({block:'center',behavior:'smooth'})}
   });
-  document.addEventListener('submit',e=>{if(e.target.id!=='spform')return;e.preventDefault();const y=Math.round(+$('#spy').value);if(!(y>0))return;const l=spendL(),dd=todayIso();l.push({i:Date.now(),y,c:$('#spc').value,n:$('#spn').value.trim(),d:dd.slice(5)});LS.s('jp27.spend',JSON.stringify(l));renderView('plan');const b=$('#spendbox');if(b)b.open=true});
+  document.addEventListener('submit',e=>{if(e.target.id!=='spform')return;e.preventDefault();const y=Math.round(+$('#spy').value);if(!(y>0))return;const l=spendL(),dd=todayIso();l.push({i:Date.now(),y,c:$('#spc').value,n:$('#spn').value.trim(),d:dd.slice(5),w:$('#spp').value});LS.s('jp27.spend',JSON.stringify(l));renderView('plan');const b=$('#spendbox');if(b)b.open=true});
 document.addEventListener('change',e=>{if(e.target.id==='mnames'){MAP.names=e.target.checked;mapDraw()}});
   addEventListener('resize',()=>{if(cur!=='map')return;const svg=$('#jmap');if(!svg||svg.clientWidth===MAP.cw)return;mapFit();mapDraw()}); // width change only: mobile address-bar show/hide must not reset zoom/pan
 })();
@@ -1019,12 +1017,12 @@ const SPC=[['food','🍜',{he:'אוכל',ru:'Еда',en:'Food'}],['trn','🚄',{
 const spendL=()=>{try{const a=JSON.parse(LS.g('jp27.spend','[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
 const spDate=d=>{const m=/^(\d\d)-(\d\d)$/.exec(d);return m?dt([2027,m[1]-1,+m[2]],{day:'numeric',month:'short'}):d||''};
 const spendCard=open=>{const l=spendL(),tot=l.reduce((a,x)=>a+x.y,0),by=SPC.map(c=>[c,l.filter(x=>x.c===c[0]).reduce((a,x)=>a+x.y,0)]).filter(x=>x[1]);
-  return `<details class="card spend" id="spendbox"${open?' open':''}><summary><b>💴 ${t('sp_h')}</b> <span class="pill ok">${money(tot/1)}</span></summary>
+  return `<details class="card spend" id="spendbox"${open?' open':''}><summary><b>💴 ${t('sp_h')}</b> <span class="pill ok">${exact(tot)}</span></summary>
   <p class="small muted">${t('sp_n')}</p>
-  <div class="tiles"><div class="tile"><b>${bdi(money(tot))}</b><span>${t('sp_tot')}</span></div><div class="tile"><b>${bdi(money(tot/ORDER.length))}</b><span>${t('pp')}</span></div></div>
-  ${by.length?`<p class="small">${by.map(x=>`${x[0][1]} ${L(x[0][2])}: <bdi>${money(x[1])}</bdi>`).join(' · ')}</p>`:''}
-  <form id="spform" class="sprow"><input type="number" id="spy" min="1" step="1" inputmode="numeric" placeholder="¥" aria-label="${t('sp_amt')}" required><select id="spc" aria-label="${t('sp_cat')}">${SPC.map(c=>`<option value="${c[0]}">${c[1]} ${L(c[2])}</option>`).join('')}</select><input type="text" id="spn" placeholder="${t('sp_note')}" aria-label="${t('sp_note')}" maxlength="60"><button class="chip" type="submit" aria-label="${t('sp_add')}">＋</button></form>
-  <ul class="clean splist">${l.slice().reverse().map(x=>{const c=SPC.find(k=>k[0]===x.c)||SPC[4];return `<li><span>${c[1]} ${bdi(x.n?qa(x.n):L(c[2]))}<em class="small muted"> ${qa(spDate(x.d))}</em></span><b><bdi>${money(x.y)}</bdi></b><button type="button" class="chip" data-spdel="${qa(x.i)}" aria-label="${t('sp_del')}">×</button></li>`}).join('')}</ul></details>`};
+  <div class="tiles"><div class="tile"><b>${bdi(exact(tot))}</b><span>${t('sp_tot')}</span></div><div class="tile"><b>${bdi(exact(tot/ORDER.length))}</b><span>${t('pp')}</span></div></div>
+  ${by.length?`<p class="small">${by.map(x=>`${x[0][1]} ${L(x[0][2])}: <bdi>${exact(x[1])}</bdi>`).join(' · ')}</p>`:''}
+  <form id="spform" class="sprow"><input type="number" id="spy" min="1" step="1" inputmode="numeric" placeholder="¥" aria-label="${t('sp_amt')}" required><select id="spc" aria-label="${t('sp_cat')}">${SPC.map(c=>`<option value="${c[0]}">${c[1]} ${L(c[2])}</option>`).join('')}</select><input type="text" id="spn" placeholder="${t('sp_note')}" aria-label="${t('sp_note')}" maxlength="60">${payerSelect()}<button class="chip" type="submit" aria-label="${t('sp_add')}">＋</button></form>
+  ${balanceHtml(l)}<ul class="clean splist">${l.slice().reverse().map(x=>{const c=SPC.find(k=>k[0]===x.c)||SPC[4];return `<li><span>${c[1]} ${bdi(x.n?qa(x.n):L(c[2]))}<em class="small muted"> ${qa(spDate(x.d))}${PAYERS.includes(x.w)?' · '+person(x.w):''}</em></span><b><bdi>${exact(x.y)}</bdi></b><button type="button" class="chip" data-spdel="${qa(x.i)}" aria-label="${t('sp_del')}">×</button></li>`}).join('')}</ul></details>`};
 function vPlan(){
   const BUDGET=budget();
   const sumLo=BUDGET.reduce((a,b)=>a+b.lo,0),sumHi=BUDGET.reduce((a,b)=>a+b.hi,0);
@@ -1037,7 +1035,7 @@ function vPlan(){
   const chart=`<div class="key"><span><i></i>${t('p_lo')}</span><span><i class="w"></i>${t('p_hi')}</span></div><div class="chart" id="chart">${grid}${rows}</div>`;
   const tbl=`<div class="tscroll"><table class="table budt"><thead><tr><th>${t('p_item')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${CURS[c].s}</th>`).join('')}</tr></thead><tbody>${BUDGET.map(b=>`<tr><td>${L(b.k)}</td>${Object.keys(CURS).map(c=>`<td${c===cur$?' class="sel"':''}>${mrange(b.lo,b.hi,c)}</td>`).join('')}</tr>`).join('')}<tr><th>${t('p_tot')}</th>${Object.keys(CURS).map(c=>`<th${c===cur$?' class="sel"':''}>${mrange(sumLo,sumHi,c)}</th>`).join('')}</tr></tbody></table></div>`;
   const ck=checks(),done=CHECKS.filter(c=>ck[c.id]).length,today=todayIso(),past=tripOver();
-  const CG={c1:1,c2:1,c3:1,c11:1,c13:1,c4:2,c7:2,c19:2,c12:3,c5:3,c6:3,c8:4,c14:4,c15:4,c18:4,c9:5,c16:5,c17:5,c10:5,c20:2,c21:6,c22:6,c23:6,c24:6,c25:6,c26:6,c28:2,c29:2,c30:5,c31:5,c33:2,c34:5,c35:2,c36:2,c37:3,c39:2,c40:4,c41:3,c43:4},card=c=>{
+  const CG={c1:1,c2:1,c3:1,c11:1,c13:1,c4:2,c7:2,c19:2,c12:3,c5:3,c6:3,c8:4,c14:4,c15:4,c18:4,c9:5,c16:5,c17:5,c10:5,c20:2,c21:6,c22:6,c23:6,c24:6,c25:6,c26:6,c28:2,c29:2,c30:5,c31:5,c33:2,c34:5,c35:2,c36:2,c37:3,c39:2,c40:4,c41:3,c43:4,c44:1,c45:1,c46:1,c47:4,c48:4,c49:4},card=c=>{
     const on=!!ck[c.id],over=!past&&!on&&c.due<today,al=!past&&!on&&!over&&(c.from||isoAdd(c.due,-14))<=today;
     return `<div class="todo${on?' done':''}"><input type="checkbox" id="${c.id}" ${on?'checked':''}${CHECKS_AUTO[c.id]||c.done?' disabled':''}><div><label for="${c.id}">${L(c.x)}</label><div class="meta"><span class="pill">${L(c.w)}</span>${c.add?`<span class="pill">${t('c_add')}</span>`:''}${over?`<span class="pill bad">${t('c_over')}</span>`:al?`<span class="pill warn">🔔 ${alStat(isoDiff(c.due,today))}</span>`:''}</div></div></div>`;
   },todo=[1,2,3,4,5,6].map(g=>{const l=CHECKS.filter(c=>(CG[c.id]||5)===g).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0);return l.length?`<h3 class="cgh" style="margin:14px 0 4px">${t('cg'+g)}</h3>`+l.map(card).join(''):''}).join('');
@@ -1046,13 +1044,14 @@ function vPlan(){
   const mid=(sumLo+sumHi)/2/ORDER.length;
   const P={bud:`<div class="curbar"><span class="small muted">${t('cur')}</span>${seg}</div>
   <div class="tiles"><div class="tile"><b>${bdi(money(sumLo))}</b><span>${t('p_lo')}</span></div><div class="tile"><b>${bdi(money(sumHi))}</b><span>${t('p_hi')}</span></div><div class="tile"><b>${bdi(money(mid))}</b><span>${t('pp')}</span></div></div>
-  <div class="card"><p class="small muted" style="margin-bottom:10px">${t('p_sub')} ${mrange(sumLo,sumHi)}</p><div id="budview">${budTable?tbl:chart}</div><p style="margin-top:12px"><button class="chip" type="button" id="budtog">${budTable?t('p_chart'):t('p_tbl')}</button></p>${rates}</div>`,
+  <div class="card"><p class="small muted" style="margin-bottom:10px">${t('p_sub')} ${mrange(sumLo,sumHi)}</p><div id="budview">${budTable?tbl:chart}</div><p style="margin-top:12px"><button class="chip" type="button" id="budtog">${budTable?t('p_chart'):t('p_tbl')}</button></p>${rates}</div>`+termsCard(),
    chk:`<div class="sec-title"><h2>${t('c_h')}</h2><span class="pill ok" id="cprog">${done} ${t('c_of')} ${CHECKS.length} ${t('c_done')}</span></div>
   <div class="prog" style="margin-bottom:6px"><i id="cbar" style="width:${done/CHECKS.length*100}%"></i></div>
   <p class="small muted" style="margin:6px 0">${t('al_note')} <button type="button" class="chip" id="icsbtn">${t('al_ics')}</button> <button type="button" class="chip" id="subbtn" aria-expanded="false" aria-controls="subbox">${t('al_sub')}</button></p>${subBox()}
   <div class="card" id="todos">${todo}</div>`,
-   pk:packCard()+spendCard()};
-  return `<h2>${t('p_h')}</h2>${subTabs('plan',[['bud','sb_bud'],['chk','sb_chk'],['pk','sb_pk']])}${P[P[SUB.plan]?SUB.plan:'bud']}`;
+   pk:packCard()+spendCard()+syncCard(),
+   safe:safeTab()};
+  return `<h2>${t('p_h')}</h2>${subTabs('plan',[['bud','sb_bud'],['chk','sb_chk'],['pk','sb_pk'],['safe','sb_safe']])}${P[P[SUB.plan]?SUB.plan:'bud']}`;
 }
 
 /* ----- shell ----- */
@@ -1148,7 +1147,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='r-ypd'||e.target.id==='r-ils'){const a=+$('#r-ypd').value,b=+$('#r-ils').value;if(a>0&&b>0){RATES={ypd:a,ils:b};LS.s('jp27.rates',JSON.stringify(RATES));const o=$('.rates').open;renderView('home');renderView('stay');renderView('plan');$('.rates').open=o}return}
-  if(e.target.id==='spy'||e.target.id==='spc'||e.target.id==='spn')return;
+  if(e.target.id==='spy'||e.target.id==='spc'||e.target.id==='spn'||e.target.id==='spp')return;
   const pk=e.target.closest('input[data-pk]');if(pk){const st=packSt();if(pk.checked)st[pk.dataset.pk]=1;else delete st[pk.dataset.pk];LS.s('jp27.pack',JSON.stringify(st));pk.closest('.todo').classList.toggle('done',pk.checked);const all=PACK.reduce((a,g)=>a+g.i.length,0);$('#pkprog').textContent=`${Object.keys(st).length} ${t('c_of')} ${all}`;return}
   const i=e.target.closest('.todo input');if(!i)return;
   saveCheck(i.id,i.checked);

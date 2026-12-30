@@ -8,6 +8,232 @@ X-WR-CALNAME:Япония 2027 · напоминания
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:c44-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:⏳ Скоро 15/01/2027: Записать условия отме
+ ны и оплаты для каждого жилья\, где их нет
+  (Бюдже…
+DESCRIPTION:Записать условия отмены и оплаты д
+ ля каждого жилья\, где их нет (Бюджет → От
+ мена и оплата): крайний срок отмены\, что 
+ оплачено и что на месте.\n\nСрок: 15/01/2027\nhttps
+ ://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 15/01/2027: Записать условия от
+ мены и оплаты для каждого жилья\, где их н
+ ет (Бюдже…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c44-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:🔔 Срок 15/01/2027: Записать условия отме
+ ны и оплаты для каждого жилья\, где их нет
+  (Бюдже…
+DESCRIPTION:Записать условия отмены и оплаты д
+ ля каждого жилья\, где их нет (Бюджет → От
+ мена и оплата): крайний срок отмены\, что 
+ оплачено и что на месте.\n\nСрок: 15/01/2027\nhttps
+ ://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 15/01/2027: Записать условия от
+ мены и оплаты для каждого жилья\, где их н
+ ет (Бюдже…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c45-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:⏳ Скоро 15/01/2027: Проверить\, ответила л
+ и вилла про парковку для Alphard\; если нет\, 
+ напи…
+DESCRIPTION:Проверить\, ответила ли вилла про п
+ арковку для Alphard\; если нет\, написать ещё 
+ раз.\n\nСрок: 15/01/2027\nhttps://gsjcdx-pixel.github.io/japan-trip
+ /
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 15/01/2027: Проверить\, ответил
+ а ли вилла про парковку для Alphard\; если не
+ т\, напи…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c45-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:🔔 Срок 15/01/2027: Проверить\, ответила л
+ и вилла про парковку для Alphard\; если нет\, 
+ напи…
+DESCRIPTION:Проверить\, ответила ли вилла про п
+ арковку для Alphard\; если нет\, написать ещё 
+ раз.\n\nСрок: 15/01/2027\nhttps://gsjcdx-pixel.github.io/japan-trip
+ /
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 15/01/2027: Проверить\, ответила
+  ли вилла про парковку для Alphard\; если нет\
+ , напи…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c46-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:⏳ Скоро 20/01/2027: Проверить\, ответил ли
+  Oyadoya Kurokawa про багаж 11 октября\; если нет…
+DESCRIPTION:Проверить\, ответил ли Oyadoya Kurokawa пр
+ о багаж 11 октября\; если нет\, написать ещ
+ ё раз.\n\nСрок: 20/01/2027\nhttps://gsjcdx-pixel.github.io/japan-t
+ rip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 20/01/2027: Проверить\, ответил 
+ ли Oyadoya Kurokawa про багаж 11 октября\; если не
+ т…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c46-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:🔔 Срок 20/01/2027: Проверить\, ответил ли 
+ Oyadoya Kurokawa про багаж 11 октября\; если нет…
+DESCRIPTION:Проверить\, ответил ли Oyadoya Kurokawa пр
+ о багаж 11 октября\; если нет\, написать ещ
+ ё раз.\n\nСрок: 20/01/2027\nhttps://gsjcdx-pixel.github.io/japan-t
+ rip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 20/01/2027: Проверить\, ответил 
+ ли Oyadoya Kurokawa про багаж 11 октября\; если не
+ т…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c47-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:⏳ Скоро 28/02/2027: Решить про страховку 
+ от отмены уже сейчас: получить предложен
+ ия\, пров…
+DESCRIPTION:Решить про страховку от отмены уже
+  сейчас: получить предложения\, проверит
+ ь\, нужно ли покупать вскоре после бронир
+ ований и что покрывается для старших и п
+ ри хронических болезнях.\n\nСрок: 28/02/2027\nhtt
+ ps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 28/02/2027: Решить про страховк
+ у от отмены уже сейчас: получить предлож
+ ения\, пров…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c47-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:🔔 Срок 28/02/2027: Решить про страховку о
+ т отмены уже сейчас: получить предложени
+ я\, пров…
+DESCRIPTION:Решить про страховку от отмены уже
+  сейчас: получить предложения\, проверит
+ ь\, нужно ли покупать вскоре после бронир
+ ований и что покрывается для старших и п
+ ри хронических болезнях.\n\nСрок: 28/02/2027\nhtt
+ ps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 28/02/2027: Решить про страховк
+ у от отмены уже сейчас: получить предлож
+ ения\, пров…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c48-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:⏳ Скоро 28/02/2027: Попросить Ethiopian посад
+ ить семью рядом: на рейсах через ADD мы раз
+ б…
+DESCRIPTION:Попросить Ethiopian посадить семью ряд
+ ом: на рейсах через ADD мы разбросаны (напр
+ имер\, Евгений 21C\, Инесса 21J). Убедиться\, ч
+ то Лирон рядом с родителем.\n\nСрок: 28/02/2027\
+ nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 28/02/2027: Попросить Ethiopian пос
+ адить семью рядом: на рейсах через ADD мы р
+ азб…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c48-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:🔔 Срок 28/02/2027: Попросить Ethiopian посади
+ ть семью рядом: на рейсах через ADD мы разб
+ …
+DESCRIPTION:Попросить Ethiopian посадить семью ряд
+ ом: на рейсах через ADD мы разбросаны (напр
+ имер\, Евгений 21C\, Инесса 21J). Убедиться\, ч
+ то Лирон рядом с родителем.\n\nСрок: 28/02/2027\
+ nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 28/02/2027: Попросить Ethiopian поса
+ дить семью рядом: на рейсах через ADD мы ра
+ зб…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c14-soon@japan-trip-2027
 DTSTAMP:20261228T163217Z
 DTSTART;VALUE=DATE:20270416
@@ -308,6 +534,50 @@ ACTION:DISPLAY
 DESCRIPTION:🔔 Срок 31/07/2027: Минивэн (14–17 октябр
  я): чемоданы средние + маленькие сумки\; п
  ри полу…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c49-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:⏳ Скоро 31/07/2027: Проверить для каждого
+  лекарства\, разрешено ли оно в Японии и в
+  каком…
+DESCRIPTION:Проверить для каждого лекарства\, 
+ разрешено ли оно в Японии и в каком колич
+ естве\, и заполнить медицинские карточки
+ .\n\nСрок: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 31/07/2027: Проверить для каждо
+ го лекарства\, разрешено ли оно в Японии 
+ и в каком…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c49-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:🔔 Срок 31/07/2027: Проверить для каждого 
+ лекарства\, разрешено ли оно в Японии и в 
+ каком…
+DESCRIPTION:Проверить для каждого лекарства\, 
+ разрешено ли оно в Японии и в каком колич
+ естве\, и заполнить медицинские карточки
+ .\n\nСрок: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 31/07/2027: Проверить для каждо
+ го лекарства\, разрешено ли оно в Японии 
+ и в каком…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT

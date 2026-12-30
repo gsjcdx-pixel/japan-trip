@@ -8,6 +8,202 @@ X-WR-CALNAME:Japan 2027 reminders
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:c44-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:⏳ Coming up 15/01/2027: Record cancellation and payment terms for
+  every stay that lacks them…
+DESCRIPTION:Record cancellation and payment terms for every stay that lacks
+  them (Budget → Cancellation and payment): last free-cancel date\, what 
+ is paid and what is due at the property.\n\nDue: 15/01/2027\nhttps://gsjcd
+ x-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Coming up 15/01/2027: Record cancellation and payment terms
+  for every stay that lacks them…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c44-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:🔔 Due 15/01/2027: Record cancellation and payment terms for ever
+ y stay that lacks them…
+DESCRIPTION:Record cancellation and payment terms for every stay that lacks
+  them (Budget → Cancellation and payment): last free-cancel date\, what 
+ is paid and what is due at the property.\n\nDue: 15/01/2027\nhttps://gsjcd
+ x-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Due 15/01/2027: Record cancellation and payment terms for 
+ every stay that lacks them…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c45-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:⏳ Coming up 15/01/2027: Check whether the villa answered about pa
+ rking an Alphard\; if not\, me…
+DESCRIPTION:Check whether the villa answered about parking an Alphard\; if 
+ not\, message again.\n\nDue: 15/01/2027\nhttps://gsjcdx-pixel.github.io/ja
+ pan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Coming up 15/01/2027: Check whether the villa answered abou
+ t parking an Alphard\; if not\, me…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c45-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:🔔 Due 15/01/2027: Check whether the villa answered about parking
+  an Alphard\; if not\, me…
+DESCRIPTION:Check whether the villa answered about parking an Alphard\; if 
+ not\, message again.\n\nDue: 15/01/2027\nhttps://gsjcdx-pixel.github.io/ja
+ pan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Due 15/01/2027: Check whether the villa answered about par
+ king an Alphard\; if not\, me…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c46-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:⏳ Coming up 20/01/2027: Check whether Oyadoya Kurokawa answered a
+ bout holding bags on 11 Oct\;…
+DESCRIPTION:Check whether Oyadoya Kurokawa answered about holding bags on 1
+ 1 Oct\; if not\, message again.\n\nDue: 20/01/2027\nhttps://gsjcdx-pixel.g
+ ithub.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Coming up 20/01/2027: Check whether Oyadoya Kurokawa answer
+ ed about holding bags on 11 Oct\;…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c46-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:🔔 Due 20/01/2027: Check whether Oyadoya Kurokawa answered about 
+ holding bags on 11 Oct\;…
+DESCRIPTION:Check whether Oyadoya Kurokawa answered about holding bags on 1
+ 1 Oct\; if not\, message again.\n\nDue: 20/01/2027\nhttps://gsjcdx-pixel.g
+ ithub.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Due 20/01/2027: Check whether Oyadoya Kurokawa answered ab
+ out holding bags on 11 Oct\;…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c47-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:⏳ Coming up 28/02/2027: Decide on cancellation insurance now: get
+  quotes and check whether ca…
+DESCRIPTION:Decide on cancellation insurance now: get quotes and check whet
+ her cancellation cover must be bought soon after booking\, and what it cov
+ ers for the seniors and pre-existing conditions.\n\nDue: 28/02/2027\nhttps
+ ://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Coming up 28/02/2027: Decide on cancellation insurance now:
+  get quotes and check whether ca…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c47-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:🔔 Due 28/02/2027: Decide on cancellation insurance now: get quot
+ es and check whether ca…
+DESCRIPTION:Decide on cancellation insurance now: get quotes and check whet
+ her cancellation cover must be bought soon after booking\, and what it cov
+ ers for the seniors and pre-existing conditions.\n\nDue: 28/02/2027\nhttps
+ ://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Due 28/02/2027: Decide on cancellation insurance now: get 
+ quotes and check whether ca…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c48-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:⏳ Coming up 28/02/2027: Ask Ethiopian to seat the family together
+ : we are split across rows o…
+DESCRIPTION:Ask Ethiopian to seat the family together: we are split across 
+ rows on the Addis flights (for example Evgeny 21C\, Inessa 21J). Make sure
+  Liron is next to a parent.\n\nDue: 28/02/2027\nhttps://gsjcdx-pixel.githu
+ b.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Coming up 28/02/2027: Ask Ethiopian to seat the family toge
+ ther: we are split across rows o…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c48-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:🔔 Due 28/02/2027: Ask Ethiopian to seat the family together: we 
+ are split across rows o…
+DESCRIPTION:Ask Ethiopian to seat the family together: we are split across 
+ rows on the Addis flights (for example Evgeny 21C\, Inessa 21J). Make sure
+  Liron is next to a parent.\n\nDue: 28/02/2027\nhttps://gsjcdx-pixel.githu
+ b.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Due 28/02/2027: Ask Ethiopian to seat the family together:
+  we are split across rows o…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c14-soon@japan-trip-2027
 DTSTAMP:20261228T163217Z
 DTSTART;VALUE=DATE:20270416
@@ -256,6 +452,44 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔔 Due 31/07/2027: Minivan (14–17 Oct): pack medium cases +
   small bags\; at pickup slide…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c49-soon@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:⏳ Coming up 31/07/2027: Check that every medicine we take is allo
+ wed in Japan\, and in what qu…
+DESCRIPTION:Check that every medicine we take is allowed in Japan\, and in 
+ what quantity\, and fill in the medical cards.\n\nDue: 31/07/2027\nhttps:/
+ /gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Coming up 31/07/2027: Check that every medicine we take is 
+ allowed in Japan\, and in what qu…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c49-due@japan-trip-2027
+DTSTAMP:20261230T144939Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:🔔 Due 31/07/2027: Check that every medicine we take is allowed i
+ n Japan\, and in what qu…
+DESCRIPTION:Check that every medicine we take is allowed in Japan\, and in 
+ what quantity\, and fill in the medical cards.\n\nDue: 31/07/2027\nhttps:/
+ /gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Due 31/07/2027: Check that every medicine we take is allow
+ ed in Japan\, and in what qu…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT

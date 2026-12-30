@@ -52,6 +52,7 @@ window.CHECKS_BASE={json.dumps(json.loads(rd('checks-state.json')) if (R / 'chec
 {rd('src/stay.js')}
 {rd('src/geo-japan.js')}
 {rd('src/geo-world.js')}
+{rd('src/extras.js')}
 {rd('src/app.js')}
 {rd('src/welcome.js')}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))(()=>{{const hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(r=>{{r.addEventListener('updatefound',()=>{{const w=r.installing;w&&w.addEventListener('statechange',()=>{{if(w.state==='activated'&&hadCtl&&document.getElementById('welcome').hidden)location.reload()}})}})}}).catch(()=>{{}})}})();
