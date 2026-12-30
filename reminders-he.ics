@@ -51,7 +51,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-soon@japan-trip-2027
-DTSTAMP:20261229T134303Z
+DTSTAMP:20261230T065553Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270629
 SUMMARY:⏳ מתקרב 12/07/2027: להזמין Alphard/Vellfire (7 מוש
@@ -64,8 +64,9 @@ DESCRIPTION:להזמין Alphard/Vellfire (7 מושבים) דרך Rakuten\,
  ק מהבוסטרים בלי משענת לא מתאימים מתחת ל-12
  5 ס״מ)\; ביטול חינם עד 7 באוקטובר 2027. לארוז 
  מזוודות בינוניות + תיקים קטנים (לא 5 מזווד
- ות גדולות).\n\nמועד אחרון: 12/07/2027\nhttps://gsjcdx-pix
- el.github.io/japan-trip/
+ ות גדולות). בהזמנה להזמין גם כרטיס ETC (¥550\,
+  מלאי מוגבל).\n\nמועד אחרון: 12/07/2027\nhttps://gsjcdx-
+ pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -77,7 +78,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-due@japan-trip-2027
-DTSTAMP:20261229T134303Z
+DTSTAMP:20261230T065553Z
 DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270713
 SUMMARY:🔔 מועד אחרון 12/07/2027: להזמין Alphard/Vellfire 
@@ -90,8 +91,9 @@ DESCRIPTION:להזמין Alphard/Vellfire (7 מושבים) דרך Rakuten\,
  ק מהבוסטרים בלי משענת לא מתאימים מתחת ל-12
  5 ס״מ)\; ביטול חינם עד 7 באוקטובר 2027. לארוז 
  מזוודות בינוניות + תיקים קטנים (לא 5 מזווד
- ות גדולות).\n\nמועד אחרון: 12/07/2027\nhttps://gsjcdx-pix
- el.github.io/japan-trip/
+ ות גדולות). בהזמנה להזמין גם כרטיס ETC (¥550\,
+  מלאי מוגבל).\n\nמועד אחרון: 12/07/2027\nhttps://gsjcdx-
+ pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

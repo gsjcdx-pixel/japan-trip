@@ -47,7 +47,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-soon@japan-trip-2027
-DTSTAMP:20261229T134303Z
+DTSTAMP:20261230T065553Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270629
 SUMMARY:⏳ Coming up 12/07/2027: Book Alphard/Vellfire (7 seats) via Rakut
@@ -57,8 +57,9 @@ DESCRIPTION:Book Alphard/Vellfire (7 seats) via Rakuten\, Toyota Rent-a-Car
  e 5\; Toyota booster range 15–36 kg / 100–150 cm\, child seat only up 
  to 100 cm\; ¥1\,650) and ask for high-back if available (some backless bo
  osters not suitable under 125 cm)\; free cancellation until 7 Oct 2027. Pa
- ck medium cases + small bags (no 5 large cases).\n\nDue: 12/07/2027\nhttps
- ://gsjcdx-pixel.github.io/japan-trip/
+ ck medium cases + small bags (no 5 large cases). Reserve the ETC card (¥5
+ 50\, limited stock) at the same booking.\n\nDue: 12/07/2027\nhttps://gsjcd
+ x-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -70,7 +71,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-due@japan-trip-2027
-DTSTAMP:20261229T134303Z
+DTSTAMP:20261230T065553Z
 DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270713
 SUMMARY:🔔 Due 12/07/2027: Book Alphard/Vellfire (7 seats) via Rakuten\, 
@@ -80,8 +81,9 @@ DESCRIPTION:Book Alphard/Vellfire (7 seats) via Rakuten\, Toyota Rent-a-Car
  e 5\; Toyota booster range 15–36 kg / 100–150 cm\, child seat only up 
  to 100 cm\; ¥1\,650) and ask for high-back if available (some backless bo
  osters not suitable under 125 cm)\; free cancellation until 7 Oct 2027. Pa
- ck medium cases + small bags (no 5 large cases).\n\nDue: 12/07/2027\nhttps
- ://gsjcdx-pixel.github.io/japan-trip/
+ ck medium cases + small bags (no 5 large cases). Reserve the ETC card (¥5
+ 50\, limited stock) at the same booking.\n\nDue: 12/07/2027\nhttps://gsjcd
+ x-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

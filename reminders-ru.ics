@@ -53,7 +53,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-soon@japan-trip-2027
-DTSTAMP:20261229T134303Z
+DTSTAMP:20261230T065553Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270629
 SUMMARY:⏳ Скоро 12/07/2027: Забронировать Alphard/Vellf
@@ -67,8 +67,10 @@ DESCRIPTION:Забронировать Alphard/Vellfire (7 мест) чер
  есть (некоторые бустеры без спинки не по
  дходят ниже 125 см)\; бесплатная отмена до 7
   октября 2027. Чемоданы средние + маленькие
-  сумки (не 5 больших чемоданов).\n\nСрок: 12/07
- /2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+  сумки (не 5 больших чемоданов). При брони
+ ровании заказать и ETC-карту (¥550\, запас ог
+ раничен).\n\nСрок: 12/07/2027\nhttps://gsjcdx-pixel.github.io/j
+ apan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -80,7 +82,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-due@japan-trip-2027
-DTSTAMP:20261229T134303Z
+DTSTAMP:20261230T065553Z
 DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270713
 SUMMARY:🔔 Срок 12/07/2027: Забронировать Alphard/Vellfi
@@ -94,8 +96,10 @@ DESCRIPTION:Забронировать Alphard/Vellfire (7 мест) чер
  есть (некоторые бустеры без спинки не по
  дходят ниже 125 см)\; бесплатная отмена до 7
   октября 2027. Чемоданы средние + маленькие
-  сумки (не 5 больших чемоданов).\n\nСрок: 12/07
- /2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+  сумки (не 5 больших чемоданов). При брони
+ ровании заказать и ETC-карту (¥550\, запас ог
+ раничен).\n\nСрок: 12/07/2027\nhttps://gsjcdx-pixel.github.io/j
+ apan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
