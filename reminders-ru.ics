@@ -637,6 +637,64 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:c43-soon@japan-trip-2027
+DTSTAMP:20261230T093605Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:⏳ Скоро 31/08/2027: Обновить израильский 
+ паспорт Алона к августу 2027: 1 июня записа
+ ться…
+DESCRIPTION:Обновить израильский паспорт Алон
+ а к августу 2027: 1 июня записаться в PIBA\, чт
+ обы новый паспорт был на руках до сентяб
+ рьских окон бронирования. Япония требуе
+ т только срок на время пребывания\, но на 
+ регистрации могут применить правило 6 ме
+ сяцев\, а при ночёвке вне транзита в Адди
+ с-Абебе не примут паспорт со сроком мене
+ е 6 месяцев. Обновление до 16 лет: на 5 лет\, 
+ ~₪145 онлайн\, 1–6 недель.\n\nСрок: 31/08/2027\nhttps:
+ //gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 31/08/2027: Обновить израильск
+ ий паспорт Алона к августу 2027: 1 июня запи
+ саться…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c43-due@japan-trip-2027
+DTSTAMP:20261230T093605Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:🔔 Срок 31/08/2027: Обновить израильский 
+ паспорт Алона к августу 2027: 1 июня записа
+ ться…
+DESCRIPTION:Обновить израильский паспорт Алон
+ а к августу 2027: 1 июня записаться в PIBA\, чт
+ обы новый паспорт был на руках до сентяб
+ рьских окон бронирования. Япония требуе
+ т только срок на время пребывания\, но на 
+ регистрации могут применить правило 6 ме
+ сяцев\, а при ночёвке вне транзита в Адди
+ с-Абебе не примут паспорт со сроком мене
+ е 6 месяцев. Обновление до 16 лет: на 5 лет\, 
+ ~₪145 онлайн\, 1–6 недель.\n\nСрок: 31/08/2027\nhttps:
+ //gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 31/08/2027: Обновить израильски
+ й паспорт Алона к августу 2027: 1 июня запис
+ аться…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c29-soon@japan-trip-2027
 DTSTAMP:20261228T163217Z
 DTSTART;VALUE=DATE:20270820

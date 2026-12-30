@@ -538,6 +538,52 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:c43-soon@japan-trip-2027
+DTSTAMP:20261230T093605Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:⏳ Coming up 31/08/2027: Renew Alon’s Israeli passport by Aug 20
+ 27: book a PIBA appointment on…
+DESCRIPTION:Renew Alon’s Israeli passport by Aug 2027: book a PIBA appoin
+ tment on 1 Jun\, so the new passport is in hand before the September booki
+ ng windows. Japan only requires validity for the stay\, but airline check-
+ in may apply a 6-month rule\, and a landside overnight in Addis Ababa woul
+ d refuse a passport with under 6 months left. Under-16 renewal: 5 years\, 
+ ~₪145 online\, 1–6 weeks.\n\nDue: 31/08/2027\nhttps://gsjcdx-pixel.git
+ hub.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Coming up 31/08/2027: Renew Alon’s Israeli passport by Au
+ g 2027: book a PIBA appointment on…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c43-due@japan-trip-2027
+DTSTAMP:20261230T093605Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:🔔 Due 31/08/2027: Renew Alon’s Israeli passport by Aug 2027: b
+ ook a PIBA appointment on…
+DESCRIPTION:Renew Alon’s Israeli passport by Aug 2027: book a PIBA appoin
+ tment on 1 Jun\, so the new passport is in hand before the September booki
+ ng windows. Japan only requires validity for the stay\, but airline check-
+ in may apply a 6-month rule\, and a landside overnight in Addis Ababa woul
+ d refuse a passport with under 6 months left. Under-16 renewal: 5 years\, 
+ ~₪145 online\, 1–6 weeks.\n\nDue: 31/08/2027\nhttps://gsjcdx-pixel.git
+ hub.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Due 31/08/2027: Renew Alon’s Israeli passport by Aug 202
+ 7: book a PIBA appointment on…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c29-soon@japan-trip-2027
 DTSTAMP:20261228T163217Z
 DTSTART;VALUE=DATE:20270820

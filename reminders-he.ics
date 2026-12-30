@@ -614,6 +614,62 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:c43-soon@japan-trip-2027
+DTSTAMP:20261230T093605Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:⏳ מתקרב 31/08/2027: לחדש את הדרכון הישראל
+ י של אלון עד אוגוסט 2027: לקבוע תור ברשות הא
+ וכלו…
+DESCRIPTION:לחדש את הדרכון הישראלי של אלון עד א
+ וגוסט 2027: לקבוע תור ברשות האוכלוסין ב-1 בי
+ וני\, כדי שהדרכון החדש יהיה ביד לפני חלונ
+ ות ההזמנה של ספטמבר. יפן דורשת תוקף רק למ
+ שך השהות\, אבל בדלפק הצ׳ק-אין עלולים להחי
+ ל כלל 6 חודשים\, ולינת לילה מחוץ לטרנזיט ב
+ אדיס אבבה תסרב דרכון עם פחות מ-6 חודשים. ח
+ ידוש מתחת לגיל 16: 5 שנים\, כ-₪145 אונליין\, 1
+ –6 שבועות.\n\nמועד אחרון: 31/08/2027\nhttps://gsjcdx-pixe
+ l.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 31/08/2027: לחדש את הדרכון הישר
+ אלי של אלון עד אוגוסט 2027: לקבוע תור ברשות 
+ האוכלו…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c43-due@japan-trip-2027
+DTSTAMP:20261230T093605Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:🔔 מועד אחרון 31/08/2027: לחדש את הדרכון ה
+ ישראלי של אלון עד אוגוסט 2027: לקבוע תור בר
+ שות האוכלו…
+DESCRIPTION:לחדש את הדרכון הישראלי של אלון עד א
+ וגוסט 2027: לקבוע תור ברשות האוכלוסין ב-1 בי
+ וני\, כדי שהדרכון החדש יהיה ביד לפני חלונ
+ ות ההזמנה של ספטמבר. יפן דורשת תוקף רק למ
+ שך השהות\, אבל בדלפק הצ׳ק-אין עלולים להחי
+ ל כלל 6 חודשים\, ולינת לילה מחוץ לטרנזיט ב
+ אדיס אבבה תסרב דרכון עם פחות מ-6 חודשים. ח
+ ידוש מתחת לגיל 16: 5 שנים\, כ-₪145 אונליין\, 1
+ –6 שבועות.\n\nמועד אחרון: 31/08/2027\nhttps://gsjcdx-pixe
+ l.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 31/08/2027: לחדש את הדרכון
+  הישראלי של אלון עד אוגוסט 2027: לקבוע תור ב
+ רשות האוכלו…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c29-soon@japan-trip-2027
 DTSTAMP:20261228T163217Z
 DTSTART;VALUE=DATE:20270820
