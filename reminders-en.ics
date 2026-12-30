@@ -46,6 +46,46 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:c28-soon@japan-trip-2027
+DTSTAMP:20261230T091541Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:⏳ Coming up 01/07/2027: Decide whether to enter the Nintendo Muse
+ um (Kyoto/Uji) ticket lotter…
+DESCRIPTION:Decide whether to enter the Nintendo Museum (Kyoto/Uji) ticket 
+ lottery for the October visit\; entry 1–31 Jul\, results 1 Aug\, pay by 
+ 7 Aug. Only enter if the group agrees what Kyoto time it replaces.\n\nDue:
+  01/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Coming up 01/07/2027: Decide whether to enter the Nintendo 
+ Museum (Kyoto/Uji) ticket lotter…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c28-due@japan-trip-2027
+DTSTAMP:20261230T091541Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:🔔 Due 01/07/2027: Decide whether to enter the Nintendo Museum (K
+ yoto/Uji) ticket lotter…
+DESCRIPTION:Decide whether to enter the Nintendo Museum (Kyoto/Uji) ticket 
+ lottery for the October visit\; entry 1–31 Jul\, results 1 Aug\, pay by 
+ 7 Aug. Only enter if the group agrees what Kyoto time it replaces.\n\nDue:
+  01/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Due 01/07/2027: Decide whether to enter the Nintendo Museu
+ m (Kyoto/Uji) ticket lotter…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c3-soon@japan-trip-2027
 DTSTAMP:20261230T074852Z
 DTSTART;VALUE=DATE:20270628
@@ -132,46 +172,6 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:c28-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20270615
-DTEND;VALUE=DATE:20270616
-SUMMARY:⏳ Coming up 31/07/2027: Decide whether to enter the Nintendo Muse
- um (Kyoto/Uji) ticket lotter…
-DESCRIPTION:Decide whether to enter the Nintendo Museum (Kyoto/Uji) ticket 
- lottery for the October visit\; results around 1 Aug. Only enter if the gr
- oup agrees what Kyoto time it replaces.\n\nDue: 31/07/2027\nhttps://gsjcdx
- -pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 31/07/2027: Decide whether to enter the Nintendo 
- Museum (Kyoto/Uji) ticket lotter…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c28-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20270731
-DTEND;VALUE=DATE:20270801
-SUMMARY:🔔 Due 31/07/2027: Decide whether to enter the Nintendo Museum (K
- yoto/Uji) ticket lotter…
-DESCRIPTION:Decide whether to enter the Nintendo Museum (Kyoto/Uji) ticket 
- lottery for the October visit\; results around 1 Aug. Only enter if the gr
- oup agrees what Kyoto time it replaces.\n\nDue: 31/07/2027\nhttps://gsjcdx
- -pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 Due 31/07/2027: Decide whether to enter the Nintendo Museu
- m (Kyoto/Uji) ticket lotter…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:c30-soon@japan-trip-2027
 DTSTAMP:20261228T163217Z
 DTSTART;VALUE=DATE:20270601
@@ -215,7 +215,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-soon@japan-trip-2027
-DTSTAMP:20261229T133749Z
+DTSTAMP:20261230T091541Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
 SUMMARY:⏳ Coming up 31/07/2027: Minivan (14–17 Oct): pack medium cases 
@@ -223,9 +223,10 @@ SUMMARY:⏳ Coming up 31/07/2027: Minivan (14–17 Oct): pack medium cases
 DESCRIPTION:Minivan (14–17 Oct): pack medium cases + small bags\; at pick
  up slide the 3rd row forward and test-load. Both drivers (Evgeny registere
  d as second) at pickup with passport\, licence and IDP — a driver can’
- t be added later. Check the villa yard fits the vehicle. Identify a fuel s
- tation near Mishima\; carry cash and coins for Oshino/Chureito parking.\n\
- nDue: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ t be added later. Check the villa yard fits the vehicle (asked 30 Dec 2026
+ \, awaiting reply). Identify a fuel station near Mishima\; carry cash and 
+ coins for Oshino/Chureito parking.\n\nDue: 31/07/2027\nhttps://gsjcdx-pixe
+ l.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -237,7 +238,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-due@japan-trip-2027
-DTSTAMP:20261229T133749Z
+DTSTAMP:20261230T091541Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 SUMMARY:🔔 Due 31/07/2027: Minivan (14–17 Oct): pack medium cases + sma
@@ -245,9 +246,10 @@ SUMMARY:🔔 Due 31/07/2027: Minivan (14–17 Oct): pack medium cases + sma
 DESCRIPTION:Minivan (14–17 Oct): pack medium cases + small bags\; at pick
  up slide the 3rd row forward and test-load. Both drivers (Evgeny registere
  d as second) at pickup with passport\, licence and IDP — a driver can’
- t be added later. Check the villa yard fits the vehicle. Identify a fuel s
- tation near Mishima\; carry cash and coins for Oshino/Chureito parking.\n\
- nDue: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ t be added later. Check the villa yard fits the vehicle (asked 30 Dec 2026
+ \, awaiting reply). Identify a fuel station near Mishima\; carry cash and 
+ coins for Oshino/Chureito parking.\n\nDue: 31/07/2027\nhttps://gsjcdx-pixe
+ l.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -747,15 +749,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c42-soon@japan-trip-2027
-DTSTAMP:20261228T163944Z
+DTSTAMP:20261230T091541Z
 DTSTART;VALUE=DATE:20270901
 DTEND;VALUE=DATE:20270902
 SUMMARY:⏳ Coming up 15/09/2027: Re-check rain-plan venues: teamLab Border
  less dates\; Kaiyukan hours a…
 DESCRIPTION:Re-check rain-plan venues: teamLab Borderless dates\; Kaiyukan 
  hours and prices\; Kawaguchiko Music Forest and Kubota museum calendars an
- d prices\; Nagoya Oasis 21 status.\n\nDue: 15/09/2027\nhttps://gsjcdx-pixe
- l.github.io/japan-trip/
+ d prices\; Nagoya Oasis 21 status. Also: the Toyota Museum closure on Tue 
+ 12 Oct and the tax-refund rules.\n\nDue: 15/09/2027\nhttps://gsjcdx-pixel.
+ github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -767,15 +770,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c42-due@japan-trip-2027
-DTSTAMP:20261228T163944Z
+DTSTAMP:20261230T091541Z
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
 SUMMARY:🔔 Due 15/09/2027: Re-check rain-plan venues: teamLab Borderless 
  dates\; Kaiyukan hours a…
 DESCRIPTION:Re-check rain-plan venues: teamLab Borderless dates\; Kaiyukan 
  hours and prices\; Kawaguchiko Music Forest and Kubota museum calendars an
- d prices\; Nagoya Oasis 21 status.\n\nDue: 15/09/2027\nhttps://gsjcdx-pixe
- l.github.io/japan-trip/
+ d prices\; Nagoya Oasis 21 status. Also: the Toyota Museum closure on Tue 
+ 12 Oct and the tax-refund rules.\n\nDue: 15/09/2027\nhttps://gsjcdx-pixel.
+ github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1476,46 +1480,8 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:c25-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20270930
-DTEND;VALUE=DATE:20271001
-SUMMARY:⏳ Coming up 07/10/2027: Kawaguchiko villa (宝栄villas house A
- 棟B棟): email a copy or photo of 1 n…
-DESCRIPTION:Kawaguchiko villa (宝栄villas house A棟B棟): email a copy o
- r photo of 1 non-Japanese passport to hoei.villasvip@gmail.com.\n\nDue: 07
- /10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 07/10/2027: Kawaguchiko villa (宝栄villas house
-  A棟B棟): email a copy or photo of 1 n…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c25-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20271007
-DTEND;VALUE=DATE:20271008
-SUMMARY:🔔 Due 07/10/2027: Kawaguchiko villa (宝栄villas house A棟B棟
- ): email a copy or photo of 1 n…
-DESCRIPTION:Kawaguchiko villa (宝栄villas house A棟B棟): email a copy o
- r photo of 1 non-Japanese passport to hoei.villasvip@gmail.com.\n\nDue: 07
- /10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 Due 07/10/2027: Kawaguchiko villa (宝栄villas house A棟
- B棟): email a copy or photo of 1 n…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:c26-soon@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261230T091541Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270925
 SUMMARY:⏳ Coming up 08/10/2027: Oyadoya Kurokawa (Nagoya): complete the S
@@ -1524,8 +1490,9 @@ DESCRIPTION:Oyadoya Kurokawa (Nagoya): complete the SmartInnx online pre-ch
  eck-in for all 7 guests — per guest full name\, phonetic reading\, date 
  of birth\, gender\, occupation\, nationality\, address and postal code\, a
  nd a passport ID-page photo\; email and phone for the lead guest. Also con
- firm they can hold bags before check-in on 11 Oct\, around 11:00 (not yet 
- confirmed).\n\nDue: 08/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ firm they can hold bags before check-in on 11 Oct\, around 11:00 (asked 30
+  Dec 2026\, awaiting reply).\n\nDue: 08/10/2027\nhttps://gsjcdx-pixel.gith
+ ub.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1537,7 +1504,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c26-due@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261230T091541Z
 DTSTART;VALUE=DATE:20271008
 DTEND;VALUE=DATE:20271009
 SUMMARY:🔔 Due 08/10/2027: Oyadoya Kurokawa (Nagoya): complete the SmartI
@@ -1546,8 +1513,9 @@ DESCRIPTION:Oyadoya Kurokawa (Nagoya): complete the SmartInnx online pre-ch
  eck-in for all 7 guests — per guest full name\, phonetic reading\, date 
  of birth\, gender\, occupation\, nationality\, address and postal code\, a
  nd a passport ID-page photo\; email and phone for the lead guest. Also con
- firm they can hold bags before check-in on 11 Oct\, around 11:00 (not yet 
- confirmed).\n\nDue: 08/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ firm they can hold bags before check-in on 11 Oct\, around 11:00 (asked 30
+  Dec 2026\, awaiting reply).\n\nDue: 08/10/2027\nhttps://gsjcdx-pixel.gith
+ ub.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

@@ -52,6 +52,56 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:c28-soon@japan-trip-2027
+DTSTAMP:20261230T091541Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:⏳ Скоро 01/07/2027: Решить\, участвовать л
+ и в лотерее билетов в музей Nintendo (Киото/Uji
+ )…
+DESCRIPTION:Решить\, участвовать ли в лотерее б
+ илетов в музей Nintendo (Киото/Uji) на октябрь\;
+  заявки 1–31 июля\, результаты 1 августа\, о
+ плата до 7 августа. Участвуем\, только есл
+ и группа согласна\, какое время в Киото э
+ то заменит.\n\nСрок: 01/07/2027\nhttps://gsjcdx-pixel.github.
+ io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 01/07/2027: Решить\, участвоват
+ ь ли в лотерее билетов в музей Nintendo (Киот
+ о/Uji)…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c28-due@japan-trip-2027
+DTSTAMP:20261230T091541Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:🔔 Срок 01/07/2027: Решить\, участвовать л
+ и в лотерее билетов в музей Nintendo (Киото/Uji
+ )…
+DESCRIPTION:Решить\, участвовать ли в лотерее б
+ илетов в музей Nintendo (Киото/Uji) на октябрь\;
+  заявки 1–31 июля\, результаты 1 августа\, о
+ плата до 7 августа. Участвуем\, только есл
+ и группа согласна\, какое время в Киото э
+ то заменит.\n\nСрок: 01/07/2027\nhttps://gsjcdx-pixel.github.
+ io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 01/07/2027: Решить\, участвовать
+  ли в лотерее билетов в музей Nintendo (Киото/
+ Uji)…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c3-soon@japan-trip-2027
 DTSTAMP:20261230T074852Z
 DTSTART;VALUE=DATE:20270628
@@ -150,54 +200,6 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:c28-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20270615
-DTEND;VALUE=DATE:20270616
-SUMMARY:⏳ Скоро 31/07/2027: Решить\, участвовать л
- и в лотерее билетов в музей Nintendo (Киото/Uji
- )…
-DESCRIPTION:Решить\, участвовать ли в лотерее б
- илетов в музей Nintendo (Киото/Uji) на октябрь\;
-  результаты примерно 1 августа. Участвуе
- м\, только если группа согласна\, какое вр
- емя в Киото это заменит.\n\nСрок: 31/07/2027\nhttps
- ://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ Скоро 31/07/2027: Решить\, участвоват
- ь ли в лотерее билетов в музей Nintendo (Киот
- о/Uji)…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c28-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20270731
-DTEND;VALUE=DATE:20270801
-SUMMARY:🔔 Срок 31/07/2027: Решить\, участвовать л
- и в лотерее билетов в музей Nintendo (Киото/Uji
- )…
-DESCRIPTION:Решить\, участвовать ли в лотерее б
- илетов в музей Nintendo (Киото/Uji) на октябрь\;
-  результаты примерно 1 августа. Участвуе
- м\, только если группа согласна\, какое вр
- емя в Киото это заменит.\n\nСрок: 31/07/2027\nhttps
- ://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 Срок 31/07/2027: Решить\, участвовать
-  ли в лотерее билетов в музей Nintendo (Киото/
- Uji)…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:c30-soon@japan-trip-2027
 DTSTAMP:20261228T163217Z
 DTSTART;VALUE=DATE:20270601
@@ -251,7 +253,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-soon@japan-trip-2027
-DTSTAMP:20261229T133749Z
+DTSTAMP:20261230T091541Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
 SUMMARY:⏳ Скоро 31/07/2027: Минивэн (14–17 октября):
@@ -264,9 +266,11 @@ DESCRIPTION:Минивэн (14–17 октября): чемоданы ср
  м) приходят за машиной с паспортом\, прав
  ами и IDP — добавить водителя позже нельз
  я. Убедиться\, что машина помещается во д
- воре виллы. Найти заправку у Mishima\; взять 
- наличные и монеты на парковки в Oshino и у Chu
- reito.\n\nСрок: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ воре виллы (запрос отправлен 30 декабря 202
+ 6\, ждём ответ). Найти заправку у Mishima\; взя
+ ть наличные и монеты на парковки в Oshino и 
+ у Chureito.\n\nСрок: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan
+ -trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -279,7 +283,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-due@japan-trip-2027
-DTSTAMP:20261229T133749Z
+DTSTAMP:20261230T091541Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 SUMMARY:🔔 Срок 31/07/2027: Минивэн (14–17 октября): 
@@ -292,9 +296,11 @@ DESCRIPTION:Минивэн (14–17 октября): чемоданы ср
  м) приходят за машиной с паспортом\, прав
  ами и IDP — добавить водителя позже нельз
  я. Убедиться\, что машина помещается во д
- воре виллы. Найти заправку у Mishima\; взять 
- наличные и монеты на парковки в Oshino и у Chu
- reito.\n\nСрок: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ воре виллы (запрос отправлен 30 декабря 202
+ 6\, ждём ответ). Найти заправку у Mishima\; взя
+ ть наличные и монеты на парковки в Oshino и 
+ у Chureito.\n\nСрок: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan
+ -trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -888,7 +894,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c42-soon@japan-trip-2027
-DTSTAMP:20261228T163944Z
+DTSTAMP:20261230T091541Z
 DTSTART;VALUE=DATE:20270901
 DTEND;VALUE=DATE:20270902
 SUMMARY:⏳ Скоро 15/09/2027: Перепроверить места и
@@ -896,8 +902,9 @@ SUMMARY:⏳ Скоро 15/09/2027: Перепроверить места и
 DESCRIPTION:Перепроверить места из плана на до
  ждь: даты teamLab Borderless\; часы и цены Kaiyukan\; ка
  лендари и цены Kawaguchiko Music Forest и музея Kubota\;
-  статус Oasis 21 в Нагое.\n\nСрок: 15/09/2027\nhttps://gsj
- cdx-pixel.github.io/japan-trip/
+  статус Oasis 21 в Нагое. Также: закрытие муз
+ ея Toyota во вт 12.10 и правила tax-free.\n\nСрок: 15/09
+ /2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -910,7 +917,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c42-due@japan-trip-2027
-DTSTAMP:20261228T163944Z
+DTSTAMP:20261230T091541Z
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
 SUMMARY:🔔 Срок 15/09/2027: Перепроверить места и
@@ -918,8 +925,9 @@ SUMMARY:🔔 Срок 15/09/2027: Перепроверить места и
 DESCRIPTION:Перепроверить места из плана на до
  ждь: даты teamLab Borderless\; часы и цены Kaiyukan\; ка
  лендари и цены Kawaguchiko Music Forest и музея Kubota\;
-  статус Oasis 21 в Нагое.\n\nСрок: 15/09/2027\nhttps://gsj
- cdx-pixel.github.io/japan-trip/
+  статус Oasis 21 в Нагое. Также: закрытие муз
+ ея Toyota во вт 12.10 и правила tax-free.\n\nСрок: 15/09
+ /2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1745,48 +1753,8 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:c25-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20270930
-DTEND;VALUE=DATE:20271001
-SUMMARY:⏳ Скоро 07/10/2027: Вилла в Kawaguchiko (宝栄villas 
- house A棟B棟): отправить по email копию и…
-DESCRIPTION:Вилла в Kawaguchiko (宝栄villas house A棟B棟): отп
- равить по email копию или фото одного иност
- ранного паспорта на hoei.villasvip@gmail.com.\n\nСрок
- : 07/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ Скоро 07/10/2027: Вилла в Kawaguchiko (宝栄vil
- las house A棟B棟): отправить по email копию и…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c25-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20271007
-DTEND;VALUE=DATE:20271008
-SUMMARY:🔔 Срок 07/10/2027: Вилла в Kawaguchiko (宝栄villas h
- ouse A棟B棟): отправить по email копию и…
-DESCRIPTION:Вилла в Kawaguchiko (宝栄villas house A棟B棟): отп
- равить по email копию или фото одного иност
- ранного паспорта на hoei.villasvip@gmail.com.\n\nСрок
- : 07/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 Срок 07/10/2027: Вилла в Kawaguchiko (宝栄vill
- as house A棟B棟): отправить по email копию и…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:c26-soon@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261230T091541Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270925
 SUMMARY:⏳ Скоро 08/10/2027: Oyadoya Kurokawa (Нагоя): прой
@@ -1798,9 +1766,9 @@ DESCRIPTION:Oyadoya Kurokawa (Нагоя): пройти онлайн-рег
  рес и индекс\, фото страницы паспорта\; дл
  я главного гостя ещё email и телефон. Также 
  подтвердить\, что 11 октября около 11:00 мож
- но оставить багаж до заселения (пока не п
- одтверждено).\n\nСрок: 08/10/2027\nhttps://gsjcdx-pixel.git
- hub.io/japan-trip/
+ но оставить багаж до заселения (запрос о
+ тправлен 30 декабря 2026\, ждём ответ).\n\nСро
+ к: 08/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1812,7 +1780,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c26-due@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261230T091541Z
 DTSTART;VALUE=DATE:20271008
 DTEND;VALUE=DATE:20271009
 SUMMARY:🔔 Срок 08/10/2027: Oyadoya Kurokawa (Нагоя): пройт
@@ -1824,9 +1792,9 @@ DESCRIPTION:Oyadoya Kurokawa (Нагоя): пройти онлайн-рег
  рес и индекс\, фото страницы паспорта\; дл
  я главного гостя ещё email и телефон. Также 
  подтвердить\, что 11 октября около 11:00 мож
- но оставить багаж до заселения (пока не п
- одтверждено).\n\nСрок: 08/10/2027\nhttps://gsjcdx-pixel.git
- hub.io/japan-trip/
+ но оставить багаж до заселения (запрос о
+ тправлен 30 декабря 2026\, ждём ответ).\n\nСро
+ к: 08/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
