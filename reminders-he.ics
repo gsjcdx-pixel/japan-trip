@@ -299,10 +299,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c4-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261230T125334Z
 DTSTART;VALUE=DATE:20270705
 DTEND;VALUE=DATE:20270706
-SUMMARY:⏳ מתקרב 06/08/2027: להזמין Universal Studios Japan: St
+SUMMARY:⏳ מתקרב 05/08/2027: להזמין Universal Studios Japan: St
  udio Pass + Express Pass (יום ג׳ 5…
 DESCRIPTION:להזמין Universal Studios Japan: Studio Pass + Express Pas
  s (יום ג׳ 5 באוקטובר). לעקוב אחרי חלון הפתי
@@ -313,23 +313,23 @@ DESCRIPTION:להזמין Universal Studios Japan: Studio Pass + Express Pas
  ות ביפן\, ולוודא באתר הרשמי. לקנות חבילה ע
  ם כניסה מובטחת ל-Super Nintendo World (כרטיסי הכני
  סה בנפרד) ולבדוק קודם את הגובה של כל רוכב.
- \n\nמועד אחרון: 06/08/2027\nhttps://gsjcdx-pixel.github.io/japan-
+ \n\nמועד אחרון: 05/08/2027\nhttps://gsjcdx-pixel.github.io/japan-
  trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏳ מתקרב 06/08/2027: להזמין Universal Studios Japan
+DESCRIPTION:⏳ מתקרב 05/08/2027: להזמין Universal Studios Japan
  : Studio Pass + Express Pass (יום ג׳ 5…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c4-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20270806
-DTEND;VALUE=DATE:20270807
-SUMMARY:🔔 מועד אחרון 06/08/2027: להזמין Universal Studios
+DTSTAMP:20261230T125334Z
+DTSTART;VALUE=DATE:20270805
+DTEND;VALUE=DATE:20270806
+SUMMARY:🔔 מועד אחרון 05/08/2027: להזמין Universal Studios
   Japan: Studio Pass + Express Pass (יום ג׳ 5…
 DESCRIPTION:להזמין Universal Studios Japan: Studio Pass + Express Pas
  s (יום ג׳ 5 באוקטובר). לעקוב אחרי חלון הפתי
@@ -340,13 +340,13 @@ DESCRIPTION:להזמין Universal Studios Japan: Studio Pass + Express Pas
  ות ביפן\, ולוודא באתר הרשמי. לקנות חבילה ע
  ם כניסה מובטחת ל-Super Nintendo World (כרטיסי הכני
  סה בנפרד) ולבדוק קודם את הגובה של כל רוכב.
- \n\nמועד אחרון: 06/08/2027\nhttps://gsjcdx-pixel.github.io/japan-
+ \n\nמועד אחרון: 05/08/2027\nhttps://gsjcdx-pixel.github.io/japan-
  trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔔 מועד אחרון 06/08/2027: להזמין Universal Stu
+DESCRIPTION:🔔 מועד אחרון 05/08/2027: להזמין Universal Stu
  dios Japan: Studio Pass + Express Pass (יום ג׳ 5…
 TRIGGER:PT9H
 END:VALARM
@@ -861,10 +861,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c6-soon@japan-trip-2027
-DTSTAMP:20261228T221939Z
-DTSTART;VALUE=DATE:20270827
-DTEND;VALUE=DATE:20270828
-SUMMARY:⏳ מתקרב 10/09/2027: מושבי שינקנסן Hikari נגו
+DTSTAMP:20261230T125334Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270911
+SUMMARY:⏳ מתקרב 11/09/2027: מושבי שינקנסן Hikari נגו
  יה ← Mishima ל-14 באוקטובר (ההזמנה נפתחת חודש
  …
 DESCRIPTION:מושבי שינקנסן Hikari נגויה ← Mishima ל-14 
@@ -875,13 +875,13 @@ DESCRIPTION:מושבי שינקנסן Hikari נגויה ← Mishima ל-14
  ד שנה מראש — כדאי במיוחד ל-11 באוקטובר (חג)
  . אופציה: Aoniyoshi בחזור בלבד (10 באוקטובר\, 15:55
   מ-Nara) — להזמין ב-10 בספטמבר 2027 ב-10:30 ביפן\, 
- או לוותר.\n\nמועד אחרון: 10/09/2027\nhttps://gsjcdx-pixel.
+ או לוותר.\n\nמועד אחרון: 11/09/2027\nhttps://gsjcdx-pixel.
  github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏳ מתקרב 10/09/2027: מושבי שינקנסן Hikari נ
+DESCRIPTION:⏳ מתקרב 11/09/2027: מושבי שינקנסן Hikari נ
  גויה ← Mishima ל-14 באוקטובר (ההזמנה נפתחת חו
  דש…
 TRIGGER:PT9H
@@ -889,10 +889,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c6-due@japan-trip-2027
-DTSTAMP:20261228T221939Z
-DTSTART;VALUE=DATE:20270910
-DTEND;VALUE=DATE:20270911
-SUMMARY:🔔 מועד אחרון 10/09/2027: מושבי שינקנסן Hika
+DTSTAMP:20261230T125334Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:🔔 מועד אחרון 11/09/2027: מושבי שינקנסן Hika
  ri נגויה ← Mishima ל-14 באוקטובר (ההזמנה נפתחת 
  חודש…
 DESCRIPTION:מושבי שינקנסן Hikari נגויה ← Mishima ל-14 
@@ -903,13 +903,13 @@ DESCRIPTION:מושבי שינקנסן Hikari נגויה ← Mishima ל-14
  ד שנה מראש — כדאי במיוחד ל-11 באוקטובר (חג)
  . אופציה: Aoniyoshi בחזור בלבד (10 באוקטובר\, 15:55
   מ-Nara) — להזמין ב-10 בספטמבר 2027 ב-10:30 ביפן\, 
- או לוותר.\n\nמועד אחרון: 10/09/2027\nhttps://gsjcdx-pixel.
+ או לוותר.\n\nמועד אחרון: 11/09/2027\nhttps://gsjcdx-pixel.
  github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔔 מועד אחרון 10/09/2027: מושבי שינקנסן 
+DESCRIPTION:🔔 מועד אחרון 11/09/2027: מושבי שינקנסן 
  Hikari נגויה ← Mishima ל-14 באוקטובר (ההזמנה נפת
  חת חודש…
 TRIGGER:PT9H
@@ -1658,6 +1658,52 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:c7-soon@japan-trip-2027
+DTSTAMP:20261230T125334Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:⏳ מתקרב 04/10/2027: להזמין כרטיסי Shibuya Sky ל
+ שקיעה ב-19 באוקטובר (עוד לא הוזמן\; המכירה
+ …
+DESCRIPTION:להזמין כרטיסי Shibuya Sky לשקיעה ב-19 באו
+ קטובר (עוד לא הוזמן\; המכירה נפתחת 14 יום מ
+ ראש). ביפן זה חצות שבין 4 ל-5 באוקטובר (שעון
+  מעורר ב-23:55).\n\nמועד אחרון: 04/10/2027\nhttps://gsjcdx-
+ pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 04/10/2027: להזמין כרטיסי Shibuya Sk
+ y לשקיעה ב-19 באוקטובר (עוד לא הוזמן\; המכיר
+ ה…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c7-due@japan-trip-2027
+DTSTAMP:20261230T125334Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+SUMMARY:🔔 מועד אחרון 04/10/2027: להזמין כרטיסי Shib
+ uya Sky לשקיעה ב-19 באוקטובר (עוד לא הוזמן\; המ
+ כירה…
+DESCRIPTION:להזמין כרטיסי Shibuya Sky לשקיעה ב-19 באו
+ קטובר (עוד לא הוזמן\; המכירה נפתחת 14 יום מ
+ ראש). ביפן זה חצות שבין 4 ל-5 באוקטובר (שעון
+  מעורר ב-23:55).\n\nמועד אחרון: 04/10/2027\nhttps://gsjcdx-
+ pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 04/10/2027: להזמין כרטיסי 
+ Shibuya Sky לשקיעה ב-19 באוקטובר (עוד לא הוזמן\; 
+ המכירה…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c24-soon@japan-trip-2027
 DTSTAMP:20261229T075725Z
 DTSTART;VALUE=DATE:20270928
@@ -1700,52 +1746,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔔 מועד אחרון 05/10/2027: Kyoto Four Sisters Residen
  ce: לשלוח בהודעה ב-Booking.com את שעת ההגעה…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c7-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20271004
-DTEND;VALUE=DATE:20271005
-SUMMARY:⏳ מתקרב 05/10/2027: להזמין כרטיסי Shibuya Sky ל
- שקיעה ב-19 באוקטובר (עוד לא הוזמן\; המכירה
- …
-DESCRIPTION:להזמין כרטיסי Shibuya Sky לשקיעה ב-19 באו
- קטובר (עוד לא הוזמן\; המכירה נפתחת 14 יום מ
- ראש). ביפן זה חצות שבין 4 ל-5 באוקטובר (שעון
-  מעורר ב-23:55).\n\nמועד אחרון: 05/10/2027\nhttps://gsjcdx-
- pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ מתקרב 05/10/2027: להזמין כרטיסי Shibuya Sk
- y לשקיעה ב-19 באוקטובר (עוד לא הוזמן\; המכיר
- ה…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c7-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20271005
-DTEND;VALUE=DATE:20271006
-SUMMARY:🔔 מועד אחרון 05/10/2027: להזמין כרטיסי Shib
- uya Sky לשקיעה ב-19 באוקטובר (עוד לא הוזמן\; המ
- כירה…
-DESCRIPTION:להזמין כרטיסי Shibuya Sky לשקיעה ב-19 באו
- קטובר (עוד לא הוזמן\; המכירה נפתחת 14 יום מ
- ראש). ביפן זה חצות שבין 4 ל-5 באוקטובר (שעון
-  מעורר ב-23:55).\n\nמועד אחרון: 05/10/2027\nhttps://gsjcdx-
- pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 מועד אחרון 05/10/2027: להזמין כרטיסי 
- Shibuya Sky לשקיעה ב-19 באוקטובר (עוד לא הוזמן\; 
- המכירה…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT

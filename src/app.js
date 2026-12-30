@@ -223,7 +223,7 @@ function icsTrip(only){const now=new Date().toISOString().replace(/[-:]/g,'').sl
     return ['BEGIN:VEVENT','UID:day'+d.day+'@japan-trip-2027','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+iso.replace(/-/g,''),'DTEND;VALUE=DATE:'+isoAdd(iso,1).replace(/-/g,''),'SUMMARY:'+esc(t('d_day')+' '+d.day+' · '+L(d.t)),'DESCRIPTION:'+esc(ds),'END:VEVENT'].join(R)});
   const b=new Blob(['BEGIN:VCALENDAR'+R+'VERSION:2.0'+R+'PRODID:-//japan-trip//EN'+R+ev.join(R)+R+'END:VCALENDAR'+R],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=only?'japan-day-'+only+'.ics':'japan-trip-itinerary.ics';document.body.appendChild(a);a.click();a.remove()}
 const bkOf=(i,n)=>{const h=HOTELS[i],bk=h&&hotelBooked(h);return bk&&BOOKINFO[stayKey(i,bk.name)]||null};
-const bkBox=(info,ciOnly)=>!info?'':`<div class="callout bkinfo"><b>${t('bk_ref')}: <bdi>${info.ref}</bdi></b>${info.u?` · <a href="${info.u}" target="_blank" rel="noopener">link</a>`:''}<ul class="clean">${info.n.filter(x=>!ciOnly||x.ci).map(x=>`<li>${L(x)}</li>`).join('')}</ul></div>`;
+const bkBox=(info,ciOnly)=>!info?'':`<div class="callout bkinfo"><ul class="clean">${info.n.filter(x=>!ciOnly||x.ci).map(x=>`<li>${L(x)}</li>`).join('')}</ul></div>`;
 /* Calendar: Jul-Oct 2027 grid; trip days are coloured by city, other dates show what is due. Tap a day for its panel. */
 const CAL_M=[6,7,8,9];let calM=9,calSel=null;
 const calIso=(m,d)=>`2027-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
@@ -277,7 +277,7 @@ function stayTimeline(){
     return `<button type="button" class="tl-r c-${h.c}" data-tlgo="${h.a[2]}"><span class="tl-d">${trv?'🚄 ':''}${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})}</span><span class="tl-n">${dot(h.c)}${bdi(nightName(h))}${bk?' ✓':' ≈'}</span><span class="tl-p small muted">${h.n} ${nw(h.n)}${p?` · ₪${Math.round(conv(p,'ILS')).toLocaleString('en')}`:''}</span></button>`}).join('');
   let det=`<p class="small muted">${t('tl_tap')}</p>`;
   if(tlSel!=null&&HOTELS[tlSel]){const h=HOTELS[tlSel],bk=hotelBooked(h),p=bk&&PAID[stayKey(tlSel,bk.name)],info=bk?bkOf(tlSel):null;
-    det=`<div class="tl-detail c-${h.c}"><h4>${dot(h.c)}${bdi(nightName(h))}${bk?' ✓':' ≈'}</h4><p class="small">${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${nw(h.n)}${p?` · <b>₪${Math.round(conv(p,'ILS')).toLocaleString('en')}</b>`:''}${info?` · ${t('bk_ref')}: <bdi>${info.ref}</bdi>`:''}</p><button type="button" class="chip" data-tlgo="${h.a[2]}">${t('tl_open')}</button></div>`}
+    det=`<div class="tl-detail c-${h.c}"><h4>${dot(h.c)}${bdi(nightName(h))}${bk?' ✓':' ≈'}</h4><p class="small">${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${nw(h.n)}${p?` · <b>₪${Math.round(conv(p,'ILS')).toLocaleString('en')}</b>`:''}</p><button type="button" class="chip" data-tlgo="${h.a[2]}">${t('tl_open')}</button></div>`}
   return `<div class="card tl"><h3>${t('tl_h').replace('{n}',tot)}</h3><div class="tl-bar">${seg}</div>${det}<details id="tlall" class="tl-all"><summary class="small">${t('tl_all')}</summary><div class="tl-rows">${rows}</div></details></div>`;
 }
 function vHome(){
@@ -373,7 +373,6 @@ function vFlights(){
   const out=LEGS.filter(l=>l.dir==='out'),back=LEGS.filter(l=>l.dir==='back');
   const grp=arr=>arr.map((l,i)=>legHtml(l)+(l.lay?`<div class="layover">${t('f_lay')} ${l.lay}</div>`:'')).join('');
   return `<h2>${t('f_h')}</h2>${flightViz()}
-  <div class="grid g2">${BOOKINGS.map(b=>`<div class="card book"><div><small class="muted">${t('f_bk')}</small><div class="code">${b.code}</div></div><div class="faces">${b.who.map(k=>`<img src="${IMG[k]||''}" alt="${person(k)}" title="${person(k)}">`).join('')}</div></div>`).join('')}</div>
   <div class="callout">${t('f_tz')}</div>
   <div class="sec-title"><h2>${t('f_out')}</h2></div><div class="legs">${grp(out)}</div>
   <div class="sec-title"><h2>${t('f_back')}</h2></div><div class="legs">${grp(back)}</div>`;

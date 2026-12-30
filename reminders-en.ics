@@ -261,10 +261,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c4-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
+DTSTAMP:20261230T125334Z
 DTSTART;VALUE=DATE:20270705
 DTEND;VALUE=DATE:20270706
-SUMMARY:⏳ Coming up 06/08/2027: Buy Universal Studios Japan Studio Passes
+SUMMARY:⏳ Coming up 05/08/2027: Buy Universal Studios Japan Studio Passes
   + Express Passes (Tue 5 Oct…
 DESCRIPTION:Buy Universal Studios Japan Studio Passes + Express Passes (Tue
   5 Oct). Watch the release window from 5 Jul to 6 Aug\; USJ does not sell 
@@ -272,23 +272,23 @@ DESCRIPTION:Buy Universal Studios Japan Studio Passes + Express Passes (Tue
  g 18:00 Israel time (6 Aug 00:00 JST) — be logged in before midnight JST
  \, and verify on the official site. Buy a bundle with guaranteed Super Nin
  tendo World entry (admission tickets are separate) and check every rider
- ’s height first.\n\nDue: 06/08/2027\nhttps://gsjcdx-pixel.github.io/japa
+ ’s height first.\n\nDue: 05/08/2027\nhttps://gsjcdx-pixel.github.io/japa
  n-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 06/08/2027: Buy Universal Studios Japan Studio Pa
+DESCRIPTION:⏳ Coming up 05/08/2027: Buy Universal Studios Japan Studio Pa
  sses + Express Passes (Tue 5 Oct…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c4-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20270806
-DTEND;VALUE=DATE:20270807
-SUMMARY:🔔 Due 06/08/2027: Buy Universal Studios Japan Studio Passes + Ex
+DTSTAMP:20261230T125334Z
+DTSTART;VALUE=DATE:20270805
+DTEND;VALUE=DATE:20270806
+SUMMARY:🔔 Due 05/08/2027: Buy Universal Studios Japan Studio Passes + Ex
  press Passes (Tue 5 Oct…
 DESCRIPTION:Buy Universal Studios Japan Studio Passes + Express Passes (Tue
   5 Oct). Watch the release window from 5 Jul to 6 Aug\; USJ does not sell 
@@ -296,13 +296,13 @@ DESCRIPTION:Buy Universal Studios Japan Studio Passes + Express Passes (Tue
  g 18:00 Israel time (6 Aug 00:00 JST) — be logged in before midnight JST
  \, and verify on the official site. Buy a bundle with guaranteed Super Nin
  tendo World entry (admission tickets are separate) and check every rider
- ’s height first.\n\nDue: 06/08/2027\nhttps://gsjcdx-pixel.github.io/japa
+ ’s height first.\n\nDue: 05/08/2027\nhttps://gsjcdx-pixel.github.io/japa
  n-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔔 Due 06/08/2027: Buy Universal Studios Japan Studio Passes 
+DESCRIPTION:🔔 Due 05/08/2027: Buy Universal Studios Japan Studio Passes 
  + Express Passes (Tue 5 Oct…
 TRIGGER:PT9H
 END:VALARM
@@ -749,46 +749,46 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c6-soon@japan-trip-2027
-DTSTAMP:20261228T221939Z
-DTSTART;VALUE=DATE:20270827
-DTEND;VALUE=DATE:20270828
-SUMMARY:⏳ Coming up 10/09/2027: Hikari Shinkansen seats Nagoya → Mishim
+DTSTAMP:20261230T125334Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270911
+SUMMARY:⏳ Coming up 11/09/2027: Hikari Shinkansen seats Nagoya → Mishim
  a for 14 Oct (booking opens a…
 DESCRIPTION:Hikari Shinkansen seats Nagoya → Mishima for 14 Oct (booking 
  opens a month ahead). Shinkansen seats Kyoto → Nagoya for 11 Oct (Sports
   Day holiday — book the moment seats open on 11 Sep). SmartEX: 6+1 per l
  eg. Seats can be requested up to a year ahead — do it for 11 Oct (holida
  y) above all. Optional: Aoniyoshi return only (10 Oct\, 15:55 from Nara) 
- — book 10 Sep 2027 10:30 JST or drop it.\n\nDue: 10/09/2027\nhttps://gsj
+ — book 10 Sep 2027 10:30 JST or drop it.\n\nDue: 11/09/2027\nhttps://gsj
  cdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 10/09/2027: Hikari Shinkansen seats Nagoya → Mi
+DESCRIPTION:⏳ Coming up 11/09/2027: Hikari Shinkansen seats Nagoya → Mi
  shima for 14 Oct (booking opens a…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c6-due@japan-trip-2027
-DTSTAMP:20261228T221939Z
-DTSTART;VALUE=DATE:20270910
-DTEND;VALUE=DATE:20270911
-SUMMARY:🔔 Due 10/09/2027: Hikari Shinkansen seats Nagoya → Mishima for
+DTSTAMP:20261230T125334Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:🔔 Due 11/09/2027: Hikari Shinkansen seats Nagoya → Mishima for
   14 Oct (booking opens a…
 DESCRIPTION:Hikari Shinkansen seats Nagoya → Mishima for 14 Oct (booking 
  opens a month ahead). Shinkansen seats Kyoto → Nagoya for 11 Oct (Sports
   Day holiday — book the moment seats open on 11 Sep). SmartEX: 6+1 per l
  eg. Seats can be requested up to a year ahead — do it for 11 Oct (holida
  y) above all. Optional: Aoniyoshi return only (10 Oct\, 15:55 from Nara) 
- — book 10 Sep 2027 10:30 JST or drop it.\n\nDue: 10/09/2027\nhttps://gsj
+ — book 10 Sep 2027 10:30 JST or drop it.\n\nDue: 11/09/2027\nhttps://gsj
  cdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔔 Due 10/09/2027: Hikari Shinkansen seats Nagoya → Mishima
+DESCRIPTION:🔔 Due 11/09/2027: Hikari Shinkansen seats Nagoya → Mishima
   for 14 Oct (booking opens a…
 TRIGGER:PT9H
 END:VALARM
@@ -1442,6 +1442,46 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:c7-soon@japan-trip-2027
+DTSTAMP:20261230T125334Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:⏳ Coming up 04/10/2027: Book Shibuya Sky sunset tickets for 19 Oc
+ t (not booked yet\; sales ope…
+DESCRIPTION:Book Shibuya Sky sunset tickets for 19 Oct (not booked yet\; sa
+ les open 14 days ahead). In Japan this is midnight between 4 and 5 Oct (al
+ arm at 23:55).\n\nDue: 04/10/2027\nhttps://gsjcdx-pixel.github.io/japan-tr
+ ip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Coming up 04/10/2027: Book Shibuya Sky sunset tickets for 1
+ 9 Oct (not booked yet\; sales ope…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c7-due@japan-trip-2027
+DTSTAMP:20261230T125334Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+SUMMARY:🔔 Due 04/10/2027: Book Shibuya Sky sunset tickets for 19 Oct (no
+ t booked yet\; sales ope…
+DESCRIPTION:Book Shibuya Sky sunset tickets for 19 Oct (not booked yet\; sa
+ les open 14 days ahead). In Japan this is midnight between 4 and 5 Oct (al
+ arm at 23:55).\n\nDue: 04/10/2027\nhttps://gsjcdx-pixel.github.io/japan-tr
+ ip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Due 04/10/2027: Book Shibuya Sky sunset tickets for 19 Oct
+  (not booked yet\; sales ope…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c24-soon@japan-trip-2027
 DTSTAMP:20261229T075725Z
 DTSTART;VALUE=DATE:20270928
@@ -1482,46 +1522,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔔 Due 05/10/2027: Kyoto Four Sisters Residence: message your
   approximate arrival time v…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c7-soon@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20271004
-DTEND;VALUE=DATE:20271005
-SUMMARY:⏳ Coming up 05/10/2027: Book Shibuya Sky sunset tickets for 19 Oc
- t (not booked yet\; sales ope…
-DESCRIPTION:Book Shibuya Sky sunset tickets for 19 Oct (not booked yet\; sa
- les open 14 days ahead). In Japan this is midnight between 4 and 5 Oct (al
- arm at 23:55).\n\nDue: 05/10/2027\nhttps://gsjcdx-pixel.github.io/japan-tr
- ip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 05/10/2027: Book Shibuya Sky sunset tickets for 1
- 9 Oct (not booked yet\; sales ope…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c7-due@japan-trip-2027
-DTSTAMP:20261228T163217Z
-DTSTART;VALUE=DATE:20271005
-DTEND;VALUE=DATE:20271006
-SUMMARY:🔔 Due 05/10/2027: Book Shibuya Sky sunset tickets for 19 Oct (no
- t booked yet\; sales ope…
-DESCRIPTION:Book Shibuya Sky sunset tickets for 19 Oct (not booked yet\; sa
- les open 14 days ahead). In Japan this is midnight between 4 and 5 Oct (al
- arm at 23:55).\n\nDue: 05/10/2027\nhttps://gsjcdx-pixel.github.io/japan-tr
- ip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 Due 05/10/2027: Book Shibuya Sky sunset tickets for 19 Oct
-  (not booked yet\; sales ope…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
