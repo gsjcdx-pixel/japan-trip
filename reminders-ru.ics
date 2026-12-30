@@ -53,59 +53,59 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-soon@japan-trip-2027
-DTSTAMP:20261230T065553Z
+DTSTAMP:20261230T074852Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270629
 SUMMARY:⏳ Скоро 12/07/2027: Забронировать Alphard/Vellf
- ire (7 мест) через Rakuten\, Toyota Rent-a-…
+ ire (7 мест) через Rakuten (https://travel…
 DESCRIPTION:Забронировать Alphard/Vellfire (7 мест) чер
- ез Rakuten\, Toyota Rent-a-Car Mishima\, 14–17 октября\; доб
- авить бустер для Лирона (не детское крес
- ло\; 5 лет\; диапазон бустера Toyota 15–36 кг / 10
- 0–150 см\, детское кресло только до 100 см\; ¥
- 1\,650) и попросить с высокой спинкой\, если 
- есть (некоторые бустеры без спинки не по
- дходят ниже 125 см)\; бесплатная отмена до 7
-  октября 2027. Чемоданы средние + маленькие
-  сумки (не 5 больших чемоданов). При брони
- ровании заказать и ETC-карту (¥550\, запас ог
- раничен).\n\nСрок: 12/07/2027\nhttps://gsjcdx-pixel.github.io/j
- apan-trip/
+ ез Rakuten (https://travel.rakuten.com/cars/)\, Toyota Rent-a-Car Mishim
+ a\, 14–17 октября\; добавить бустер для Лиро
+ на (не детское кресло\; 5 лет\; диапазон бу
+ стера Toyota 15–36 кг / 100–150 см\, детское крес
+ ло только до 100 см\; ¥1\,650) и попросить с вы
+ сокой спинкой\, если есть (некоторые буст
+ еры без спинки не подходят ниже 125 см)\; бе
+ сплатная отмена до 7 октября 2027. Чемоданы
+  средние + маленькие сумки (не 5 больших ч
+ емоданов). При бронировании заказать и ETC
+ -карту (¥550\, запас ограничен).\n\nСрок: 12/07/20
+ 27\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏳ Скоро 12/07/2027: Забронировать Alphard/V
- ellfire (7 мест) через Rakuten\, Toyota Rent-a-…
+ ellfire (7 мест) через Rakuten (https://travel…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-due@japan-trip-2027
-DTSTAMP:20261230T065553Z
+DTSTAMP:20261230T074852Z
 DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270713
 SUMMARY:🔔 Срок 12/07/2027: Забронировать Alphard/Vellfi
- re (7 мест) через Rakuten\, Toyota Rent-a-…
+ re (7 мест) через Rakuten (https://travel…
 DESCRIPTION:Забронировать Alphard/Vellfire (7 мест) чер
- ез Rakuten\, Toyota Rent-a-Car Mishima\, 14–17 октября\; доб
- авить бустер для Лирона (не детское крес
- ло\; 5 лет\; диапазон бустера Toyota 15–36 кг / 10
- 0–150 см\, детское кресло только до 100 см\; ¥
- 1\,650) и попросить с высокой спинкой\, если 
- есть (некоторые бустеры без спинки не по
- дходят ниже 125 см)\; бесплатная отмена до 7
-  октября 2027. Чемоданы средние + маленькие
-  сумки (не 5 больших чемоданов). При брони
- ровании заказать и ETC-карту (¥550\, запас ог
- раничен).\n\nСрок: 12/07/2027\nhttps://gsjcdx-pixel.github.io/j
- apan-trip/
+ ез Rakuten (https://travel.rakuten.com/cars/)\, Toyota Rent-a-Car Mishim
+ a\, 14–17 октября\; добавить бустер для Лиро
+ на (не детское кресло\; 5 лет\; диапазон бу
+ стера Toyota 15–36 кг / 100–150 см\, детское крес
+ ло только до 100 см\; ¥1\,650) и попросить с вы
+ сокой спинкой\, если есть (некоторые буст
+ еры без спинки не подходят ниже 125 см)\; бе
+ сплатная отмена до 7 октября 2027. Чемоданы
+  средние + маленькие сумки (не 5 больших ч
+ емоданов). При бронировании заказать и ETC
+ -карту (¥550\, запас ограничен).\n\nСрок: 12/07/20
+ 27\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔔 Срок 12/07/2027: Забронировать Alphard/Ve
- llfire (7 мест) через Rakuten\, Toyota Rent-a-…
+ llfire (7 мест) через Rakuten (https://travel…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT

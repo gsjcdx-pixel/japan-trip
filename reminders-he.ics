@@ -51,55 +51,55 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-soon@japan-trip-2027
-DTSTAMP:20261230T065553Z
+DTSTAMP:20261230T074852Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270629
 SUMMARY:⏳ מתקרב 12/07/2027: להזמין Alphard/Vellfire (7 מוש
- בים) דרך Rakuten\, Toyota Rent-a-Car Mis…
-DESCRIPTION:להזמין Alphard/Vellfire (7 מושבים) דרך Rakuten\,
-  Toyota Rent-a-Car Mishima\, 14–17 באוקטובר\; להוסיף בו
- סטר ללירון (לא כיסא ילד\; גיל 5\; טווח בוסטר
-  של Toyota הוא 15–36 ק״ג / 100–150 ס״מ\, כיסא ילד ר
- ק עד 100 ס״מ\; ¥1\,650) ולבקש משענת גב אם יש (חל
- ק מהבוסטרים בלי משענת לא מתאימים מתחת ל-12
- 5 ס״מ)\; ביטול חינם עד 7 באוקטובר 2027. לארוז 
- מזוודות בינוניות + תיקים קטנים (לא 5 מזווד
- ות גדולות). בהזמנה להזמין גם כרטיס ETC (¥550\,
-  מלאי מוגבל).\n\nמועד אחרון: 12/07/2027\nhttps://gsjcdx-
- pixel.github.io/japan-trip/
+ בים) דרך Rakuten (https://travel.rakute…
+DESCRIPTION:להזמין Alphard/Vellfire (7 מושבים) דרך Rakuten (
+ https://travel.rakuten.com/cars/)\, Toyota Rent-a-Car Mishima\, 14–17 ב
+ אוקטובר\; להוסיף בוסטר ללירון (לא כיסא יל
+ ד\; גיל 5\; טווח בוסטר של Toyota הוא 15–36 ק״ג / 10
+ 0–150 ס״מ\, כיסא ילד רק עד 100 ס״מ\; ¥1\,650) ולבק
+ ש משענת גב אם יש (חלק מהבוסטרים בלי משענת 
+ לא מתאימים מתחת ל-125 ס״מ)\; ביטול חינם עד 7 
+ באוקטובר 2027. לארוז מזוודות בינוניות + תיק
+ ים קטנים (לא 5 מזוודות גדולות). בהזמנה להז
+ מין גם כרטיס ETC (¥550\, מלאי מוגבל).\n\nמועד אח
+ רון: 12/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏳ מתקרב 12/07/2027: להזמין Alphard/Vellfire (7 מ
- ושבים) דרך Rakuten\, Toyota Rent-a-Car Mis…
+ ושבים) דרך Rakuten (https://travel.rakute…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-due@japan-trip-2027
-DTSTAMP:20261230T065553Z
+DTSTAMP:20261230T074852Z
 DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270713
 SUMMARY:🔔 מועד אחרון 12/07/2027: להזמין Alphard/Vellfire 
- (7 מושבים) דרך Rakuten\, Toyota Rent-a-Car Mis…
-DESCRIPTION:להזמין Alphard/Vellfire (7 מושבים) דרך Rakuten\,
-  Toyota Rent-a-Car Mishima\, 14–17 באוקטובר\; להוסיף בו
- סטר ללירון (לא כיסא ילד\; גיל 5\; טווח בוסטר
-  של Toyota הוא 15–36 ק״ג / 100–150 ס״מ\, כיסא ילד ר
- ק עד 100 ס״מ\; ¥1\,650) ולבקש משענת גב אם יש (חל
- ק מהבוסטרים בלי משענת לא מתאימים מתחת ל-12
- 5 ס״מ)\; ביטול חינם עד 7 באוקטובר 2027. לארוז 
- מזוודות בינוניות + תיקים קטנים (לא 5 מזווד
- ות גדולות). בהזמנה להזמין גם כרטיס ETC (¥550\,
-  מלאי מוגבל).\n\nמועד אחרון: 12/07/2027\nhttps://gsjcdx-
- pixel.github.io/japan-trip/
+ (7 מושבים) דרך Rakuten (https://travel.rakute…
+DESCRIPTION:להזמין Alphard/Vellfire (7 מושבים) דרך Rakuten (
+ https://travel.rakuten.com/cars/)\, Toyota Rent-a-Car Mishima\, 14–17 ב
+ אוקטובר\; להוסיף בוסטר ללירון (לא כיסא יל
+ ד\; גיל 5\; טווח בוסטר של Toyota הוא 15–36 ק״ג / 10
+ 0–150 ס״מ\, כיסא ילד רק עד 100 ס״מ\; ¥1\,650) ולבק
+ ש משענת גב אם יש (חלק מהבוסטרים בלי משענת 
+ לא מתאימים מתחת ל-125 ס״מ)\; ביטול חינם עד 7 
+ באוקטובר 2027. לארוז מזוודות בינוניות + תיק
+ ים קטנים (לא 5 מזוודות גדולות). בהזמנה להז
+ מין גם כרטיס ETC (¥550\, מלאי מוגבל).\n\nמועד אח
+ רון: 12/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔔 מועד אחרון 12/07/2027: להזמין Alphard/Vellf
- ire (7 מושבים) דרך Rakuten\, Toyota Rent-a-Car Mis…
+ ire (7 מושבים) דרך Rakuten (https://travel.rakute…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT

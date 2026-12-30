@@ -47,49 +47,49 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-soon@japan-trip-2027
-DTSTAMP:20261230T065553Z
+DTSTAMP:20261230T074852Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270629
 SUMMARY:⏳ Coming up 12/07/2027: Book Alphard/Vellfire (7 seats) via Rakut
- en\, Toyota Rent-a-Car Mishim…
-DESCRIPTION:Book Alphard/Vellfire (7 seats) via Rakuten\, Toyota Rent-a-Car
-  Mishima\, 14–17 Oct\; add booster seat for Liron (not a child seat\; ag
- e 5\; Toyota booster range 15–36 kg / 100–150 cm\, child seat only up 
- to 100 cm\; ¥1\,650) and ask for high-back if available (some backless bo
- osters not suitable under 125 cm)\; free cancellation until 7 Oct 2027. Pa
- ck medium cases + small bags (no 5 large cases). Reserve the ETC card (¥5
- 50\, limited stock) at the same booking.\n\nDue: 12/07/2027\nhttps://gsjcd
- x-pixel.github.io/japan-trip/
+ en (https://travel.rakuten.c…
+DESCRIPTION:Book Alphard/Vellfire (7 seats) via Rakuten (https://travel.rak
+ uten.com/cars/)\, Toyota Rent-a-Car Mishima\, 14–17 Oct\; add booster se
+ at for Liron (not a child seat\; age 5\; Toyota booster range 15–36 kg /
+  100–150 cm\, child seat only up to 100 cm\; ¥1\,650) and ask for high-
+ back if available (some backless boosters not suitable under 125 cm)\; fre
+ e cancellation until 7 Oct 2027. Pack medium cases + small bags (no 5 larg
+ e cases). Reserve the ETC card (¥550\, limited stock) at the same booking
+ .\n\nDue: 12/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏳ Coming up 12/07/2027: Book Alphard/Vellfire (7 seats) via R
- akuten\, Toyota Rent-a-Car Mishim…
+ akuten (https://travel.rakuten.c…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3-due@japan-trip-2027
-DTSTAMP:20261230T065553Z
+DTSTAMP:20261230T074852Z
 DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270713
-SUMMARY:🔔 Due 12/07/2027: Book Alphard/Vellfire (7 seats) via Rakuten\, 
- Toyota Rent-a-Car Mishim…
-DESCRIPTION:Book Alphard/Vellfire (7 seats) via Rakuten\, Toyota Rent-a-Car
-  Mishima\, 14–17 Oct\; add booster seat for Liron (not a child seat\; ag
- e 5\; Toyota booster range 15–36 kg / 100–150 cm\, child seat only up 
- to 100 cm\; ¥1\,650) and ask for high-back if available (some backless bo
- osters not suitable under 125 cm)\; free cancellation until 7 Oct 2027. Pa
- ck medium cases + small bags (no 5 large cases). Reserve the ETC card (¥5
- 50\, limited stock) at the same booking.\n\nDue: 12/07/2027\nhttps://gsjcd
- x-pixel.github.io/japan-trip/
+SUMMARY:🔔 Due 12/07/2027: Book Alphard/Vellfire (7 seats) via Rakuten (h
+ ttps://travel.rakuten.c…
+DESCRIPTION:Book Alphard/Vellfire (7 seats) via Rakuten (https://travel.rak
+ uten.com/cars/)\, Toyota Rent-a-Car Mishima\, 14–17 Oct\; add booster se
+ at for Liron (not a child seat\; age 5\; Toyota booster range 15–36 kg /
+  100–150 cm\, child seat only up to 100 cm\; ¥1\,650) and ask for high-
+ back if available (some backless boosters not suitable under 125 cm)\; fre
+ e cancellation until 7 Oct 2027. Pack medium cases + small bags (no 5 larg
+ e cases). Reserve the ETC card (¥550\, limited stock) at the same booking
+ .\n\nDue: 12/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔔 Due 12/07/2027: Book Alphard/Vellfire (7 seats) via Rakute
- n\, Toyota Rent-a-Car Mishim…
+ n (https://travel.rakuten.c…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
