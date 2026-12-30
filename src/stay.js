@@ -74,7 +74,7 @@ const PC={
  '2|Fraser Residence Nankai Osaka':{
   rp:[B('ליד תחנת Namba (Midosuji) — קרוב ל-Dotonbori ול-Kuromon','У станции Намба (Midosuji) — рядом с Дотонбори и Куромон','By Namba Station (Midosuji) — close to Dotonbori and Kuromon')],
   gp:[B('דירות שירות 4 כוכבים, ביטול חינם, 2,514 ביקורות','4-звёздочные сервисные апартаменты, бесплатная отмена, 2 514 отзывов','4-star serviced apartments, free cancellation, 2,514 reviews')],
-  gc:[B('באחד החדרים צריך מיטה נוספת: ¥9,000 ללילה, ¥27,000 ל-3 לילות (~₪555)','В одном из номеров нужна дополнительная кровать: ¥9 000 за ночь, ¥27 000 за 3 ночи (~₪555)','One room needs an extra bed: ¥9,000 per night, ¥27,000 for 3 nights (~₪555)')]},
+  gc:[B('באחד החדרים צריך מיטה נוספת: ¥9,000 ללילה, ¥27,000 ל-3 לילות','В одном из номеров нужна дополнительная кровать: ¥9 000 за ночь, ¥27 000 за 3 ночи','One room needs an extra bed: ¥9,000 per night, ¥27,000 for 3 nights')]},
  '2|鶴Inn 鶴橋駅徒歩5分':{
   rp:[B('5 דקות ל-Tsuruhashi (JR Loop ו-Kintetsu), Namba ו-Umeda בנסיעה קצרה; אזור אוכל קוריאני','5 минут до Цурухаси (JR Loop и Kintetsu), Намба и Умеда — недалеко; корейский квартал с едой','5 min to Tsuruhashi (JR Loop and Kintetsu), Namba and Umeda a short ride; Korean-food district')],
   rc:[B('5.7 ק״מ מהמרכז — רחוק מ-Dotonbori','5,7 км от центра — далеко от Дотонбори','5.7 km from downtown — farther from Dotonbori')]},
@@ -137,9 +137,9 @@ const PC={
 
 /* ----- derived facts + bullets ----- */
 const stayKey=(i,name)=>(HOTELS[i]&&HOTELS[i].k!=null?HOTELS[i].k:i)+'|'+name;
-function stayFacts(x){
+function stayFacts(x,key){
   const en=x.en||'',pm=en.match(/₪([\d,]+)/),rm=en.match(/(\d\.\d)\s*\(([\d,]+)\)/);
-  return{price:pm?+pm[1].replace(/,/g,''):null,rating:rm?+rm[1]:null,reviews:rm?+rm[2].replace(/,/g,''):null,
+  return{price:PAID[key]?Math.round(conv(PAID[key],'ILS')):pm?+pm[1].replace(/,/g,''):null,rating:rm?+rm[1]:null,reviews:rm?+rm[2].replace(/,/g,''):null,
     free:/free cancellation/i.test(en)?'full':/free-cancellation option/i.test(en)?'opt':null};
 }
 const STAY_AUTO={
@@ -153,7 +153,7 @@ const STAY_AUTO={
  dear:{he:'היקר ביותר בעיר',ru:'Самый дорогий в городе',en:'Priciest in this city'}
 };
 function stayBullets(i,h,all){
-  const key=stayKey(i,h.name),pc=PC[key]||{},f=stayFacts(h.x);
+  const key=stayKey(i,h.name),pc=PC[key]||{},f=stayFacts(h.x,key);
   const prices=all.map(o=>o.f.price).filter(p=>p!=null),min=Math.min(...prices),max=Math.max(...prices);
   const a=k=>STAY_AUTO[k],mk=(k,suf)=>{const o=a(k);return{he:o.he+(suf||''),ru:o.ru+(suf||''),en:o.en+(suf||'')}};
   const gp=[],gc=[];

@@ -274,10 +274,10 @@ function stayTimeline(){
   const tot=HOTELS.reduce((a,h)=>a+h.n,0);
   const seg=HOTELS.map((h,i)=>{const bk=hotelBooked(h);return `<button type="button" class="tl-s c-${h.c}${bk?' bk':''}${tlSel===i?' sel':''}" style="flex:${h.n}" data-tls="${i}" aria-pressed="${tlSel===i}" title="${qa(nightName(h))}"><b>${h.n}</b><em>${cityName(h.c)}</em></button>`}).join('');
   const rows=HOTELS.map((h,i)=>{const bk=hotelBooked(h),p=bk&&PAID[stayKey(i,bk.name)],trv=i>0&&HOTELS[i-1].c!==h.c;
-    return `<button type="button" class="tl-r c-${h.c}" data-tlgo="${h.a[2]}"><span class="tl-d">${trv?'🚄 ':''}${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})}</span><span class="tl-n">${dot(h.c)}${bdi(nightName(h))}${bk?' ✓':' ≈'}</span><span class="tl-p small muted">${h.n} ${nw(h.n)}${p?` · ₪${Math.round(p).toLocaleString('en')}`:''}</span></button>`}).join('');
+    return `<button type="button" class="tl-r c-${h.c}" data-tlgo="${h.a[2]}"><span class="tl-d">${trv?'🚄 ':''}${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})}</span><span class="tl-n">${dot(h.c)}${bdi(nightName(h))}${bk?' ✓':' ≈'}</span><span class="tl-p small muted">${h.n} ${nw(h.n)}${p?` · ₪${Math.round(conv(p,'ILS')).toLocaleString('en')}`:''}</span></button>`}).join('');
   let det=`<p class="small muted">${t('tl_tap')}</p>`;
   if(tlSel!=null&&HOTELS[tlSel]){const h=HOTELS[tlSel],bk=hotelBooked(h),p=bk&&PAID[stayKey(tlSel,bk.name)],info=bk?bkOf(tlSel):null;
-    det=`<div class="tl-detail c-${h.c}"><h4>${dot(h.c)}${bdi(nightName(h))}${bk?' ✓':' ≈'}</h4><p class="small">${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${nw(h.n)}${p?` · <b>₪${Math.round(p).toLocaleString('en')}</b>`:''}${info?` · ${t('bk_ref')}: <bdi>${info.ref}</bdi>`:''}</p><button type="button" class="chip" data-tlgo="${h.a[2]}">${t('tl_open')}</button></div>`}
+    det=`<div class="tl-detail c-${h.c}"><h4>${dot(h.c)}${bdi(nightName(h))}${bk?' ✓':' ≈'}</h4><p class="small">${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})} · ${h.n} ${nw(h.n)}${p?` · <b>₪${Math.round(conv(p,'ILS')).toLocaleString('en')}</b>`:''}${info?` · ${t('bk_ref')}: <bdi>${info.ref}</bdi>`:''}</p><button type="button" class="chip" data-tlgo="${h.a[2]}">${t('tl_open')}</button></div>`}
   return `<div class="card tl"><h3>${t('tl_h').replace('{n}',tot)}</h3><div class="tl-bar">${seg}</div>${det}<details id="tlall" class="tl-all"><summary class="small">${t('tl_all')}</summary><div class="tl-rows">${rows}</div></details></div>`;
 }
 function vHome(){
@@ -700,7 +700,7 @@ function stayMap(i,h,cands){
   return `<div class="stay-map"><div class="pch">🗺 ${t('st_map')}</div>${mapBox(pins,[],false,340,h.c,'seq',{days,sel:true})}<div class="small muted mapkey">${t('st_mapk')}</div>${miss.length?`<div class="small muted">${t('st_nomap')} ${miss.map(bdi).join(' · ')}</div>`:''}</div>`;
 }
 function stayCard(i,c,all,s,edit,letter,nAct){
-  const b=stayBullets(i,c,all.map(o=>({f:stayFacts(o.x)}))),k=stayKey(i,c.name),st=s[k]||'',f=b.f,ek=encodeURIComponent(k);
+  const b=stayBullets(i,c,all.map(o=>({f:stayFacts(o.x,stayKey(i,o.name))}))),k=stayKey(i,c.name),st=s[k]||'',f=b.f,ek=encodeURIComponent(k);
   const act=(a,lbl,cls)=>`<button type="button" class="${cls||'btn'}" data-st="${a}" data-k="${ek}">${t(lbl)}</button>`;
   const chips=`${f.price!=null?`<span class="pill">₪${f.price.toLocaleString('en')}</span>`:''}${f.rating!=null?`<span class="pill">★ ${f.rating}${f.reviews!=null?` (${f.reviews.toLocaleString('en')})`:''}</span>`:''}`;
   const acts=!edit?'':st==='a'?`<div class="stacts">${act('r','st_restore')}${act('d','st_del','btn del')}</div>`:`<div class="stacts">${act('b',st==='b'?'st_unbook':'st_book',st==='b'?'btn':'btn on')}${st==='b'?'':`${nAct>1?act('only','st_only'):''}${act('a','st_arch')}${act('d','st_del','btn del')}`}</div>`; // a booked hotel can't be archived/deleted until unmarked; "archive the rest" only makes sense with 2+ cards
@@ -973,7 +973,7 @@ let budTable=false;
 /* BUDGET with the accommodation row recomputed: booked hotels with a known price count at that price, the remaining nights stay at the estimate */
 function budget(){
   const tot=HOTELS.reduce((a,h)=>a+h.n,0),ss=stayState();let nP=0,pY=0;
-  HOTELS.forEach((h,i)=>{const c=stayCands(i).find(x=>ss[stayKey(i,x.name)]==='b'),p=c&&PAID[stayKey(i,c.name)];if(p){nP+=h.n;pY+=p/RATES.ils*RATES.ypd}});
+  HOTELS.forEach((h,i)=>{const c=stayCands(i).find(x=>ss[stayKey(i,x.name)]==='b'),p=c&&PAID[stayKey(i,c.name)];if(p){nP+=h.n;pY+=p}});
   if(!nP)return BUDGET;
   const b=BUDGET[0],f=v=>Math.round(pY+(tot-nP)*v/20),sfx={he:` · ${nP}/${tot} הוזמנו`,ru:` · забронировано ${nP}/${tot}`,en:` · ${nP}/${tot} booked`};
   return BUDGET.map((x,i)=>i?x:{...b,k:{he:b.k.he+sfx.he,ru:b.k.ru+sfx.ru,en:b.k.en+sfx.en},lo:f(b.lo),hi:f(b.hi)})}
@@ -1142,7 +1142,7 @@ document.addEventListener('click',e=>{
   const cu=e.target.closest('[data-cur]');if(cu){cur$=cu.dataset.cur;LS.s('jp27.cur',cur$);renderView('plan');return}
 });
 document.addEventListener('change',e=>{
-  if(e.target.id==='r-ypd'||e.target.id==='r-ils'){const a=+$('#r-ypd').value,b=+$('#r-ils').value;if(a>0&&b>0){RATES={ypd:a,ils:b};LS.s('jp27.rates',JSON.stringify(RATES));const o=$('.rates').open;renderView('plan');$('.rates').open=o}return}
+  if(e.target.id==='r-ypd'||e.target.id==='r-ils'){const a=+$('#r-ypd').value,b=+$('#r-ils').value;if(a>0&&b>0){RATES={ypd:a,ils:b};LS.s('jp27.rates',JSON.stringify(RATES));const o=$('.rates').open;renderView('home');renderView('stay');renderView('plan');$('.rates').open=o}return}
   if(e.target.id==='spy'||e.target.id==='spc'||e.target.id==='spn')return;
   const pk=e.target.closest('input[data-pk]');if(pk){const st=packSt();if(pk.checked)st[pk.dataset.pk]=1;else delete st[pk.dataset.pk];LS.s('jp27.pack',JSON.stringify(st));pk.closest('.todo').classList.toggle('done',pk.checked);const all=PACK.reduce((a,g)=>a+g.i.length,0);$('#pkprog').textContent=`${Object.keys(st).length} ${t('c_of')} ${all}`;return}
   const i=e.target.closest('.todo input');if(!i)return;
