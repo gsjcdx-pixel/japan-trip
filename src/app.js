@@ -957,7 +957,7 @@ document.addEventListener('change',e=>{if(e.target.id==='mnames'){MAP.names=e.ta
 /* ----- currency ----- */
 const CURS={JPY:{s:'¥',n:'JPY'},USD:{s:'$',n:'USD'},ILS:{s:'₪',n:'ILS'}};
 let cur$=LS.g('jp27.cur','JPY');if(!CURS[cur$])cur$='JPY';
-let RATES={ypd:150,ils:3.3};
+let RATES={ypd:150,ils:3};
 try{const r=JSON.parse(LS.g('jp27.rates','null'));if(r&&+r.ypd>0&&+r.ils>0)RATES={ypd:+r.ypd,ils:+r.ils}}catch(e){}
 // yen -> currency
 const conv=(y,c=cur$)=>c==='JPY'?y:c==='USD'?y/RATES.ypd:y/RATES.ypd*RATES.ils;
