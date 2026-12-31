@@ -8,122 +8,6 @@ X-WR-CALNAME:Japan 2027 reminders
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:c44-soon@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:⏳ Coming up 15/01/2027: Record cancellation and payment terms for
-  every stay that lacks them…
-DESCRIPTION:Record cancellation and payment terms for every stay that lacks
-  them (Budget → Cancellation and payment): last free-cancel date\, what 
- is paid and what is due at the property.\n\nDue: 15/01/2027\nhttps://gsjcd
- x-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 15/01/2027: Record cancellation and payment terms
-  for every stay that lacks them…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c44-due@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:🔔 Due 15/01/2027: Record cancellation and payment terms for ever
- y stay that lacks them…
-DESCRIPTION:Record cancellation and payment terms for every stay that lacks
-  them (Budget → Cancellation and payment): last free-cancel date\, what 
- is paid and what is due at the property.\n\nDue: 15/01/2027\nhttps://gsjcd
- x-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 Due 15/01/2027: Record cancellation and payment terms for 
- every stay that lacks them…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c45-soon@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:⏳ Coming up 15/01/2027: Check whether the villa answered about pa
- rking an Alphard\; if not\, me…
-DESCRIPTION:Check whether the villa answered about parking an Alphard\; if 
- not\, message again.\n\nDue: 15/01/2027\nhttps://gsjcdx-pixel.github.io/ja
- pan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 15/01/2027: Check whether the villa answered abou
- t parking an Alphard\; if not\, me…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c45-due@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:🔔 Due 15/01/2027: Check whether the villa answered about parking
-  an Alphard\; if not\, me…
-DESCRIPTION:Check whether the villa answered about parking an Alphard\; if 
- not\, message again.\n\nDue: 15/01/2027\nhttps://gsjcdx-pixel.github.io/ja
- pan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 Due 15/01/2027: Check whether the villa answered about par
- king an Alphard\; if not\, me…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c46-soon@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:⏳ Coming up 20/01/2027: Check whether Oyadoya Kurokawa answered a
- bout holding bags on 11 Oct\;…
-DESCRIPTION:Check whether Oyadoya Kurokawa answered about holding bags on 1
- 1 Oct\; if not\, message again.\n\nDue: 20/01/2027\nhttps://gsjcdx-pixel.g
- ithub.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ Coming up 20/01/2027: Check whether Oyadoya Kurokawa answer
- ed about holding bags on 11 Oct\;…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c46-due@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:🔔 Due 20/01/2027: Check whether Oyadoya Kurokawa answered about 
- holding bags on 11 Oct\;…
-DESCRIPTION:Check whether Oyadoya Kurokawa answered about holding bags on 1
- 1 Oct\; if not\, message again.\n\nDue: 20/01/2027\nhttps://gsjcdx-pixel.g
- ithub.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 Due 20/01/2027: Check whether Oyadoya Kurokawa answered ab
- out holding bags on 11 Oct\;…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:c47-soon@japan-trip-2027
 DTSTAMP:20261230T144939Z
 DTSTART;VALUE=DATE:20270115
@@ -411,7 +295,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-soon@japan-trip-2027
-DTSTAMP:20261230T091541Z
+DTSTAMP:20261231T072015Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
 SUMMARY:⏳ Coming up 31/07/2027: Minivan (14–17 Oct): pack medium cases 
@@ -419,10 +303,10 @@ SUMMARY:⏳ Coming up 31/07/2027: Minivan (14–17 Oct): pack medium cases
 DESCRIPTION:Minivan (14–17 Oct): pack medium cases + small bags\; at pick
  up slide the 3rd row forward and test-load. Both drivers (Evgeny registere
  d as second) at pickup with passport\, licence and IDP — a driver can’
- t be added later. Check the villa yard fits the vehicle (asked 30 Dec 2026
- \, awaiting reply). Identify a fuel station near Mishima\; carry cash and 
- coins for Oshino/Chureito parking.\n\nDue: 31/07/2027\nhttps://gsjcdx-pixe
- l.github.io/japan-trip/
+ t be added later. Villa confirmed free parking\, large vehicle no problem 
+ (30 Dec 2026). Identify a fuel station near Mishima\; carry cash and coins
+  for Oshino/Chureito parking.\n\nDue: 31/07/2027\nhttps://gsjcdx-pixel.git
+ hub.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -434,7 +318,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-due@japan-trip-2027
-DTSTAMP:20261230T091541Z
+DTSTAMP:20261231T072015Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 SUMMARY:🔔 Due 31/07/2027: Minivan (14–17 Oct): pack medium cases + sma
@@ -442,10 +326,10 @@ SUMMARY:🔔 Due 31/07/2027: Minivan (14–17 Oct): pack medium cases + sma
 DESCRIPTION:Minivan (14–17 Oct): pack medium cases + small bags\; at pick
  up slide the 3rd row forward and test-load. Both drivers (Evgeny registere
  d as second) at pickup with passport\, licence and IDP — a driver can’
- t be added later. Check the villa yard fits the vehicle (asked 30 Dec 2026
- \, awaiting reply). Identify a fuel station near Mishima\; carry cash and 
- coins for Oshino/Chureito parking.\n\nDue: 31/07/2027\nhttps://gsjcdx-pixe
- l.github.io/japan-trip/
+ t be added later. Villa confirmed free parking\, large vehicle no problem 
+ (30 Dec 2026). Identify a fuel station near Mishima\; carry cash and coins
+  for Oshino/Chureito parking.\n\nDue: 31/07/2027\nhttps://gsjcdx-pixel.git
+ hub.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1434,6 +1318,48 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:c50-soon@japan-trip-2027
+DTSTAMP:20261231T072015Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:⏳ Coming up 25/09/2027: Free-cancellation deadlines (23:59 JST): 
+ Tokyo 1 — 29 Sep · Kyoto — 2…
+DESCRIPTION:Free-cancellation deadlines (23:59 JST): Tokyo 1 — 29 Sep · 
+ Kyoto — 29 Sep · Osaka — 30 Sep · Nagoya — 7 Oct · villa — 8 Oc
+ t · Tokyo 2 — 15 Oct. If plans change\, cancel before the deadline (Bud
+ get → Cancellation and payment).\n\nDue: 25/09/2027\nhttps://gsjcdx-pixe
+ l.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Coming up 25/09/2027: Free-cancellation deadlines (23:59 JS
+ T): Tokyo 1 — 29 Sep · Kyoto — 2…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c50-due@japan-trip-2027
+DTSTAMP:20261231T072015Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:🔔 Due 25/09/2027: Free-cancellation deadlines (23:59 JST): Tokyo
+  1 — 29 Sep · Kyoto — 2…
+DESCRIPTION:Free-cancellation deadlines (23:59 JST): Tokyo 1 — 29 Sep · 
+ Kyoto — 29 Sep · Osaka — 30 Sep · Nagoya — 7 Oct · villa — 8 Oc
+ t · Tokyo 2 — 15 Oct. If plans change\, cancel before the deadline (Bud
+ get → Cancellation and payment).\n\nDue: 25/09/2027\nhttps://gsjcdx-pixe
+ l.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Due 25/09/2027: Free-cancellation deadlines (23:59 JST): T
+ okyo 1 — 29 Sep · Kyoto — 2…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c10-soon@japan-trip-2027
 DTSTAMP:20261228T163217Z
 DTSTART;VALUE=DATE:20270913
@@ -1761,7 +1687,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c26-soon@japan-trip-2027
-DTSTAMP:20261230T091541Z
+DTSTAMP:20261231T072015Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270925
 SUMMARY:⏳ Coming up 08/10/2027: Oyadoya Kurokawa (Nagoya): complete the S
@@ -1769,10 +1695,9 @@ SUMMARY:⏳ Coming up 08/10/2027: Oyadoya Kurokawa (Nagoya): complete the S
 DESCRIPTION:Oyadoya Kurokawa (Nagoya): complete the SmartInnx online pre-ch
  eck-in for all 7 guests — per guest full name\, phonetic reading\, date 
  of birth\, gender\, occupation\, nationality\, address and postal code\, a
- nd a passport ID-page photo\; email and phone for the lead guest. Also con
- firm they can hold bags before check-in on 11 Oct\, around 11:00 (asked 30
-  Dec 2026\, awaiting reply).\n\nDue: 08/10/2027\nhttps://gsjcdx-pixel.gith
- ub.io/japan-trip/
+ nd a passport ID-page photo\; email and phone for the lead guest. Bag drop
+  ~11:00 on 11 Oct confirmed by the host (30 Dec 2026).\n\nDue: 08/10/2027\
+ nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1784,7 +1709,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c26-due@japan-trip-2027
-DTSTAMP:20261230T091541Z
+DTSTAMP:20261231T072015Z
 DTSTART;VALUE=DATE:20271008
 DTEND;VALUE=DATE:20271009
 SUMMARY:🔔 Due 08/10/2027: Oyadoya Kurokawa (Nagoya): complete the SmartI
@@ -1792,16 +1717,55 @@ SUMMARY:🔔 Due 08/10/2027: Oyadoya Kurokawa (Nagoya): complete the SmartI
 DESCRIPTION:Oyadoya Kurokawa (Nagoya): complete the SmartInnx online pre-ch
  eck-in for all 7 guests — per guest full name\, phonetic reading\, date 
  of birth\, gender\, occupation\, nationality\, address and postal code\, a
- nd a passport ID-page photo\; email and phone for the lead guest. Also con
- firm they can hold bags before check-in on 11 Oct\, around 11:00 (asked 30
-  Dec 2026\, awaiting reply).\n\nDue: 08/10/2027\nhttps://gsjcdx-pixel.gith
- ub.io/japan-trip/
+ nd a passport ID-page photo\; email and phone for the lead guest. Bag drop
+  ~11:00 on 11 Oct confirmed by the host (30 Dec 2026).\n\nDue: 08/10/2027\
+ nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔔 Due 08/10/2027: Oyadoya Kurokawa (Nagoya): complete the Sm
  artInnx online pre-check-in…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c51-soon@japan-trip-2027
+DTSTAMP:20261231T072015Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:⏳ Coming up 10/10/2027: Kawaguchiko villa: confirm with the host 
+ that 船津桜休場6908-1 is the exac…
+DESCRIPTION:Kawaguchiko villa: confirm with the host that 船津桜休場69
+ 08-1 is the exact entrance and parking spot for houses A/B\, and how to pi
+ ck up the key.\n\nDue: 10/10/2027\nhttps://gsjcdx-pixel.github.io/japan-tr
+ ip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Coming up 10/10/2027: Kawaguchiko villa: confirm with the h
+ ost that 船津桜休場6908-1 is the exac…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c51-due@japan-trip-2027
+DTSTAMP:20261231T072015Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+SUMMARY:🔔 Due 10/10/2027: Kawaguchiko villa: confirm with the host that 
+ 船津桜休場6908-1 is the exac…
+DESCRIPTION:Kawaguchiko villa: confirm with the host that 船津桜休場69
+ 08-1 is the exact entrance and parking spot for houses A/B\, and how to pi
+ ck up the key.\n\nDue: 10/10/2027\nhttps://gsjcdx-pixel.github.io/japan-tr
+ ip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Due 10/10/2027: Kawaguchiko villa: confirm with the host t
+ hat 船津桜休場6908-1 is the exac…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT

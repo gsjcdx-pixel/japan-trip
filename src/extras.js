@@ -16,6 +16,7 @@ const XT={
  tline:E('מה צפוי ומתי','Что и когда','What is due when'),
  price:E('מחיר','Цена','Price'),
  norec:E('לא רשום. לבדוק באישור ההזמנה.','Не записано. Проверьте подтверждение брони.','Not recorded. Check the booking.'),
+ fclast:E('היום האחרון לביטול חינם','последний день бесплатной отмены','last day of free cancellation'),
  fcu:E('ביטול חינם עד','Бесплатная отмена до','Free cancellation until'),
  note:E('הערה (תשלום, פיקדון)','Заметка (оплата, депозит)','Note (payment, deposit)'),
  drv_h:E('להראות לנהג','Показать водителю','Show the driver'),
@@ -25,7 +26,7 @@ const XT={
  name:E('שם ביפנית','Название по-японски','Japanese name'),
  addr:E('כתובת','Адрес','Address'),
  phone:E('טלפון','Телефон','Phone'),
- villa:E('הכתובת של הווילה נלקחה מרשומת מפה, והטלפון לא אומת. לאשר מול המארח.','Адрес виллы взят из карт, телефон не проверен. Уточните у хозяина.','The villa address comes from a map listing and its phone is not verified. Confirm both with the host.'),
+ villa:E('הכתובת והטלפון מאישור Booking.com. הכניסה ומקום החניה המדויקים וקבלת המפתח עדיין לא אושרו מול המארח.','Адрес и телефон из подтверждения Booking.com. Точный вход, место парковки и получение ключа ещё не подтверждены хозяином.','Address and phone are from the Booking.com confirmation. The exact entrance, parking spot and key pickup are still to be confirmed with the host.'),
  med_h:E('כרטיס רפואי','Медицинская карточка','Medical cards'),
  med_n:E('נשמר רק בטלפון הזה: לא מתפרסם ולא נכלל בקישור השיתוף. כדאי לכתוב באנגלית.','Хранится только на этом телефоне: не публикуется и не передаётся по ссылке. Лучше писать по-английски.','Stored only on this phone: never published and not included in the share link. Write in English.'),
  doc:E('הצגה לרופא','Показать врачу','Show a doctor'),
@@ -94,12 +95,17 @@ function dayBeforeCard(){
 }
 
 /* ----- cancellation and payment terms ----- */
+/* keyed like PAID: the two Tokyo stays share a hotel name */
 const TERMS={
- 'Fraser Residence Nankai Osaka':{until:'2027-09-30',n:E('ללא תשלום מראש; ביטול חינם עד 30 בספטמבר 23:59; מס הלינה משולם בנכס.','Без предоплаты; бесплатная отмена до 30 сентября 23:59; налог платится в отеле.','No prepayment; free cancellation until 30 Sep 23:59; accommodation tax paid at the property.')},
- 'Kyoto Four Sisters Residence':{n:E('מס הלינה של קיוטו משולם בהגעה; חניה ¥1,500 ליום. תנאי ביטול לא רשומים.','Налог на проживание Киото — при заезде; парковка ¥1,500 в день. Условия отмены не записаны.','Kyoto accommodation tax on arrival; parking ¥1,500 a day. Cancellation terms not recorded.')}
+ '0|Hotel Resol Stay Akihabara':{until:'2027-09-29',s:E('טוקיו 1 (Resol)','Токио 1 (Resol)','Tokyo 1 (Resol)'),n:E('ביטול חינם עד 29 בספטמבר 2027 (23:59 ביפן); לאחר מכן ¥116,860 (לילה ראשון לכל חדר), כך גם באי-הגעה. תשלום: Booking.com מחייבת את הכרטיס אוטומטית (¥358,249).','Бесплатная отмена до 29 сентября 2027 (23:59 по Японии); после этого ¥116 860 (первая ночь за каждый номер), то же при неявке. Оплата: Booking.com списывает с карты автоматически (¥358 249).','Free cancellation until 29 Sep 2027 (23:59 JST); after that ¥116,860 (first night per room), same for a no-show. Payment: Booking.com charges the card automatically (¥358,249).')},
+ '1|Kyoto Four Sisters Residence':{until:'2027-09-29',s:E('קיוטו (Four Sisters)','Киото (Four Sisters)','Kyoto (Four Sisters)'),n:E('ביטול חינם עד 29 בספטמבר 2027 (23:59 ביפן); לאחר מכן ¥312,970, כך גם באי-הגעה. תשלום: כבר שולם דרך Booking.com; מס הלינה משולם בנכס (לאדם ללילה). חניה ¥1,500 ליום.','Бесплатная отмена до 29 сентября 2027 (23:59 по Японии); после этого ¥312 970, то же при неявке. Оплата: уже оплачено через Booking.com; налог на проживание — на месте (с человека за ночь). Парковка ¥1 500 в день.','Free cancellation until 29 Sep 2027 (23:59 JST); after that ¥312,970, same for a no-show. Payment: already paid with Booking.com; accommodation tax paid at the property (per person, per night). Parking ¥1,500 a day.')},
+ '2|Fraser Residence Nankai Osaka':{until:'2027-09-30',s:E('אוסקה (Fraser)','Осака (Fraser)','Osaka (Fraser)'),n:E('ביטול חינם עד 30 בספטמבר 2027 (23:59 ביפן); לאחר מכן ¥273,600 (המחיר המלא), כך גם באי-הגעה. תשלום: בנכס, ללא תשלום מראש. ספה נפתחת (¥27,000) סוכמה בנפרד מול המלון.','Бесплатная отмена до 30 сентября 2027 (23:59 по Японии); после этого ¥273 600 (полная стоимость), то же при неявке. Оплата: в отеле, без предоплаты. Диван-кровать (¥27 000) согласован с отелем отдельно.','Free cancellation until 30 Sep 2027 (23:59 JST); after that ¥273,600 (full price), same for a no-show. Payment: at the property, no prepayment. Sofa bed (¥27,000) arranged separately with the hotel.')},
+ '3|Oyadoya Kurokawa':{until:'2027-10-07',s:E('נגויה (Oyadoya Kurokawa)','Нагоя (Oyadoya Kurokawa)','Nagoya (Oyadoya Kurokawa)'),n:E('ביטול חינם עד 7 באוקטובר 2027 (23:59 ביפן); לאחר מכן ¥174,780, כך גם באי-הגעה. תשלום: Booking.com מחייבת את הכרטיס אוטומטית (¥182,780).','Бесплатная отмена до 7 октября 2027 (23:59 по Японии); после этого ¥174 780, то же при неявке. Оплата: Booking.com списывает с карты автоматически (¥182 780).','Free cancellation until 7 Oct 2027 (23:59 JST); after that ¥174,780, same for a no-show. Payment: Booking.com charges the card automatically (¥182,780).')},
+ '5|宝栄villas house A棟B棟':{until:'2027-10-08',s:E('וילה Kawaguchiko','Вилла в Kawaguchiko','Kawaguchiko villa'),n:E('ביטול חינם עד 8 באוקטובר 2027 (23:59 ביפן); לאחר מכן ¥234,756, כך גם באי-הגעה. תשלום: Booking.com מחייבת את הכרטיס אוטומטית (¥242,756); חלק מהעמלות נגבות בנכס.','Бесплатная отмена до 8 октября 2027 (23:59 по Японии); после этого ¥234 756, то же при неявке. Оплата: Booking.com списывает с карты автоматически (¥242 756); часть сборов берут на месте.','Free cancellation until 8 Oct 2027 (23:59 JST); after that ¥234,756, same for a no-show. Payment: Booking.com charges the card automatically (¥242,756); some fees are collected by the property.')},
+ '6|Hotel Resol Stay Akihabara':{until:'2027-10-15',s:E('טוקיו 2 (Resol)','Токио 2 (Resol)','Tokyo 2 (Resol)'),n:E('ביטול חינם עד 15 באוקטובר 2027 (23:59 ביפן); לאחר מכן ¥102,547 (לילה ראשון לכל חדר), כך גם באי-הגעה. תשלום: Booking.com מחייבת את הכרטיס אוטומטית (¥434,929).','Бесплатная отмена до 15 октября 2027 (23:59 по Японии); после этого ¥102 547 (первая ночь за каждый номер), то же при неявке. Оплата: Booking.com списывает с карты автоматически (¥434 929).','Free cancellation until 15 Oct 2027 (23:59 JST); after that ¥102,547 (first night per room), same for a no-show. Payment: Booking.com charges the card automatically (¥434,929).')}
 };
+/* free-cancel deadlines come from TERMS; these are the other dates */
 const EVENTS=[
- ['2027-09-30',E('Fraser Osaka: היום האחרון לביטול חינם','Fraser Osaka: последний день бесплатной отмены','Fraser Osaka: last day of free cancellation')],
  ['2027-10-04',E('Fraser Osaka: תשלום בנכס','Fraser Osaka: оплата в отеле','Fraser Osaka: pay at the property')],
  ['2027-10-07',E('קיוטו: מס לינה בהגעה','Киото: налог на проживание при заезде','Kyoto: accommodation tax on arrival')],
  ['2027-10-08',E('Oyadoya Kurokawa: צ׳ק-אין מקוון','Oyadoya Kurokawa: онлайн-регистрация','Oyadoya Kurokawa: online pre-check-in deadline')]
@@ -108,13 +114,13 @@ const termsSt=()=>jget('jp27.terms',{});
 const bookedStays=()=>HOTELS.map((h,i)=>({h,i,c:hotelBooked(h)})).filter(x=>x.c);
 function timelineHtml(){
   const st=termsSt(),ev=EVENTS.map(([d,x])=>[d,L(x)]);
-  bookedStays().forEach(({i,c})=>{const u=(st[stayKey(i,c.name)]||{}).u;if(u&&!(TERMS[c.name]&&TERMS[c.name].until===u))ev.push([u,`${qa(c.name)}: ${xt('fcu')}`])});
+  bookedStays().forEach(({i,c})=>{const k=stayKey(i,c.name),u=(st[k]||{}).u,tm=TERMS[k];if(tm)ev.push([tm.until,`${L(tm.s)}: ${xt('fclast')}`]);if(u&&!(tm&&tm.until===u))ev.push([u,`${qa(c.name)}: ${xt('fcu')}`])});
   const td=todayIso();
   return ev.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(([d,x])=>`<li class="${d<td?'dn':''}"><span class="pill">${dueFmt(d)}</span> ${x}</li>`).join('');
 }
 function termsCard(){
   const st=termsSt();
-  return `<details class="card fold terms"><summary><b>🧾 ${xt('terms_h')}</b></summary><p class="small muted">${xt('terms_n')}</p><h4>${xt('tline')}</h4><ul class="clean" id="tline">${timelineHtml()}</ul>${bookedStays().map(({h,i,c})=>{const k=stayKey(i,c.name),p=PAID[k],v=st[k]||{},tm=TERMS[c.name];
+  return `<details class="card fold terms"><summary><b>🧾 ${xt('terms_h')}</b></summary><p class="small muted">${xt('terms_n')}</p><h4>${xt('tline')}</h4><ul class="clean" id="tline">${timelineHtml()}</ul>${bookedStays().map(({h,i,c})=>{const k=stayKey(i,c.name),p=PAID[k],v=st[k]||{},tm=TERMS[k];
     return `<div class="term"><h4>${dot(h.c)}${bdi(qa(c.name))}</h4><p class="small">${dt(h.a,{day:'numeric',month:'short'})} → ${dt(h.b,{day:'numeric',month:'short'})}${p?` · ${xt('price')}: <bdi>${yen(p)}</bdi>`:''}</p><p class="small">${tm?L(tm.n):v.u||v.n?'':xt('norec')}</p><div class="xform"><label>${xt('fcu')}<input type="date" data-term="u" data-k="${qa(k)}" value="${qa(v.u||(tm&&tm.until)||'')}"></label><label>${xt('note')}<input type="text" maxlength="200" data-term="n" data-k="${qa(k)}" value="${qa(v.n||'')}"></label></div></div>`}).join('')}</details>`;
 }
 
@@ -122,9 +128,9 @@ function termsCard(){
 const DRV={
  'Hotel Resol Stay Akihabara':{j:'ホテルリソルステイ秋葉原',a:'〒101-0041 東京都千代田区神田須田町2-17-10',p:'+81-3-3252-9269'},
  'Fraser Residence Nankai Osaka':{j:'フレイザーレジデンス南海大阪',a:'〒556-0011 大阪府大阪市浪速区難波中1丁目17-11',p:'+81-6-6635-7111'},
- 'Kyoto Four Sisters Residence':{j:'京都フォーシスターズレジデンス',a:'〒604-0082 京都市中京区西洞院通竹屋町下る毘沙門町387',p:'+81-75-221-8520'},
- 'Oyadoya Kurokawa':{j:'OYADOYA KUROKAWA',a:'〒462-0843 愛知県名古屋市北区田幡2-8-9',p:'+81-52-910-3070'},
- '宝栄villas house A棟B棟':{j:'宝栄villas house A棟',a:'山梨県南都留郡富士河口湖町船津桜休場6908-1',p:'',w:'villa'}
+ 'Kyoto Four Sisters Residence':{j:'京都フォーシスターズレジデンス',a:'〒604-0082 京都市中京区西洞院通竹屋町下る毘沙門町387',p:'+81-90-8212-4417'},
+ 'Oyadoya Kurokawa':{j:'OYADOYA KUROKAWA',a:'〒462-0843 愛知県名古屋市北区田幡2-8-9 1F',p:'+81-80-3437-9810'},
+ '宝栄villas house A棟B棟':{j:'宝栄villas house A棟',a:'山梨県南都留郡富士河口湖町船津桜休場6908-1',p:'+81-80-4638-5566',w:'villa'}
 };
 const drvOf=name=>Object.assign({j:name,a:'',p:''},DRV[name],jget('jp27.drv',{})[name]);
 const drvBtn=name=>DRV[name]?`<button type="button" class="chip" data-drvshow="${qa(name)}">🚕 ${xt('drv_h')}</button>`:'';

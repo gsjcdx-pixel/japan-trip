@@ -8,138 +8,6 @@ X-WR-CALNAME:Япония 2027 · напоминания
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:c44-soon@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:⏳ Скоро 15/01/2027: Записать условия отме
- ны и оплаты для каждого жилья\, где их нет
-  (Бюдже…
-DESCRIPTION:Записать условия отмены и оплаты д
- ля каждого жилья\, где их нет (Бюджет → От
- мена и оплата): крайний срок отмены\, что 
- оплачено и что на месте.\n\nСрок: 15/01/2027\nhttps
- ://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ Скоро 15/01/2027: Записать условия от
- мены и оплаты для каждого жилья\, где их н
- ет (Бюдже…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c44-due@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:🔔 Срок 15/01/2027: Записать условия отме
- ны и оплаты для каждого жилья\, где их нет
-  (Бюдже…
-DESCRIPTION:Записать условия отмены и оплаты д
- ля каждого жилья\, где их нет (Бюджет → От
- мена и оплата): крайний срок отмены\, что 
- оплачено и что на месте.\n\nСрок: 15/01/2027\nhttps
- ://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 Срок 15/01/2027: Записать условия от
- мены и оплаты для каждого жилья\, где их н
- ет (Бюдже…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c45-soon@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:⏳ Скоро 15/01/2027: Проверить\, ответила л
- и вилла про парковку для Alphard\; если нет\, 
- напи…
-DESCRIPTION:Проверить\, ответила ли вилла про п
- арковку для Alphard\; если нет\, написать ещё 
- раз.\n\nСрок: 15/01/2027\nhttps://gsjcdx-pixel.github.io/japan-trip
- /
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ Скоро 15/01/2027: Проверить\, ответил
- а ли вилла про парковку для Alphard\; если не
- т\, напи…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c45-due@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:🔔 Срок 15/01/2027: Проверить\, ответила л
- и вилла про парковку для Alphard\; если нет\, 
- напи…
-DESCRIPTION:Проверить\, ответила ли вилла про п
- арковку для Alphard\; если нет\, написать ещё 
- раз.\n\nСрок: 15/01/2027\nhttps://gsjcdx-pixel.github.io/japan-trip
- /
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 Срок 15/01/2027: Проверить\, ответила
-  ли вилла про парковку для Alphard\; если нет\
- , напи…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c46-soon@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:⏳ Скоро 20/01/2027: Проверить\, ответил ли
-  Oyadoya Kurokawa про багаж 11 октября\; если нет…
-DESCRIPTION:Проверить\, ответил ли Oyadoya Kurokawa пр
- о багаж 11 октября\; если нет\, написать ещ
- ё раз.\n\nСрок: 20/01/2027\nhttps://gsjcdx-pixel.github.io/japan-t
- rip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ Скоро 20/01/2027: Проверить\, ответил 
- ли Oyadoya Kurokawa про багаж 11 октября\; если не
- т…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c46-due@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:🔔 Срок 20/01/2027: Проверить\, ответил ли 
- Oyadoya Kurokawa про багаж 11 октября\; если нет…
-DESCRIPTION:Проверить\, ответил ли Oyadoya Kurokawa пр
- о багаж 11 октября\; если нет\, написать ещ
- ё раз.\n\nСрок: 20/01/2027\nhttps://gsjcdx-pixel.github.io/japan-t
- rip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 Срок 20/01/2027: Проверить\, ответил 
- ли Oyadoya Kurokawa про багаж 11 октября\; если не
- т…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:c47-soon@japan-trip-2027
 DTSTAMP:20261230T144939Z
 DTSTART;VALUE=DATE:20270115
@@ -479,7 +347,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-soon@japan-trip-2027
-DTSTAMP:20261230T091541Z
+DTSTAMP:20261231T072015Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
 SUMMARY:⏳ Скоро 31/07/2027: Минивэн (14–17 октября):
@@ -491,12 +359,11 @@ DESCRIPTION:Минивэн (14–17 октября): чемоданы ср
  зить. Оба водителя (Евгений вписан вторы
  м) приходят за машиной с паспортом\, прав
  ами и IDP — добавить водителя позже нельз
- я. Убедиться\, что машина помещается во д
- воре виллы (запрос отправлен 30 декабря 202
- 6\, ждём ответ). Найти заправку у Mishima\; взя
- ть наличные и монеты на парковки в Oshino и 
- у Chureito.\n\nСрок: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan
- -trip/
+ я. Вилла подтвердила бесплатную парковк
+ у\, большой автомобиль без проблем (30 дек
+ абря 2026). Найти заправку у Mishima\; взять нал
+ ичные и монеты на парковки в Oshino и у Chureito.
+ \n\nСрок: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -509,7 +376,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-due@japan-trip-2027
-DTSTAMP:20261230T091541Z
+DTSTAMP:20261231T072015Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 SUMMARY:🔔 Срок 31/07/2027: Минивэн (14–17 октября): 
@@ -521,12 +388,11 @@ DESCRIPTION:Минивэн (14–17 октября): чемоданы ср
  зить. Оба водителя (Евгений вписан вторы
  м) приходят за машиной с паспортом\, прав
  ами и IDP — добавить водителя позже нельз
- я. Убедиться\, что машина помещается во д
- воре виллы (запрос отправлен 30 декабря 202
- 6\, ждём ответ). Найти заправку у Mishima\; взя
- ть наличные и монеты на парковки в Oshino и 
- у Chureito.\n\nСрок: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan
- -trip/
+ я. Вилла подтвердила бесплатную парковк
+ у\, большой автомобиль без проблем (30 дек
+ абря 2026). Найти заправку у Mishima\; взять нал
+ ичные и монеты на парковки в Oshino и у Chureito.
+ \n\nСрок: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1704,6 +1570,54 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:c50-soon@japan-trip-2027
+DTSTAMP:20261231T072015Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:⏳ Скоро 25/09/2027: Крайние сроки бесплат
+ ной отмены (23:59 по Японии): Токио 1 — 29.09 ·
+ …
+DESCRIPTION:Крайние сроки бесплатной отмены (23
+ :59 по Японии): Токио 1 — 29.09 · Киото — 29.09 · 
+ Осака — 30.09 · Нагоя — 07.10 · вилла — 08.10 · Т
+ окио 2 — 15.10. Если что-то меняется\, отмени
+ те до срока (Бюджет → Отмена и оплата).\n\n
+ Срок: 25/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 25/09/2027: Крайние сроки беспл
+ атной отмены (23:59 по Японии): Токио 1 — 29.09 
+ ·…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c50-due@japan-trip-2027
+DTSTAMP:20261231T072015Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:🔔 Срок 25/09/2027: Крайние сроки бесплат
+ ной отмены (23:59 по Японии): Токио 1 — 29.09 ·
+ …
+DESCRIPTION:Крайние сроки бесплатной отмены (23
+ :59 по Японии): Токио 1 — 29.09 · Киото — 29.09 · 
+ Осака — 30.09 · Нагоя — 07.10 · вилла — 08.10 · Т
+ окио 2 — 15.10. Если что-то меняется\, отмени
+ те до срока (Бюджет → Отмена и оплата).\n\n
+ Срок: 25/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 25/09/2027: Крайние сроки беспл
+ атной отмены (23:59 по Японии): Токио 1 — 29.09 
+ ·…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c10-soon@japan-trip-2027
 DTSTAMP:20261228T163217Z
 DTSTART;VALUE=DATE:20270913
@@ -2082,7 +1996,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c26-soon@japan-trip-2027
-DTSTAMP:20261230T091541Z
+DTSTAMP:20261231T072015Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270925
 SUMMARY:⏳ Скоро 08/10/2027: Oyadoya Kurokawa (Нагоя): прой
@@ -2092,11 +2006,10 @@ DESCRIPTION:Oyadoya Kurokawa (Нагоя): пройти онлайн-рег
  ждого полное имя\, транскрипция\, дата ро
  ждения\, пол\, профессия\, гражданство\, ад
  рес и индекс\, фото страницы паспорта\; дл
- я главного гостя ещё email и телефон. Также 
- подтвердить\, что 11 октября около 11:00 мож
- но оставить багаж до заселения (запрос о
- тправлен 30 декабря 2026\, ждём ответ).\n\nСро
- к: 08/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ я главного гостя ещё email и телефон. Остав
+ ить чемоданы ~11:00 11 октября подтверждено 
+ хозяином (30 декабря 2026).\n\nСрок: 08/10/2027\nhttps:
+ //gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -2108,7 +2021,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c26-due@japan-trip-2027
-DTSTAMP:20261230T091541Z
+DTSTAMP:20261231T072015Z
 DTSTART;VALUE=DATE:20271008
 DTEND;VALUE=DATE:20271009
 SUMMARY:🔔 Срок 08/10/2027: Oyadoya Kurokawa (Нагоя): пройт
@@ -2118,17 +2031,60 @@ DESCRIPTION:Oyadoya Kurokawa (Нагоя): пройти онлайн-рег
  ждого полное имя\, транскрипция\, дата ро
  ждения\, пол\, профессия\, гражданство\, ад
  рес и индекс\, фото страницы паспорта\; дл
- я главного гостя ещё email и телефон. Также 
- подтвердить\, что 11 октября около 11:00 мож
- но оставить багаж до заселения (запрос о
- тправлен 30 декабря 2026\, ждём ответ).\n\nСро
- к: 08/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ я главного гостя ещё email и телефон. Остав
+ ить чемоданы ~11:00 11 октября подтверждено 
+ хозяином (30 декабря 2026).\n\nСрок: 08/10/2027\nhttps:
+ //gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔔 Срок 08/10/2027: Oyadoya Kurokawa (Нагоя): про
  йти онлайн-регистрацию в SmartInnx для в…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c51-soon@japan-trip-2027
+DTSTAMP:20261231T072015Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:⏳ Скоро 10/10/2027: Вилла в Kawaguchiko: уточни
+ ть у хозяина\, что 船津桜休場6908-1 — точный в
+ хо…
+DESCRIPTION:Вилла в Kawaguchiko: уточнить у хозяина\,
+  что 船津桜休場6908-1 — точный вход и место па
+ рковки домов A/B\, и как получить ключ.\n\nСр
+ ок: 10/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Скоро 10/10/2027: Вилла в Kawaguchiko: уточ
+ нить у хозяина\, что 船津桜休場6908-1 — точный
+  вхо…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c51-due@japan-trip-2027
+DTSTAMP:20261231T072015Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+SUMMARY:🔔 Срок 10/10/2027: Вилла в Kawaguchiko: уточнит
+ ь у хозяина\, что 船津桜休場6908-1 — точный вх
+ о…
+DESCRIPTION:Вилла в Kawaguchiko: уточнить у хозяина\,
+  что 船津桜休場6908-1 — точный вход и место па
+ рковки домов A/B\, и как получить ключ.\n\nСр
+ ок: 10/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 Срок 10/10/2027: Вилла в Kawaguchiko: уточн
+ ить у хозяина\, что 船津桜休場6908-1 — точный 
+ вхо…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT

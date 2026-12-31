@@ -8,131 +8,6 @@ X-WR-CALNAME:יפן 2027 · תזכורות
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:c44-soon@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:⏳ מתקרב 15/01/2027: לרשום תנאי ביטול ותשל
- ום לכל לינה שעוד חסרים בה (תקציב ← ביטולי
- ם ותשלו…
-DESCRIPTION:לרשום תנאי ביטול ותשלום לכל לינה ש
- עוד חסרים בה (תקציב ← ביטולים ותשלומים): 
- תאריך ביטול אחרון\, מה שולם ומה ישולם בנכ
- ס.\n\nמועד אחרון: 15/01/2027\nhttps://gsjcdx-pixel.github.io/jap
- an-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ מתקרב 15/01/2027: לרשום תנאי ביטול ות
- שלום לכל לינה שעוד חסרים בה (תקציב ← ביטו
- לים ותשלו…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c44-due@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:🔔 מועד אחרון 15/01/2027: לרשום תנאי ביטול
-  ותשלום לכל לינה שעוד חסרים בה (תקציב ← ב
- יטולים ותשלו…
-DESCRIPTION:לרשום תנאי ביטול ותשלום לכל לינה ש
- עוד חסרים בה (תקציב ← ביטולים ותשלומים): 
- תאריך ביטול אחרון\, מה שולם ומה ישולם בנכ
- ס.\n\nמועד אחרון: 15/01/2027\nhttps://gsjcdx-pixel.github.io/jap
- an-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 מועד אחרון 15/01/2027: לרשום תנאי ביט
- ול ותשלום לכל לינה שעוד חסרים בה (תקציב ←
-  ביטולים ותשלו…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c45-soon@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:⏳ מתקרב 15/01/2027: לבדוק אם הווילה ענתה ל
- גבי חניה ל-Alphard\; אם לא\, לשלוח שוב.
-DESCRIPTION:לבדוק אם הווילה ענתה לגבי חניה ל-Alph
- ard\; אם לא\, לשלוח שוב.\n\nמועד אחרון: 15/01/2027\nh
- ttps://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ מתקרב 15/01/2027: לבדוק אם הווילה ענת
- ה לגבי חניה ל-Alphard\; אם לא\, לשלוח שוב.
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c45-due@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:🔔 מועד אחרון 15/01/2027: לבדוק אם הווילה 
- ענתה לגבי חניה ל-Alphard\; אם לא\, לשלוח שוב.
-DESCRIPTION:לבדוק אם הווילה ענתה לגבי חניה ל-Alph
- ard\; אם לא\, לשלוח שוב.\n\nמועד אחרון: 15/01/2027\nh
- ttps://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 מועד אחרון 15/01/2027: לבדוק אם הוויל
- ה ענתה לגבי חניה ל-Alphard\; אם לא\, לשלוח שוב.
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c46-soon@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:⏳ מתקרב 20/01/2027: לבדוק אם Oyadoya Kurokawa ענו 
- לגבי השארת מזוודות ב-11 באוקטובר\; אם לא…
-DESCRIPTION:לבדוק אם Oyadoya Kurokawa ענו לגבי השארת מ
- זוודות ב-11 באוקטובר\; אם לא\, לשלוח שוב.\n\nמ
- ועד אחרון: 20/01/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏳ מתקרב 20/01/2027: לבדוק אם Oyadoya Kurokawa ע
- נו לגבי השארת מזוודות ב-11 באוקטובר\; אם לא
- …
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c46-due@japan-trip-2027
-DTSTAMP:20261230T144939Z
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:🔔 מועד אחרון 20/01/2027: לבדוק אם Oyadoya Kuroka
- wa ענו לגבי השארת מזוודות ב-11 באוקטובר\; אם
-  לא…
-DESCRIPTION:לבדוק אם Oyadoya Kurokawa ענו לגבי השארת מ
- זוודות ב-11 באוקטובר\; אם לא\, לשלוח שוב.\n\nמ
- ועד אחרון: 20/01/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
-URL:https://gsjcdx-pixel.github.io/japan-trip/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔔 מועד אחרון 20/01/2027: לבדוק אם Oyadoya Ku
- rokawa ענו לגבי השארת מזוודות ב-11 באוקטובר\; 
- אם לא…
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:c47-soon@japan-trip-2027
 DTSTAMP:20261230T144939Z
 DTSTART;VALUE=DATE:20270115
@@ -457,7 +332,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-soon@japan-trip-2027
-DTSTAMP:20261230T091541Z
+DTSTAMP:20261231T072015Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
 SUMMARY:⏳ מתקרב 31/07/2027: מיניוואן (14–17 באוקטוב
@@ -468,11 +343,10 @@ DESCRIPTION:מיניוואן (14–17 באוקטובר): לארוז מזו
  ז את השורה השלישית קדימה ולבדוק העמסה. שנ
  י הנהגים (יבגני רשום כנהג שני) באיסוף עם ד
  רכון\, רישיון ו-IDP — אי אפשר להוסיף נהג אח
- ר כך. לוודא שהחניה בחצר הווילה מתאימה לרכ
- ב (נשאל ב-30 בדצמבר 2026\, ממתינים לתשובה). לא
- תר תחנת דלק ליד Mishima\; מזומן ומטבעות לחניה
-  ב-Oshino/Chureito.\n\nמועד אחרון: 31/07/2027\nhttps://gsjcdx-pi
- xel.github.io/japan-trip/
+ ר כך. הווילה אישרה חניה חינם\, רכב גדול בל
+ י בעיה (30 בדצמבר 2026). לאתר תחנת דלק ליד Mishim
+ a\; מזומן ומטבעות לחניה ב-Oshino/Chureito.\n\nמועד 
+ אחרון: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -485,7 +359,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c40-due@japan-trip-2027
-DTSTAMP:20261230T091541Z
+DTSTAMP:20261231T072015Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 SUMMARY:🔔 מועד אחרון 31/07/2027: מיניוואן (14–17 בא
@@ -496,11 +370,10 @@ DESCRIPTION:מיניוואן (14–17 באוקטובר): לארוז מזו
  ז את השורה השלישית קדימה ולבדוק העמסה. שנ
  י הנהגים (יבגני רשום כנהג שני) באיסוף עם ד
  רכון\, רישיון ו-IDP — אי אפשר להוסיף נהג אח
- ר כך. לוודא שהחניה בחצר הווילה מתאימה לרכ
- ב (נשאל ב-30 בדצמבר 2026\, ממתינים לתשובה). לא
- תר תחנת דלק ליד Mishima\; מזומן ומטבעות לחניה
-  ב-Oshino/Chureito.\n\nמועד אחרון: 31/07/2027\nhttps://gsjcdx-pi
- xel.github.io/japan-trip/
+ ר כך. הווילה אישרה חניה חינם\, רכב גדול בל
+ י בעיה (30 בדצמבר 2026). לאתר תחנת דלק ליד Mishim
+ a\; מזומן ומטבעות לחניה ב-Oshino/Chureito.\n\nמועד 
+ אחרון: 31/07/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1642,6 +1515,52 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:c50-soon@japan-trip-2027
+DTSTAMP:20261231T072015Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:⏳ מתקרב 25/09/2027: מועדי ביטול חינם (23:59 ב
+ יפן): טוקיו 1 — 29.9 · קיוטו — 29.9 · אוסקה…
+DESCRIPTION:מועדי ביטול חינם (23:59 ביפן): טוקיו 1 
+ — 29.9 · קיוטו — 29.9 · אוסקה — 30.9 · נגויה — 7
+ .10 · וילה — 8.10 · טוקיו 2 — 15.10. אם משהו משתנ
+ ה\, לבטל לפני המועד (תקציב ← ביטולים ותשל
+ ומים).\n\nמועד אחרון: 25/09/2027\nhttps://gsjcdx-pixel.github
+ .io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 25/09/2027: מועדי ביטול חינם (23:5
+ 9 ביפן): טוקיו 1 — 29.9 · קיוטו — 29.9 · אוסקה…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c50-due@japan-trip-2027
+DTSTAMP:20261231T072015Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:🔔 מועד אחרון 25/09/2027: מועדי ביטול חינם
+  (23:59 ביפן): טוקיו 1 — 29.9 · קיוטו — 29.9 · אוס
+ קה…
+DESCRIPTION:מועדי ביטול חינם (23:59 ביפן): טוקיו 1 
+ — 29.9 · קיוטו — 29.9 · אוסקה — 30.9 · נגויה — 7
+ .10 · וילה — 8.10 · טוקיו 2 — 15.10. אם משהו משתנ
+ ה\, לבטל לפני המועד (תקציב ← ביטולים ותשל
+ ומים).\n\nמועד אחרון: 25/09/2027\nhttps://gsjcdx-pixel.github
+ .io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 25/09/2027: מועדי ביטול חי
+ נם (23:59 ביפן): טוקיו 1 — 29.9 · קיוטו — 29.9 · א
+ וסקה…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c10-soon@japan-trip-2027
 DTSTAMP:20261228T163217Z
 DTSTART;VALUE=DATE:20270913
@@ -2009,7 +1928,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c26-soon@japan-trip-2027
-DTSTAMP:20261230T091541Z
+DTSTAMP:20261231T072015Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270925
 SUMMARY:⏳ מתקרב 08/10/2027: Oyadoya Kurokawa (נגויה): למלא 
@@ -2018,11 +1937,10 @@ DESCRIPTION:Oyadoya Kurokawa (נגויה): למלא צ׳ק-אין מקוו
  ן ב-SmartInnx ל-7 האורחים — לכל אחד שם מלא\, קרי
  אה פונטית\, תאריך לידה\, מגדר\, עיסוק\, אזרח
  ות\, כתובת ומיקוד\, וצילום עמוד הדרכון\; למ
- ארח הראשי גם מייל וטלפון. לאשר גם שאפשר ל
- השאיר מזוודות לפני הצ׳ק-אין ב-11 באוקטובר 
- בסביבות 11:00 (הבקשה נשלחה ב-30 בדצמבר 2026\, ממ
- תינים לתשובה).\n\nמועד אחרון: 08/10/2027\nhttps://gsjc
- dx-pixel.github.io/japan-trip/
+ ארח הראשי גם מייל וטלפון. השארת מזוודות ~1
+ 1:00 ב-11 באוקטובר אושרה על ידי המארח (30 בדצמ
+ בר 2026).\n\nמועד אחרון: 08/10/2027\nhttps://gsjcdx-pixel.githu
+ b.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -2034,7 +1952,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c26-due@japan-trip-2027
-DTSTAMP:20261230T091541Z
+DTSTAMP:20261231T072015Z
 DTSTART;VALUE=DATE:20271008
 DTEND;VALUE=DATE:20271009
 SUMMARY:🔔 מועד אחרון 08/10/2027: Oyadoya Kurokawa (נגויה):
@@ -2043,17 +1961,60 @@ DESCRIPTION:Oyadoya Kurokawa (נגויה): למלא צ׳ק-אין מקוו
  ן ב-SmartInnx ל-7 האורחים — לכל אחד שם מלא\, קרי
  אה פונטית\, תאריך לידה\, מגדר\, עיסוק\, אזרח
  ות\, כתובת ומיקוד\, וצילום עמוד הדרכון\; למ
- ארח הראשי גם מייל וטלפון. לאשר גם שאפשר ל
- השאיר מזוודות לפני הצ׳ק-אין ב-11 באוקטובר 
- בסביבות 11:00 (הבקשה נשלחה ב-30 בדצמבר 2026\, ממ
- תינים לתשובה).\n\nמועד אחרון: 08/10/2027\nhttps://gsjc
- dx-pixel.github.io/japan-trip/
+ ארח הראשי גם מייל וטלפון. השארת מזוודות ~1
+ 1:00 ב-11 באוקטובר אושרה על ידי המארח (30 בדצמ
+ בר 2026).\n\nמועד אחרון: 08/10/2027\nhttps://gsjcdx-pixel.githu
+ b.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔔 מועד אחרון 08/10/2027: Oyadoya Kurokawa (נגוי
  ה): למלא צ׳ק-אין מקוון ב-SmartInnx ל-7 האורחים…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c51-soon@japan-trip-2027
+DTSTAMP:20261231T072015Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:⏳ מתקרב 10/10/2027: וילה ב-Kawaguchiko: לאשר מול
+  המארח ש-船津桜休場6908-1 היא הכניסה ומקום החנ
+ …
+DESCRIPTION:וילה ב-Kawaguchiko: לאשר מול המארח ש-船津
+ 桜休場6908-1 היא הכניסה ומקום החניה המדויקים
+  של בתים A/B\, ואיך מקבלים את המפתח.\n\nמועד א
+ חרון: 10/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ מתקרב 10/10/2027: וילה ב-Kawaguchiko: לאשר מ
+ ול המארח ש-船津桜休場6908-1 היא הכניסה ומקום ה
+ חנ…
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c51-due@japan-trip-2027
+DTSTAMP:20261231T072015Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+SUMMARY:🔔 מועד אחרון 10/10/2027: וילה ב-Kawaguchiko: לא
+ שר מול המארח ש-船津桜休場6908-1 היא הכניסה ומק
+ ום החנ…
+DESCRIPTION:וילה ב-Kawaguchiko: לאשר מול המארח ש-船津
+ 桜休場6908-1 היא הכניסה ומקום החניה המדויקים
+  של בתים A/B\, ואיך מקבלים את המפתח.\n\nמועד א
+ חרון: 10/10/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+URL:https://gsjcdx-pixel.github.io/japan-trip/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔔 מועד אחרון 10/10/2027: וילה ב-Kawaguchiko: 
+ לאשר מול המארח ש-船津桜休場6908-1 היא הכניסה ו
+ מקום החנ…
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
