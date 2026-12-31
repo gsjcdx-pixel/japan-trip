@@ -232,7 +232,7 @@ let BUDGET=[
  {k:{he:'מיניוואן Alphard 3 ימים: ¥76,340 כולל ביטוחים; קורא ETC; כרטיס ETC ¥550, בוסטר ¥1,650, אגרות בנפרד; + דלק (הערכה ¥10,000–20,000)',ru:'Минивэн Alphard 3 дня: ¥76,340 вкл. страховки; считыватель ETC; ETC-карта ¥550, бустер ¥1,650, платные дороги отдельно; + топливо (оценка ¥10,000–20,000)',en:'Minivan Alphard 3 days: ¥76,340 incl. waivers; ETC reader; ETC card ¥550, booster ¥1,650, tolls extra; + fuel (est. ¥10,000–20,000)'},lo:86340,hi:96340},
  {k:{he:'קניות ומרווח ביטחון',ru:'Покупки и запас',en:'Shopping & buffer'},lo:110000,hi:135000},
  {k:{he:'eSIM',ru:'eSIM',en:'eSIMs'},lo:20000,hi:30000},
- {k:{he:'מוניות: שתיים ביום 9 + רזרבה קטנה',ru:'Такси: две в день 9 + небольшой резерв',en:'Taxis: two on Day 9 + small fallback'},lo:15000,hi:30000}
+ {k:{he:'מוניות (הערכה): שתיים ביום 9 + רזרבה קטנה',ru:'Такси (оценка): две в день 9 + небольшой резерв',en:'Taxis (estimate): two on Day 9 + small fallback'},lo:15000,hi:30000}
 ];
 
 let CHECKS=[
@@ -281,6 +281,7 @@ const PL={
  sensoji:['Senso-ji',35.7134,139.7955],skytree:['Tokyo Skytree / Solamachi',35.7101,139.8107],
  teamlab:['teamLab Planets',35.6491,139.7899],gundam:['Unicorn Gundam (DiverCity)',35.6250,139.7753],odaiba:['Odaiba Seaside Park',35.6311,139.7774],
  kyotostn:['Kyoto Station',34.9858,135.7588],nishiki:['Nishiki Market',35.0050,135.7656],kamogawa:['Kamogawa / Shijo Bridge',35.0038,135.7715],
+ sisters:['Kyoto Four Sisters Residence',35.015777,135.754971],yasakapagoda:['Yasaka Pagoda (Hokan-ji)',34.9985,135.7793],yasakashrine:['Yasaka Shrine',35.0036,135.7783],pontocho:['Pontocho',35.0069,135.7710],
  bamboo:['Arashiyama Bamboo Grove',35.0167,135.6711],tenryuji:['Tenryu-ji',35.0162,135.6729],togetsukyo:['Togetsukyo Bridge',35.0094,135.6775],
  fushimi:['Fushimi Inari Taisha',34.9671,135.7727],kiyomizu:['Kiyomizu-dera',34.9943,135.7844],sannenzaka:['Sannenzaka & Ninenzaka',34.9985,135.7807],gion:['Gion',35.0037,135.7756],
  nara:['Nara Park',34.6851,135.8430],todaiji:['Todai-ji',34.6882,135.8398],
@@ -295,7 +296,7 @@ const PL={
  eastgarden:['Imperial Palace East Gardens',35.6867,139.7574],ginza:['Ginza',35.6695,139.7640],isetan:['Isetan Shinjuku (depachika)',35.6916,139.7043]
 };
 let DAYPL={1:['nrt'],2:['sensoji','skytree'],3:['teamlab','gundam','odaiba'],4:['doton'],5:['usj'],
- 6:['kuromon','oscastle','shinsekai'],7:['kyotostn','nishiki','kamogawa'],8:['bamboo','tenryuji','togetsukyo'],
+ 6:['kuromon','oscastle','shinsekai'],7:['kyotostn','sisters','nishiki','kamogawa','sisters','yasakapagoda','yasakashrine','pontocho'],8:['bamboo','tenryuji','togetsukyo'],
  9:['fushimi','kiyomizu','sannenzaka'],10:['nara','todaiji'],11:['nagoyastn','toyotamus'],12:['ngcastle','kinshachi','sakae','oasis21'],13:['maglev','osu'],
  14:['matsustn','matsumoto'],15:['ropeway','oishi','iyashi'],16:['oshino'],17:['akiba'],18:['hpstudio'],19:['meiji','shibuya','sky'],20:['ueno'],21:[]};
 const FLL={ // food coordinates, keyed by FOOD item name
@@ -340,7 +341,7 @@ const DLEGS={
  4:[['shin',180,'JR to Tokyo Stn + Tokaido Shinkansen + Midosuji Line','tokyostn','nambastn',null,12],['walk',10]],
  5:[['rail',18,'Hanshin Namba Line + JR Yumesaki (via Nishikujo)','nambastn','usjstn',7,6],['rail',18,'JR Yumesaki + Hanshin Namba Line (via Nishikujo)','usjstn','nambastn',6,7]],
  6:{'kuromon,oscastle,shinsekai':[['walk',12],['rail',30,'Osaka Metro'],['rail',45,'Osaka Metro / JR'],['rail',20,'Subway (or walk ~25′)']]},
- 7:[['rail',50,'Midosuji + JR Special Rapid','nambastn','kyotostn',8,0],['rail',50,'Subway to the residence (bag drop), then walk to Nishiki'],['walk',15],['bus',30,'City bus (or walk)']],
+ 7:[['rail',50,'Midosuji + JR Special Rapid','nambastn','kyotostn',8,0],['rail',20,'Subway (Karasuma Line), bag drop',null,'marutamachi'],['walk',30],['walk',15],['bus',30,'City bus or walk (optional taxi)'],['bus',35,'City bus 202 (direct)'],['walk',10],['walk',25],['bus',30,'City bus 24 (direct)']],
  8:[['rail',10,'JR Sagano Line','nijo','saga',25,15],['walk',5],['walk',8],['bus',45,'Kyoto City Bus 93 (or JR via Nijo + walk)']],
  9:[['rail',35,'Walk + train to Inari'],['taxi',20,'2 taxis'],['walk',5],['bus',35,'Kyoto City Bus 202']],
  10:[['rail',35,'Subway to Kyoto Stn (~20′) + Kintetsu Limited Express','kyotostn','kintetsunara',0,0],['walk',25],['rail',35,'Kintetsu Limited Express + subway','kintetsunara','kyotostn',25,0]],
@@ -863,7 +864,7 @@ Object.assign(DPLAN,{
    ['warn','סוף שבוע של חג: לצאת מוקדם; אוטובוס למרחקים','Праздничные выходные: выехать рано; на большие расстояния автобус','Holiday weekend: go early; bus the longer stretches'],
    ['opt','רכבת התיור Aoniyoshi — רק בחזור, 15:55 מ-Kintetsu-Nara (תאי salon ל-4+3); להזמין ב-10.9.2027 ב-10:30 ביפן, ואם לא — Limited Express רגיל','Туристический поезд Aoniyoshi — только обратно, 15:55 из Kintetsu-Nara (салоны 4+3); бронировать 10.09.2027 в 10:30 по Японии, иначе обычный Limited Express','Aoniyoshi sightseeing train — return only, 15:55 from Kintetsu-Nara (salon seats 4+3); book 10 Sep 2027 10:30 JST, otherwise the regular Limited Express']]},
  11:{rows:[
-   ['am','יוצאים ~09:30: סאבווי (~20 דק׳, גם עם מזוודות) לתחנת Kyoto; שינקנסן Nozomi לנגויה (~35 דק׳), להגיע עד ~10:35','Выходим ~09:30: метро (~20 мин, с чемоданами) до станции Kyoto; Nozomi до Нагои (~35 мин), прибыть примерно к 10:35','Leave ~09:30: subway (~20 min, fine with cases) to Kyoto Station; Nozomi to Nagoya (~35 min), arriving by ~10:35'],
+   ['am','יוצאים ~09:30: סאבווי (~20 דק׳, גם עם מזוודות) לתחנת Kyoto; שינקנסן Nozomi לנגויה (~35 דק׳), להגיע עד ~10:35. אפשר (לא חובה) לצאת ב-09:15 למרווח בטוח יותר','Выходим ~09:30: метро (~20 мин, с чемоданами) до станции Kyoto; Nozomi до Нагои (~35 мин), прибыть примерно к 10:35. Можно (по желанию) выйти в 09:15 для запаса','Leave ~09:30: subway (~20 min, fine with cases) to Kyoto Station; Nozomi to Nagoya (~35 min), arriving by ~10:35. Optional: leave 09:15 for a safer margin'],
    ['later','סאבווי (~20–25 דק׳) ל-Oyadoya Kurokawa להשאיר מזוודות (אושר ~11:00; צ׳ק-אין מ-15:00)','Метро (~20–25 мин) до Oyadoya Kurokawa, оставить багаж (подтверждено ~11:00; заселение с 15:00)','Subway (~20–25 min) to Oyadoya Kurokawa to drop the bags (confirmed ~11:00; check-in from 15:00)'],
    ['pm','יוצאים ~11:15: סאבווי (~35–45 דק׳) ל-Toyota Commemorative Museum, ביקור ~12:00–14:30; חזרה בסאבווי. הגעה לנגויה אחרי ~13:00 — מוותרים על המוזיאון','Выходим ~11:15: метро (~35–45 мин) в Toyota Commemorative Museum, визит ~12:00–14:30; обратно на метро. Если в Нагое после ~13:00 — музей пропускаем','Leave ~11:15: subway (~35–45 min) to the Toyota Commemorative Museum, visit ~12:00–14:30; subway back. Arriving in Nagoya after ~13:00 = skip the museum'],
    ['eve','ארוחת ערב ליד המלון','Ужин у отеля','Dinner near the hotel']],
