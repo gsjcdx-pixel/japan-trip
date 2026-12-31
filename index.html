@@ -2450,7 +2450,7 @@ function icsTrip(only){const now=new Date().toISOString().replace(/[-:]/g,'').sl
     return ['BEGIN:VEVENT','UID:day'+d.day+'@japan-trip-2027','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+iso.replace(/-/g,''),'DTEND;VALUE=DATE:'+isoAdd(iso,1).replace(/-/g,''),'SUMMARY:'+esc(t('d_day')+' '+d.day+' · '+L(d.t)),'DESCRIPTION:'+esc(ds),'END:VEVENT'].join(R)});
   const b=new Blob(['BEGIN:VCALENDAR'+R+'VERSION:2.0'+R+'PRODID:-//japan-trip//EN'+R+ev.join(R)+R+'END:VCALENDAR'+R],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=only?'japan-day-'+only+'.ics':'japan-trip-itinerary.ics';document.body.appendChild(a);a.click();a.remove()}
 const bkOf=(i,n)=>{const h=HOTELS[i],bk=h&&hotelBooked(h);return bk&&BOOKINFO[stayKey(i,bk.name)]||null};
-const bkBox=(info,ciOnly)=>!info?'':`<div class="callout bkinfo"><ul class="clean">${info.n.filter(x=>!ciOnly||x.ci).map(x=>`<li>${L(x)}</li>`).join('')}</ul></div>`;
+const bkBox=(info,ciOnly)=>{const n=info?info.n.filter(x=>!ciOnly||x.ci):[];return n.length?`<div class="callout bkinfo"><ul class="clean">${n.map(x=>`<li>${L(x)}</li>`).join('')}</ul></div>`:''};
 /* Calendar: Jul-Oct 2027 grid; trip days are coloured by city, other dates show what is due. Tap a day for its panel. */
 const CAL_M=[6,7,8,9];let calM=9,calSel=null;
 const calIso=(m,d)=>`2027-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
