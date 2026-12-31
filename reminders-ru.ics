@@ -1343,7 +1343,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c13-soon@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261231T103842Z
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:⏳ Скоро 21/09/2027: Заказать один частный
@@ -1352,11 +1352,11 @@ DESCRIPTION:Заказать один частный минивэн (Hiace
  Grand Cabin\, 9 мест\, 8+ чемоданов\; не два минив
  эна и не Alphard) из Нариты в Hotel Resol Stay Akihabara н
  а 1 октября (посадка 19:40)\, около ¥28 000–38 000.
-  21 октября: такси до Уэно и Skyliner (¥18 070 + ок
- оло ¥3 000 на такси). Skyliner на 21 октября (16:45): 
- купить обычные билеты 21 сентября 2027 в 09:00
-  по Японии — 6 взрослых + 1 детское место.\n
- \nСрок: 21/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+  21 октября: поезд до Keisei Ueno и Skyliner (¥18 070). Sk
+ yliner на 21 октября (16:45): купить обычные бил
+ еты 21 сентября 2027 в 09:00 по Японии — 6 взро
+ слых + 1 детское место.\n\nСрок: 21/09/2027\nhttps://g
+ sjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1369,7 +1369,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c13-due@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261231T103842Z
 DTSTART;VALUE=DATE:20270921
 DTEND;VALUE=DATE:20270922
 SUMMARY:🔔 Срок 21/09/2027: Заказать один частный 
@@ -1378,11 +1378,11 @@ DESCRIPTION:Заказать один частный минивэн (Hiace
  Grand Cabin\, 9 мест\, 8+ чемоданов\; не два минив
  эна и не Alphard) из Нариты в Hotel Resol Stay Akihabara н
  а 1 октября (посадка 19:40)\, около ¥28 000–38 000.
-  21 октября: такси до Уэно и Skyliner (¥18 070 + ок
- оло ¥3 000 на такси). Skyliner на 21 октября (16:45): 
- купить обычные билеты 21 сентября 2027 в 09:00
-  по Японии — 6 взрослых + 1 детское место.\n
- \nСрок: 21/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+  21 октября: поезд до Keisei Ueno и Skyliner (¥18 070). Sk
+ yliner на 21 октября (16:45): купить обычные бил
+ еты 21 сентября 2027 в 09:00 по Японии — 6 взро
+ слых + 1 детское место.\n\nСрок: 21/09/2027\nhttps://g
+ sjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

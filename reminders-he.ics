@@ -1291,7 +1291,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c13-soon@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261231T103842Z
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:⏳ מתקרב 21/09/2027: להזמין ואן פרטי אחד (Hia
@@ -1299,12 +1299,11 @@ SUMMARY:⏳ מתקרב 21/09/2027: להזמין ואן פרטי אחד (Hia
 DESCRIPTION:להזמין ואן פרטי אחד (Hiace Grand Cabin\, 9 מו
  שבים\, 8+ מזוודות\; לא שני ואנים ולא Alphard) מנ
  ריטה ל-Hotel Resol Stay Akihabara ב-1 באוקטובר (נחיתה 1
- 9:40)\, כ-¥28\,000–38\,000. ב-21 באוקטובר: מונית ל-Ueno
-  ו-Skyliner (¥18\,070 + כ-¥3\,000 מוניות). Skyliner ל-21 באו
- קטובר (16:45): לקנות כרטיסים רגילים ב-21 בספט
- מבר 2027 ב-09:00 ביפן — 6 מבוגרים + מושב ילד.\n\n
- מועד אחרון: 21/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip
- /
+ 9:40)\, כ-¥28\,000–38\,000. ב-21 באוקטובר: רכבת ל-Keisei
+  Ueno ו-Skyliner (¥18\,070). Skyliner ל-21 באוקטובר (16:45): ל
+ קנות כרטיסים רגילים ב-21 בספטמבר 2027 ב-09:00 ב
+ יפן — 6 מבוגרים + מושב ילד.\n\nמועד אחרון: 21/
+ 09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1316,7 +1315,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c13-due@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261231T103842Z
 DTSTART;VALUE=DATE:20270921
 DTEND;VALUE=DATE:20270922
 SUMMARY:🔔 מועד אחרון 21/09/2027: להזמין ואן פרטי 
@@ -1325,12 +1324,11 @@ SUMMARY:🔔 מועד אחרון 21/09/2027: להזמין ואן פרטי
 DESCRIPTION:להזמין ואן פרטי אחד (Hiace Grand Cabin\, 9 מו
  שבים\, 8+ מזוודות\; לא שני ואנים ולא Alphard) מנ
  ריטה ל-Hotel Resol Stay Akihabara ב-1 באוקטובר (נחיתה 1
- 9:40)\, כ-¥28\,000–38\,000. ב-21 באוקטובר: מונית ל-Ueno
-  ו-Skyliner (¥18\,070 + כ-¥3\,000 מוניות). Skyliner ל-21 באו
- קטובר (16:45): לקנות כרטיסים רגילים ב-21 בספט
- מבר 2027 ב-09:00 ביפן — 6 מבוגרים + מושב ילד.\n\n
- מועד אחרון: 21/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip
- /
+ 9:40)\, כ-¥28\,000–38\,000. ב-21 באוקטובר: רכבת ל-Keisei
+  Ueno ו-Skyliner (¥18\,070). Skyliner ל-21 באוקטובר (16:45): ל
+ קנות כרטיסים רגילים ב-21 בספטמבר 2027 ב-09:00 ב
+ יפן — 6 מבוגרים + מושב ילד.\n\nמועד אחרון: 21/
+ 09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

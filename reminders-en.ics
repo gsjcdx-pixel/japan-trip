@@ -1123,17 +1123,17 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c13-soon@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261231T103842Z
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:⏳ Coming up 21/09/2027: Book one private van (9-seat Hiace Grand 
  Cabin class\, 8+ suitcases\; n…
 DESCRIPTION:Book one private van (9-seat Hiace Grand Cabin class\, 8+ suitc
  ases\; not two vans\, not an Alphard) from Narita to Hotel Resol Stay Akih
- abara for Oct 1 (lands 19:40)\, about ¥28\,000–38\,000. Oct 21: taxi to
-  Ueno and the Skyliner (¥18\,070 + about ¥3\,000 taxis). Skyliner on 21 
- Oct (16:45): buy regular tickets 21 Sep 2027 09:00 JST — 6 adult + 1 chi
- ld seat.\n\nDue: 21/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ abara for Oct 1 (lands 19:40)\, about ¥28\,000–38\,000. Oct 21: train t
+ o Keisei Ueno and the Skyliner (¥18\,070). Skyliner on 21 Oct (16:45): bu
+ y regular tickets 21 Sep 2027 09:00 JST — 6 adult + 1 child seat.\n\nDue
+ : 21/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1145,17 +1145,17 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c13-due@japan-trip-2027
-DTSTAMP:20261228T221939Z
+DTSTAMP:20261231T103842Z
 DTSTART;VALUE=DATE:20270921
 DTEND;VALUE=DATE:20270922
 SUMMARY:🔔 Due 21/09/2027: Book one private van (9-seat Hiace Grand Cabin
   class\, 8+ suitcases\; n…
 DESCRIPTION:Book one private van (9-seat Hiace Grand Cabin class\, 8+ suitc
  ases\; not two vans\, not an Alphard) from Narita to Hotel Resol Stay Akih
- abara for Oct 1 (lands 19:40)\, about ¥28\,000–38\,000. Oct 21: taxi to
-  Ueno and the Skyliner (¥18\,070 + about ¥3\,000 taxis). Skyliner on 21 
- Oct (16:45): buy regular tickets 21 Sep 2027 09:00 JST — 6 adult + 1 chi
- ld seat.\n\nDue: 21/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
+ abara for Oct 1 (lands 19:40)\, about ¥28\,000–38\,000. Oct 21: train t
+ o Keisei Ueno and the Skyliner (¥18\,070). Skyliner on 21 Oct (16:45): bu
+ y regular tickets 21 Sep 2027 09:00 JST — 6 adult + 1 child seat.\n\nDue
+ : 21/09/2027\nhttps://gsjcdx-pixel.github.io/japan-trip/
 URL:https://gsjcdx-pixel.github.io/japan-trip/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
