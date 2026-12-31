@@ -2113,9 +2113,9 @@ function termsCard(){
 const DRV={
  'Hotel Resol Stay Akihabara':{j:'ホテルリソルステイ秋葉原',a:'〒101-0041 東京都千代田区神田須田町2-17-10',p:'+81-3-3252-9269'},
  'Fraser Residence Nankai Osaka':{j:'フレイザーレジデンス南海大阪',a:'〒556-0011 大阪府大阪市浪速区難波中1丁目17-11',p:'+81-6-6635-7111'},
- 'Kyoto Four Sisters Residence':{j:'京都フォーシスターズレジデンス',a:'〒604-0082 京都市中京区西洞院通竹屋町下る毘沙門町387',p:'+81-90-8212-4417'},
- 'Oyadoya Kurokawa':{j:'OYADOYA KUROKAWA',a:'〒462-0843 愛知県名古屋市北区田幡2-8-9 1F',p:'+81-80-3437-9810'},
- '宝栄villas house A棟B棟':{j:'宝栄villas house A棟',a:'山梨県南都留郡富士河口湖町船津桜休場6908-1',p:'+81-80-4638-5566',w:'villa'}
+ 'Kyoto Four Sisters Residence':{j:'京都フォーシスターズレジデンス',a:'〒604-0082 京都市中京区西洞院通竹屋町下る毘沙門町387',p:'+81-75-221-8520'},
+ 'Oyadoya Kurokawa':{j:'OYADOYA KUROKAWA',a:'〒462-0843 愛知県名古屋市北区田幡2-8-9 1F',p:'+81-52-910-3070'},
+ '宝栄villas house A棟B棟':{j:'宝栄villas house A棟',a:'山梨県南都留郡富士河口湖町船津桜休場6908-1',p:'',w:'villa'}
 };
 const drvOf=name=>Object.assign({j:name,a:'',p:''},DRV[name],jget('jp27.drv',{})[name]);
 const drvBtn=name=>DRV[name]?`<button type="button" class="chip" data-drvshow="${qa(name)}">🚕 ${xt('drv_h')}</button>`:'';
