@@ -1,4 +1,4 @@
-const V='japan-6f3b749d60';
+const V='japan-e146115489';
 const FILES=['index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png'];
 const M='japan-media-d0953bc78f',VSIZE=5773781; /* the big intro video has its own cache, kept until the file itself changes */
 const ROOT=new URL('./',location).pathname;
