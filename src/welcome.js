@@ -144,7 +144,7 @@ const WL=(()=>{
   }
   function leave(){
     clear();
-    if(!el.classList.contains('ready'))skip();
+    $$('.film',el).forEach(v=>v.pause()); /* fade from whatever is on screen: jumping to the final scene here flashes it */
     el.classList.add('leave');
     LS.s('jp27.seen','1');
     clearTimeout(leaveT);leaveT=setTimeout(()=>{el.hidden=true;running=false;cancelAnimationFrame(raf);setInert(false);const lg=$('#logo');if(lg)lg.focus({preventScroll:true})},750);

@@ -517,7 +517,7 @@ details[open]>summary::after{content:" ▴"}
 .rintro{overflow:hidden;box-sizing:border-box;padding:56px 0 18px;gap:3vh}
 .rintro svg{width:100%;height:auto;max-height:calc(100vh - 270px);max-height:calc(100dvh - 270px);min-height:0}
 @media (max-width:460px){.rintro svg{max-height:calc(100dvh - 230px)}}
-html:has(.welcome:not([hidden])),body:has(.welcome:not([hidden])){overflow:hidden}
+html:has(.welcome:not([hidden]):not(.leave)),body:has(.welcome:not([hidden]):not(.leave)){overflow:hidden}
 .stay-h{cursor:pointer;user-select:none}
 .stay-h .stbk{margin-inline-start:auto}
 .stay-h .chev{display:inline-block;transition:transform .2s;font-size:1.1rem;color:var(--indigo)}
@@ -3591,7 +3591,7 @@ const WL=(()=>{
   }
   function leave(){
     clear();
-    if(!el.classList.contains('ready'))skip();
+    $$('.film',el).forEach(v=>v.pause()); /* fade from whatever is on screen: jumping to the final scene here flashes it */
     el.classList.add('leave');
     LS.s('jp27.seen','1');
     clearTimeout(leaveT);leaveT=setTimeout(()=>{el.hidden=true;running=false;cancelAnimationFrame(raf);setInert(false);const lg=$('#logo');if(lg)lg.focus({preventScroll:true})},750);
